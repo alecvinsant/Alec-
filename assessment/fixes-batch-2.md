@@ -80,9 +80,11 @@ Checked with `check-chap.js` (all six chapters, with the crew wait skipped, the 
 
 **Perks and old saves.** The perks hook into the existing multipliers: train timer, `festTickets`, `maxE`, `mktCost`, `addXP` and `luckBase`. A save already past level 26 starts chapter 1 straight away.
 
-## Bot check (levels 20 to 26 so far)
+## Bot check (levels 20 to 40)
 
-I reran the automated player on the new build from my level 20 save, with the clock moving as before.
+I reran the automated player on the new build from my level 20 save, with the clock moving as before. It played 42 sessions and stopped at level 40 as planned. It didn't stall or hit a page error.
+
+Coins are the balance when the bot reached each level. They are single snapshots, so they swing with whatever the bot just bought.
 
 | Level | Coins, new build | Coins, original run |
 |---|---|---|
@@ -92,11 +94,36 @@ I reran the automated player on the new build from my level 20 save, with the cl
 | 24 | 39.3k | 45.5k |
 | 25 | 42.2k | 44.6k |
 | 26 | 9.7k | 46.7k |
+| 27 | 14k | 40.1k |
+| 28 | 7.2k | 17.5k |
+| 29 | 17.4k | 24.6k |
+| 30 | 6.6k | 14.7k |
+| 31 | 10.4k | 21.8k |
+| 32 | 14.7k | 18.7k |
+| 33 | 24.6k | 22.7k |
+| 34 | 19.8k | 49.7k |
+| 35 | 36.3k | 25.2k |
+| 36 | 36.8k | 19.1k |
+| 37 | 24.8k | 22.4k |
+| 38 | 36k | 21.5k |
+| 39 | 11.9k | 27.5k |
+| 40 | 37.5k | 17.7k |
 
-- Coins no longer pile up as fast. The drop at level 26 is the bot spending on crate upgrades (8,750 each) and the first chapter.
-- The bot played the whole first chapter (all 3 stages) within minutes of reaching level 26, with level 5–6 parts. That was too fast for a gap of about 20 levels. So I raised the parts by one level and added the crew wait above.
+**Coins**
+- From levels 21 to 32 the balance is clearly lower than in the original run, often half or less. This is the stretch where the original piled up coins with nothing to spend them on.
+- From level 33 the two runs are about level, with big swings both ways. The bot's coins now go on things that matter: chapter stages (1.1k–7.2k), Evening Express cars (7.5k–9.3k) and crate upgrades (8,750 at level 26, rising to 23,000 at level 37).
 
-The bot is still running and reaches about one level every half hour. I'll add levels 27 to 40 when it gets there.
+**Chapters**
+- The first four chapters (streetcar, balloons, hill farms, schooner) each opened at their level, and the bot finished all three stages of each, crew waits included.
+- Each host's lines played.
+- The cable-car chapter opens at level 40, where the run ended.
+
+**Pace**
+- From level 26 to 40 the new build took 28 sessions, against 37 in the original run.
+- The new build levels up somewhat faster. That is probably the XP from chapter stages, plus the batch 1 change that puts ready cards first, which the bot also benefits from.
+- A real player might reach the civic projects (level 45) a little sooner. If you'd rather keep the old pace, chapter XP is one number (300 per chapter) to lower.
+
+**Change made after the first bot pass:** at first the bot finished the whole first chapter within minutes of reaching level 26, with level 5–6 parts. That was too fast for a gap of about 20 levels, so I raised the parts by one level and added the crew wait above.
 
 ## Regression
 
