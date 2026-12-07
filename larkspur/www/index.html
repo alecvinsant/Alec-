@@ -830,6 +830,17 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
 @media (prefers-reduced-motion:reduce){.townbox>#evbar.evbar{animation:none}}
 .slot.gold{border-color:#d9a21b;background:#fff4cf}
 .clg{display:flex;align-items:center;gap:8px;font-size:14px}.clg input{width:20px;height:20px}
+/* street chapters */
+.order.chap{border-top-color:#c2574f;background:#fdf3ea}
+#town .chp-bob{animation:chpBob 5s ease-in-out infinite alternate}#town .chp-bob.b2{animation-duration:6.5s;animation-delay:-2s}
+@keyframes chpBob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+#town .chp-drift{animation:chpDrift 70s ease-in-out infinite alternate}#town .chp-drift.d2{animation-duration:90s;animation-delay:-30s}
+@keyframes chpDrift{from{transform:translateX(-45px)}to{transform:translateX(45px)}}
+#town .chp-tram{animation:chpTram 48s linear infinite}
+@keyframes chpTram{0%{transform:translateX(0)}32%{transform:translateX(-940px)}100%{transform:translateX(-940px)}}
+#town .chp-tractor{animation:chpTractor 30s ease-in-out infinite alternate}@keyframes chpTractor{from{transform:translateX(-60px)}to{transform:translateX(70px)}}
+#town .chp-sway{transform-box:fill-box;transform-origin:50% 100%;animation:chpSway 6s ease-in-out infinite alternate}@keyframes chpSway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+@media (prefers-reduced-motion:reduce){#town .chp-bob,#town .chp-drift,#town .chp-tractor,#town .chp-sway{animation:none}#town .chp-tram{animation:none;transform:translateX(-120px)}}
 </style>
 </head>
 <body>
@@ -992,7 +1003,7 @@ const E_BASE=100,E_STEP=2,E_TOP=50; /* the energy tank holds 100 at level 1 and 
 const maxFor=l=>E_BASE+E_STEP*(Math.min(l||1,E_TOP)-1);
 const lvGift=l=>Math.min(40,16+2*Math.max(0,l-10)+Math.min(l,10)); /* energy that comes with each new level: 18 at level 2, 26 at level 10, then 2 more a level up to 40 */
 const expTank=o=>o&&o.exp&&o.exp.c>5?10:0; /* the express sleeping car */
-const maxE=()=>maxFor(G?G.lvl:1)+expTank(G); /* energy never goes above this; anything extra goes to backup energy */
+const maxE=()=>maxFor(G?G.lvl:1)+expTank(G)+(chapHas(2)?10:0); /* energy never goes above this; anything extra goes to backup energy */
 const NATIVE=window.LarkspurNative||null; /* the store app supplies purchase(id), restore() and showRewardedAd() */
 const IN_APP=!!(NATIVE||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())); /* running inside the App Store or Google Play app */
 const TEST_SHOP=!IN_APP;
@@ -1067,7 +1078,7 @@ const LINES=['tool','wood','seed','lamp','cloth','bake','farm','river','post'];
    room to breathe. Late levels are unchanged. */
 const xpMul=l=>l<=2?1:l<=20?1.8:Math.max(1,1.8-(l-20)*.08);
 const need=l=>Math.round((25*l+2*l*l)*xpMul(l)/5)*5;
-const UNLOCK={3:'tasks',4:'spruce',5:'wheel',6:'workshop',7:'rush',8:'festival',9:'seasons',10:'bank',11:'events',12:'shift',13:'contracts',14:'salvage',15:'story',16:'storms',17:'notice',18:'master',19:'weekly',20:'fires',21:'warehouse',22:'boldc',23:'bigmkt',24:'decor',25:'xp0',
+const UNLOCK={3:'tasks',4:'spruce',5:'wheel',6:'workshop',7:'rush',8:'festival',9:'seasons',10:'bank',11:'events',12:'shift',13:'contracts',14:'salvage',15:'story',16:'storms',17:'notice',18:'master',19:'weekly',20:'fires',21:'warehouse',22:'boldc',23:'bigmkt',24:'decor',25:'xp0',26:'chapters',
  27:'polish',28:'xp1',29:'task4',30:'county',31:'xp2',32:'crate8',33:'shed24',34:'xp3',35:'museum',37:'xp4',38:'gilding',39:'twocon',40:'xp5',42:'grandfest',43:'xp6',44:'luck5',45:'charter',46:'xp7',48:'tillplus',50:'mayor'};
  /* one feature per level at most, so each one gets a moment of its own. xp0 to xp7: the cars of the Evening Express (CARS).
     Some features open when they first matter instead of at a level: see CTX. */ /* xp0 to xp7: the cars of the Evening Express (CARS) */
@@ -1086,7 +1097,7 @@ const lvC=x=>{const v=x*costMul();return v<100?Math.round(v/5)*5:v<1000?Math.rou
 const crateMax=()=>(G&&G.lvl>=ulvl('crate8')?8:G&&G.lvl>=ulvl('master')?7:5)-1;
 const TILL_MIN=3,bRate=bi=>5+2*Math.floor(bi/8); /* coins an hour per restored building */
 const LUCK=.03; /* chance that a merge is lucky: it skips a level or leaves a spare */
-const luckBase=()=>(G&&G.lvl>=ulvl('luck5')?.05:LUCK)+(expHas(6)?.01:0); /* the express parlor car adds a point */
+const luckBase=()=>(G&&G.lvl>=ulvl('luck5')?.05:LUCK)+(expHas(6)?.01:0)+(chapHas(5)?.01:0); /* the express parlor car adds a point */
 const luckPct=()=>Math.round((luckBase()+(storyAt('otis')>=3?.01:0))*100);
 const FEST_LV=ulvl('festival'),FEST_AT=[25,75,150,250,400,600,850,1150,1500,2000];
 const FEST_X=[2600,3300,4000],FEST_XP=[{coins:300,parcel:2},{zap:60,part:6},{coins:500,vouch:1}]; /* the grand festival, from level 42 */
@@ -1137,7 +1148,7 @@ const BANK_LV=ulvl('bank'),VAULT=[4,6,8,10,12],VAULT_COST=[400,1500,6000,20000],
 const mktPrice=l=>15*Math.pow(2,l-1);
 const STREET_COST=[1,1.35,1.75,2.2,2.7,3.1]; /* later streets cost more to build, so the till and freight pay for something that matters */
 const bCost=(bi,k)=>{const st=BLD[bi].st[k===undefined?G.done[bi]:k];return st?lvC(Math.max(10,Math.round(st.reduce((a,r)=>a+2*r[1]*r[1],0)*STREET_COST[Math.floor(bi/8)]/5)*5)):0}; /* coins to build a stage */
-const mktCost=l=>lvC(mktPrice(l)*(G&&G.story&&G.story.rosa>=3?.9:1));
+const mktCost=l=>lvC(mktPrice(l)*(G&&G.story&&G.story.rosa>=3?.9:1)*(chapHas(3)?.9:1));
 const SALV_LV=ulvl('salvage'),SALV_BASE=150,salvCost=()=>lvC(SALV_BASE),SALV_MAX=3;
 const SHIFT_LV=ulvl('shift'),SHIFT_MS=15*60000,SHIFT_CAP=8;
 const GOLD_LV=12,GOLD_P=.01;
@@ -1174,8 +1185,8 @@ const openWho=i=>{const w=OPEN_WHO[i];return w&&back(w)?w:'hattie'};
 function bizNext(){if(!G||G.lvl<OPEN_LV||G.tut<9)return -1;for(let i=0;i<BLD.length;i++)if(G.done[i]===2&&!isOpen(i)&&!(G.dmg&&G.dmg[i]))return i;return -1}
 const WEEK={merge:{t:n=>'Make '+fmtN(n)+' merges'},train:{t:n=>'Load '+n+' freight trains'},req:{t:n=>'Fill '+n+' requests'},parcel:{t:n=>'Open '+n+' parcels'},till:{t:n=>'Collect from the till '+n+' times'},rush:{t:n=>'Fill '+n+' rush orders in time'},ticket:{t:n=>'Earn '+fmtN(n)+' festival tickets'},mkt:{t:n=>"Buy "+n+" things at Rosa's market"},lucky:{t:n=>'Make '+n+' lucky merges'}};
 const RUSH_LV=ulvl('rush'),RUSH_MS=180000,RUSH_P=.3; /* rush orders: from level 6, 3 minutes, 3 in 10 requests */
-const UNAME={museum:'the town museum',routes:'Express routes',vehicles:'vehicles',lights:'string lights',rods:'lightning rods',notice:'the town notice',seasons:'seasonal events',wheel:'the lucky wheel',events:'town events',contracts:'contracts',storms:'storms',boldc:'bold contracts',fires:'fires',crate8:'crate level 8',shed24:'a bigger shed',express:'express freight',gilding:'golden buildings',twocon:'a second contract',grandfest:'the grand festival',luck5:'luckier merges',charter:'county charters',tillplus:'a richer till',mayor:'mayor of Larkspur',tasks:'daily tasks',spruce:'building upgrades',workshop:'the workshop',rush:'rush orders',festival:'the weekly festival',bank:'the town bank',salvage:'salvage crates',shift:"Gus's night shift",longtrain:'longer trains',gold:'golden parts',warehouse:'the warehouse',task4:'a fourth daily task',story:'townsfolk stories',master:'the master workshop',weekly:'weekly challenges',bigmkt:'a bigger market',polish:'golden polish',decor:'street decorations',county:'county orders',xp0:'the Evening Express',xp1:'the express tender',xp2:'the express mail car',xp3:'the express baggage car',xp4:'the express dining car',xp5:'the express sleeping car',xp6:'the express parlor car',xp7:'the express observation car'};
-const UNDESC={museum:'Donate a level 8 part of each line to open its exhibit. Each one adds 3% to all XP. Once the Evening Express is finished, it also takes level 8 parts to the weekly county exhibition.',routes:'A new route every week, with three legs, prizes and a postcard for the album.',vehicles:'Each building can get its own vehicle, parked out front.',lights:'Twinkling string lights for fully upgraded buildings.',rods:'Lightning rods keep buildings safe, and a caught bolt charges the building: 50% more till for a day.',notice:'One special rule each week, like twice the lucky merges or richer freight trains.',seasons:'A fair each season, with stall orders, ribbons and eight prizes.',wheel:'A free spin every day for coins, energy, parts or a helper.',events:'Surprises while you play: gold rushes, peddlers, lucky hours and crows.',contracts:'Pay a deposit, deliver in time, earn a big reward. Miss it and lose the deposit.',storms:'Batten down in time and the storm leaves salvage parts behind. Leave the yard open and parts may blow away.',boldc:'One harder job on the board with a much bigger reward.',fires:'Put out fires fast for a reward from the Fire Hall crew, before they burn parts and spread.',
+const UNAME={chapters:'street chapters',museum:'the town museum',routes:'Express routes',vehicles:'vehicles',lights:'string lights',rods:'lightning rods',notice:'the town notice',seasons:'seasonal events',wheel:'the lucky wheel',events:'town events',contracts:'contracts',storms:'storms',boldc:'bold contracts',fires:'fires',crate8:'crate level 8',shed24:'a bigger shed',express:'express freight',gilding:'golden buildings',twocon:'a second contract',grandfest:'the grand festival',luck5:'luckier merges',charter:'county charters',tillplus:'a richer till',mayor:'mayor of Larkspur',tasks:'daily tasks',spruce:'building upgrades',workshop:'the workshop',rush:'rush orders',festival:'the weekly festival',bank:'the town bank',salvage:'salvage crates',shift:"Gus's night shift",longtrain:'longer trains',gold:'golden parts',warehouse:'the warehouse',task4:'a fourth daily task',story:'townsfolk stories',master:'the master workshop',weekly:'weekly challenges',bigmkt:'a bigger market',polish:'golden polish',decor:'street decorations',county:'county orders',xp0:'the Evening Express',xp1:'the express tender',xp2:'the express mail car',xp3:'the express baggage car',xp4:'the express dining car',xp5:'the express sleeping car',xp6:'the express parlor car',xp7:'the express observation car'};
+const UNDESC={chapters:'Once a street is finished, one of its townsfolk has a bigger plan for it: six chapters that change the streets for good, each with a lasting perk.',museum:'Donate a level 8 part of each line to open its exhibit. Each one adds 3% to all XP. Once the Evening Express is finished, it also takes level 8 parts to the weekly county exhibition.',routes:'A new route every week, with three legs, prizes and a postcard for the album.',vehicles:'Each building can get its own vehicle, parked out front.',lights:'Twinkling string lights for fully upgraded buildings.',rods:'Lightning rods keep buildings safe, and a caught bolt charges the building: 50% more till for a day.',notice:'One special rule each week, like twice the lucky merges or richer freight trains.',seasons:'A fair each season, with stall orders, ribbons and eight prizes.',wheel:'A free spin every day for coins, energy, parts or a helper.',events:'Surprises while you play: gold rushes, peddlers, lucky hours and crows.',contracts:'Pay a deposit, deliver in time, earn a big reward. Miss it and lose the deposit.',storms:'Batten down in time and the storm leaves salvage parts behind. Leave the yard open and parts may blow away.',boldc:'One harder job on the board with a much bigger reward.',fires:'Put out fires fast for a reward from the Fire Hall crew, before they burn parts and spread.',
 crate8:'One more crate level: more level 4 parts and free taps.',shed24:'The shed can grow to 24 slots.',express:'Some trains want four parts and pay double plus a parcel.',gilding:'Gild a fully upgraded building so it earns 50% more.',twocon:'Run two contracts at once.',grandfest:'Three extra festival prizes after the tenth.',luck5:'Lucky merges happen about 5 times in 100.',charter:'County orders pay 30% more and bring more energy.',tillplus:'The town till earns 10% more.',mayor:"A mayor's chest at every level after 50.",tasks:'Three small goals a day and a chest for finishing them.',spruce:'Spend coins on a restored building so it earns more.',workshop:'Upgrade crates for better parts and free taps.',rush:'Timed requests that pay double plus a bonus part.',festival:'A new festival every week with ten prizes.',bank:'The till holds more and earns faster.',salvage:"Three random parts for coins at Rosa's market, with the odds shown.",shift:'Gus fills a bin with parts while you are away.',longtrain:'Some trains want three parts and pay 50% more.',gold:'About 1 in 100 parts comes out golden and pays triple.',warehouse:'The shed can grow to 20 slots.',task4:'Four tasks a day and a bigger chest.',story:'A three-part story for each person, with a reward only they can give.',master:'Two more crate levels, with level 4 parts and more free taps.',weekly:'Five big goals each week and a large chest.',bigmkt:'A fourth shelf item and two special orders a day.',polish:"Turn any part golden at Rosa's market.",decor:'Decorate finished streets so they earn more.',county:'Big orders from neighboring towns once your work orders run out.',xp0:'Build Larkspur its own train once the town is restored. The locomotive comes first: freight trains pay 25% more.',xp1:'The town till earns 10% more.',xp2:'Townsfolk requests pay 25% more.',xp3:'Four more slots in the shed.',xp4:'County orders pay 20% more.',xp5:'Your energy tank holds 10 more.',xp6:'Lucky merges come more often.',xp7:'The finished express runs every evening, with a reward that grows with the till.'};
 const ACH=[
  {k:'merge',n:'Merge master',d:n=>'Make '+n+' merges',t:[50,250,1000,5000,20000]},
@@ -1625,7 +1636,7 @@ function findReq(req,used){
   for(const r of req){let f=-1;for(let i=0;i<N;i++){const it=G.board[i];if(it&&it.c===r[0]&&it.l===r[1]&&!used.has(i)){f=i;break}}out.push(f);if(f>=0)used.add(f)}
   return out;
 }
-function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs)fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
+function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs)fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
 function emptyNear(idx){
   const x0=idx%COLS,y0=Math.floor(idx/COLS);let best=[],bd=1e9;
   for(let i=0;i<N;i++){if(G.board[i])continue;const d=Math.abs(i%COLS-x0)+Math.abs(Math.floor(i/COLS)-y0);if(d<bd){bd=d;best=[i]}else if(d===bd)best.push(i)}
@@ -2111,6 +2122,7 @@ function nextList(){
   {const a=activeOrders();if(a.length){const bi=a[0],req=BLD[bi].st[G.done[bi]];add(0,'ui-star','Restore the '+BLD[bi].n,'It needs '+partList(req)+'. Merge two matching parts to make the next level.',()=>{closeAll();hintPair()})}
    else{const x=expCur(),r=routeCur();if(x&&x.open)add(0,'ui-train','Build the '+x.car.n,'The next car of the Evening Express needs '+partList(x.req)+'.',()=>{closeAll();bumpOrder('.order.exp')});
      else if(r)add(0,'ui-train','Run the Express to '+r.dest.n,'This leg needs '+partList(r.req)+'.',()=>{closeAll();bumpOrder('.order.route')});
+     else if(chapCur()){const c=chapCur();add(0,'ui-star',c.p.stages[c.s]+': '+c.p.n,'This stage needs '+partList(c.req)+'.',()=>{closeAll();bumpOrder('.order.chap')})}
      else if(G.train)add(0,'ui-train','Load the freight train','It needs '+partList(G.train.req)+'.',()=>{closeAll();hintPair()})}}
   if(!L.length)add(0,'ui-star','Make bigger parts','Merge two matching parts. Higher levels fill bigger orders.',()=>{closeAll();hintPair()});
   return L}
@@ -2189,7 +2201,7 @@ function mxp(L){let x=0;for(let k=2;k<=L;k++)x+=Math.pow(2,L-k)*(k-1);return x}
 function estXP(s){let x=0;BLD.forEach((b,i)=>{for(let k=0;k<s.done[i];k++)b.st[k].forEach(r=>{x+=3*r[1]+mxp(r[1])})});return x}
 function levelFromXP(x){let l=1;while(x>=need(l)){x-=need(l);l++}return[l,x]}
 function addXP(n){
-  if(!n||!G)return;const em0=maxE();{const m=(storyAt('abel')>=3?1.1:1)*(G.museum?musMul():1);if(m>1){const x=n*m+(G.xpf||0);n=Math.floor(x);G.xpf=x-n;if(!n)return}}G.xp+=n;let up=null;
+  if(!n||!G)return;const em0=maxE();{const m=(storyAt('abel')>=3?1.1:1)*(G.museum?musMul():1)*(chapHas(4)?1.05:1);if(m>1){const x=n*m+(G.xpf||0);n=Math.floor(x);G.xpf=x-n;if(!n)return}}G.xp+=n;let up=null;
   while(G.xp>=need(G.lvl)){G.xp-=need(G.lvl);G.lvl++;
     if(!up)up={coins:0,parcels:0,unlocks:[]};
     up.coins+=10*G.lvl;up.zap=(up.zap||0)+lvGift(G.lvl);if(G.lvl%5===0)up.parcels++;
@@ -2652,7 +2664,7 @@ const partEnergy=(c,l)=>{const k=CRATE[crateLv(c)],q=k.q||0,t=k.t||0,per=q*8+t*4
 const countyZap=(req,ch2)=>Math.max(5,Math.min(ch2?20:15,Math.round(req.reduce((a,r)=>a+partEnergy(r[0],r[1]),0)*(ch2?.3:.25))));
 function newCounty(){const ch=chainsIn(G),n=Math.random()<.5?3:2,req=[];for(let k=0;k<n;k++)req.push([ch[Math.floor(Math.random()*ch.length)],5+Math.floor(Math.random()*3)]);
   const ch2=G.lvl>=ulvl('charter');return{t:COUNTY_TOWNS[Math.floor(Math.random()*COUNTY_TOWNS.length)],req,pay:Math.round(req.reduce((a,r)=>a+r[1]*r[1]*2.5,0)*(ch2?1.3:1)*(expHas(4)?1.2:1)),zap:countyZap(req,ch2)}}
-function countyFill(){if(!G.county)G.county=[];const want=Math.max(0,2-activeOrders().length-(!G.fund&&(expCur()||routeCur()||civicCur())?1:0)); /* the express card (or a route leg, or a civic project) takes one of the two slots; one county order always stays */while(G.county.length<want)G.county.push(newCounty());if(G.county.length>want)G.county.length=want}
+function countyFill(){if(!G.county)G.county=[];const want=Math.max(0,2-activeOrders().length-(!G.fund&&(expCur()||routeCur()||civicCur())?1:0)-(!G.fund&&chapCur()?1:0)); /* the express card (or a route leg, or a civic project) takes one of the two slots; one county order always stays */while(G.county.length<want)G.county.push(newCounty());if(G.county.length>want)G.county.length=want}
 function deliverCounty(k,btn){
   const o=G.county&&G.county[k];if(!o)return;const found=findReq(o.req);if(found.some(f=>f<0))return;
   const flyIt=grabCells(found),card=btn&&btn.closest('.order'),cR=card&&card.getBoundingClientRect(),gb=goldBonus(found,4);
@@ -2808,7 +2820,7 @@ function runLeg(btn,paid){
   addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();flyImgs(flyIt,cR);
 }
 /* The savings jar. G.fund={k,need,paid,n}: the parts are delivered, the coins are still coming. */
-const FUND_DO={exp:(b,p)=>buildExp(b,p),route:(b,p)=>runLeg(b,p),civic:(b,p)=>buildCivic(b,p)};
+const FUND_DO={exp:(b,p)=>buildExp(b,p),route:(b,p)=>runLeg(b,p),civic:(b,p)=>buildCivic(b,p),chap:(b,p)=>buildChap(b,p)};
 function fundStart(k,cost,found,btn,label){
   const card=btn&&btn.closest('.order'),cR=card&&card.getBoundingClientRect(),flyIt=grabCells(found),gb=goldBonus(found,2);
   found.forEach(f=>G.board[f]=null);const put=Math.min(G.coins+gb,cost);G.coins+=gb-put;G.fund={k,need:cost,paid:put,n:label};
@@ -2825,6 +2837,123 @@ function fundBar(){const f=$('#fund');if(!f)return;const x=G&&G.fund;if(!x){if(!
   const pc=Math.min(100,Math.round(x.paid/x.need*100)),sig=x.n+'|'+x.paid+'|'+(G.coins>0);if(f.dataset.sig===sig&&!f.hidden)return;f.dataset.sig=sig;const was=f.hidden;
   f.innerHTML='<div class="fdT"><b>'+x.n+'</b><small>Saving up · '+fmtN(x.paid)+' of '+fmtN(x.need)+' coins</small><i class="fdBar"><i style="width:'+pc+'%"></i></i></div><button class="btn" id="fundUp"'+(G.coins>0?'':' disabled')+'>Top up</button>';
   f.setAttribute('aria-label',x.n+': '+fmtN(x.paid)+' of '+fmtN(x.need)+' coins saved');f.hidden=false;$('#fundUp').onclick=fundTopUp;if(was&&typeof fit==='function')fit()}
+/* ---------- street chapters: the second act (from level 26) ----------
+   Once a street is finished, one of its townsfolk has a bigger plan for it. Six chapters, one per street, three stages each,
+   from level 26 to about 46, between the last restorations and the civic projects. Every stage changes the street drawing,
+   and every finished chapter leaves a lasting perk. One chapter at a time, in order, each from its level and once its street is done. */
+const CHAP_LV=ulvl('chapters');
+const CHAP=[
+ {n:'The Front Street streetcar',st:0,who:'hattie',lv:26,perk:'Freight trains wait 25% longer.',
+  open:"Trains bring folk to the station. Now let's carry them up the street. A streetcar, like the city has!",
+  stages:['Lay the rails','String the overhead wire','Roll out the streetcar'],
+  lines:["Rails the whole length of Front Street. Mind your boots.","The wire is up. Listen: it hums when the wind blows.","Ding ding! The Larkspur streetcar. Free rides for the first week, and freight trains will wait for the passengers."],
+  req:[[['wood',5],['tool',5]],[['tool',6],['lamp',5]],[['post',6],['cloth',6],['tool',6]]]},
+ {n:'Balloons over the fairground',st:1,who:'otis',lv:29,perk:'Festival tickets come 20% faster.',
+  open:"Picture it, partner: hot-air balloons over the fairground! They'll see us from three counties!",
+  stages:['Stitch the first balloon','Fire up the burner','Launch the flotilla'],
+  lines:["One balloon, stitched and tethered. Isn't she a beauty?","Up she goes! And a second one right behind her!","A whole flotilla! Festival crowds will come from miles around, and they'll bring tickets!"],
+  req:[[['cloth',6],['farm',5]],[['lamp',6],['cloth',6]],[['cloth',7],['wood',6],['lamp',6]]]},
+ {n:'The hill farms',st:2,who:'tomas',lv:32,perk:'Your energy tank holds 10 more.',
+  open:"The hills above the orchard have lain fallow for twenty years. Help me bring them back.",
+  stages:['Plough the hill fields','Sow the crops','Bring in the harvest'],
+  lines:["Furrows, straight as a rule. My father would be proud.","Green rows as far as the ridge. Now we wait for the sun.","Hay in the bales and the tractor running. Have a hot breakfast on me, every day."],
+  req:[[['tool',6],['farm',6]],[['seed',6],['farm',6]],[['seed',7],['farm',7],['tool',6]]]},
+ {n:'The trading schooner',st:3,who:'rosa',lv:36,perk:'Market prices are 10% lower.',
+  open:"A schooner of our own! Goods straight from the coast, no middlemen. My shelves will never be empty.",
+  stages:['Raise the masts','Rig the sails','Load the first cargo'],
+  lines:["Two masts, tall as the lighthouse nearly. Ida says they lean. They do not lean.","Sails bent on and ready. She looks fast standing still.","Full sail and a full hold! Cheaper stock for my shelves, cheaper prices for you."],
+  req:[[['wood',6],['river',6]],[['cloth',7],['river',6]],[['river',7],['post',7],['bake',6]]]},
+ {n:'The Summit cable car',st:4,who:'cornelius',lv:40,perk:'You earn 5% more XP.',
+  open:"Larkspur deserves a view to match its revival. A cable car to the summit! I have already drafted the ribbon-cutting speech.",
+  stages:['Raise the pylons','Run the cable','Hang the cabins'],
+  lines:["The pylons stand. Splendid. Very civic.","The cable is strung. I tested it myself. From the ground.","The Summit cable car is open! Visitors learn so much up there. Everyone does."],
+  req:[[['tool',7],['wood',6]],[['tool',7],['lamp',7]],[['post',7],['lamp',7],['tool',7]]]},
+ {n:'The Silver Lake regatta',st:5,who:'ida',lv:44,perk:'Lucky merges come a little more often.',
+  open:"A regatta on Silver Lake. Proper boats, proper racing. Don't look at me like that, railway. I can enjoy things.",
+  stages:['Moor the first boats','Fit out the fleet','Regatta day'],
+  lines:["Two boats on moorings. A start.","A fleet, near enough. Sails in every colour, which is Otis's doing.","Regatta day, and the wind on our side. Fair winds bring luck. Everyone knows that."],
+  req:[[['river',7],['wood',7]],[['cloth',7],['river',7]],[['river',7],['cloth',7],['bake',7]]]}];
+const chapSt=()=>{if(!G.chap||typeof G.chap!=='object')G.chap={k:0,s:0,told:-1};return G.chap};
+const chapHas=j=>!!(G&&G.chap&&G.chap.k>j);
+const chapStages=v=>{if(!G||!G.chap)return 0;const j=CHAP.findIndex(p=>p.st===v);if(j<0)return 0;return G.chap.k>j?3:G.chap.k===j?G.chap.s:0};
+function chapReq(r){const open=chainsIn(G),out=[];r.forEach(([c,l])=>{let cc=c;if(!open.includes(cc))cc=open.find(x=>!out.some(o=>o[0]===x)&&!r.some(q=>q[0]===x))||open[0];out.push([cc,l])});return out}
+function chapCur(){if(!G||G.lvl<CHAP_LV)return null;const c=chapSt();if(c.k>=CHAP.length)return null;const p=CHAP[c.k];
+  if(G.lvl<p.lv||!streetOpen(p.st)||!streetDone(p.st))return null;
+  return{k:c.k,p,s:c.s,req:chapReq(p.req[c.s]),cost:lvC(Math.round((600+300*c.k)*(1+c.s*.5)/50)*50)}}
+/* the first time a chapter is on the board, its host says what they have in mind */
+function chapTell(){const x=chapCur();if(!x||x.s||G.chap.told>=x.k||G.tut<9||uiBusy())return;G.chap.told=x.k;persist();
+  view=x.p.st;render();sayLine(x.p.who,x.p.open,'happy');note='New chapter: '+x.p.n+'. Its card is in your work orders.'}
+function buildChap(btn,paid){const x=chapCur();if(!x)return;let found=[],gb=0;
+  if(!paid){found=findReq(x.req);if(found.some(f=>f<0))return;
+    if(G.coins<x.cost){fundStart('chap',x.cost,found,btn,x.p.n+': '+x.p.stages[x.s].toLowerCase());return}}
+  btn=btn||$('#fund');const card=btn&&(btn.closest('.order')||btn),cR=card&&card.getBoundingClientRect(),flyIt=grabCells(found);gb=paid?0:goldBonus(found,2);
+  if(!paid){found.forEach(f=>G.board[f]=null);G.coins+=gb-x.cost}const c=chapSt();sel=-1;lastGen=-1;lastAct=G.act=Date.now();let xp=x.req.reduce((a,q)=>a+6*q[1],0);
+  view=x.p.st;const line=x.p.lines[x.s];
+  if(c.s<2){c.s++;note=x.p.n+': '+x.p.stages[x.s].toLowerCase()+', done. Look at '+STREETS[x.p.st].n+'.';setTimeout(()=>sayLine(x.p.who,line,'happy'),700)}
+  else{c.k++;c.s=0;xp+=300;const lf=addEnergy(25);note=x.p.n+' is finished! '+x.p.perk+flaskNote(lf);bump('chap');
+    setTimeout(()=>{confettiAt(cR);fireworks(4)},500);setTimeout(()=>sayLine(x.p.who,line,'happy'),900)}
+  addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');if(!paid)rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();flyImgs(flyIt,cR);
+}
+function openChapters(){sheetKind='chap';const c=G.chap||{k:0,s:0};
+  let h='<p>Once a street is finished, one of its townsfolk has a bigger plan for it. Each chapter has three stages, changes its street for good, and leaves a lasting perk.</p><div class="prods">';
+  CHAP.forEach((p,j)=>{const done=c.k>j,cur=c.k===j,st=STREETS[p.st].n,wait=G.lvl<p.lv?'Opens at level '+p.lv:!streetDone(p.st)?'Opens when '+st+' is finished':'';
+    h+='<div class="wk'+(done||cur?'':' off')+'"><img src="art/face-'+p.who+(done?'-happy':'')+'.png" alt=""><div><b>'+p.n+'</b><small>'+st+' · '+FOLK[p.who].n.split(' ')[0]+'</small><small>'+(done?'Done. '+p.perk:cur&&!wait?'Stage '+(c.s+1)+' of 3: '+p.stages[c.s].toLowerCase()+'. Then: '+p.perk.charAt(0).toLowerCase()+p.perk.slice(1):(cur?wait+'. ':'')+'Perk: '+p.perk.charAt(0).toLowerCase()+p.perk.slice(1))+'</small></div>'+(done?'<span class="own">✓</span>':'')+'</div>'});
+  openSheet('Street chapters',h+'</div>')}
+
+/* what the chapters add to each street, in the 800 x 190 street drawing. back: behind the buildings (above the roofs); front: on the street */
+const CO='#3b2a1e';
+function balloonSvg(x,y,s,cols,cls){const w=14*s,h=16*s;let g='<g class="'+cls+'"><g transform="translate('+x+' '+y+')">';
+  g+='<path d="M0 '+(-h)+'C'+(-w*1.25)+' '+(-h)+' '+(-w*1.2)+' '+(h*.35)+' '+(-w*.35)+' '+(h*.85)+'H'+(w*.35)+'C'+(w*1.2)+' '+(h*.35)+' '+(w*1.25)+' '+(-h)+' 0 '+(-h)+'Z" fill="'+cols[0]+'" stroke="'+CO+'" stroke-width="1.3"/>';
+  g+='<path d="M0 '+(-h)+'C'+(-w*.45)+' '+(-h*.6)+' '+(-w*.45)+' '+(h*.4)+' '+(-w*.18)+' '+(h*.85)+'H'+(w*.18)+'C'+(w*.45)+' '+(h*.4)+' '+(w*.45)+' '+(-h*.6)+' 0 '+(-h)+'Z" fill="'+cols[1]+'" stroke="'+CO+'" stroke-width=".9"/>';
+  g+='<path d="M'+(-w*.35)+' '+(h*.85)+'L'+(-w*.25)+' '+(h*1.35)+'M'+(w*.35)+' '+(h*.85)+'L'+(w*.25)+' '+(h*1.35)+'" stroke="'+CO+'" stroke-width=".8"/>';
+  g+='<rect x="'+(-w*.3)+'" y="'+(h*1.35)+'" width="'+(w*.6)+'" height="'+(h*.4)+'" rx="1" fill="#a2713f" stroke="'+CO+'" stroke-width="1"/></g></g>';return g}
+function sailboatSvg(x,y,s,sail,hull,cls){const k=s;return '<g class="'+cls+'"><g transform="translate('+x+' '+y+') scale('+k+')">'
+  +'<path d="M0 0V-40" stroke="'+CO+'" stroke-width="1.6"/><path d="M1.5 -38L1.5 -3H22Z" fill="'+sail+'" stroke="'+CO+'" stroke-width="1.3" stroke-linejoin="round"/>'
+  +'<path d="M-1.5 -33L-1.5 -4H-14Z" fill="#fffaf0" stroke="'+CO+'" stroke-width="1.2" stroke-linejoin="round"/><path d="M0 -40l7 2.5-7 2.5z" fill="#e2574c"/>'
+  +'<path d="M-17 0H22L17 7H-12Z" fill="'+hull+'" stroke="'+CO+'" stroke-width="1.3" stroke-linejoin="round"/></g></g>'}
+function chapArt(v,front){const n=chapStages(v);if(!n)return '';let h='';
+  if(v===0&&front){ /* Front Street: rails, overhead wire, the streetcar */
+    h+='<g class="chp">';for(let x=4;x<800;x+=11)h+='<rect x="'+x+'" y="184.5" width="4" height="5" fill="#8a6a4a"/>';h+='<path d="M0 185.5H800M0 188.6H800" stroke="#4d4540" stroke-width="1.3"/></g>';
+    if(n>=2){h+='<g class="chp">';for(let x=0;x<=800;x+=200)h+='<path d="M'+x+' 186V112M'+(x-7)+' 114H'+(x+7)+'" stroke="#2f4a3f" stroke-width="2.4"/>';h+='<path d="M0 114.5Q100 117.5 200 114.5T400 114.5T600 114.5T800 114.5" fill="none" stroke="#2b2b2b" stroke-width=".9"/></g>'}
+    if(n>=3)h+='<g class="chp-tram"><g transform="translate(860 0)"><path d="M-6 147L-20 115" stroke="'+CO+'" stroke-width="1.4"/>'
+      +'<rect x="-38" y="146" width="76" height="34" rx="6" fill="#2f6b5a" stroke="'+CO+'" stroke-width="1.6"/><rect x="-40" y="142" width="80" height="7" rx="3" fill="#8a3b2f" stroke="'+CO+'" stroke-width="1.4"/>'
+      +'<rect x="-34" y="151" width="68" height="13" rx="2" fill="#f3e6c4" stroke="'+CO+'" stroke-width="1.1"/>'+[-26,-13,0,13,26].map(d=>'<rect x="'+(d-5)+'" y="153" width="10" height="9" rx="1.5" fill="#cfe6ef" stroke="'+CO+'" stroke-width=".8"/>').join('')
+      +'<rect x="-36" y="168" width="72" height="3" fill="#f2c14e"/><circle cx="-22" cy="181" r="4.5" fill="#2b2b2b" stroke="'+CO+'" stroke-width="1"/><circle cx="22" cy="181" r="4.5" fill="#2b2b2b" stroke="'+CO+'" stroke-width="1"/>'
+      +'<circle cx="35" cy="160" r="2.2" fill="#ffe08a" stroke="'+CO+'" stroke-width=".8"/></g></g>'}
+  if(v===1&&!front){ /* Fairground Row: hot-air balloons */
+    h+=balloonSvg(250,60,1.15,['#e2574c','#f2c14e'],'chp-bob');
+    if(n>=2)h+=balloonSvg(565,50,1,['#2f8f8a','#f3e6c4'],'chp-bob b2');
+    if(n>=3)h+=balloonSvg(120,46,.7,['#8a6cc4','#f2c14e'],'chp-drift')+balloonSvg(700,40,.8,['#f29a4a','#fffaf0'],'chp-drift d2')}
+  if(v===2&&!front){ /* Orchard Lane: fields on the ridge above the roofs */
+    const ridge='M0 106C90 99 170 90 270 92S430 80 520 85S700 96 800 90V130H0Z';
+    h+='<defs><clipPath id="chpRidge"><path d="'+ridge+'"/></clipPath></defs><path d="'+ridge+'" fill="#b7d08f"/><g clip-path="url(#chpRidge)" opacity=".85">';
+    const cols=n>=2?['#93c164','#e6cf78','#a9cd73','#d9c06a']:['#c39a6c','#b88c5f'];
+    for(let i=0;i<12;i++){const x=i*70-30,w=58+((i*37)%18);h+='<path d="M'+x+' 132Q'+(x+18)+' 96 '+(x+34)+' 70H'+(x+34+w)+'Q'+(x+w+14)+' 98 '+(x+w-4)+' 132Z" fill="'+cols[i%cols.length]+'"/>';
+      for(let r=1;r<4;r++)h+='<path d="M'+(x+r*w/4)+' 132Q'+(x+r*w/4+14)+' 98 '+(x+34+r*w/4)+' 70" fill="none" stroke="'+(n>=2?'#6f9a4a':'#8f6a44')+'" stroke-width=".9" opacity=".55"/>'}
+    h+='</g><path d="'+ridge.replace('V130H0Z','')+'" fill="none" stroke="#7f9a5c" stroke-width="1.2"/>';
+    if(n>=3){[[300,90],[352,88],[612,90]].forEach(([x,y])=>{h+='<g><ellipse cx="'+x+'" cy="'+y+'" rx="6" ry="4.5" fill="#e3c25a" stroke="'+CO+'" stroke-width="1"/><path d="M'+(x-3)+' '+(y-3)+'v6M'+(x+1)+' '+(y-4)+'v8" stroke="#b48a2c" stroke-width=".8"/></g>'});
+      h+='<g class="chp-tractor"><g transform="translate(440 80)"><rect x="-10" y="-7" width="14" height="8" rx="1.5" fill="#c2574f" stroke="'+CO+'" stroke-width="1"/><rect x="-2" y="-13" width="7" height="7" fill="#cfe6ef" stroke="'+CO+'" stroke-width=".9"/><circle cx="-6" cy="3" r="4" fill="#2b2b2b"/><circle cx="5" cy="3.6" r="2.6" fill="#2b2b2b"/><path d="M-8 -7v-5" stroke="'+CO+'" stroke-width="1.3"/></g></g>'}}
+  if(v===3&&!front){ /* Harbor Row: the schooner, on the water beyond the Steamboat Landing */
+    h+='<g class="chp-sway"><g transform="translate(732 121)">';
+    h+='<path d="M-18 0V-62M14 0V-70M14 -70l11 3-11 3zM-18 -62l9 3-9 3z" stroke="'+CO+'" stroke-width="1.8" fill="none"/><path d="M14 -70l11 3-11 3z" fill="#e2574c"/><path d="M-18 -62l9 3-9 3z" fill="#2f8f8a"/><path d="M38 -4L62 -14" stroke="'+CO+'" stroke-width="1.6"/>';
+    if(n>=2)h+='<path d="M-18 -62L-40 -2M-18 -62L4 -2M14 -70L-6 -2M14 -70L36 -2M14 -70L62 -14" stroke="'+CO+'" stroke-width=".7" opacity=".8"/>';
+    if(n===2)h+='<rect x="-21" y="-14" width="26" height="4" rx="2" fill="#f3e6c4" stroke="'+CO+'" stroke-width=".9"/><rect x="11" y="-16" width="28" height="4" rx="2" fill="#f3e6c4" stroke="'+CO+'" stroke-width=".9"/>';
+    if(n>=3)h+='<path d="M-17 -58Q-4 -34 -17 -10H6Q10 -34 -2 -58Z" fill="#fffaf0" stroke="'+CO+'" stroke-width="1.1"/><path d="M15 -66Q30 -40 15 -12H40Q44 -40 30 -66Z" fill="#fffaf0" stroke="'+CO+'" stroke-width="1.1"/><path d="M14 -64L58 -15H20Z" fill="#f3e6c4" stroke="'+CO+'" stroke-width="1"/>';
+    h+='<path d="M-44 -6H46L38 4H-36Z" fill="#2f5a4f" stroke="'+CO+'" stroke-width="1.5" stroke-linejoin="round"/><path d="M-41 -3H43" stroke="#f2c14e" stroke-width="1.6"/>';
+    if(n>=3)h+='<rect x="-34" y="-12" width="9" height="6" fill="#a2713f" stroke="'+CO+'" stroke-width=".8"/><rect x="-23" y="-11" width="8" height="5" fill="#c7a46a" stroke="'+CO+'" stroke-width=".8"/>';
+    h+='</g></g>'}
+  if(v===4&&!front){ /* Summit Road: the cable car to the summit */
+    const cy=x=>76-x*.055;[150,470,760].forEach(x=>{const t=cy(x)+3;h+='<g class="chp"><path d="M'+(x-8)+' 170L'+(x-2.5)+' '+t+'M'+(x+8)+' 170L'+(x+2.5)+' '+t+'" stroke="#7b8088" stroke-width="2.2"/>';for(let y=t+14;y<166;y+=18)h+='<path d="M'+(x-3-(y-t)*.05)+' '+y+'H'+(x+3+(y-t)*.05)+'" stroke="#7b8088" stroke-width="1.2"/>';h+='<path d="M'+(x-12)+' '+t+'H'+(x+12)+'" stroke="#4d5258" stroke-width="2.6"/><circle cx="'+(x-9)+'" cy="'+(t-2.5)+'" r="2.6" fill="#d9a21b" stroke="'+CO+'" stroke-width=".8"/><circle cx="'+(x+9)+'" cy="'+(t-2.5)+'" r="2.6" fill="#d9a21b" stroke="'+CO+'" stroke-width=".8"/></g>'});
+    if(n>=2){h+='<path d="M0 '+cy(0)+'L820 '+cy(820)+'" stroke="#2b2b2b" stroke-width="1.2"/>'}
+    const cab=(cls,dl)=>'<g class="'+cls+'"><g><path d="M0 0V9" stroke="'+CO+'" stroke-width="1.3"/><rect x="-10" y="9" width="20" height="15" rx="3" fill="#e2574c" stroke="'+CO+'" stroke-width="1.3"/><rect x="-7.5" y="11.5" width="15" height="6" rx="1.2" fill="#cfe6ef" stroke="'+CO+'" stroke-width=".7"/><path d="M-10 20H10" stroke="#f2c14e" stroke-width="1.5"/>'
+      +(RM?'':'<animateMotion dur="30s" begin="'+dl+'s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="linear" path="M40 '+cy(40)+'L780 '+cy(780)+'"/>')+'</g></g>';
+    if(n===2)h+='<g transform="translate(640 '+cy(640)+')">'+cab('chp','0').replace(/<animateMotion[^>]*\/>/,'')+'</g>';
+    if(n>=3)h+=(RM?'<g transform="translate(300 '+cy(300)+')">'+cab('chp',0)+'</g><g transform="translate(620 '+cy(620)+')">'+cab('chp',0)+'</g>':cab('chp',0)+cab('chp',-15))}
+  if(v===5&&!front){ /* Silver Lake: the regatta fleet on the lake, sails showing over the low roofs */
+    h+=sailboatSvg(452,106,1.1,'#fffaf0','#2f6b5a','chp-bob')+sailboatSvg(600,104,.85,'#fffaf0','#8a3b2f','chp-bob b2');
+    if(n>=2)h+=sailboatSvg(100,104,.9,'#e2574c','#f3e6c4','chp-bob')+sailboatSvg(300,102,.75,'#f2c14e','#2f6b5a','chp-bob b2')+sailboatSvg(700,100,.6,'#2f8f8a','#fffaf0','chp');
+    if(n>=3)[[150,'#8a6cc4'],[240,'#f29a4a'],[380,'#c05483'],[540,'#e2574c'],[760,'#f2c14e']].forEach(([x,c],k)=>{h+=sailboatSvg(x,92,.42,c,'#fffaf0','chp-drift'+(k%2?' d2':''))})}
+  return h}
 const CIVIC=[
  {n:'Gas lamps on Front Street',st:0,who:'hattie',line:"Gas lamps the whole length of Front Street. I used to light these by hand, every one.",req:[[['lamp',7],['tool',7]],[['lamp',8],['tool',7],['wood',7]]]},
  {n:'Fairground lights',st:1,who:'otis',line:"A thousand bulbs, partner! They'll see Fairground Row from the next county!",req:[[['lamp',7],['cloth',7]],[['lamp',8],['cloth',8],['tool',7]]]},
@@ -3020,7 +3149,7 @@ function festNow(){
 }
 const festReady=f=>!!f&&festAt().some((a,k)=>f.t>=a&&!f.got.includes(k));
 function festTickets(n,el){
-  const f=festNow();if(!f||!n)return;const was=festAt().filter(a=>f.t>=a).length;f.t+=n;weekEvent('ticket',n);
+  const f=festNow();if(!f||!n)return;if(chapHas(1)){const x=n*1.2+(G.tkf||0);n=Math.floor(x);G.tkf=x-n;if(!n)return} /* the balloons chapter */const was=festAt().filter(a=>f.t>=a).length;f.t+=n;weekEvent('ticket',n);
   if(festAt().filter(a=>f.t>=a).length>was)note=(note?note+' ':'')+'Festival prize ready: tap the ticket next to your level.';
   if(el&&n>=5)setTimeout(()=>{const b=$('#giftBtn');if(b&&!b.hidden)rise('+'+n+' tickets',b)},350);
 }
@@ -3444,7 +3573,7 @@ function newTrain(){
   const st=G.done.reduce((a,b)=>a+b,0),ex=G.lvl>=36&&Math.random()<.2,long=!ex&&G.lvl>=11&&Math.random()<.3,n=ex?4:long?3:st>=4&&Math.random()<.5?2:1,req=[];
   for(let k=0;k<n;k++)req.push([ch[Math.floor(Math.random()*ch.length)],Math.max(2,Math.min(6,2+Math.floor(st/5)+Math.floor(Math.random()*2)))]);
   if(long)ctxOpen('longtrain','A longer freight train just pulled in.');if(ex)ctxOpen('express','Express freight just pulled in.');
-  G.train={req,until:Date.now()+(ex?360000:long?300000:240000),pay:Math.round(req.reduce((a,r)=>a+r[1]*r[1]*3,0)*(ex?2:long?1.5:1)*(storyAt('ida')>=3?1.2:1)*(ruleOn('freight')?1.25:1)*(expHas(0)?1.25:1)),zap:lateZap(ex?25:long?15:10),long:long?1:0,ex:ex?1:0};
+  G.train={req,until:Date.now()+(ex?360000:long?300000:240000)*(chapHas(0)?1.25:1),pay:Math.round(req.reduce((a,r)=>a+r[1]*r[1]*3,0)*(ex?2:long?1.5:1)*(storyAt('ida')>=3?1.2:1)*(ruleOn('freight')?1.25:1)*(expHas(0)?1.25:1)),zap:lateZap(ex?25:long?15:10),long:long?1:0,ex:ex?1:0};
 }
 const tg=ms=>storyAt('hattie')>=3?ms/2:ms; /* Hattie's timetable halves the wait for trains */
 function trainTick(){
@@ -3686,10 +3815,10 @@ function shape(i){
   }
 }
 function drawTown(){
-  let h=artB?'<image'+(STREETS[view].br?' class="brsc"':'')+' href="art/scene-'+STREETS[view].sc+'.png" x="0" y="0" width="800" height="190" preserveAspectRatio="none"/>':SCENE;{const fd=fairOn()&&fairDef();if(fd)h+=bunting(fd.col);else if(G.done.slice(view*8,view*8+8).every(d=>d===2))h+=bunting()}
+  let h=(artB?'<image'+(STREETS[view].br?' class="brsc"':'')+' href="art/scene-'+STREETS[view].sc+'.png" x="0" y="0" width="800" height="190" preserveAspectRatio="none"/>':SCENE)+chapArt(view,false);{const fd=fairOn()&&fairDef();if(fd)h+=bunting(fd.col);else if(G.done.slice(view*8,view*8+8).every(d=>d===2))h+=bunting()}
   if(G.ev&&G.ev.k==='storm'&&G.ev.done&&G.ev.clean)h+=rainbowSvg();
   for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+'<text class="lbl" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
-  h+=decoArt(view)+civicArt(view)+expParked(view);
+  h+=decoArt(view)+civicArt(view)+chapArt(view,true)+expParked(view);
   tillUpdate();tillReady=Math.floor(G.till||0)>=TILL_MIN;
   let top='';freshVeh=-1;for(let i=view*8;i<view*8+8;i++){const u=upBadge(i);if(u)top+='<g data-b="'+i+'">'+u+'</g>';if(G.dmg&&G.dmg[i]){const x=(i%8)*100+50;top+='<g class="dmgb" data-b="'+i+'"><circle cx="'+(x-36)+'" cy="64" r="11" fill="#c2574f" stroke="#fff" stroke-width="2.2"/><path d="M'+(x-36)+' 57.5v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="'+(x-36)+'" cy="70" r="1.8" fill="#fff"/></g>'}}
   if(tillReady)for(let i=view*8;i<view*8+8;i++)if(G.done[i]===2){const x=(i%8)*100+50;top+='<g class="tillc"><circle cx="'+x+'" cy="72" r="17" fill="#fff7dc" stroke="#b8860b" stroke-width="2.5"/><image href="art/ui-coin.png" x="'+(x-13)+'" y="59" width="26" height="26"/></g>'}
@@ -3852,6 +3981,10 @@ function render(pop,drop){
   {const x=!G.fund&&civicCur();if(x){const found=findReq(x.req,used),el=document.createElement('div');el.className='order exp civic';const btn=document.createElement('button');btn.className='btn';
     el.innerHTML='<div><b>'+x.p.n+'</b><small>Civic project · '+(x.k+1)+' of '+CIVIC.length+' · stage '+(x.s+1)+' of 2</small></div>'+needHtml(x.req,found);
     btn.innerHTML='Build<img src="art/ui-coin.png" alt="">'+fmtK(x.cost);btn.setAttribute('aria-label','Build for '+x.cost+' coins');btn.disabled=found.some(f=>f<0);if(!btn.disabled)el.classList.add('ready');if(G.coins<x.cost)btn.setAttribute('aria-label','Deliver the parts now and save up the '+x.cost+' coins');btn.onclick=()=>buildCivic(btn);el.appendChild(btn);os.appendChild(el)}}
+  {const x=!G.fund&&chapCur();if(x){const found=findReq(x.req,used),el=document.createElement('div');el.className='order exp chap';const btn=document.createElement('button');btn.className='btn';
+    el.innerHTML='<div class="expT" role="button" tabindex="0" aria-label="Street chapters: see them all"><b>'+x.p.stages[x.s]+'</b><small>'+x.p.n+' · '+(x.s+1)+' of 3</small></div>'+needHtml(x.req,found);
+    btn.innerHTML='Build<img src="art/ui-coin.png" alt="">'+fmtK(x.cost);btn.setAttribute('aria-label','Build for '+x.cost+' coins');btn.disabled=found.some(f=>f<0);if(!btn.disabled)el.classList.add('ready');if(G.coins<x.cost)btn.setAttribute('aria-label','Deliver the parts now and save up the '+x.cost+' coins');btn.onclick=()=>buildChap(btn);
+    el.querySelector('.expT').onclick=openChapters;el.appendChild(btn);os.appendChild(el)}}
   if(expRunReady()){const p=expRunPay(),el=document.createElement('div');el.className='order exp run';
     el.innerHTML='<div class="expT" role="button" tabindex="0" aria-label="The Evening Express"><b>Evening Express</b><small>In at '+expRunTime()+'</small></div><div class="needs"><span class="need wait"><img class="ui" src="art/ui-train.png" alt=""></span></div>';
     const btn=document.createElement('button');btn.className='btn';btn.textContent='Meet it +'+fmtK(p.coins);btn.setAttribute('aria-label','Meet the Evening Express for '+p.coins+' coins, 40 energy and a parcel');el.classList.add('ready');btn.onclick=()=>meetExpress(btn);
@@ -4040,7 +4173,7 @@ setInterval(()=>{
   if(lvPend)showLevel();if(!drag)tillTick();storyTick();
   if(!drag&&trainTick()){persist();render()}
   if(!drag&&conTick()){persist();render()}
-  if(evTick()){persist();render()}evBar();if(autoReturn()){persist();render()}zapTick();if(G.lvl>=RULE_LV)ruleTell();
+  if(evTick()){persist();render()}evBar();if(autoReturn()){persist();render()}chapTell();zapTick();if(G.lvl>=RULE_LV)ruleTell();
   const t=$('#trainT');if(t)t.textContent=clock((G.train?G.train.until:G.req&&G.req.rush?G.req.until:G.nextTrain)-Date.now());
   if(!drag&&G.tut>=9&&Date.now()-lastAct>6000&&Date.now()-hintT>8000&&$('#sheet').hidden&&$('#scene').hidden&&$('#lvlup').hidden&&$('#menu').hidden&&$('#help').hidden&&$('#title').hidden&&!tvOpen){hintT=Date.now();hintPair()}
 },1000);
