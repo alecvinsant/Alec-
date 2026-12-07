@@ -1075,8 +1075,9 @@ BLD.push(
  {n:'Reading Room',c:'#b5532f',st:[[['post',7],['seed',7]],[['post',8],['lamp',7]]]},
  {n:'Lake Beacon',c:'#c44536',st:[[['lamp',7],['river',7]],[['lamp',8],['river',8]]]});
 const LINES=['tool','wood','seed','lamp','cloth','bake','farm','river','post'];
-/* XP needed to go from level l to l+1. Levels 1 and 2 stay quick; from level 3 each level asks 80% more than the old curve. */
-const xpMul=l=>l<=2?1:1.8; /* the steeper curve now holds all the way up: levels after 20 no longer ease back to the old curve */
+/* XP needed to go from level l to l+1. Levels 1 and 2 stay quick; from level 3 each level asks 80% more than the old curve,
+   and from level 21 a little more each level, up to 160% more from level 30. */
+const xpMul=l=>l<=2?1:l<=20?1.8:Math.min(2.6,1.8+(l-20)*.08); /* after level 20 the curve keeps climbing, to 2.6 times the old curve from level 30 */
 const need=l=>Math.round((25*l+2*l*l)*xpMul(l)/5)*5;
 const UNLOCK={3:'tasks',4:'spruce',5:'wheel',6:'workshop',7:'rush',8:'festival',9:'seasons',10:'bank',11:'events',12:'shift',13:'contracts',14:'salvage',15:'story',16:'storms',17:'notice',18:'master',19:'weekly',20:'fires',21:'warehouse',22:'boldc',23:'bigmkt',24:'decor',25:'xp0',26:'chapters',
  27:'polish',28:'xp1',29:'task4',30:'county',31:'xp2',32:'crate8',33:'shed24',34:'xp3',35:'museum',37:'xp4',38:'gilding',39:'twocon',40:'xp5',42:'grandfest',43:'xp6',44:'luck5',45:'charter',46:'xp7',48:'tillplus',50:'mayor'};

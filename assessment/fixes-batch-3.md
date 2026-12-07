@@ -7,19 +7,21 @@ You asked for three things:
 
 ## 1. Slower levelling
 
-The game already asked 80% more XP per level from level 3 than the original curve did. Before, this eased back to the original curve between levels 20 and 30. Now the steeper curve holds at every level.
+The game already asked 80% more XP per level from level 3 than the original curve did. Before, this eased back to the original curve between levels 20 and 30. Now it does the opposite: from level 21 each level asks a little more, up to 2.6 times the original curve from level 30.
 
 | Level | XP for the level, before | Now |
 |---|---|---|
-| 21 | 2,420 | 2,535 |
-| 25 | 2,625 | 3,375 |
-| 30 | 2,550 | 4,590 |
-| 35 | 3,325 | 5,985 |
-| 40 | 4,200 | 7,560 |
+| 21 | 2,420 | 2,645 |
+| 25 | 2,625 | 4,125 |
+| 30 | 2,550 | 6,630 |
+| 35 | 3,325 | 8,645 |
+| 40 | 4,200 | 10,920 |
 
-- Levels 20 to 40 now take 58% more XP in total. Levels 26 to 40 take 73% more.
+- Levels 20 to 40 now take about 2.1 times the XP. Levels 26 to 40 take about 2.5 times.
 - Finishing a street chapter gives 150 XP instead of 300.
 - Levels 1 to 20 are unchanged.
+
+**Why the curve is this steep.** My first version only stopped the easing, so the 80% extra held at every level. In the bot run on that version, the bot still reached level 27 at the same in-game time as before. It got about 20% more XP from the same energy (more merges and orders), which cancelled out the extra XP needed. One bot run swings that much, so the curve now has a clear margin.
 
 ## 2. Fewer coins
 
