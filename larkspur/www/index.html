@@ -820,6 +820,16 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
 .bar.tight #energy .res{position:absolute;top:-6px;right:-3px;margin:0;font-size:10px;line-height:14px;box-shadow:0 1px 0 #c4b18c}
 .bar.tighter .pill>i{display:none}
 .wheelwon{margin:0 0 4px;color:var(--rust)}.wheelwon b{display:block;font-size:15px;line-height:1.25}
+/* event chip (level row) and its drop-down banner (top of the street) */
+.evchip{gap:3px;padding:0 8px 0 5px;color:var(--rust);border-left:3px solid var(--mustard)}
+.evchip.ev-crows,.evchip.ev-fire,.evchip.ev-storm{border-left-color:var(--rust)}
+.evchip .evi{display:grid;place-items:center;width:18px;height:18px}.evchip .evi img,.evchip .evi svg{width:18px;height:18px;object-fit:contain}
+.evchip .evc{font-variant-numeric:tabular-nums;min-width:2.6em;text-align:left}
+.townbox>#evbar.evbar{top:6px;bottom:auto;box-shadow:0 4px 12px rgba(40,30,10,.22);animation:evdrop .25s ease-out both}
+@keyframes evdrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.townbox>#evbar.evbar{animation:none}}
+.slot.gold{border-color:#d9a21b;background:#fff4cf}
+.clg{display:flex;align-items:center;gap:8px;font-size:14px}.clg input{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -837,6 +847,7 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
     <button class="lvb" id="lvBtn" aria-label="Your level"><img src="art/ui-star.png" alt=""><b id="lvN"></b></button>
     <button class="xp" id="xpBtn"><i id="xpBar"></i><span id="xpT"></span></button>
     <button class="pill tk" id="taskBtn" hidden aria-label="Daily tasks">Tasks <b id="taskN"></b></button>
+    <button class="pill tk evchip" id="evBtn" hidden aria-label="Town event: tap for details" aria-expanded="false"></button>
     <button class="pill tk" id="nextBtn" aria-label="What to do next"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff8e6" stroke="#8a5a00" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="#e2574c" stroke-width="1.8"/><circle cx="12" cy="12" r="1.8" fill="#e2574c"/></svg>Next</button>
     <button class="pill tk" id="festBtn" hidden aria-label="Weekly festival"><svg viewBox="0 0 24 16" width="19" height="13" aria-hidden="true"><path d="M2 2h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z" fill="#f2c14e" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 3.5v9" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="1.6 1.4"/></svg><b id="festN"></b></button>
     <button class="pill tk" id="conBtn" hidden aria-label="Contracts"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2.5" fill="#fff8e6" stroke="#8a5a00" stroke-width="1.6"/><rect x="8" y="2" width="8" height="4.5" rx="1.5" fill="#d9a21b" stroke="#8a5a00" stroke-width="1.4"/><path d="M8 11h8M8 14.5h8M8 18h5" stroke="#8a5a00" stroke-width="1.5" stroke-linecap="round"/></svg><b id="conN"></b></button>
@@ -1642,9 +1653,9 @@ function spawn(idx){
   tickEnergy();lastAct=G.act=Date.now();
   if(G.energy<1){note='Out of energy. It refills by 1 every 2 minutes, up to '+maxE()+'.';offer=adsLeft()>0?{kind:'energy',note}:null;sfx('no');render();
     if(G.tut>=9&&Date.now()-zapAt>45000&&$('#sheet').hidden&&$('#scene').hidden&&$('#lvlup').hidden)openNoEnergy();else maybeAskRemind();return}
-  const to=emptyNear(idx);if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
+  let to=emptyNear(idx);if(to<0&&autoRack(idx))to=emptyNear(idx);if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
   const g=G.board[idx].g,cs=CRATE[crateLv(g)],q=cs.q||0,r=Math.random(),l=r<q?4:r<q+cs.t?3:(r<cs.b?2:1),free=cs.f>0&&Math.random()<cs.f,gd=G.lvl>=GOLD_LV&&Math.random()<GOLD_P*(evOn('gold')?6:1)*(ruleOn('gold')?2:1);
-  if(!free){G.energy--;if(G.energy<1&&pourRes())rise('+'+lastPour+' backup energy',$('#refill'))}const gr=G.grease>0,lv=gr?Math.min(8,l+1):l;if(gr)G.grease--;G.board[to]=gd?{c:g,l:lv,gold:1}:{c:g,l:lv};note='';lastGen=idx;markSeen(g,lv);if(gd){goldFound(g,lv);faceFx(back('gus')?'gus':'hattie','surprised','A golden one!',document.querySelector('.cell[data-i="'+to+'"]'))}if(gr&&!G.grease)note=(note?note+' ':'')+'Your crate grease has run out.';if(G.tut===0)G.tut=1;taskEvent('spawn');sfx('spawn',0,(to%COLS)/(COLS-1)*1.2-.6);persist();render(-1,to);
+  if(!free){G.energy--;if(G.energy<1&&pourRes())rise('+'+lastPour+' backup energy',$('#refill'))}const gr=G.grease>0,lv=gr?Math.min(8,l+1):l;if(gr)G.grease--;G.board[to]=gd?{c:g,l:lv,gold:1}:{c:g,l:lv};note=rackMsg;rackMsg='';lastGen=idx;markSeen(g,lv);if(gd){goldFound(g,lv);faceFx(back('gus')?'gus':'hattie','surprised','A golden one!',document.querySelector('.cell[data-i="'+to+'"]'))}if(gr&&!G.grease)note=(note?note+' ':'')+'Your crate grease has run out.';if(G.tut===0)G.tut=1;taskEvent('spawn');sfx('spawn',0,(to%COLS)/(COLS-1)*1.2-.6);persist();render(-1,to);
   if(free)rise('Free tap',document.querySelector('.cell[data-i="'+to+'"]'));
 }
 const combo={n:0,t:0}; /* the merge combo: not saved, it only lasts a few seconds */
@@ -1738,12 +1749,29 @@ function tidy(){
     if(dx||dy)c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)',delay:Math.min(160,i*4)})})}
 /* the full-yard tip names the shed when it has room: nothing else on screen points to it */
 function yardFullNote(){return shedUsed()<G.shedCap?'The yard is full. Drag a part onto the shed to store it, merge a pair, or sell one.':'The yard and the shed are both full. Merge a pair, or sell a part you do not need.'}
+/* clear clutter: low-level parts that nothing wants right now (no card, train, stall or exhibition, and no card wants a higher part of
+   that line to merge toward), sold in one go after a preview. Golden ones too, unless the player ticks Keep golden parts */
+const CLUT_MAX=5,clutGold=()=>!(G&&G.keepGold);
+function clutter(gold){const w=wanted(),top={};w.forEach(k=>{const m=k.match(/^(.*?)(\d+)$/);if(m)top[m[1]]=Math.max(top[m[1]]||0,+m[2])});
+  return G.board.map((it,i)=>it&&it.c&&!it.g&&!it.bin&&!it.p&&!it.deb&&!it.fire&&!it.e&&it.l<=CLUT_MAX&&(gold||!it.gold)&&!w.has(it.c+it.l)&&!((top[it.c]||0)>it.l)?i:-1).filter(i=>i>=0)}
+function openClutter(){sheetKind='clutter';const ids=clutter(clutGold()),ng=clutter(true).length-clutter(false).length;
+  let h;if(!ids.length)h='<p>Everything in the yard has a use right now. Nothing to clear.</p>'+(ng>0?'<label class="clg"><input type="checkbox" id="clutGold" checked> Keep golden parts ('+ng+')</label>':'');
+  else{const sum=ids.reduce((a,i)=>a+sellVal(G.board[i]),0);
+    h='<p>No card, train, stall or exhibition wants these parts right now, and no card needs a higher part of their line. Selling them frees '+ids.length+' cells. You can undo it straight after.</p><div class="slots">'+ids.map(i=>{const it=G.board[i];return '<span class="slot c-'+it.c+(it.gold?' gold':'')+'">'+pic(it)+'<span class="lv">'+it.l+'</span></span>'}).join('')+'</div>'
+     +(ng>0?'<label class="clg"><input type="checkbox" id="clutGold"'+(G.keepGold?' checked':'')+'> Keep golden parts ('+ng+')</label>':'')
+     +'<button class="btn" id="clutGo">Sell '+ids.length+' part'+(ids.length>1?'s':'')+' for '+fmtN(sum)+' coins</button>'}
+  openSheet('Clear clutter',h);
+  {const g=$('#clutGold');if(g)g.onchange=()=>{G.keepGold=g.checked?1:0;persist();openClutter()}}{const b=$('#clutGo');if(b)b.onclick=clearClutter}}
+function clearClutter(){const ids=clutter(clutGold());if(!ids.length)return;let sum=0;const many=ids.map(i=>{const it=G.board[i];sum+=sellVal(it);G.board[i]=null;return [i,it]});
+  G.coins+=sum;sel=-1;lastAct=G.act=Date.now();note='Cleared '+ids.length+' part'+(ids.length>1?'s':'')+' for '+fmtN(sum)+' coins.';sold={many,sv:sum,note};
+  $('#sheet').hidden=true;sfx('sell');buzz('light');placePending();persist();render()}
 function store(idx){
   const it=G.board[idx];if(!it||it.p)return;lastAct=G.act=Date.now();
   if(it.deb){note='Debris cannot go in the shed. Tap it to clear it.';sfx('no');render();return}
   if(it.fire){note='Put the fire out first: tap the burning part twice.';sfx('no');render();return}
   if(!(it.g||it.bin)&&shedUsed()>=G.shedCap&&!(expOn()&&it.c&&it.l>=7&&sidingN()<SIDING)){note='The shed is full. Take something out, or add a slot inside it.';sfx('no');render();return}
-  const shoo=!!it.crow;delete it.crow;G.shed.push(it);G.board[idx]=null;sel=-1;note=nameOf(it)+(isRack(it)?' is on the crate rack in the shed, using no slot':' stored in the shed')+(shoo?', safe from the crows.':'.');
+  const shoo=!!it.crow;delete it.crow;if(it.g&&[...wanted()].some(k=>k.replace(/\d+$/,'')===it.g))it.stay=1; /* racked by hand while an order needs it: the automatic rack leaves it there */
+  G.shed.push(it);G.board[idx]=null;sel=-1;note=nameOf(it)+(isRack(it)?' is on the crate rack in the shed, using no slot':' stored in the shed')+(shoo?', safe from the crows.':'.');
   if(shoo&&!G.board.some(x=>x&&x.crow)&&evOn('crows'))evEnd(note);sfx('move');placePending();persist();render();
 }
 /* the crate rack: crates and Gus's bin park in the shed for free, so the yard keeps room for parts late in the game */
@@ -1754,9 +1782,20 @@ const shedUsed=()=>G.shed.filter(it=>!isRack(it)).length-sidingN();
 function idleCrates(){const lines=new Set([...wanted()].map(k=>k.replace(/\d+$/,'')));return G.board.map((it,i)=>it&&it.g&&!lines.has(it.g)?i:-1).filter(i=>i>=0)}
 function rackIdle(){const ids=idleCrates();if(!ids.length)return;ids.forEach(i=>{G.shed.push(G.board[i]);G.board[i]=null});
   note=ids.length+' crate'+(ids.length>1?'s':'')+' no order needs went on the rack in the shed. Tap one there to bring it back.';sfx('move');placePending();persist();render();openShed()}
+/* automatic rack: tapping a crate on a full yard first racks the crates no order needs (never the one tapped), and a racked crate
+   comes back by itself once an order needs its parts and the yard has room. Off with the switch in the shed */
+const autoRackOn=()=>!!G&&G.tut>=9&&G.autoRack!==0;
+function autoRack(keep){if(!autoRackOn())return 0;const ids=idleCrates().filter(i=>i!==keep);if(!ids.length)return 0;
+  const names=ids.map(i=>{const it=G.board[i];delete it.crow;G.shed.push(it);G.board[i]=null;return CH[it.g].genName});
+  rackMsg=(names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]+' went':names[0]+' went')+' on the crate rack: no order needs '+(names.length>1?'them':'it')+' now.';return ids.length}
+let rackMsg='';
+function autoReturn(){if(!autoRackOn()||G.board.filter(x=>!x).length<3)return 0;const lines=new Set([...wanted()].map(k=>k.replace(/\d+$/,'')));let n=0,last='';
+  for(let k=0;k<G.shed.length;k++){const it=G.shed[k];if(!(it&&it.g&&!it.stay&&lines.has(it.g)&&!G.board.some(b=>b&&b.g===it.g)))continue;const i=G.board.lastIndexOf(null);if(i<0||G.board.filter(x=>!x).length<3)break;
+    G.board[i]=G.shed.splice(k,1)[0];delete G.board[i].stay;k--;n++;last=CH[it.g].genName}
+  if(n){note=(n>1?n+' crates are':last+' is')+' back from the rack: an order needs '+(n>1?'their':'its')+' parts.';sfx('move')}return n}
 function unstore(k){
   const i=G.board.indexOf(null);if(i<0){note='The yard is full, so nothing can come out of the shed yet.';sfx('no');$('#sheet').hidden=true;render();return}
-  G.board[i]=G.shed.splice(k,1)[0];note='';sfx('move');persist();render(-1,i);openShed();
+  G.board[i]=G.shed.splice(k,1)[0];delete G.board[i].stay;note='';sfx('move');persist();render(-1,i);openShed();
 }
 function openShed(){
   sheetKind='shed';
@@ -1765,13 +1804,14 @@ function openShed(){
   const rack=[],parts=[],side=[];let sn=sidingN();G.shed.forEach((it,k)=>{if(isRack(it))rack.push(k);else if(sn>0&&it.c&&it.l>=7){side.push(k);sn--}else parts.push(k)});
   h+='<h3 class="sec">Crate rack · free</h3><p class="hintline">Crates and Gus\'s bin rest here without using a slot. Bring one back when an order needs its parts.</p>';
   h+=rack.length?'<div class="slots">'+rack.map(k=>slot(G.shed[k],k)).join('')+'</div>':'';
-  {const n=idleCrates().length;h+='<button class="btn alt" id="rackGo"'+(n?'':' disabled')+'>'+(n?'Rack the '+n+' crate'+(n>1?'s':'')+' no order needs':'Every crate in the yard has a job')+'</button>'}
+  {const n=idleCrates().length;h+='<button class="btn alt" id="rackGo"'+(n?'':' disabled')+'>'+(n?'Rack the '+n+' crate'+(n>1?'s':'')+' no order needs':'Every crate in the yard has a job')+'</button>'
+    +'<label class="clg"><input type="checkbox" id="autoRack"'+(G.autoRack!==0?' checked':'')+'> Rack idle crates by themselves when the yard is full, and bring them back when an order needs them</label>'}
   if(expOn()){h+='<h3 class="sec">Express siding · '+side.length+' of '+SIDING+' · free</h3><p class="hintline">Level 7 and 8 parts wait on the siding for the Express without using a slot.</p><div class="slots">';for(let j=0;j<SIDING;j++)h+=j<side.length?slot(G.shed[side[j]],side[j]):'<span class="slot empty"></span>';h+='</div>'}
   h+='<h3 class="sec">Parts · '+parts.length+' of '+G.shedCap+' slots</h3><div class="slots">';
   for(let j=0;j<G.shedCap;j++)h+=j<parts.length?slot(G.shed[parts[j]],parts[j]):'<span class="slot empty"></span>';
   h+='</div>';
   if(G.shedCap<shedMax())h+='<button class="btn alt" id="slotBuy"'+(G.coins<slotCost()?' disabled':'')+'>Add a slot · '+slotCost()+' coins</button>';
-  openSheet('Storage shed',h);
+  openSheet('Storage shed',h);{const a=$('#autoRack');if(a)a.onchange=()=>{G.autoRack=a.checked?1:0;persist()}}
 }
 function openAlbum(){
   sheetKind='album';const open=chainsIn(G);let n=0,h='<p>Every new part you make is added here and pays its level in coins. Finishing a line pays 100 coins and 20 energy.</p><div class="alb">';
@@ -1937,8 +1977,11 @@ function buyPed(k){const e=G.ev;if(!e||e.k!=='peddler'||e.got.includes(k))return
   if(w.k==='part'){G.pending.push({c:w.c,l:w.l});const b=note;placePending();note=b}else if(w.k==='zap')lf=addEnergy(w.n);else if(w.k==='grease')G.grease=w.n;else G.charm=w.n;
   note='From the peddler: '+(w.k==='part'?aName(CH[w.c].names[w.l-1].toLowerCase()):pedText(w).toLowerCase())+'.'+flaskNote(lf);sfx('coin');buzz('light');lastAct=G.act=Date.now();persist();render();openPeddler()}
 /* the banner over the street */
-function evBar(){const b=$('#evbar');if(!b)return;const e=G&&G.ev,tb=$('.townbox');
-  if(!e){if(!b.hidden){b.hidden=true;evSig=''}tb.classList.remove('storm','st2','st3');$('#yard').classList.remove('rainy');return}
+/* the event shows as a chip in the level row; the full banner drops over the top of the street for a few seconds when the event starts or changes, and on a tap of the chip. At the bottom of the street it sat on the building names */
+let evOpenTill=0,evKind='';
+function evToggle(){evOpenTill=evOpenTill>Date.now()?0:Date.now()+8000;evBar()}
+function evBar(){const b=$('#evbar');if(!b)return;const e=G&&G.ev,tb=$('.townbox'),ch=$('#evBtn');
+  if(!e){if(ch&&!ch.hidden){ch.hidden=true;evKind=''}if(!b.hidden){b.hidden=true;evSig=''}tb.classList.remove('storm','st2','st3');$('#yard').classList.remove('rainy');return}
   const now=Date.now(),cl=x=>'<span class="evc">'+clock(x-now)+'</span>';let ic='',t='',st='',btn='',cls=e.k;
   if(e.k==='crows'){ic=CROW_SVG;t='Crows! '+cl(e.until);st='Tap them, or merge the part, before they fly off.'}
   else if(e.k==='fire'){ic=SVGI.fire;t='Fire! Spreads in '+cl(e.next);st='Tap the burning part twice to put it out.'}
@@ -1950,9 +1993,14 @@ function evBar(){const b=$('#evbar');if(!b)return;const e=G&&G.ev,tb=$('.townbox
   {const on=e.k==='storm'&&(!e.done||now-(e.hitT||0)<3000),tt=on?(e.t||0):-1;tb.classList.toggle('storm',on);tb.classList.toggle('st2',tt===1);tb.classList.toggle('st3',tt===2);$('#yard').classList.toggle('rainy',on);
    if(on&&e.hit-now<40000&&Math.random()<.12)reAnim(tb,'flick');
    if(on&&!e.safe){const a=G.board.some(stormRisk);if(a!==evBar.risk){evBar.risk=a;render()}}}
-  const sig=cls+t.replace(/<span class="evc">[^<]*<\/span>/,'')+st+btn;
-  if(sig!==evSig){evSig=sig;b.className='evbar ev-'+cls;b.innerHTML='<i class="evi">'+ic+'</i><div><b>'+t+'</b>'+(st?'<small>'+st+'</small>':'')+'</div>'+btn;b.hidden=false}
-  else{const c=b.querySelector('.evc'),m=t.match(/<span class="evc">([^<]*)<\/span>/);if(c&&m)c.textContent=m[1]}}
+  const sig=cls+t.replace(/<span class="evc">[^<]*<\/span>/,'')+st+btn,m=t.match(/<span class="evc">([^<]*)<\/span>/),kind=cls+'|'+t.replace(/<span class="evc">[^<]*<\/span>/,'')+'|'+!!btn;
+  if(kind!==evKind){evKind=kind;evOpenTill=now+5500}
+  if(ch){const ct=m?m[1]:'';if(ch.dataset.sig!==cls+ic){ch.dataset.sig=cls+ic;ch.className='pill tk evchip ev-'+cls;ch.innerHTML='<span class="evi">'+ic+'</span><span class="evc"></span>'}
+    const cc=ch.querySelector('.evc');cc.textContent=ct||'!';ch.setAttribute('aria-label',t.replace(/<[^>]*>/g,'')+'. Tap for details');ch.hidden=false}
+  const open=evOpenTill>now;if(ch)ch.setAttribute('aria-expanded',open?'true':'false');
+  if(!open){if(!b.hidden)b.hidden=true;return}
+  if(sig!==evSig||b.hidden){evSig=sig;b.className='evbar ev-'+cls;b.innerHTML='<i class="evi">'+ic+'</i><div><b>'+t+'</b>'+(st?'<small>'+st+'</small>':'')+'</div>'+btn;b.hidden=false}
+  else{const c=b.querySelector('.evc');if(c&&m)c.textContent=m[1]}}
 
 /* ---------- contracts: a deposit, a deadline and a big reward ---------- */
 const CON_LV=ulvl('contracts'),BOLD_LV=ulvl('boldc'),TWOCON_LV=ulvl('twocon');
@@ -2044,7 +2092,7 @@ function nextList(){
   const L=[],add=(ready,img,t,d,go)=>L.push({ready,img,t,d,go});tillUpdate();
   {const c=document.querySelector('#orders .order.ready');if(c){const b=c.querySelector('b'),sm=c.querySelector('small');
     add(1,'ui-star','Deliver: '+(sm&&b&&b.textContent.length<14?sm.textContent:b?b.textContent:'an order'),'Every part for this card is in your yard. Tap its button.',()=>{closeAll();bumpOrder()})}}
-  {const e=G.ev;if(e&&e.k==='storm'&&!e.safe&&!e.done)add(1,'ui-energy','Batten down: a storm is coming','Protect your small parts before it hits.',()=>{closeAll();reAnim($('#evbar'),'bump')})}
+  {const e=G.ev;if(e&&e.k==='storm'&&!e.safe&&!e.done)add(1,'ui-energy','Batten down: a storm is coming','Protect your small parts before it hits.',()=>{closeAll();evOpenTill=Date.now()+8000;evBar();reAnim($('#evbar'),'bump')})}
   ((G.con&&G.con.active)||[]).forEach(o=>{if(o.until-Date.now()<3*3600000)add(0,'ui-coin','Finish your contract by '+conDue(o),'It needs '+partList(o.req)+'.',()=>{closeAll();bumpOrder('.order.con');hintPair()})});
   if(giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady())add(1,'ui-gift',"Collect today's rewards",giftInfo().ready?'Your daily gift is waiting.':claimable()||weekClaimable()?'A finished task is waiting to be collected.':wheelReady()?'Your free spin of the lucky wheel is ready.':'A seasonal prize is ready.',()=>{closeAll();openGift()});
   {const tc=Math.floor(G.till||0),cap=townRate()*tillHours();if(tc>=TILL_MIN&&(tc>=cap*.6||tc>=200))add(1,'ui-coin','Collect '+fmtN(tc)+' coins from the town till','The till stops filling when it is full.',()=>{closeAll();collectTill()})}
@@ -2533,7 +2581,7 @@ function takeBin(idx){
   shiftTick();lastAct=G.act=Date.now();binSel=idx;lastGen=-1;note='';const s=G.shift;
   if(!s||!s.c){startShift();persist();render();return}
   if(!s.n){note="Gus's bin is empty. The next part is ready in "+binWait()+'.';sfx('no');render();return}
-  const to=emptyNear(idx);if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
+  let to=emptyNear(idx);if(to<0&&autoRack(idx)){to=emptyNear(idx);note=rackMsg;rackMsg=''}if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
   s.n--;G.board[to]={c:s.c,l:2};markSeen(s.c,2);lastGen=idx;sfx('spawn');persist();render(-1,to);lastGen=-1;
 }
 
@@ -3754,11 +3802,14 @@ function render(pop,drop){
     if(exhOn()&&exhOk(it)&&!wanted(1).has(it.c+8)){const i=sel;b2.className='btn';b2.textContent='Exhibit';b2.setAttribute('aria-label','Enter it at the county exhibition for XP and coins');b2.onclick=()=>exhibit(i)}
     w.appendChild(b1);w.appendChild(b2);info.appendChild(w)}
   if(sold&&sold.note===note&&note){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn alt';b.textContent='Undo';
-    b.onclick=()=>{const s=sold;sold=null;const i=G.board.indexOf(null);if(!s||i<0||G.coins<s.sv){note=!s?'':i<0?'There is no room in the yard to put it back.':'The coins from that sale are already spent, so it cannot be undone.';render();return}
+    b.onclick=()=>{const s=sold;sold=null;if(s&&s.many){if(G.coins<s.sv){note='The coins from that sale are already spent, so it cannot be undone.';render();return}let back=0;s.many.forEach(([j,it])=>{const k=G.board[j]?G.board.indexOf(null):j;if(k>=0){G.board[k]=it;back++}});G.coins-=Math.round(s.sv*back/s.many.length);note=back<s.many.length?'There was room for only '+back+' of them.':'';sfx('move');persist();render();return}
+      const i=G.board.indexOf(null);if(!s||i<0||G.coins<s.sv){note=!s?'':i<0?'There is no room in the yard to put it back.':'The coins from that sale are already spent, so it cannot be undone.';render();return}
       G.coins-=s.sv;G.board[i]=s.it;note='';sfx('move');persist();render(-1,i)};w.appendChild(b);info.appendChild(w)}
   if(offer&&offer.note===note&&note){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn';
     b.textContent=offer.kind==='energy'?adWord('+20 energy'):adWord('Another parcel');b.onclick=offer.kind==='energy'?adEnergy:adParcel;w.appendChild(b);info.appendChild(w)}
-  if(G.tut>=9&&sel<0&&!(binSel>=0)&&!info.querySelector('.acts')&&G.board.filter(Boolean).length>=4){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn alt';b.id='tidyBtn';b.textContent='Tidy';b.setAttribute('aria-label','Tidy the yard: sort parts by kind and level');b.onclick=tidy;w.appendChild(b);info.appendChild(w)}
+  if(G.tut>=9&&sel<0&&!(binSel>=0)&&!info.querySelector('.acts')&&G.board.filter(Boolean).length>=4){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn alt';b.id='tidyBtn';b.textContent='Tidy';b.setAttribute('aria-label','Tidy the yard: sort parts by kind and level');b.onclick=tidy;w.appendChild(b);
+    {const n=clutter(clutGold()).length,free=G.board.filter(x=>!x).length;if(n>=3&&free<=8){const c=document.createElement('button');c.className='btn';c.id='clutBtn';c.textContent='Clear '+n;c.setAttribute('aria-label','Clear clutter: sell '+n+' parts nothing needs right now, after a preview');c.onclick=openClutter;w.appendChild(c);w.classList.add('two')}}
+    info.appendChild(w)}
   if(sel>=0&&G.board[sel]&&G.board[sel].e){const w=document.createElement('div');w.className='acts';const b1=document.createElement('button');b1.className='btn alt';b1.textContent='Store';b1.onclick=()=>store(sel);w.appendChild(b1);info.appendChild(w)}
   setH('#shedN',shedUsed()+'<small>/'+G.shedCap+'</small>');$('#giftBtn').classList.toggle('has',giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady()||festReady(festNow())||(()=>{const c=conBoard();return!!c&&c.seen!==c.day&&c.offers.length>0&&!c.active.length})());
   /* orders */
@@ -3909,7 +3960,7 @@ $('#luGo').onclick=()=>{if(Date.now()-luShown<350)return;$('#lvlup').hidden=true
 $('#luU').addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(!b)return;const k=b.dataset.show;$('#lvlup').hidden=true;render();setTimeout(()=>{if(SHOW[k])SHOW[k]()},80)});
 $('#luMore').onclick=()=>{$('#lvlup').hidden=true;render();openProgress('u')};
 $('#festBtn').onclick=openFest;$('#nextBtn').onclick=openNext;
-$('#evbar').addEventListener('click',e=>{if(e.target.closest('#evSafe')){batten();return}if(e.target.closest('#evPed')){openPeddler();return}});$('#conBtn').onclick=()=>openContracts();
+$('#evbar').addEventListener('click',e=>{if(e.target.closest('#evSafe')){batten();return}if(e.target.closest('#evPed')){openPeddler();return}evOpenTill=0;evBar()});$('#evBtn').onclick=evToggle;$('#conBtn').onclick=()=>openContracts();
 $('#info').addEventListener('click',e=>{const b=e.target.closest('[data-shift]');if(b&&G.shift){G.shift.c=b.dataset.shift;note='';persist();render()}});
 $('#remYes').onclick=()=>{$('#remq').hidden=true;setRemind(true)};
 $('#remNo').onclick=()=>{$('#remq').hidden=true;G.remind=false;note='No reminders. You can turn them on in the menu any time.';persist();render()};
@@ -3980,7 +4031,7 @@ setInterval(()=>{
   if(lvPend)showLevel();if(!drag)tillTick();storyTick();
   if(!drag&&trainTick()){persist();render()}
   if(!drag&&conTick()){persist();render()}
-  if(evTick()){persist();render()}evBar();zapTick();if(G.lvl>=RULE_LV)ruleTell();
+  if(evTick()){persist();render()}evBar();if(autoReturn()){persist();render()}zapTick();if(G.lvl>=RULE_LV)ruleTell();
   const t=$('#trainT');if(t)t.textContent=clock((G.train?G.train.until:G.req&&G.req.rush?G.req.until:G.nextTrain)-Date.now());
   if(!drag&&G.tut>=9&&Date.now()-lastAct>6000&&Date.now()-hintT>8000&&$('#sheet').hidden&&$('#scene').hidden&&$('#lvlup').hidden&&$('#menu').hidden&&$('#help').hidden&&$('#title').hidden&&!tvOpen){hintT=Date.now();hintPair()}
 },1000);

@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const [,,www,save,pre,w,k]=process.argv;const b=await chromium.launch();const pg=await b.newPage({viewport:{width:+w,height:844},deviceScaleFactor:2});
+const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.addInitScript(s=>{localStorage.setItem('larkspur-save',s)},fs.readFileSync(save,'utf8'));
+await pg.goto('file://'+www+'/index.html');await pg.waitForTimeout(1500);
+await pg.evaluate(k=>{for(const id of ['#sheet','#scene','#lvlup'])document.querySelector(id).hidden=true;
+ G.ev=k==='storm'?{k:'storm',hit:Date.now()+80000,t:0}:k==='peddler'?{k:'peddler',until:Date.now()+290000}:{k:k||'luck',until:Date.now()+170000};render();evBar()},k);
+await pg.waitForTimeout(800);await pg.screenshot({path:pre+'-open.png',clip:{x:0,y:0,width:+w,height:480}});
+await pg.waitForTimeout(6000);
+const st=await pg.evaluate(()=>{const r=e=>e&&e.getBoundingClientRect();const row=document.querySelector('.lvrow');const off=[...row.children].filter(c=>!c.hidden&&(r(c).right>innerWidth+0.5)).map(c=>c.id);return {bar:document.querySelector('#evbar').hidden,chip:document.querySelector('#evBtn').innerText,rowOverflow:row.scrollWidth>row.clientWidth+1,off}});
+console.log(JSON.stringify(st));await pg.screenshot({path:pre+'-closed.png',clip:{x:0,y:0,width:+w,height:480}});
+await pg.click('#evBtn');await pg.waitForTimeout(500);console.log('after tap bar hidden=',await pg.evaluate(()=>document.querySelector('#evbar').hidden),errs);
+await b.close()})();
