@@ -94,6 +94,7 @@ function pickGen(o) { const gens = o.cells.filter(c => c.gen && c.c); if (!gens.
     cost = Math.max(1, cost) * (od.train ? 0.9 : 1); if (!best || cost < best.cost) best = { cost, c: n.c }; }
   const c = best ? best.c : gens[Math.floor(rnd() * gens.length)].c; return gens.find(g => g.c === c); }
 
+let sidingFull = false;
 async function sellOne(o) { // board full: first use the shed (Store), then sell the least useful part, as a player would
   const { need, maxL } = needMap(o);
   const shedFree = (() => { const m = (o.shed || '').match(/(\d+)\s*\/\s*(\d+)/); return m ? +m[2] - +m[1] : 0; })();
@@ -103,9 +104,12 @@ async function sellOne(o) { // board full: first use the shed (Store), then sell
   for (const v of cand.slice(0, 4)) {
     for (let k = 0; k < 2; k++) { await tap(v.xy[0], v.xy[1], 600);
       const b = await page.evaluate(() => [...document.querySelectorAll('#info button')].filter(b => b.offsetParent).map(b => b.innerText.trim()));
+      if (b.some(t => /^Exhibit/.test(t)) && await press('^Exhibit', '#info', 900)) { C.exhibits = (C.exhibits || 0) + 1; return true; } // late game: level 8 parts go to the county exhibition
       if (b.some(t => /^Sell/.test(t))) { const how = shedFree > 0 && v.l >= 3 && junk(v) === 2 ? '^Store$' : '^Sell';
         const siding = v.l >= 7 && !/^ev/.test(v.c) && b.some(t => /^Store$/.test(t)); // level 7-8 parts can wait on the free Express siding
-        if (siding && await press('^Store$', '#info', 900)) { C.stores = (C.stores || 0) + 1; return true; }
+        if (siding && !sidingFull && await press('^Store$', '#info', 900)) { // the siding may be full: check the part really left the yard
+          const still = await page.evaluate(i => { const e = document.querySelector('#board .cell[data-i="' + i + '"]'); return !!(e && e.querySelector('img')); }, v.i);
+          if (!still) { C.stores = (C.stores || 0) + 1; return true; } sidingFull = true; continue; }
         if (await press(how, '#info', 900)) { if (how === '^Store$') C.stores = (C.stores || 0) + 1; else C.sells++; return true; }
         if (how === '^Store$' && await press('^Sell', '#info', 900)) { C.sells++; return true; } } } }
   await page.screenshot({ path: OUT + '/shots/sellfail-L' + o.lvl + '-' + C.sessions + '.png' }); return false; }
@@ -148,7 +152,7 @@ async function routine(o, first) {
 
 let tried = {}, triedXp = '';
 async function playSession(sessCap) {
-  C.sessions++; const s0 = { ...C }; shedTried = false; rackTried = new Set(); tried = {}; triedXp = ''; let o = await clearOverlays(); const startE = o.E + o.backup; const t0 = now; let idle = 0;
+  C.sessions++; const s0 = { ...C }; shedTried = false; sidingFull = false; rackTried = new Set(); tried = {}; triedXp = ''; let o = await clearOverlays(); const startE = o.E + o.backup; const t0 = now; let idle = 0;
   const first = !lastDay || lastDay !== new Date(now).toDateString(); lastDay = new Date(now).toDateString();
   await routine(o, first);
   for (let step = 0; step < sessCap; step++) {
@@ -157,7 +161,7 @@ async function playSession(sessCap) {
     if (reachedOnce && !+EXTRA) break;
     if (o.tillReady && step % 40 === 0) { await tap(o.progXY[0], o.progXY[1]); continue; }
     if (o.xp !== triedXp) { tried = {}; triedXp = o.xp; }
-    const od = o.orders.find(x => x.btn && /^(Build|Give|Load|Deliver|Fill|Open|Fix)/.test(x.btnTxt) && (tried[x.txt] || 0) < 4); if (od) {
+    const od = o.orders.find(x => x.btn && /^(Build|Give|Load|Deliver|Fill|Open|Fix|Run|Meet)/.test(x.btnTxt) && (tried[x.txt] || 0) < 4); if (od) {
       const VW = page.viewportSize().width;
       if (od.btn[0] < 10 || od.btn[0] > VW - 10) { // card scrolled out of view: swipe the card strip, as a player would
         const sy = od.btn[1];

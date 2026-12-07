@@ -1,0 +1,12 @@
+2026-12-14T07:50 session 1 L20 830 / 2340 XP E0 C31800 37 of 40 restored | Summit Road gen 274
+2026-12-14T12:53 session 2 L20 1789 / 2340 XP E0 C36400 37 of 40 restored | Summit Road gen 354
+2026-12-14T18:31 session 3 L21 655 / 2420 XP E31 C41400 Collect 6 | Summit Road gen 454
+2026-12-14T21:41 session 4 L21 702 / 2420 XP E140 C43000 Collect 7 | Summit Road gen 20
+2026-12-15T08:03 session 5 L21 702 / 2420 XP E140 C39000 Collect 7 | Summit Road gen 0
+2026-12-15T13:04 session 6 L21 702 / 2420 XP E140 C40700 Collect 6 | Orchard Lane gen 0
+2026-12-15T18:36 session 7 L21 702 / 2420 XP E140 C42300 Collect 6 | Summit Road gen 0
+FATAL page.evaluate: Target page, context or browser has been closed
+    at obs (/home/user/Alec-/assessment/evidence/autoplayer/autoplayer.js:60:24)
+    at clearOverlays (/home/user/Alec-/assessment/evidence/autoplayer/autoplayer.js:70:52)
+    at playSession (/home/user/Alec-/assessment/evidence/autoplayer/autoplayer.js:149:15)
+    at async /home/user/Alec-/assessment/evidence/autoplayer/autoplayer.js:201:7
