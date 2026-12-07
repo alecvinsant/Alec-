@@ -13,11 +13,18 @@
 
 ---
 
+> **Corrections (made after the assessment, while starting the fixes).** Three findings were wrong and are retracted. Scores are updated; the original wording is struck through where it appears.
+> 1. **The title screen is shown** on every launch on a real device. The boot code skips it only when `navigator.webdriver` is true, i.e. under browser automation such as my test harness. My "title never shown" finding was a harness artefact.
+> 2. **Small touch targets.** The small HUD controls (street arrows, request close, Next, till) have invisible padding (`::before` with a negative inset) that makes their real hit areas at least 44×44 px. The developer's own QA test confirms this at 375×667. I had measured only the visible size. Board cells are 41 px at 375 width with a small gap. That remains a minor note, not an issue.
+> 3. **The iPad layout problems don't apply.** The app is configured as iPhone-only, so an iPad runs it in an iPhone-sized window. The overlap I saw at 820×1180 in a browser won't occur on an iPad.
+>
+> Effect on scores: First impressions 6 → 7, Mobile usability 5 → 6. Overall 53.3 → **54.1** (rounded to 54).
+
 ## One-page summary
 
 | | |
 |---|---|
-| **Overall score** | **53 / 100** (weighted, section 12; music N/A) |
+| **Overall score** | **54 / 100** (weighted, section 12; music N/A) |
 | **Personal enjoyment** | **6 / 10** (about 8 in week 1, about 4 from day 14 on) |
 | **Release readiness** | **Beta (late beta).** It's feature-complete and technically very stable. It isn't a release candidate: IAP, ad and crash-report keys are placeholders, the native features are untested, and the late-game UI overflows. |
 | **Potential after P0 and P1 work** | **about 62 / 100** (section 16) |
@@ -40,7 +47,7 @@
 5. **Economy tuning.** Coins glut at levels 10-20 and again after 46 (450k at level 50). Energy is free at high crate levels. The festival overshoots 3× [A, H].
 6. **Fold overlapping reward ladders and till-boost systems together** (5 ladders and 5 income add-ons) [S, H].
 7. **Surface off-screen ready cards** and sort ready cards first [H, A].
-8. **Fix the HUD overflow** (Menu off-screen from about level 17), **the iPad tutorial overlap, and the missing title screen** [H].
+8. **Fix the HUD overflow** (Menu off-screen from about level 17), ~~the iPad tutorial overlap, and the missing title screen~~ (retracted, see Corrections) [H].
 9. **Store assets.** Open the preview video on a merge and a restore, and declutter the screenshots [M].
 10. **Release configuration and a device test pass** (IAP, ads, backup, notifications, VoiceOver/TalkBack) [S, U].
 
@@ -100,7 +107,7 @@ The game became more repetitive and less rewarding as it went on. It never becam
 
 ## 2. First Impressions and Onboarding
 
-**Title screen and initial presentation [H, S].** No title screen. A fresh install opens straight onto the yard with Hattie Bell's dialogue card over the board. The game has a polished animated title (logo, train, steam, "Tap to play"), but `showTitle()` runs only after *New game*. A new player never sees the best piece of art in the build, and the app preview video opens on a screen the player will never get. The upside: the player is in the game in under two seconds.
+**Title screen and initial presentation [H, S].** *(Corrected: on a real device the title screen is shown at launch. It's skipped only under browser automation, which is how I saw the game. The rest of this paragraph describes what my harness showed.)* No title screen. A fresh install opens straight onto the yard with Hattie Bell's dialogue card over the board. The game has a polished animated title (logo, train, steam, "Tap to play"), but `showTitle()` runs only after *New game*. A new player never sees the best piece of art in the build, and the app preview video opens on a screen the player will never get. The upside: the player is in the game in under two seconds.
 
 **First 30 seconds [H].** Three lines from Hattie set up the premise and the stakes better than most merge games manage: "So you're the agent they sent to close us down… One building. Then tell me this place isn't worth saving." The muted grey street above the yard reads instantly as "fix this". The HUD (energy, coins, shed, gift, menu, level, XP, Next) is busy but legible at 390×844.
 
@@ -304,7 +311,7 @@ Day counts are in-game days from first launch (Mon 7 Dec 2026, 09:00 device time
 
 **Off-screen cards [H, A].** At level 21 two cards were ready ("Repair Ferris Wheel · Fix 40" and Abel's "Give") but scrolled out of view to the right. Nothing on the visible screen (no glow, count or arrow) said anything was waiting. My automated player got stuck on exactly this, which is how I found it. A human would lose rewards and till income (repaired buildings pay into the till) without knowing.
 
-**Touch targets [H, measured].** At 375×667 board cells are 41 px, below Apple's 44 pt minimum. Nine visible controls are under 32 px at every phone size: street arrows (19×20), request close (26×26), the energy "+", the info "i" and others. The core drag-and-merge is forgiving. In about 900 hand merges I misdropped perhaps 1-2%, mostly at 375 width.
+**Touch targets [H, measured].** *(Corrected: the small controls have padded hit areas of at least 44×44 px; only the visible sizes are small. See Corrections.)* At 375×667 board cells are 41 px, below Apple's 44 pt minimum. Nine visible controls are under 32 px at every phone size: street arrows (19×20), request close (26×26), the energy "+", the info "i" and others. The core drag-and-merge is forgiving. In about 900 hand merges I misdropped perhaps 1-2%, mostly at 375 width.
 
 **Common-task cost [H].** Building a stage takes 1 tap once the parts are ready. Collecting the till takes 1 tap. Selling or storing a part takes 2 taps (select, then Sell · N or Store). Clearing a full board is the expensive one: you sell parts one at a time (2 taps each). The bot sold 142 parts at level 19 alone. "Tidy" only rearranges. There's no multi-select or "sell all golden duplicates under level N".
 
@@ -402,10 +409,10 @@ That's a good 20-minute session, 3-4 times a day.
 
 | # | Issue | Where / level | Steps to reproduce | Expected | Actual | Severity | Fix | Source |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Title screen never shown | First launch and every resume | Fresh install, or reopen the app | Branded title ("Tap to play") once per launch, as in the app preview video | Goes straight to the yard. `showTitle()` is only reached from Menu → New game | Medium (first impression, store-video mismatch) | Show the title on a cold start (skippable after day 1) | H, S |
+| 1 | ~~Title screen never shown~~ RETRACTED: a harness artefact | First launch and every resume | Fresh install, or reopen the app | Branded title ("Tap to play") once per launch, as in the app preview video | Goes straight to the yard. `showTitle()` is only reached from Menu → New game | Medium (first impression, store-video mismatch) | Show the title on a cold start (skippable after day 1) | H, S |
 | 2 | Release keys are placeholders | `www/native-bridge.js` | Inspect the file | Real RevenueCat keys, production AdMob units, Sentry DSN | `REPLACE_WITH_…` keys, Google sample ad units, `REPLACE_WITH_SENTRY_DSN` | Critical for release (IAP and crash reporting can't work), none for the web build | Fill in the keys and verify on a device build | S |
 | 3 | Web build grants free "test purchases" | Shop, outside the native app | Open any paid pack in a browser | No purchase possible on the web | "Complete test purchase" grants the item (`TEST_SHOP = !IN_APP`) | Low (only if the web build is ever hosted publicly) | Gate on an explicit dev flag, not `!IN_APP` | S |
-| 4 | Restore reveal first frame shows scaffolding over the finished building | Every restore, first seen at the Water Tower (minute 3) | Restore any building and watch the first reveal frame | The restored art, or a clean ruin → restored transition | Scaffolding planks are drawn on top of the restored building (h012) | Low | Hide the scaffold layer when the reveal starts | H |
+| 4 | ~~Restore reveal first frame shows scaffolding over the finished building~~ NOT REPRODUCED in a real-time capture (frame 0 shows scaffolding over the ruin, as designed): a screenshot-timing artefact | Every restore, first seen at the Water Tower (minute 3) | Restore any building and watch the first reveal frame | The restored art, or a clean ruin → restored transition | Scaffolding planks are drawn on top of the restored building (h012) | Low | Hide the scaffold layer when the reveal starts | H |
 | 5 | Top bar overflows | Level 17+ (large numbers) | Have energy "132/132 +36" and coins "18.2k" at 390 px width | All HUD buttons visible | Menu button clipped by 14 px (x 362-404 on a 390 viewport) | Medium | Shrink the pills, drop the "+36" backup into a badge, or allow two rows | H |
 | 6 | iPad dialogue overlaps the tutorial coach | 820×1180, first minute | Fresh start at iPad size | One dialogue card | Two "Skip" buttons, clipped coach text (ipad820-dialog-crop) | Medium (iPad is a store requirement for universal apps) | Position the coach relative to the board, not the viewport | H |
 | 7 | Ready cards can be off-screen with no signal | Level 15+ (5-6 cards) | Have more cards than fit, with the ready one at the end | Some indicator (glow at the edge, count, or ready cards sorted first) | Nothing visible. Repair income and requests sat uncollected (s21-stuck) | High | Sort ready cards to the front and/or add an edge badge | H, A |
@@ -416,8 +423,8 @@ That's a good 20-minute session, 3-4 times a day.
 | 12 | Coin glut | Level 15+ | Play normally | Coins a meaningful choice | 33k by level 20, 53k by level 22 (A). The sinks (market, upgrades, shed) cost hundreds | High (balance) | Add level-scaled sinks or scale coin rewards down | A, H |
 | 13 | Event bar covers building names | Any timed event | Trigger Gold rush or Lucky hour | Names readable | The bar overlaps the street labels | Low | Move the bar to the card strip or shrink it | H |
 | 14 | Town view at 430 px: street pill overlaps a label | 430×932 town view | Open town view | No overlap | The street pill covers the first building's name | Low | Layout tweak | H |
-| 15 | Small touch targets | All sizes | Measure | ≥ 44 pt | Cells 41 px at 375; 9 controls under 32 px | Medium | Raise the minimum hit areas | H |
-| 16 | "What's next" Go opened the wrong sheet | Level 9 | "Collect an achievement reward" → Go | Achievements | The festival opened | Low | Fix the route | H |
+| 15 | ~~Small touch targets~~ RETRACTED for controls (padded hit areas ≥ 44 px); cells 41 px at 375 remain a minor note | All sizes | Measure | ≥ 44 pt | Cells 41 px at 375; 9 controls under 32 px | Medium | Raise the minimum hit areas | H |
+| 16 | ~~"What's next" Go opened the wrong sheet~~ NOT REPRODUCED: every Go button routes correctly at levels 10 and 20. Most likely a mis-tap on the festival row directly above | Level 9 | "Collect an achievement reward" → Go | Achievements | The festival opened | Low | Fix the route | H |
 | 17 | Workshop upgrade list reorders after a purchase | Level 6+ | Buy an upgrade | Stable order | The list jumps | Low | Keep a stable order | H |
 | 18 | "Lucky hour" lasts 3 minutes | Random event | Trigger it | The name matches the duration | 3:00 countdown | Low | Rename it ("Lucky minutes") or lengthen it | H, A |
 | 19 | Lucky wheel result is shown only in the footer | Level 5+ | Spin the wheel | The prize shown in the wheel | It appears in the tip bar only | Low | Prize pop-up | H |
@@ -512,7 +519,7 @@ Scale: 5 = a typical released title in the genre, 8+ = genre-leading. Sources in
 
 | Category | Weight | Score | Justification |
 |---|---|---|---|
-| First impressions | 4 | 6 | Strong premise line, instant play, a grey street that reads as "fix this", and a restore at minute 3 [H]. Held back by the missing title screen, a busy HUD for a first view, and a store video that shows a screen the player never sees [H, M]. |
+| First impressions | 4 | 7 (corrected from 6) | Strong premise line, instant play, a grey street that reads as "fix this", and a restore at minute 3 [H]. Held back by the missing title screen, a busy HUD for a first view, and a store video that shows a screen the player never sees [H, M]. |
 | Onboarding and tutorials | 4 | 7 | A 3-step coached tutorial that teaches by doing. Cards, gold borders and What's next keep you oriented [H]. Doesn't teach exact-level needs, one-part-per-card or lucky overshoot, which I learned by losing parts [H]. iPad coach overlap [H]. |
 | Ease of learning | 3 | 7 | The core verb is learned in 30 seconds. About 45 systems arrive at about one per level, but the What's-next sheet keeps it manageable [H]. Three different verbs for discarding a part (Sell, Store, Exhibit) appear late [H]. |
 | Core gameplay | 9 | 6 | A clean, satisfying merge-2 loop with visible, purposeful orders and a strong restore payoff [H]. It's genre-standard rather than better: no spatial play, exact-level punishment, and from about level 15 a sorting chore [A, H]. |
@@ -525,7 +532,7 @@ Scale: 5 = a typical released title in the genre, 8+ = genre-leading. Sources in
 | Artistic direction | 3 | 7 | Cohesive railway-Americana with a before/after colour language that carries the theme [H]. Distinctive in the category. |
 | Animation quality | 3 | 4 | Functional pops, fly-outs and a reveal card [H]. No in-street construction, no squash-and-stretch, no animation at all for Express or civic builds [H]. |
 | UI/UX design | 4 | 5 | Clear cards and an excellent What's-next sheet [H]. Doesn't scale to the late game: HUD overflow from level 17 (Menu off-screen by level 40), off-screen ready cards, single-part selling, several mis-named or misrouted items [H, A]. |
-| Mobile usability | 4 | 5 | Portrait one-hand board, fast response (44-87 ms at 4× throttle) [H]. Cells 41 px at 375 width, 9 controls under 32 px, iPad not adapted [H]. |
+| Mobile usability | 4 | 6 (corrected from 5) | Portrait one-hand board, fast response (44-87 ms at 4× throttle) [H]. Cells 41 px at 375 width, 9 controls under 32 px, iPad not adapted [H]. |
 | Music and sound design | — | N/A | Not heard. Synthesized music and about 50 effects exist [S]. Section 7. |
 | Atmosphere and immersion | 3 | 7 | The living street (time of day, weather, walkers, trains) and the writing create a warm, specific place [H]. Undermined late by UI icons covering the art [H]. |
 | Originality | 3 | 5 | The theme and premise are fresh for merge games [H]. The mechanics and meta systems (wheel, gift ladder, festival track, golden parts, salvage crates) are standard [H, S]. |
@@ -545,7 +552,7 @@ Scale: 5 = a typical released title in the genre, 8+ = genre-leading. Sources in
 
 | Category | Weight | Score | Weight × score |
 |---|---|---|---|
-| First impressions | 4 | 6 | 24 |
+| First impressions | 4 | 7 | 28 |
 | Onboarding and tutorials | 4 | 7 | 28 |
 | Ease of learning | 3 | 7 | 21 |
 | Core gameplay | 9 | 6 | 54 |
@@ -558,7 +565,7 @@ Scale: 5 = a typical released title in the genre, 8+ = genre-leading. Sources in
 | Artistic direction | 3 | 7 | 21 |
 | Animation quality | 3 | 4 | 12 |
 | UI/UX design | 4 | 5 | 20 |
-| Mobile usability | 4 | 5 | 20 |
+| Mobile usability | 4 | 6 | 24 |
 | Music and sound design | — | N/A | — |
 | Atmosphere and immersion | 3 | 7 | 21 |
 | Originality | 3 | 5 | 15 |
@@ -570,9 +577,9 @@ Scale: 5 = a typical released title in the genre, 8+ = genre-leading. Sources in
 | Professional polish | 4 | 5 | 20 |
 | App Store competitiveness | 3 | 4 | 12 |
 | Commercial potential | 3 | 4 | 12 |
-| **Total** | **100** | | **533** |
+| **Total** | **100** | | **541** |
 
-**Overall = 533 / 10 = 53.3, reported as 53 / 100.** Personal enjoyment (not weighted): **6 / 10**.
+**Overall = 541 / 10 = 54.1, reported as 54 / 100** (53.3 before the corrections above). Personal enjoyment (not weighted): **6 / 10**.
 
 ## 13. What the Game Does Well
 
@@ -802,7 +809,7 @@ Effort is for a small team that knows the codebase: XS < 2 days, S = 2-5 days, M
     - fewer, deeper systems tied to the railway (routes, the Express as something you see arrive).
 16. **Realistic commercial potential after the recommended improvements (prediction):** a credible niche title in the cosy merge-restoration space, with good reviews likely from players fleeing aggressive competitors. It's unlikely to challenge category leaders without much larger live-content production. Revenue will depend on adding a monetisable scarcity (time-limited events, cosmetic styles) without losing the gentle tone. I have no data to put numbers on this, and I don't.
 
-**Current rating: 53/100** (weighted, section 12). **Personal enjoyment: 6/10.**
+**Current rating: 54/100** (corrected from 53) (weighted, section 12). **Personal enjoyment: 6/10.**
 
 **Potential rating if the P0 and P1 items in section 15 are done well: about 62/100** (same weights). Assumed changes, each tied to a specific recommendation:
 - Second act and civic projects moved earlier: progression +2, retention +1, engagement +1, content depth +1.

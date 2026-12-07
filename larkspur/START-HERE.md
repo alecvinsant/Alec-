@@ -59,7 +59,7 @@ code zip small, it leaves out the copies of the game inside the iPhone and Andro
   Late in the game, energy from county orders pays back only part of what their parts cost, and energy from trains,
   contracts and parcels tapers from level 30 to half by level 60, so energy stays a limit after the crates are upgraded.
 - **Risk and reward without betting**: contracts (pay a deposit, deliver within 6, 10 or 18 hours, earn a big
-  reward, or lose the deposit; an offer whose parts cost more energy than the player can count on is marked Tight), and town events during play: gold rushes, lucky hours, a peddler, lost freight, crows,
+  reward, or lose the deposit; an offer whose parts cost more energy than the player can count on is marked Tight), and town events during play: gold rushes, lucky spells, a peddler, lost freight, crows,
   storms and fires. Damaged buildings earn nothing until a repair order is filled. Nothing ever takes away a level
   or a restored building. The lucky wheel is a free spin with nothing staked, so none of this is gambling.
 - **Seasonal events** on the real calendar, from level 9: Blossom Fair (March 20 to April 10), River Regatta

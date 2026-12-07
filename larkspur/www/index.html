@@ -726,7 +726,7 @@ body.played .cell.gen .pi{margin-bottom:0}
 #tview .tvhead{padding:0 10px;position:relative;z-index:2}#tview[data-ph=night] #tvT{color:#fdf6d8}
 .tvslot{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--tvpeek,64px) + var(--sab))}
 .tvslot .town{border:0;border-radius:0;box-shadow:none;scroll-snap-type:none;overscroll-behavior-x:contain}
-.tvslot .tabs{top:auto;bottom:10px;left:50%;transform:translateX(-50%)}.tvslot .chip{top:-34px;right:10px}
+.tvslot .tabs{top:10px;bottom:auto;left:50%;transform:translateX(-50%)} /* at the top of the street: at the bottom it sat on the building names */.tvslot .chip{top:-34px;right:10px}
 .tvdrawer{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--grain) var(--paper);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -4px 14px rgba(34,49,58,.18);padding:0 12px var(--sab);display:flex;flex-direction:column;max-height:calc(var(--tvpeek,64px) + var(--sab));transition:max-height .28s ease}
 .tvdrawer.open{max-height:72%}
 .tvhandle{display:flex;align-items:center;gap:8px;min-height:62px;background:none;border:0;padding:0 2px;text-align:left;width:100%;flex:none;font:inherit;color:var(--ink)}
@@ -812,6 +812,14 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
 #sheet .box{border-top:5px solid var(--fam,#1f7a80)}#sheet h2{color:var(--fam,var(--teal))}
 #sheet[data-fam=today]{--fam:#a8740a}#sheet[data-fam=town]{--fam:#1f7a80}#sheet[data-fam=yard]{--fam:#8a5a2b}#sheet[data-fam=shop]{--fam:#b5483a}#sheet[data-fam=help]{--fam:#4f6d9a}
 .btn.totoday{justify-self:start;min-height:36px;padding:6px 14px;font-size:14px}
+
+/* compact top bar (see fitBar) */
+#shedN small{font-size:.85em;opacity:.7}
+.bar.tight #energy small,.bar.tight #shedN small{display:none}
+.bar.tight #refill{position:relative}
+.bar.tight #energy .res{position:absolute;top:-6px;right:-3px;margin:0;font-size:10px;line-height:14px;box-shadow:0 1px 0 #c4b18c}
+.bar.tighter .pill>i{display:none}
+.wheelwon{margin:0 0 4px;color:var(--rust)}.wheelwon b{display:block;font-size:15px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -1634,7 +1642,7 @@ function spawn(idx){
   tickEnergy();lastAct=G.act=Date.now();
   if(G.energy<1){note='Out of energy. It refills by 1 every 2 minutes, up to '+maxE()+'.';offer=adsLeft()>0?{kind:'energy',note}:null;sfx('no');render();
     if(G.tut>=9&&Date.now()-zapAt>45000&&$('#sheet').hidden&&$('#scene').hidden&&$('#lvlup').hidden)openNoEnergy();else maybeAskRemind();return}
-  const to=emptyNear(idx);if(to<0){note='The yard is full. Merge two matching parts or sell one.';sfx('no');render();guideOnce('yard');return}
+  const to=emptyNear(idx);if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
   const g=G.board[idx].g,cs=CRATE[crateLv(g)],q=cs.q||0,r=Math.random(),l=r<q?4:r<q+cs.t?3:(r<cs.b?2:1),free=cs.f>0&&Math.random()<cs.f,gd=G.lvl>=GOLD_LV&&Math.random()<GOLD_P*(evOn('gold')?6:1)*(ruleOn('gold')?2:1);
   if(!free){G.energy--;if(G.energy<1&&pourRes())rise('+'+lastPour+' backup energy',$('#refill'))}const gr=G.grease>0,lv=gr?Math.min(8,l+1):l;if(gr)G.grease--;G.board[to]=gd?{c:g,l:lv,gold:1}:{c:g,l:lv};note='';lastGen=idx;markSeen(g,lv);if(gd){goldFound(g,lv);faceFx(back('gus')?'gus':'hattie','surprised','A golden one!',document.querySelector('.cell[data-i="'+to+'"]'))}if(gr&&!G.grease)note=(note?note+' ':'')+'Your crate grease has run out.';if(G.tut===0)G.tut=1;taskEvent('spawn');sfx('spawn',0,(to%COLS)/(COLS-1)*1.2-.6);persist();render(-1,to);
   if(free)rise('Free tap',document.querySelector('.cell[data-i="'+to+'"]'));
@@ -1645,7 +1653,8 @@ function act(from,to){
   if(a.deb||(b&&b.deb)){sel=-1;note='Storm debris stays put. Tap it to clear it for 1 energy.';sfx('no');render();return}let pop=-1,nl=0,luck='',fl=0,cb=0;const wc=G.charm>0;lastAct=G.act=Date.now();
   if(!b){G.board[to]=a;G.board[from]=null;sfx('move')}
   else if(a.e&&b.e){G.board[to]={e:a.e+b.e};G.board[from]=null;fl=a.e+b.e;sfx('move')}
-  else if(a.c&&b.c&&a.c===b.c&&a.l===b.l&&a.l<8){nl=a.l+1;if(wc)G.charm--;if(G.tut>=9&&Math.random()<(luckBase()+(storyAt('otis')>=3?.01:0))*(wc||evOn('luck')?3:1)*(ruleOn('lucky')?2:1))luck=nl<8&&Math.random()<.5?'jump':'twin';if(luck==='jump')nl++;
+  else if(a.c&&b.c&&a.c===b.c&&a.l===b.l&&a.l<8){nl=a.l+1;if(wc)G.charm--;if(G.tut>=9&&Math.random()<(luckBase()+(storyAt('otis')>=3?.01:0))*(wc||evOn('luck')?3:1)*(ruleOn('lucky')?2:1)){luck=nl<8&&Math.random()<.5?'jump':'twin'; /* a jump never skips past a part an open card wants: give a spare of it instead */
+    if(luck==='jump'){const w=wanted();if(w.has(a.c+nl)&&!w.has(a.c+(nl+1)))luck='twin'}}if(luck==='jump')nl++;
     G.board[to]={c:a.c,l:nl};if(a.gold||b.gold)G.board[to].gold=1;G.board[from]=luck==='twin'?{c:a.c,l:nl}:null;pop=to;sfx(luck?'lucky':'merge',a.l,(to%COLS)/(COLS-1)*1.2-.6);buzz(luck?'medium':'light');if(G.tut===1)G.tut=2;
     if(G.tut>=9){const now=Date.now();combo.n=now-combo.t<=COMBO_MS?combo.n+1:1;combo.t=now;cb=comboPay(combo.n);if(cb)G.coins+=cb;if(combo.n>(G.stats.combo||0)){G.stats.combo=combo.n;achNote('combo')}}}
   else{G.board[to]=a;G.board[from]=b;sfx('move')}
@@ -1727,6 +1736,8 @@ function tidy(){
   sfx('swish');buzz('light');persist();render();
   if(RM)return;G.board.forEach((it,i)=>{const c=document.querySelector('.cell[data-i="'+i+'"]'),r=it&&before.get(it);if(!c||!r||!c.animate)return;const n=c.getBoundingClientRect(),dx=r.left-n.left,dy=r.top-n.top;
     if(dx||dy)c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)',delay:Math.min(160,i*4)})})}
+/* the full-yard tip names the shed when it has room: nothing else on screen points to it */
+function yardFullNote(){return shedUsed()<G.shedCap?'The yard is full. Drag a part onto the shed to store it, merge a pair, or sell one.':'The yard and the shed are both full. Merge a pair, or sell a part you do not need.'}
 function store(idx){
   const it=G.board[idx];if(!it||it.p)return;lastAct=G.act=Date.now();
   if(it.deb){note='Debris cannot go in the shed. Tap it to clear it.';sfx('no');render();return}
@@ -1856,7 +1867,7 @@ function startEv(k,now){
   else if(k==='fire'){const i=pickN(smallParts(6),1)[0];G.board[i].fire=2;G.ev={k,until:now+600000,next:now+12000,burnt:0};note='Fire! A spark caught the '+nameOf(G.board[i]).toLowerCase()+'. Tap it twice to put it out.';sfx('rush')}
   else if(k==='storm'){const t=stormPick(),first=!ctxOn('rods');G.ev={k,hit:now+90000,until:now+96000,safe:0,t,gentle:first?1:0};if(first)ctxOpen('rods','A storm is coming! This first one will not strike any building. Tap a restored building to fit a rod.');note='A '+STORM_T[t].n.toLowerCase()+' is coming! Parts up to level '+STORM_T[t].max+' can blow away: merge them, shed them or batten down. Lightning rods guard buildings.';sfx('thunder')}
   else if(k==='gold'){G.ev={k,until:now+180000};note='Gold rush! For three minutes, golden parts come out of crates six times as often.';sfx('shimmer')}
-  else if(k==='luck'){G.ev={k,until:now+180000};note='Lucky hour! For three minutes, merges are three times as likely to be lucky.';sfx('lucky')}
+  else if(k==='luck'){G.ev={k,until:now+180000};note='Lucky spell! For three minutes, merges are three times as likely to be lucky.';sfx('lucky')}
   else if(k==='peddler'){G.ev={k,until:now+240000,wares:pedWares(),got:[]};note='A peddler pulled into the yard with rare goods. Have a look before he moves on.';sfx('open')}
   else if(k==='windfall'){G.ev={k,until:now+7000};G.pending.push(newParcel(),newParcel());const b=note;placePending();note=b;note='Lost freight! Two parcels turned up at the platform, addressed to nobody.';sfx('parcel')}
   G.evKind=k;persist();
@@ -1877,7 +1888,7 @@ function evStep(now){
   if(e.k==='storm'){if(!e.done){if(now<e.hit)return false;const fx=stormHit();e.done=1;e.hitT=now;e.until=now+(e.clean?20000:8000);const tb=$('.townbox');tb.classList.add('flash');setTimeout(()=>tb.classList.remove('flash'),1300);sfx('thunder');buzz('medium');
       setTimeout(()=>{blowAway(fx.blown);fx.strikes.forEach((s,k)=>setTimeout(()=>boltFx(s.bi,s.rod),k*700))},60);return true}
     if(now>=e.until){evEnd();return true}return false}
-  if(now>=e.until){const k=e.k;evEnd(k==='gold'?'The gold rush is over.':k==='luck'?'Lucky hour is over.':k==='peddler'?'The peddler moved on.':'');return true}
+  if(now>=e.until){const k=e.k;evEnd(k==='gold'?'The gold rush is over.':k==='luck'?'The lucky spell is over.':k==='peddler'?'The peddler moved on.':'');return true}
   return false;
 }
 function stormHit(){const e=G.ev,T=stormT(),out={blown:[],strikes:[]};let m='',hurt=0;
@@ -1933,7 +1944,7 @@ function evBar(){const b=$('#evbar');if(!b)return;const e=G&&G.ev,tb=$('.townbox
   else if(e.k==='fire'){ic=SVGI.fire;t='Fire! Spreads in '+cl(e.next);st='Tap the burning part twice to put it out.'}
   else if(e.k==='storm'){ic=e.done&&e.clean?'<img src="art/ui-star.png" alt="">':SVGI.storm;const T=stormT();if(e.done){t=e.clean?'Clear skies':'The '+T.n.toLowerCase()+' passed';st=e.clean?'Nothing lost. A rainbow bonus for you.':(e.sum||'')}else{t=T.n+' in '+cl(e.hit);st=e.safe?'Yard battened down. Lightning rods guard buildings.':'Parts up to level '+T.max+' are at risk.';if(!e.safe)btn='<button class="btn evb2" id="evSafe">Batten down<small>'+(G.energy>=battenE()?battenE()+' energy':battenC()+' coins')+'</small></button>'}}
   else if(e.k==='gold'){ic='<img src="art/ui-coin.png" alt="">';t='Gold rush '+cl(e.until);st='Golden parts come out six times as often.'}
-  else if(e.k==='luck'){ic='<img src="art/ui-star.png" alt="">';t='Lucky hour '+cl(e.until);st='Merges are three times as likely to be lucky.'}
+  else if(e.k==='luck'){ic='<img src="art/ui-star.png" alt="">';t='Lucky spell '+cl(e.until);st='Merges are three times as likely to be lucky.'}
   else if(e.k==='peddler'){ic='<img src="art/deco-wagon.png" alt="">';t='A peddler is here '+cl(e.until);st='Rare goods, cheaper than in town.';btn='<button class="btn" id="evPed">Have a look</button>'}
   else if(e.k==='windfall'){ic='<img src="art/ui-parcel.png" alt="">';t='Lost freight!';st='Two parcels, opened for you.'}
   {const on=e.k==='storm'&&(!e.done||now-(e.hitT||0)<3000),tt=on?(e.t||0):-1;tb.classList.toggle('storm',on);tb.classList.toggle('st2',tt===1);tb.classList.toggle('st3',tt===2);$('#yard').classList.toggle('rainy',on);
@@ -2004,7 +2015,7 @@ const wheelLabel=k=>{const p=wheelPrize(k);return p.coins?'+'+p.coins:p.zap?'+'+
 const wheelReady=()=>!!G&&G.lvl>=WHEEL_LV&&(!G.wheel||G.wheel.d!==dayStr(new Date()));
 const wheelAdOk=()=>G.lvl>=WHEEL_LV&&!!G.wheel&&G.wheel.d===dayStr(new Date())&&!G.wheel.ad&&(G.owned.noads||adsLeft()>0);
 const wheelRot=k=>360-(k*45+22.5); /* turn that puts segment k under the pointer */
-let wheelBusy=false;
+let wheelBusy=false,wheelWon=''; /* the last prize, shown beside the wheel and not only in the tip line */
 function wheelSvg(){const seg=Math.PI/4,p=(t,r)=>(100+r*Math.sin(t)).toFixed(1)+' '+(100-r*Math.cos(t)).toFixed(1),last=G.wheel&&G.wheel.last!=null?G.wheel.last:-1;
   let h='<svg viewBox="0 0 200 200" class="wheel" role="img" aria-label="Lucky wheel"><circle cx="100" cy="100" r="97" fill="#8a5a00"/><g id="wheelG" style="transform:rotate('+(last>=0?wheelRot(last):0)+'deg)">';
   WHEEL.forEach((w,k)=>{const a=k*seg,b=a+seg,m=a+seg/2;h+='<path d="M100 100L'+p(a,91)+'A91 91 0 0 1 '+p(b,91)+'Z" fill="'+WCOL[k]+'" stroke="#fff8e6" stroke-width="2"/>';
@@ -2018,7 +2029,7 @@ function spinWheel(viaAd){
     const p=wheelPrize(WHEEL[k].k);note='';let lf=0;if(p.grease)G.grease=(G.grease||0)+p.grease;else if(p.charm)G.charm=(G.charm||0)+p.charm;else if(p.zap)lf=addEnergy(p.zap);else grantPrize(p);const extra=note+flaskNote(lf);
     lastAct=G.act=Date.now();bump('wheel');persist();wheelBusy=true;
     const g=document.querySelector('#wheelG'),btns=document.querySelectorAll('#wheelGo,#wheelAd');btns.forEach(b=>{b.disabled=true});
-    const done=()=>{wheelBusy=false;note='Lucky wheel: '+wheelText(p)+'.'+(extra?' '+extra:'');sfx('gift');buzz('success');render();if(!$('#sheet').hidden&&sheetKind==='gift')openGift()};
+    const done=()=>{wheelBusy=false;wheelWon=wheelText(p);note='Lucky wheel: '+wheelText(p)+'.'+(extra?' '+extra:'');sfx('gift');buzz('success');render();if(!$('#sheet').hidden&&sheetKind==='gift')openGift()};
     if(g&&!RM&&!$('#sheet').hidden){const to=from+360*5+((wheelRot(k)-from)%360+360)%360;g.style.transition='transform 3.2s cubic-bezier(.15,.7,.2,1)';requestAnimationFrame(()=>{g.style.transform='rotate('+to+'deg)'});sfx('swish');setTimeout(done,3400)}
     else done()};
   if(viaAd)showAd(go);else go();
@@ -2068,7 +2079,7 @@ function openGift(tab){
     if(cb){const a=cb.active.slice().sort((x,y)=>x.until-y.until)[0];h+='<div class="wk"><img src="art/ui-coin.png" alt=""><div><b>Contracts</b><small>'+(a?'Your contract is due at '+conDue(a)+'.':cb.offers.length+' on the board today.')+'</small></div><button class="btn'+(!a&&cb.seen!==cb.day&&cb.offers.length?'':' alt')+'" id="toCon">Open</button></div>'}
     h+='</div>'}}
   {const r=ruleNow();if(r){const R=RULES[r.k];h+='<h3 class="sec">Town notice</h3><div class="prods"><div class="wk"><img src="art/'+R.ic+'.png" alt=""><div><b>'+R.n+'</b><small>'+R.d+'<br>Next notice in '+untilMonday().replace(/ /g,'\u00a0')+'.</small></div></div></div>'}}
-  if(G.lvl>=WHEEL_LV){const rd=wheelReady();h+='<h3 class="sec">Lucky wheel</h3><div class="wheelbox">'+wheelSvg()+'<div><p>'+(rd?'One free spin a day. Every slice is a prize.':'Today\'s free spin is used. A new one at midnight.')+'</p>'
+  if(G.lvl>=WHEEL_LV){const rd=wheelReady();h+='<h3 class="sec">Lucky wheel</h3><div class="wheelbox">'+wheelSvg()+'<div>'+(wheelWon?'<p class="wheelwon"><b>You won '+wheelWon+'!</b></p>':'')+'<p>'+(rd?'One free spin a day. Every slice is a prize.':'Today\'s free spin is used. A new one at midnight.')+'</p>'
       +(rd?'<button class="btn" id="wheelGo">Spin</button>':wheelAdOk()?'<button class="btn alt" id="wheelAd">'+adWord('Spin again')+'</button>':'<p class="hintline">Next free spin in '+untilMidnight()+'.</p>')+'</div></div>'}
   h+='<h3 class="sec">Daily gift</h3><p>A gift every day. Each one is better than the last, and missing a day starts the week again.</p><div class="days">';
   GIFTS.forEach((_,k)=>{const r=giftAt(k);h+='<div class="day'+(k<i.done?' got':'')+(i.ready&&k===i.idx?' now':'')+'"><b>Day '+(k+1)+(k<i.done?' ✓':'')+'</b>'+giftText(r)+'</div>'});
@@ -2292,8 +2303,9 @@ function welcomeBack(){conTick();if(G.ev){const away=Math.max(0,Date.now()-(G.ts
 /* ---------- workshop: crate upgrades ---------- */
 const crateLv=g=>(G.crate&&G.crate[g])||0;
 function crateText(i){const c=CRATE[i];return Math.round(c.b*100)+'% better parts'+(c.t?' ('+Math.round(c.t*100)+'% level 3'+(c.q?', '+Math.round(c.q*100)+'% level 4':'')+')':'')+(c.f?', '+Math.round(c.f*100)+'% free taps':'')}
-function openWorkshop(first){
-  sheetKind='workshop';
+let wsFirst=''; /* the crate the workshop was opened for stays on top: the list no longer jumps after a purchase */
+function openWorkshop(first,keep){
+  if(!keep)wsFirst=first||'';first=wsFirst;sheetKind='workshop';
   if(G.lvl<ulvl('workshop')){openSheet('Workshop','<p>The workshop opens at level '+ulvl('workshop')+'. You are level '+G.lvl+'.</p><p>Here you spend coins to upgrade your crates, so they make better parts and sometimes cost no energy.</p>'+(G.vouch?'<p>Your free upgrade'+(G.vouch>1?'s are':' is')+' waiting for you here.</p>':''));return}
   const open=chainsIn(G);let list=LINES.filter(c=>open.includes(c));if(first&&list.includes(first))list=[first].concat(list.filter(c=>c!==first));
   let h='<p>Upgrade a crate so it makes better parts and sometimes costs no energy. Upgrades last for good.'+(G.lvl<ulvl('master')?' Master levels 6 and 7 open at level '+ulvl('master')+'.':'')+'</p>'+(G.vouch?'<p class="unlock">You have '+(G.vouch>1?G.vouch+' free upgrades':'a free upgrade')+'. Press Free on any crate to use '+(G.vouch>1?'one':'it')+'.</p>':'')+'<div class="prods">';
@@ -2302,7 +2314,7 @@ function openWorkshop(first){
   openSheet('Workshop',h+'</div>');
 }
 function upgrade(c,free){const i=crateLv(c);if(i>=crateMax())return;const cost=CRATE_COST[i];if(free?!(G.vouch>0):G.coins<cost)return;
-  if(free)G.vouch--;else G.coins-=cost;G.crate[c]=i+1;note=CH[c].genName+' upgraded to level '+(i+2)+(free?' for free':'')+'.';achNote('crate');sfx('gift');buzz('success');persist();render();openWorkshop(c)}
+  if(free)G.vouch--;else G.coins-=cost;G.crate[c]=i+1;note=CH[c].genName+' upgraded to level '+(i+2)+(free?' for free':'')+'.';achNote('crate');sfx('gift');buzz('success');persist();render();openWorkshop('',true)}
 
 /* ---------- daily tasks ---------- */
 const TASK={merge:{t:n=>'Merge '+n+' parts'},spawn:{t:n=>'Make '+n+' parts from crates'},
@@ -2521,7 +2533,7 @@ function takeBin(idx){
   shiftTick();lastAct=G.act=Date.now();binSel=idx;lastGen=-1;note='';const s=G.shift;
   if(!s||!s.c){startShift();persist();render();return}
   if(!s.n){note="Gus's bin is empty. The next part is ready in "+binWait()+'.';sfx('no');render();return}
-  const to=emptyNear(idx);if(to<0){note='The yard is full. Merge two matching parts or sell one.';sfx('no');render();guideOnce('yard');return}
+  const to=emptyNear(idx);if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
   s.n--;G.board[to]={c:s.c,l:2};markSeen(s.c,2);lastGen=idx;sfx('spawn');persist();render(-1,to);lastGen=-1;
 }
 
@@ -3416,6 +3428,10 @@ function rise(txt,el,cls){
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let coinShown=null,coinBusy=0,coinT=0;
+/* big late-game numbers (energy 208/208 +208, coins 516.7k, shed 117/125) can push the Menu button off a narrow screen:
+   compact the top bar in steps, only as far as needed */
+function fitBar(){const b=document.querySelector('header.bar');if(!b)return;b.classList.remove('tight','tighter');
+  if(b.scrollWidth>b.clientWidth+1){b.classList.add('tight');if(b.scrollWidth>b.clientWidth+1)b.classList.add('tighter')}}
 function showCoins(v){setT('#coins',v>=10000?(v/1000).toFixed(1)+'k':v)}
 function grabCells(idxs){return idxs.map(i=>{const c=document.querySelector('.cell[data-i="'+i+'"]'),im=c&&c.querySelector('img');return c&&im?{src:im.getAttribute('src'),r:c.getBoundingClientRect()}:null}).filter(Boolean)}
 function flyImgs(items,tr,ms){
@@ -3687,7 +3703,7 @@ function render(pop,drop){
    lastFestT=fs?fs.t:-1;
    const cb=$('#conBtn'),cbd=conBoard();cb.hidden=true;if(cbd){const a=cbd.active.slice().sort((x,y)=>x.until-y.until)[0];setT('#conN',a?conShort(a):'');cb.classList.toggle('has',cbd.seen!==cbd.day&&cbd.offers.length>0);
      cb.setAttribute('aria-label','Contracts'+(a?', '+conLeft(a)+' left on your contract':', '+cbd.offers.length+' on the board'))}}
-  setH('#energy',eTxt());showCoins(coinBusy&&coinShown!=null?coinShown:G.coins);
+  setH('#energy',eTxt());showCoins(coinBusy&&coinShown!=null?coinShown:G.coins);fitBar();
   $('#refill').dataset.off=G.coins<ePrice()||G.energy>=maxE();setT('#soundT',G.muted?'Sound effects are off':'Sound effects are on');setT('#musicT',G.music===false?'Music is off':'Music is on');setT('#bigT',G.bigText?'Larger text is on':'Larger text is off');setT('#symT',G.sym?'Line symbols are on':'Line symbols are off');document.documentElement.classList.toggle('bigtxt',!!G.bigText);document.documentElement.classList.toggle('sym',!!G.sym);setT('#remT',G.remind===true?'Reminders are on':'Reminders are off');setT('#buzzT',G.buzz===false?'Vibration is off':'Vibration is on');setT('#crashT',G.crash===false?'Crash reports are off':'Crash reports are on');
   document.body.classList.toggle('played',G.tut>=9);$('#decBtn').hidden=G.lvl<DECOR_LV;$('#expBtn').hidden=!expOn();
   drawTown();
@@ -3744,7 +3760,7 @@ function render(pop,drop){
     b.textContent=offer.kind==='energy'?adWord('+20 energy'):adWord('Another parcel');b.onclick=offer.kind==='energy'?adEnergy:adParcel;w.appendChild(b);info.appendChild(w)}
   if(G.tut>=9&&sel<0&&!(binSel>=0)&&!info.querySelector('.acts')&&G.board.filter(Boolean).length>=4){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn alt';b.id='tidyBtn';b.textContent='Tidy';b.setAttribute('aria-label','Tidy the yard: sort parts by kind and level');b.onclick=tidy;w.appendChild(b);info.appendChild(w)}
   if(sel>=0&&G.board[sel]&&G.board[sel].e){const w=document.createElement('div');w.className='acts';const b1=document.createElement('button');b1.className='btn alt';b1.textContent='Store';b1.onclick=()=>store(sel);w.appendChild(b1);info.appendChild(w)}
-  setT('#shedN',shedUsed()+'/'+G.shedCap);$('#giftBtn').classList.toggle('has',giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady()||festReady(festNow())||(()=>{const c=conBoard();return!!c&&c.seen!==c.day&&c.offers.length>0&&!c.active.length})());
+  setH('#shedN',shedUsed()+'<small>/'+G.shedCap+'</small>');$('#giftBtn').classList.toggle('has',giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady()||festReady(festNow())||(()=>{const c=conBoard();return!!c&&c.seen!==c.day&&c.offers.length>0&&!c.active.length})());
   /* orders */
   const os=document.createDocumentFragment(),used=new Set();
   activeOrders().forEach(bi=>{
@@ -3798,7 +3814,9 @@ function render(pop,drop){
     btn.textContent='Waiting';btn.disabled=true;
   }
   el.appendChild(btn);os.appendChild(el);
-  {const nc=os.children.length,sig=nc+[...os.children].map(e=>e.outerHTML).join('').replace(/id="trainT">[^<]*/g,'');if(sig!==ordSig){ordSig=sig;const box=$('#orders');box.classList.toggle('c4',nc===4);box.classList.toggle('cs',nc>=5);box.innerHTML='';box.appendChild(os)}}
+  /* with five or more cards the strip scrolls and only about three show: ready cards go first so none waits out of sight */
+  if(os.children.length>=5){const kids=[...os.children];kids.filter(k=>k.classList.contains('ready')).concat(kids.filter(k=>!k.classList.contains('ready'))).forEach(k=>os.appendChild(k))}
+  {const nc=os.children.length,sig=nc+[...os.children].map(e=>e.outerHTML).join('').replace(/id="trainT">[^<]*/g,'');if(sig!==ordSig){ordSig=sig;const box=$('#orders');box.classList.toggle('c4',nc===4);box.classList.toggle('cs',nc>=5);const rdy=box.querySelectorAll('.order.ready').length;box.innerHTML='';box.appendChild(os);if(nc>=5&&box.querySelectorAll('.order.ready').length>rdy)box.scrollLeft=0}}
   $('#done').hidden=G.done.some(d=>d<2);fundBar();
   applyCoach();if(!fitRO)fit();
   if(G.tut>=9&&expOn()&&!G.told.ex0)setTimeout(()=>{if(expOn()&&!G.told.ex0&&$('#scene').hidden&&$('#lvlup').hidden&&$('#reveal').hidden&&!sceneQ.length)play('ex0')},900);
