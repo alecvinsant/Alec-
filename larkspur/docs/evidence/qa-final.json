@@ -1,0 +1,313 @@
+[
+ {
+  "id": "B7",
+  "name": "First order not pre-completed on a new game",
+  "pass": true,
+  "detail": {
+   "missing": 1,
+   "build": false
+  }
+ },
+ {
+  "id": "B1",
+  "name": "Tutorial completes itself (systems on without \"Got it\")",
+  "pass": true,
+  "detail": {
+   "tut": 9,
+   "next": true,
+   "tidy": true,
+   "coachSticky": false
+  }
+ },
+ {
+  "id": "B3",
+  "name": "Never two overlays at once after the tutorial",
+  "pass": true,
+  "detail": {
+   "stacked": 0,
+   "seen": [
+    ""
+   ]
+  }
+ },
+ {
+  "id": "B2",
+  "name": "Building tap opens the building (till ≥3)",
+  "pass": true,
+  "detail": {
+   "opened": true,
+   "kind": "bld",
+   "tillBefore": 40,
+   "tillAfter": 40,
+   "hit": "image.bimg@b0"
+  }
+ },
+ {
+  "id": "B5",
+  "name": "Tap targets ≥44×44 at 375×667",
+  "pass": true,
+  "detail": {
+   "bad": {},
+   "all": {
+    "#stPrev": [
+     44,
+     44
+    ],
+    "#stNext": [
+     44,
+     44
+    ],
+    "#reqX": [
+     44,
+     44
+    ],
+    "#prog": [
+     81,
+     44
+    ],
+    "#nextBtn": [
+     72,
+     44
+    ],
+    "#orders .order .btn": [
+     81,
+     45
+    ],
+    "#refill": [
+     81,
+     44
+    ],
+    "#shopBtn": [
+     81,
+     44
+    ],
+    "#giftBtn": [
+     44,
+     44
+    ],
+    "#menuBtn": [
+     44,
+     44
+    ],
+    "#shedBtn": [
+     59,
+     44
+    ],
+    "#lvBtn": [
+     44,
+     45
+    ],
+    "#tvBtn": [
+     46,
+     46
+    ],
+    "#festBtn": "absent",
+    "#taskBtn": "absent",
+    "#conBtn": "absent"
+   }
+  }
+ },
+ {
+  "id": "B4",
+  "name": "Level-up waits until the player pauses",
+  "pass": true,
+  "detail": {
+   "levelled": true,
+   "shownDuringStreak": 0,
+   "shownAfterPause": true
+  }
+ },
+ {
+  "id": "R10",
+  "name": "Express card and scene appear at town completion (below level 25)",
+  "pass": true,
+  "detail": {
+   "lvl": 20,
+   "card": true,
+   "open": true,
+   "scene": true,
+   "menu": true
+  }
+ },
+ {
+  "id": "R15",
+  "name": "Express siding holds 8 top parts for free",
+  "pass": true,
+  "detail": {
+   "used": 1,
+   "siding": 8,
+   "cap": 9
+  }
+ },
+ {
+  "id": "EXP",
+  "name": "Tender opens 2 levels after the locomotive (L22, not L28)",
+  "pass": true,
+  "detail": {
+   "before": false,
+   "lvl": 22,
+   "after": true,
+   "tender": 22,
+   "card": 1
+  }
+ },
+ {
+  "id": "CIVIC",
+  "name": "Civic project shows when no route leg is active; county order always stays; ≤3 cards",
+  "pass": true,
+  "detail": {
+   "route": true,
+   "civic": false,
+   "county": 1,
+   "cards": 3,
+   "civic2": true,
+   "county2": 1,
+   "cards2": 3
+  }
+ },
+ {
+  "id": "R9",
+  "name": "Opening request opens a business and shows its sign",
+  "pass": true,
+  "detail": {
+   "tries": 3,
+   "oi": 0,
+   "tag": true,
+   "open": true,
+   "signs": 1
+  }
+ },
+ {
+  "id": "R12",
+  "name": "Crows, fires and storms each give something back",
+  "pass": true,
+  "detail": {
+   "crow": {
+    "crows": 3,
+    "gained": 21,
+    "left": 0
+   },
+   "fire": {
+    "gained": 25,
+    "out": true
+   },
+   "pendingBefore": 0
+  }
+ },
+ {
+  "id": "R17",
+  "name": "Larger text and line symbols toggle and persist",
+  "pass": true,
+  "detail": {
+   "a": {
+    "ts": 1796630402068,
+    "ls": true,
+    "big": true,
+    "sym": true
+   },
+   "b": {
+    "ts": 1796630402145,
+    "g": true,
+    "ls": true,
+    "big": true,
+    "sym": true,
+    "symbols": true
+   }
+  }
+ },
+ {
+  "id": "R0",
+  "name": "Local event log records session and build",
+  "pass": true,
+  "detail": [
+   "session",
+   "build"
+  ]
+ },
+ {
+  "id": "SAVE",
+  "name": "Save/reload is exact",
+  "pass": true,
+  "detail": null
+ },
+ {
+  "id": "MIG-L8.json",
+  "name": "Old save L8.json loads and plays",
+  "pass": true,
+  "detail": {
+   "errors": [],
+   "before": {
+    "lvl": 8,
+    "done": 6
+   },
+   "after": {
+    "lvl": 8,
+    "done": 7
+   }
+  }
+ },
+ {
+  "id": "MIG-L20.json",
+  "name": "Old save L20.json loads and plays",
+  "pass": true,
+  "detail": {
+   "errors": [],
+   "before": {
+    "lvl": 20,
+    "done": 40
+   },
+   "after": {
+    "lvl": 20,
+    "done": 40
+   }
+  }
+ },
+ {
+  "id": "MIG-L30.json",
+  "name": "Old save L30.json loads and plays",
+  "pass": true,
+  "detail": {
+   "errors": [],
+   "before": {
+    "lvl": 30,
+    "done": 40
+   },
+   "after": {
+    "lvl": 30,
+    "done": 40
+   }
+  }
+ },
+ {
+  "id": "MIG-L50.json",
+  "name": "Old save L50.json loads and plays",
+  "pass": true,
+  "detail": {
+   "errors": [],
+   "before": {
+    "lvl": 50,
+    "done": 40
+   },
+   "after": {
+    "lvl": 50,
+    "done": 40
+   }
+  }
+ },
+ {
+  "id": "MIG-L56.json",
+  "name": "Old save L56.json loads and plays",
+  "pass": true,
+  "detail": {
+   "errors": [],
+   "before": {
+    "lvl": 56,
+    "done": 40
+   },
+   "after": {
+    "lvl": 56,
+    "done": 40
+   }
+  }
+ }
+]

@@ -1,0 +1,35 @@
+{
+  "name": "larkspur-junction",
+  "version": "1.0.0",
+  "description": "Larkspur Junction mobile app (Capacitor)",
+  "scripts": {
+    "vendor": "node -e \"require('fs').mkdirSync('www/vendor',{recursive:true});require('fs').copyFileSync('node_modules/@capacitor/core/dist/capacitor.js','www/vendor/capacitor.js')\"",
+    "sync": "npm run vendor && cap sync",
+    "ios": "npm run vendor && cap sync ios && cap open ios",
+    "android": "npm run vendor && cap sync android && cap open android",
+    "sentry": "esbuild tools/sentry-entry.js --bundle --minify --format=iife --global-name=Sentry --target=es2020,safari15 --legal-comments=none --outfile=www/vendor/sentry.min.js && node -e \"require('fs').copyFileSync('node_modules/@sentry/browser/LICENSE','www/vendor/LICENSE-sentry.txt')\"",
+    "check": "node tools/check-release.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor-community/admob": "^8.4.2",
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.2",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@revenuecat/purchases-capacitor": "^14.1.2"
+  },
+  "private": true,
+  "devDependencies": {
+    "@sentry/browser": "11.17.0",
+    "esbuild": "^0.28.2"
+  }
+}
