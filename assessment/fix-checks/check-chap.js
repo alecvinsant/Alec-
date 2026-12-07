@@ -11,7 +11,8 @@ await pg.screenshot({path:pre+'-tell.png'});
 await pg.evaluate(()=>{document.querySelector('#scene').hidden=true;sceneQ&&(sceneQ.length=0);render()});
 // build all 3 stages of chapter 0 + 1 by injecting parts
 const log=[];
-for(let step=0;step<6;step++){
+for(let step=0;step<20;step++){
+ await pg.evaluate(()=>{if(G.chap)G.chap.wait=0});
  const r=await pg.evaluate(()=>{const x=chapCur();if(!x)return {none:true};let k=0;x.req.forEach(([c,l])=>{const i=G.board.findIndex(v=>!v||(v.c&&!v.g&&!v.bin&&!v.p&&!x.req.some(q=>q[0]===v.c)));G.board[i]={c,l}});
    G.coins=Math.max(G.coins,1e6);render();const btn=document.querySelector('.order.chap .btn');const card=document.querySelector('.order.chap');const ready=card&&card.classList.contains('ready');
    const before={k:G.chap.k,s:G.chap.s,em:maxE(),coins:G.coins};btn.click();document.querySelector('#scene').hidden=true;sceneQ.length=0;

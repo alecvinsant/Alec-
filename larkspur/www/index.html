@@ -831,6 +831,7 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
 .slot.gold{border-color:#d9a21b;background:#fff4cf}
 .clg{display:flex;align-items:center;gap:8px;font-size:14px}.clg input{width:20px;height:20px}
 /* street chapters */
+.order.chap .needs.crews{font-size:12px;font-weight:700;color:#7a5a2e;align-items:center;justify-content:center;min-height:42px}
 .order.chap{border-top-color:#c2574f;background:#fdf3ea}
 #town .chp-bob{animation:chpBob 5s ease-in-out infinite alternate}#town .chp-bob.b2{animation-duration:6.5s;animation-delay:-2s}
 @keyframes chpBob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
@@ -1636,7 +1637,7 @@ function findReq(req,used){
   for(const r of req){let f=-1;for(let i=0;i<N;i++){const it=G.board[i];if(it&&it.c===r[0]&&it.l===r[1]&&!used.has(i)){f=i;break}}out.push(f);if(f>=0)used.add(f)}
   return out;
 }
-function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs)fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
+function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs)fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x&&!x.wait)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
 function emptyNear(idx){
   const x0=idx%COLS,y0=Math.floor(idx/COLS);let best=[],bd=1e9;
   for(let i=0;i<N;i++){if(G.board[i])continue;const d=Math.abs(i%COLS-x0)+Math.abs(Math.floor(i/COLS)-y0);if(d<bd){bd=d;best=[i]}else if(d===bd)best.push(i)}
@@ -2122,7 +2123,7 @@ function nextList(){
   {const a=activeOrders();if(a.length){const bi=a[0],req=BLD[bi].st[G.done[bi]];add(0,'ui-star','Restore the '+BLD[bi].n,'It needs '+partList(req)+'. Merge two matching parts to make the next level.',()=>{closeAll();hintPair()})}
    else{const x=expCur(),r=routeCur();if(x&&x.open)add(0,'ui-train','Build the '+x.car.n,'The next car of the Evening Express needs '+partList(x.req)+'.',()=>{closeAll();bumpOrder('.order.exp')});
      else if(r)add(0,'ui-train','Run the Express to '+r.dest.n,'This leg needs '+partList(r.req)+'.',()=>{closeAll();bumpOrder('.order.route')});
-     else if(chapCur()){const c=chapCur();add(0,'ui-star',c.p.stages[c.s]+': '+c.p.n,'This stage needs '+partList(c.req)+'.',()=>{closeAll();bumpOrder('.order.chap')})}
+     else if(chapCur()&&!chapCur().wait){const c=chapCur();add(0,'ui-star',c.p.stages[c.s]+': '+c.p.n,'This stage needs '+partList(c.req)+'.',()=>{closeAll();bumpOrder('.order.chap')})}
      else if(G.train)add(0,'ui-train','Load the freight train','It needs '+partList(G.train.req)+'.',()=>{closeAll();hintPair()})}}
   if(!L.length)add(0,'ui-star','Make bigger parts','Merge two matching parts. Higher levels fill bigger orders.',()=>{closeAll();hintPair()});
   return L}
@@ -2847,49 +2848,52 @@ const CHAP=[
   open:"Trains bring folk to the station. Now let's carry them up the street. A streetcar, like the city has!",
   stages:['Lay the rails','String the overhead wire','Roll out the streetcar'],
   lines:["Rails the whole length of Front Street. Mind your boots.","The wire is up. Listen: it hums when the wind blows.","Ding ding! The Larkspur streetcar. Free rides for the first week, and freight trains will wait for the passengers."],
-  req:[[['wood',5],['tool',5]],[['tool',6],['lamp',5]],[['post',6],['cloth',6],['tool',6]]]},
+  req:[[['wood',6],['tool',6]],[['tool',7],['lamp',6]],[['post',7],['cloth',6],['tool',7]]]},
  {n:'Balloons over the fairground',st:1,who:'otis',lv:29,perk:'Festival tickets come 20% faster.',
   open:"Picture it, partner: hot-air balloons over the fairground! They'll see us from three counties!",
   stages:['Stitch the first balloon','Fire up the burner','Launch the flotilla'],
   lines:["One balloon, stitched and tethered. Isn't she a beauty?","Up she goes! And a second one right behind her!","A whole flotilla! Festival crowds will come from miles around, and they'll bring tickets!"],
-  req:[[['cloth',6],['farm',5]],[['lamp',6],['cloth',6]],[['cloth',7],['wood',6],['lamp',6]]]},
+  req:[[['cloth',7],['farm',6]],[['lamp',7],['cloth',7]],[['cloth',7],['wood',7],['lamp',7]]]},
  {n:'The hill farms',st:2,who:'tomas',lv:32,perk:'Your energy tank holds 10 more.',
   open:"The hills above the orchard have lain fallow for twenty years. Help me bring them back.",
   stages:['Plough the hill fields','Sow the crops','Bring in the harvest'],
   lines:["Furrows, straight as a rule. My father would be proud.","Green rows as far as the ridge. Now we wait for the sun.","Hay in the bales and the tractor running. Have a hot breakfast on me, every day."],
-  req:[[['tool',6],['farm',6]],[['seed',6],['farm',6]],[['seed',7],['farm',7],['tool',6]]]},
+  req:[[['tool',7],['farm',7]],[['seed',7],['farm',7]],[['seed',8],['farm',7],['tool',7]]]},
  {n:'The trading schooner',st:3,who:'rosa',lv:36,perk:'Market prices are 10% lower.',
   open:"A schooner of our own! Goods straight from the coast, no middlemen. My shelves will never be empty.",
   stages:['Raise the masts','Rig the sails','Load the first cargo'],
   lines:["Two masts, tall as the lighthouse nearly. Ida says they lean. They do not lean.","Sails bent on and ready. She looks fast standing still.","Full sail and a full hold! Cheaper stock for my shelves, cheaper prices for you."],
-  req:[[['wood',6],['river',6]],[['cloth',7],['river',6]],[['river',7],['post',7],['bake',6]]]},
+  req:[[['wood',7],['river',7]],[['cloth',7],['river',7]],[['river',8],['post',7],['bake',7]]]},
  {n:'The Summit cable car',st:4,who:'cornelius',lv:40,perk:'You earn 5% more XP.',
   open:"Larkspur deserves a view to match its revival. A cable car to the summit! I have already drafted the ribbon-cutting speech.",
   stages:['Raise the pylons','Run the cable','Hang the cabins'],
   lines:["The pylons stand. Splendid. Very civic.","The cable is strung. I tested it myself. From the ground.","The Summit cable car is open! Visitors learn so much up there. Everyone does."],
-  req:[[['tool',7],['wood',6]],[['tool',7],['lamp',7]],[['post',7],['lamp',7],['tool',7]]]},
+  req:[[['tool',7],['wood',7]],[['tool',8],['lamp',7]],[['post',8],['lamp',7],['tool',8]]]},
  {n:'The Silver Lake regatta',st:5,who:'ida',lv:44,perk:'Lucky merges come a little more often.',
   open:"A regatta on Silver Lake. Proper boats, proper racing. Don't look at me like that, railway. I can enjoy things.",
   stages:['Moor the first boats','Fit out the fleet','Regatta day'],
   lines:["Two boats on moorings. A start.","A fleet, near enough. Sails in every colour, which is Otis's doing.","Regatta day, and the wind on our side. Fair winds bring luck. Everyone knows that."],
-  req:[[['river',7],['wood',7]],[['cloth',7],['river',7]],[['river',7],['cloth',7],['bake',7]]]}];
+  req:[[['river',7],['wood',8]],[['cloth',8],['river',7]],[['river',8],['cloth',8],['bake',8]]]}];
 const chapSt=()=>{if(!G.chap||typeof G.chap!=='object')G.chap={k:0,s:0,told:-1};return G.chap};
 const chapHas=j=>!!(G&&G.chap&&G.chap.k>j);
 const chapStages=v=>{if(!G||!G.chap)return 0;const j=CHAP.findIndex(p=>p.st===v);if(j<0)return 0;return G.chap.k>j?3:G.chap.k===j?G.chap.s:0};
 function chapReq(r){const open=chainsIn(G),out=[];r.forEach(([c,l])=>{let cc=c;if(!open.includes(cc))cc=open.find(x=>!out.some(o=>o[0]===x)&&!r.some(q=>q[0]===x))||open[0];out.push([cc,l])});return out}
 function chapCur(){if(!G||G.lvl<CHAP_LV)return null;const c=chapSt();if(c.k>=CHAP.length)return null;const p=CHAP[c.k];
   if(G.lvl<p.lv||!streetOpen(p.st)||!streetDone(p.st))return null;
-  return{k:c.k,p,s:c.s,req:chapReq(p.req[c.s]),cost:lvC(Math.round((600+300*c.k)*(1+c.s*.5)/50)*50)}}
+  return{k:c.k,p,s:c.s,req:chapReq(p.req[c.s]),cost:lvC(Math.round((600+300*c.k)*(1+c.s*.5)/50)*50),wait:Math.max(0,(c.wait||0)-Date.now())}}
+const hrsLeft=ms=>{const m=Math.max(1,Math.ceil(ms/60000));return m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'')};
+const CHAP_WAIT=[0,6,10]; /* hours the crews work after stage 1 and stage 2, so a chapter plays out over a day or two */
 /* the first time a chapter is on the board, its host says what they have in mind */
-function chapTell(){const x=chapCur();if(!x||x.s||G.chap.told>=x.k||G.tut<9||uiBusy())return;G.chap.told=x.k;persist();
+function chapTell(){const c0=G&&G.chap;if(c0&&c0.wait&&Date.now()>=c0.wait&&!uiBusy()){c0.wait=0;persist();const y=chapCur();if(y){note=y.p.n+': the crews are ready for the next stage, '+y.p.stages[y.s].toLowerCase()+'.';render()}return}
+  const x=chapCur();if(!x||x.s||G.chap.told>=x.k||G.tut<9||uiBusy())return;G.chap.told=x.k;persist();
   view=x.p.st;render();sayLine(x.p.who,x.p.open,'happy');note='New chapter: '+x.p.n+'. Its card is in your work orders.'}
-function buildChap(btn,paid){const x=chapCur();if(!x)return;let found=[],gb=0;
+function buildChap(btn,paid){const x=chapCur();if(!x||(x.wait&&!paid))return;let found=[],gb=0;
   if(!paid){found=findReq(x.req);if(found.some(f=>f<0))return;
     if(G.coins<x.cost){fundStart('chap',x.cost,found,btn,x.p.n+': '+x.p.stages[x.s].toLowerCase());return}}
   btn=btn||$('#fund');const card=btn&&(btn.closest('.order')||btn),cR=card&&card.getBoundingClientRect(),flyIt=grabCells(found);gb=paid?0:goldBonus(found,2);
   if(!paid){found.forEach(f=>G.board[f]=null);G.coins+=gb-x.cost}const c=chapSt();sel=-1;lastGen=-1;lastAct=G.act=Date.now();let xp=x.req.reduce((a,q)=>a+6*q[1],0);
   view=x.p.st;const line=x.p.lines[x.s];
-  if(c.s<2){c.s++;note=x.p.n+': '+x.p.stages[x.s].toLowerCase()+', done. Look at '+STREETS[x.p.st].n+'.';setTimeout(()=>sayLine(x.p.who,line,'happy'),700)}
+  if(c.s<2){c.s++;c.wait=Date.now()+CHAP_WAIT[c.s]*3600000;note=x.p.n+': '+x.p.stages[x.s].toLowerCase()+', done. Look at '+STREETS[x.p.st].n+'. The crews start on the next stage: it is ready in '+CHAP_WAIT[c.s]+' hours.';setTimeout(()=>sayLine(x.p.who,line,'happy'),700)}
   else{c.k++;c.s=0;xp+=300;const lf=addEnergy(25);note=x.p.n+' is finished! '+x.p.perk+flaskNote(lf);bump('chap');
     setTimeout(()=>{confettiAt(cR);fireworks(4)},500);setTimeout(()=>sayLine(x.p.who,line,'happy'),900)}
   addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');if(!paid)rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();flyImgs(flyIt,cR);
@@ -3982,9 +3986,10 @@ function render(pop,drop){
     el.innerHTML='<div><b>'+x.p.n+'</b><small>Civic project · '+(x.k+1)+' of '+CIVIC.length+' · stage '+(x.s+1)+' of 2</small></div>'+needHtml(x.req,found);
     btn.innerHTML='Build<img src="art/ui-coin.png" alt="">'+fmtK(x.cost);btn.setAttribute('aria-label','Build for '+x.cost+' coins');btn.disabled=found.some(f=>f<0);if(!btn.disabled)el.classList.add('ready');if(G.coins<x.cost)btn.setAttribute('aria-label','Deliver the parts now and save up the '+x.cost+' coins');btn.onclick=()=>buildCivic(btn);el.appendChild(btn);os.appendChild(el)}}
   {const x=!G.fund&&chapCur();if(x){const found=findReq(x.req,used),el=document.createElement('div');el.className='order exp chap';const btn=document.createElement('button');btn.className='btn';
-    el.innerHTML='<div class="expT" role="button" tabindex="0" aria-label="Street chapters: see them all"><b>'+x.p.stages[x.s]+'</b><small>'+x.p.n+' · '+(x.s+1)+' of 3</small></div>'+needHtml(x.req,found);
-    btn.innerHTML='Build<img src="art/ui-coin.png" alt="">'+fmtK(x.cost);btn.setAttribute('aria-label','Build for '+x.cost+' coins');btn.disabled=found.some(f=>f<0);if(!btn.disabled)el.classList.add('ready');if(G.coins<x.cost)btn.setAttribute('aria-label','Deliver the parts now and save up the '+x.cost+' coins');btn.onclick=()=>buildChap(btn);
-    el.querySelector('.expT').onclick=openChapters;el.appendChild(btn);os.appendChild(el)}}
+    el.innerHTML='<div class="expT" role="button" tabindex="0" aria-label="Street chapters: see them all"><b>'+x.p.stages[x.s]+'</b><small>'+x.p.n+' · '+(x.s+1)+' of 3</small></div>'+(x.wait?'<div class="needs crews">Crews at work</div>':needHtml(x.req,found));
+    if(x.wait){btn.textContent='Ready in '+hrsLeft(x.wait);btn.disabled=true;btn.setAttribute('aria-label','The crews are still at work: the next stage is ready in '+hrsLeft(x.wait));el.querySelector('.expT').onclick=openChapters;el.appendChild(btn);os.appendChild(el)}
+    else{btn.innerHTML='Build<img src="art/ui-coin.png" alt="">'+fmtK(x.cost);btn.setAttribute('aria-label','Build for '+x.cost+' coins');btn.disabled=found.some(f=>f<0);if(!btn.disabled)el.classList.add('ready');if(G.coins<x.cost)btn.setAttribute('aria-label','Deliver the parts now and save up the '+x.cost+' coins');btn.onclick=()=>buildChap(btn);
+    el.querySelector('.expT').onclick=openChapters;el.appendChild(btn);os.appendChild(el)}}}
   if(expRunReady()){const p=expRunPay(),el=document.createElement('div');el.className='order exp run';
     el.innerHTML='<div class="expT" role="button" tabindex="0" aria-label="The Evening Express"><b>Evening Express</b><small>In at '+expRunTime()+'</small></div><div class="needs"><span class="need wait"><img class="ui" src="art/ui-train.png" alt=""></span></div>';
     const btn=document.createElement('button');btn.className='btn';btn.textContent='Meet it +'+fmtK(p.coins);btn.setAttribute('aria-label','Meet the Evening Express for '+p.coins+' coins, 40 energy and a parcel');el.classList.add('ready');btn.onclick=()=>meetExpress(btn);

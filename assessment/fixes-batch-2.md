@@ -50,7 +50,8 @@ Checked with `check-econ.js`. A rerun of the automated player is in progress; se
 **Street chapters** open at level 26, the last free slot in the unlock list before the town is usually finished (about level 28).
 - **The structure:** once a street is finished, one of its townsfolk has a bigger plan for it. There are six chapters, one per street, each with three stages.
 - **Pacing:** each chapter opens at its own level (26, 29, 32, 36, 40, 44), so they run alongside the Evening Express and hand over to the civic projects (from about level 45).
-- **What a stage needs:** level 5–7 parts plus coins. If coins are short, the savings jar takes over, as for the Express.
+- **What a stage needs:** level 6–8 parts plus coins. If coins are short, the savings jar takes over, as for the Express.
+- **Crews at work:** after stage 1 the crews work for 6 hours, and after stage 2 for 10 hours. The card shows "Crews at work" and "Ready in 6h", and the game says when the next stage can start. So each chapter plays out over a day or two rather than one sitting. (See "Bot check" below for why.)
 
 | Chapter | Host | What changes on the street | Perk when finished |
 |---|---|---|---|
@@ -75,9 +76,27 @@ Checked with `check-econ.js`. A rerun of the automated player is in progress; se
 - Animations stop with reduced motion.
 - It reuses no existing building: the Ferris wheel, windmill, lighthouse and clock tower are already buildings.
 
-Checked with `check-chap.js` (two full chapters, the savings-jar path, the sheet, no page errors) and `chapshots.js` (every street at every stage).
+Checked with `check-chap.js` (all six chapters, with the crew wait skipped, the savings-jar path, the sheet, no page errors) and `chapshots.js` (every street at every stage). `check-chapwait.js` checks the wait: the card is locked, the parts stop being asked for in the yard, and the card unlocks with a note when the wait ends.
 
 **Perks and old saves.** The perks hook into the existing multipliers: train timer, `festTickets`, `maxE`, `mktCost`, `addXP` and `luckBase`. A save already past level 26 starts chapter 1 straight away.
+
+## Bot check (levels 20 to 26 so far)
+
+I reran the automated player on the new build from my level 20 save, with the clock moving as before.
+
+| Level | Coins, new build | Coins, original run |
+|---|---|---|
+| 21 | 31.6k | 47k |
+| 22 | 29k | 52.6k |
+| 23 | 40.2k | 55.4k |
+| 24 | 39.3k | 45.5k |
+| 25 | 42.2k | 44.6k |
+| 26 | 9.7k | 46.7k |
+
+- Coins no longer pile up as fast. The drop at level 26 is the bot spending on crate upgrades (8,750 each) and the first chapter.
+- The bot played the whole first chapter (all 3 stages) within minutes of reaching level 26, with level 5–6 parts. That was too fast for a gap of about 20 levels. So I raised the parts by one level and added the crew wait above.
+
+The bot is still running and reaches about one level every half hour. I'll add levels 27 to 40 when it gets there.
 
 ## Regression
 
