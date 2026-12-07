@@ -92,6 +92,26 @@ The comparison run is the batch 2 build.
 
 So I lowered the pay floor from 60% to 45% and made it fall faster. A second bot run from level 32 checks the result.
 
+## Bot check at the 45% floor (levels 32 to 35)
+
+The second run went on from the level 32 save, with the lower pay.
+
+| Level reached | Session | Coins |
+|---|---|---|
+| 32 | start | 29.4k |
+| 33 | 6 | 21.2k |
+| 34 | 11 | 43k |
+| 35 | 17 | 28k |
+
+- **Pace:** 3 levels took 17 sessions, about 6 per level. In the batch 2 build it was about 2 per level, so levels are now about three times slower here.
+- **Income:** the till and orders paid 3.4k per session, against 5.2k at the 60% floor and 5.8k in the batch 2 build. That is 35–40% lower.
+- **Balance:** it still swings between 20k and 45k, but the bot is a poor guide to how many coins a real player keeps.
+  - It spends only on crate upgrades (21,000 to 22,000 each by now) and chapter stages. With no chapter open between levels 33 and 35, it had almost nothing to buy.
+  - A real player also has decor (up to about 30,000 a piece at these levels), building upgrades, gilding (50,000 or more), the bank, the market and coin energy.
+  - So the balance a real player holds should be lower than the bot's.
+
+The raw logs are in `evidence/fix-bot-batch3/`.
+
 ## Things to keep an eye on
 
 - A player who never pays will level more slowly and save up longer for the big items. That is the intent, but it's the main thing to watch in your analytics: how long players stay at levels 25 to 35, and whether they leave there.
