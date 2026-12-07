@@ -32,18 +32,18 @@ A new pay dial (`payMul`) covers everything the town pays out:
 - the building till;
 - free coin prizes (daily gift, festival and seasonal prizes).
 
-Each pays in full up to level 12, then 2% less per level, down to 60% from level 32.
+Each pays in full up to level 12, then 2.75% less per level, down to 45% from level 32. (The first version went down to 60%; see the bot check below for why it went lower.)
 
 Prices already rise with the level (batch 2). Together the two widen the gap:
 
 | Level | Pay | Prices |
 |---|---|---|
 | 10 | 100% | 100% |
-| 20 | 84% | 150% |
-| 30 | 64% | 200% |
-| 40 | 60% | 250% |
+| 20 | 78% | 150% |
+| 30 | 51% | 200% |
+| 40 | 45% | 250% |
 
-At level 30 a coin buys about a third of what it did at level 10. Coin packs aren't on the dial, so they keep their full size and grow with the level as before.
+At level 30 a coin buys about a quarter of what it did at level 10. Coin packs aren't on the dial, so they keep their full size and grow with the level as before.
 
 In the last bot run (levels 26 to 40), the coins came from freight trains (86k), the till (79k) and townsfolk orders (33k), so those three were the ones to reduce.
 
@@ -66,6 +66,31 @@ Checked with `fix-checks/check-shop.js`:
 - the jar's "Get coins" path, with a Chest paid into the jar;
 - the "Covers it" and "Gets you closest" wording;
 - no page errors.
+
+## Bot check (levels 20 to 32)
+
+I reran the automated player from my level 20 save:
+- levels 20 to 27 on the first version (a gentler XP curve and a 60% pay floor);
+- from level 27 on the steeper XP curve.
+
+The comparison run is the batch 2 build.
+
+| Level reached | Sessions, batch 2 | Sessions, now | Coins, batch 2 | Coins, now |
+|---|---|---|---|---|
+| 27 | 16 | 16 | 14k | 19.6k |
+| 28 | 18 | 20 | 7.2k | 22.2k |
+| 29 | 20 | 23 | 17.4k | 11.8k |
+| 30 | 22 | 27 | 6.6k | 26k |
+| 31 | 23 | 31 | 10.4k | 20.5k |
+| 32 | 25 | 35 | 14.7k | 29.4k |
+
+**Pace.** Levels 27 to 32 took 19 sessions instead of 9, so they are about twice as slow. The bot kept finishing chapters (the streetcar, then all of the balloons) and never stalled.
+
+**Coins.** The balance was higher at most levels, not lower. Coins are now earned per session but reckoned per level, so a slower level gives more sessions of income.
+- Per session, the bot earned only about 10% less than before (5.2k against 5.8k).
+- It spent the extra time buying crate upgrades (68k, against 29k before). Higher crates make higher-level parts, and orders pay by the square of the part level.
+
+So I lowered the pay floor from 60% to 45% and made it fall faster. A second bot run from level 32 checks the result.
 
 ## Things to keep an eye on
 
