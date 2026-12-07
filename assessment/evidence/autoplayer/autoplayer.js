@@ -84,7 +84,7 @@ function needMap(o) { const need = {}; const maxL = {};
 function pickMerge(o, free) { const { need, maxL } = needMap(o); const g = {};
   for (const c of o.cells) if (c.item && c.c && c.l && !c.fire && !c.crow) { const k = c.c + c.l; (g[k] = g[k] || []).push(c); }
   const cand = Object.entries(g).filter(([k, a]) => { const c = a[0].c, l = a[0].l; const spare = a.length - (need[c + l] || 0);
-    if (spare < 2 || l >= 8) return false; if (free < 6) return true; return l < (maxL[c] || 0) || free < 12; })
+    if (spare < 2 || l >= 8 || (/^ev/.test(c) && l >= 5 && (maxL[c] || 0) <= l)) return false; if (free < 6) return true; return l < (maxL[c] || 0) || free < 12; })
     .sort((A, B) => A[1][0].l - B[1][0].l);
   return cand.length ? cand[0][1] : null; }
 function pickGen(o) { const gens = o.cells.filter(c => c.gen && c.c); if (!gens.length) return null; const has = new Set(gens.map(g => g.c));
@@ -95,14 +95,19 @@ function pickGen(o) { const gens = o.cells.filter(c => c.gen && c.c); if (!gens.
   const c = best ? best.c : gens[Math.floor(rnd() * gens.length)].c; return gens.find(g => g.c === c); }
 
 async function sellOne(o) { // board full: first use the shed (Store), then sell the least useful part, as a player would
-  const { need } = needMap(o);
+  const { need, maxL } = needMap(o);
   const shedFree = (() => { const m = (o.shed || '').match(/(\d+)\s*\/\s*(\d+)/); return m ? +m[2] - +m[1] : 0; })();
-  const cand = o.cells.filter(c => c.item && c.c && !need[c.c + c.l]).sort((a, b) => (a.gold - b.gold) || (a.l - b.l));
+  // what a player clears first: top-of-line parts nothing needs, seasonal parts past the stall levels, parts above every open need; then the smallest
+  const junk = c => (c.l >= 8 || (/^ev/.test(c.c) && c.l > 5)) ? 0 : (c.l >= 5 && c.l > (maxL[c.c] || 0)) ? 1 : 2;
+  const cand = o.cells.filter(c => c.item && c.c && !need[c.c + c.l]).sort((a, b) => (junk(a) - junk(b)) || (a.gold - b.gold) || (a.l - b.l));
   for (const v of cand.slice(0, 4)) {
     for (let k = 0; k < 2; k++) { await tap(v.xy[0], v.xy[1], 600);
       const b = await page.evaluate(() => [...document.querySelectorAll('#info button')].filter(b => b.offsetParent).map(b => b.innerText.trim()));
-      if (b.some(t => /^Sell/.test(t))) { const how = shedFree > 0 && v.l >= 3 ? '^Store$' : '^Sell';
-        if (await press(how, '#info', 900)) { if (how === '^Store$') C.stores = (C.stores || 0) + 1; else C.sells++; return true; } } } }
+      if (b.some(t => /^Sell/.test(t))) { const how = shedFree > 0 && v.l >= 3 && junk(v) === 2 ? '^Store$' : '^Sell';
+        const siding = v.l >= 7 && !/^ev/.test(v.c) && b.some(t => /^Store$/.test(t)); // level 7-8 parts can wait on the free Express siding
+        if (siding && await press('^Store$', '#info', 900)) { C.stores = (C.stores || 0) + 1; return true; }
+        if (await press(how, '#info', 900)) { if (how === '^Store$') C.stores = (C.stores || 0) + 1; else C.sells++; return true; }
+        if (how === '^Store$' && await press('^Sell', '#info', 900)) { C.sells++; return true; } } } }
   await page.screenshot({ path: OUT + '/shots/sellfail-L' + o.lvl + '-' + C.sessions + '.png' }); return false; }
 
 async function shedManage(o, wantChain) { // open the shed by tapping its button, like a player
@@ -141,8 +146,9 @@ async function routine(o, first) {
       await clearOverlays(); } }
 }
 
+let tried = {}, triedXp = '';
 async function playSession(sessCap) {
-  C.sessions++; const s0 = { ...C }; shedTried = false; rackTried = new Set(); let o = await clearOverlays(); const startE = o.E + o.backup; const t0 = now; let idle = 0;
+  C.sessions++; const s0 = { ...C }; shedTried = false; rackTried = new Set(); tried = {}; triedXp = ''; let o = await clearOverlays(); const startE = o.E + o.backup; const t0 = now; let idle = 0;
   const first = !lastDay || lastDay !== new Date(now).toDateString(); lastDay = new Date(now).toDateString();
   await routine(o, first);
   for (let step = 0; step < sessCap; step++) {
@@ -150,7 +156,13 @@ async function playSession(sessCap) {
     if (o.lvl !== curLvl) await onLevel(o);
     if (reachedOnce && !+EXTRA) break;
     if (o.tillReady && step % 40 === 0) { await tap(o.progXY[0], o.progXY[1]); continue; }
-    const od = o.orders.find(x => x.btn && /^(Build|Give|Load|Deliver|Fill|Open)/.test(x.btnTxt)); if (od) { C.orders++; LOG('orders.jsonl', { t: new Date(now).toISOString(), lvl: o.lvl, name: od.name, btn: od.btnTxt }); await tap(od.btn[0], od.btn[1], 1500); continue; }
+    if (o.xp !== triedXp) { tried = {}; triedXp = o.xp; }
+    const od = o.orders.find(x => x.btn && /^(Build|Give|Load|Deliver|Fill|Open|Fix)/.test(x.btnTxt) && (tried[x.txt] || 0) < 4); if (od) {
+      const VW = page.viewportSize().width;
+      if (od.btn[0] < 10 || od.btn[0] > VW - 10) { // card scrolled out of view: swipe the card strip, as a player would
+        const sy = od.btn[1];
+        await page.mouse.move(VW / 2, sy); await page.mouse.wheel(od.btn[0] - VW / 2, 0); await adv(600); tried[od.txt] = (tried[od.txt] || 0) + 1; continue; }
+      tried[od.txt] = (tried[od.txt] || 0) + 1; C.orders++; LOG('orders.jsonl', { t: new Date(now).toISOString(), lvl: o.lvl, name: od.name, btn: od.btnTxt }); await tap(od.btn[0], od.btn[1], 1500); continue; }
     if (o.ev) { const b = o.ev.btns.find(b => /batten|shut|secure|collect|claim|chase|shoo|put out|close up|take/i.test(b.t));
       const evk = o.ev.txt.replace(/[0-9:]+/g, '').slice(0, 40); if (!evSeen.has(evk)) { evSeen.add(evk); LOG('events.jsonl', { t: new Date(now).toISOString(), lvl: o.lvl, ev: o.ev.txt, btns: o.ev.btns.map(b => b.t) }); }
       if (b) { await tap(b.xy[0], b.xy[1], 1200); continue; } }

@@ -10,15 +10,20 @@ for r in runs:
         if os.path.exists(p):
             for l in open(p):
                 d = json.loads(l); d['segment'] = seg; dst.append(d)
+import datetime
+INSTALL = datetime.datetime(2026, 12, 7, 9, 0)  # first launch of the hand-played save (device time)
+for d in lv:
+    t = datetime.datetime.fromisoformat(d['at'][:19])
+    d['daysSinceInstall'] = round((t - INSTALL).total_seconds() / 86400, 1)
 lv.sort(key=lambda d: d['lvl'])
 os.makedirs(out, exist_ok=True)
-keys = ['lvl', 'at', 'day', 'hoursOnLevel', 'sessions', 'gen', 'merges', 'orders', 'sells', 'stores', 'taps', 'coins', 'prog', 'street', 'segment']
+keys = ['lvl', 'at', 'daysSinceInstall', 'day', 'hoursOnLevel', 'sessions', 'gen', 'merges', 'orders', 'sells', 'stores', 'taps', 'coins', 'prog', 'street', 'segment']
 with open(out + '/per-level.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, keys, extrasaction='ignore'); w.writeheader(); [w.writerow(d) for d in lv]
 skeys = ['start', 'mins', 'lvl', 'xp', 'startE', 'endE', 'gen', 'merges', 'orders', 'sells', 'coins', 'prog', 'street', 'segment']
 with open(out + '/per-session.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, skeys, extrasaction='ignore'); w.writeheader(); [w.writerow(d) for d in ss]
-print('| Level | Reached next (device time) | Hours on level | Sessions | Generator taps | Merges | Orders filled | Restored / street |')
-print('|---|---|---|---|---|---|---|---|')
+print('| Level | Reached next (device time) | Day since install | Hours on level | Sessions | Generator taps | Merges | Orders filled | Restored / street |')
+print('|---|---|---|---|---|---|---|---|---|')
 for d in lv:
-    print(f"| {d['lvl']} | {d['at'][:16].replace('T',' ')} | {d['hoursOnLevel']} | {d.get('sessions','')} | {d['gen']} | {d['merges']} | {d['orders']} | {d['prog']} / {d['street']} |")
+    print(f"| {d['lvl']} | {d['at'][:16].replace('T',' ')} | {d['daysSinceInstall']} | {d['hoursOnLevel']} | {d.get('sessions','')} | {d['gen']} | {d['merges']} | {d['orders']} | {d['prog']} / {d['street']} |")
