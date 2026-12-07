@@ -1079,6 +1079,10 @@ const CTX={routes:'When the Evening Express is finished',rods:'With your first s
 const ctxOn=k=>!!(G&&G.ctx&&G.ctx[k]);
 const CRATE=[{b:.15,t:0,f:0},{b:.25,t:0,f:.05},{b:.30,t:.05,f:.10},{b:.35,t:.08,f:.15},{b:.40,t:.12,f:.20},{b:.42,t:.14,f:.25,q:.03},{b:.45,t:.16,f:.30,q:.06},{b:.48,t:.18,f:.35,q:.09}]; /* per crate level: chance of a better part, of a level 3, of a free tap */
 const CRATE_COST=[100,300,800,2000,5000,10000,20000];
+/* prices grow with the player's level so coins stay a choice: as listed up to level 10, then 5% more a level (x1.5 at 20, x2 at 30, x3 at 50).
+   Every coin price goes through lvC where it is worked out, so the price shown is the price paid. The Evening Express stays as it is */
+const costMul=()=>1+.05*Math.max(0,((typeof G!=='undefined'&&G&&G.lvl)||1)-10);
+const lvC=x=>{const v=x*costMul();return v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50};
 const crateMax=()=>(G&&G.lvl>=ulvl('crate8')?8:G&&G.lvl>=ulvl('master')?7:5)-1;
 const TILL_MIN=3,bRate=bi=>5+2*Math.floor(bi/8); /* coins an hour per restored building */
 const LUCK=.03; /* chance that a merge is lucky: it skips a level or leaves a spare */
@@ -1086,7 +1090,12 @@ const luckBase=()=>(G&&G.lvl>=ulvl('luck5')?.05:LUCK)+(expHas(6)?.01:0); /* the 
 const luckPct=()=>Math.round((luckBase()+(storyAt('otis')>=3?.01:0))*100);
 const FEST_LV=ulvl('festival'),FEST_AT=[25,75,150,250,400,600,850,1150,1500,2000];
 const FEST_X=[2600,3300,4000],FEST_XP=[{coins:300,parcel:2},{zap:60,part:6},{coins:500,vouch:1}]; /* the grand festival, from level 42 */
-const festAt=()=>G&&G.lvl>=ulvl('grandfest')?FEST_AT.concat(FEST_X):FEST_AT;
+/* the ticket goals grow with the level, fixed for the week when it starts (x1 at level 8, about x2.4 at 20, x3 from 25): tickets come mostly
+   from merges, and at level 20 a week of play earned three times the old track, so it was done by midweek */
+const festMulFor=L=>Math.min(3,Math.max(1,1+.12*(L-8)));
+const festRound=x=>x<100?Math.round(x/5)*5:Math.round(x/25)*25;
+const festAt=()=>{const m=(G&&G.fest&&G.fest.mul)||1,main=FEST_AT.map(x=>festRound(x*m));
+  return G&&G.lvl>=ulvl('grandfest')?main.concat(FEST_X.map(x=>festRound(FEST_AT[FEST_AT.length-1]*m+(x-FEST_AT[FEST_AT.length-1])*m))):main};
 const festPrize=k=>scaled(k<FEST_PRIZE.length?FEST_PRIZE[k]:FEST_XP[k-FEST_PRIZE.length]); /* grows with the level: see scaled() */
 const FEST_PRIZE=[{coins:30},{zap:15},{parcel:1},{coins:60},{zap:30},{part:4},{coins:120,parcel:1},{zap:50},{part:5,coins:150},{vouch:1,coins:250}];
 const FEST_NAMES=['Harvest Fair','Lantern Festival','Railroad Jubilee',"Founders' Fair",'County Market'];
@@ -1101,7 +1110,7 @@ const VEH=[['tank','Water wagon','#4f86a6'],['van','Freight van','#7a5a3a'],['va
 const sprName=(i,k)=>SPRUCE[k].veh?(VEH[i]||VEH[0])[1]:SPRUCE[k].n;
 const sprOpen=k=>SPRUCE[k].veh?ctxOn('vehicles'):SPRUCE[k].lights?ctxOn('lights'):true;
 const hasRod=i=>!!(G.rod&&G.rod[i]);
-const rodCost=i=>Math.max(150,Math.round(bRate(i)*60/10)*10);
+const rodCost=i=>lvC(Math.max(150,Math.round(bRate(i)*60/10)*10));
 let freshVeh=-1;
 /* a vehicle drawn with its wheels on the ground at (cx,gy), about 40 units long */
 function vehSvg(i,cx,gy,cls){const v=VEH[i]||VEH[0],k=v[0],c=v[2],S='#2f3a40',W='#cfe6ee';
@@ -1127,9 +1136,9 @@ function rainbowSvg(){return '<g class="rbow">'+['#e2574c','#f29a4a','#f2d24e','
 const BANK_LV=ulvl('bank'),VAULT=[4,6,8,10,12],VAULT_COST=[400,1500,6000,20000],LEDGER=[0,.08,.15,.22,.3],LEDGER_COST=[600,2500,9000,30000];
 const mktPrice=l=>15*Math.pow(2,l-1);
 const STREET_COST=[1,1.35,1.75,2.2,2.7,3.1]; /* later streets cost more to build, so the till and freight pay for something that matters */
-const bCost=(bi,k)=>{const st=BLD[bi].st[k===undefined?G.done[bi]:k];return st?Math.max(10,Math.round(st.reduce((a,r)=>a+2*r[1]*r[1],0)*STREET_COST[Math.floor(bi/8)]/5)*5):0}; /* coins to build a stage */
-const mktCost=l=>Math.round(mktPrice(l)*(G&&G.story&&G.story.rosa>=3?.9:1));
-const SALV_LV=ulvl('salvage'),SALV_COST=150,SALV_MAX=3;
+const bCost=(bi,k)=>{const st=BLD[bi].st[k===undefined?G.done[bi]:k];return st?lvC(Math.max(10,Math.round(st.reduce((a,r)=>a+2*r[1]*r[1],0)*STREET_COST[Math.floor(bi/8)]/5)*5)):0}; /* coins to build a stage */
+const mktCost=l=>lvC(mktPrice(l)*(G&&G.story&&G.story.rosa>=3?.9:1));
+const SALV_LV=ulvl('salvage'),SALV_BASE=150,salvCost=()=>lvC(SALV_BASE),SALV_MAX=3;
 const SHIFT_LV=ulvl('shift'),SHIFT_MS=15*60000,SHIFT_CAP=8;
 const GOLD_LV=12,GOLD_P=.01;
 const STORY_LV=ulvl('story'),STORY_P=.35;
@@ -1735,7 +1744,7 @@ function openAbout(){
     +'<h3>Credits</h3><p>Made by Alec Vinsant. Fonts: Rye and Bitter, under the SIL Open Font License. Built with Capacitor. Purchases through RevenueCat, ads from Google AdMob, crash reports through Sentry.</p>'
     +'<p class="ver">Larkspur Junction, version '+v+'</p></div>');
 }
-const slotCost=()=>50*(G.shedCap-5-(G.owned&&G.owned.starter?2:0)-(expHas(3)?4:0));
+const slotCost=()=>lvC(50*(G.shedCap-5-(G.owned&&G.owned.starter?2:0)-(expHas(3)?4:0)));
 /* tidy the yard: crates first, then parts grouped by line from high level to low, then parcels and flasks */
 function tidyRank(it){if(it.deb)return[5,0,0,0];if(it.g)return[0,LINES.indexOf(it.g),0,0];if(it.bin)return[1,0,0,0];if(it.c)return[2,LINES.indexOf(it.c),-it.l,it.gold?0:1];if(it.p)return[3,0,0,0];return[4,0,-(it.e||0),0]}
 function tidy(){
@@ -1862,7 +1871,7 @@ const stormT=()=>STORM_T[(G.ev&&G.ev.t)||0]||STORM_T[0];
 const rIn=a=>a[0]+Math.floor(Math.random()*(a[1]-a[0]+1));
 function stormPick(){let m=0;STORM_T.forEach((t,k)=>{if(!t.lv||G.lvl>=t.lv)m=k});return m&&Math.random()<.4?Math.floor(Math.random()*m):m}
 const stormRisk=it=>!!(it&&it.c&&!it.gold&&G.ev&&G.ev.k==='storm'&&!G.ev.done&&!G.ev.safe&&it.l<=stormT().max);
-const battenE=()=>8+4*((G.ev&&G.ev.t)||0),battenC=()=>60+30*((G.ev&&G.ev.t)||0);
+const battenE=()=>8+4*((G.ev&&G.ev.t)||0),battenC=()=>lvC(60+30*((G.ev&&G.ev.t)||0));
 const DEB_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 33L40 22L42 28L8 39Z" fill="#a0784f" stroke="#5b3f25" stroke-width="2" stroke-linejoin="round"/><path d="M9 20L37 38L34 42L6 25Z" fill="#8a6640" stroke="#5b3f25" stroke-width="2" stroke-linejoin="round"/><path d="M24 30L31 14M27 22L35 17M28 18L25 11" stroke="#5f4a2c" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="16" r="3.4" fill="#6f9a4a"/><circle cx="25" cy="10" r="3" fill="#7fae55"/><circle cx="30" cy="13" r="2.6" fill="#5f8a3f"/></svg>';
 function clearDebris(idx){const it=G.board[idx];if(!it||!it.deb)return;tickEnergy();lastAct=G.act=Date.now();sel=-1;
   if(G.energy<1){note='Clearing debris takes 1 energy.';sfx('no');render();return}
@@ -1954,15 +1963,15 @@ function batten(){const e=G.ev;if(!e||e.k!=='storm'||e.safe||e.done)return;tickE
   e.safe=1;lastAct=G.act=Date.now();note='Yard battened down: no parts will blow away and no debris will land. Only lightning rods can guard the buildings.';sfx('build');buzz('light');persist();render()}
 /* repairs */
 function newRepair(bi){const ch=chainsIn(G),L=G.lvl,l=Math.min(6,3+Math.floor(L/15)),rq=[[ch[Math.floor(Math.random()*ch.length)],l]];if(L>=25)rq.push([ch[Math.floor(Math.random()*ch.length)],l-1]);
-  return{req:rq,cost:Math.max(20,Math.round(bRate(bi)*6/5)*5)}}
+  return{req:rq,cost:lvC(Math.max(20,Math.round(bRate(bi)*6/5)*5))}}
 function repair(bi,btn){const d=G.dmg&&G.dmg[bi];if(!d)return;const found=findReq(d.req);if(found.some(f=>f<0))return;
   if(G.coins<d.cost){note='The repair costs '+d.cost+' coins, and you have '+G.coins+'.';sfx('no');render();return}
   const flyIt=grabCells(found),card=btn&&btn.closest('.order'),cR=card&&card.getBoundingClientRect();
   found.forEach(f=>G.board[f]=null);G.coins-=d.cost;tillUpdate();delete G.dmg[bi];note=BLD[bi].n+' is repaired and earning for the till again.';addXP(d.req.reduce((a,r)=>a+2*r[1],0));
   sel=-1;lastGen=-1;lastAct=G.act=Date.now();rise('−'+d.cost+' coins',btn);sfx('build');buzz('success');placePending();persist();render();flyImgs(flyIt,cR)}
 /* the peddler */
-function pedWares(){const ch=chainsIn(G),c=ch[Math.floor(Math.random()*ch.length)],w=[{k:'part',c,l:5,p:Math.round(mktCost(5)*.7/5)*5},{k:'zap',n:40,p:35}];
-  w.push(Math.random()<.5?{k:'grease',n:10,p:150}:{k:'charm',n:20,p:120});return w}
+function pedWares(){const ch=chainsIn(G),c=ch[Math.floor(Math.random()*ch.length)],w=[{k:'part',c,l:5,p:Math.round(mktCost(5)*.7/5)*5},{k:'zap',n:40,p:lvC(35)}];
+  w.push(Math.random()<.5?{k:'grease',n:10,p:lvC(150)}:{k:'charm',n:20,p:lvC(120)});return w}
 const pedWas=w=>w.k==='part'?"Rosa charges "+mktCost(w.l):w.k==='zap'?'The shop asks '+ePrice()+' coins for 40':w.k==='grease'?'Rosa charges 300':'Rosa charges 250';
 const pedText=w=>w.k==='part'?CH[w.c].names[w.l-1]+' ('+CH[w.c].label+' level '+w.l+')':w.k==='zap'?w.n+' energy':w.k==='grease'?'Crate grease: '+w.n+' taps one level higher':'Lucky charm: '+w.n+' luckier merges';
 const pedImg=w=>w.k==='part'?'art/'+w.c+'-'+w.l+'.png':w.k==='zap'?'art/ui-energy.png':w.k==='grease'?'art/tool-6.png':'art/ui-star.png';
@@ -2294,7 +2303,7 @@ const DECOR=[{k:'bench',n:'Park bench',p:2000,w:34,h:28},{k:'planter',n:'Sunflow
 const decoOn=k=>((G.decor||{})[k]||[]).filter(Boolean).length;
 const decoMul=bi=>1+DECO_BONUS*decoOn(Math.floor(bi/8));
 const bldRate=i=>G.dmg&&G.dmg[i]?0:(bRate(i)+sprStep(i)*sprLv(i))*decoMul(i)*(G.gild&&G.gild[i]?1.5:1)*(isOpen(i)?1.2:1)*(G.charge&&G.charge[i]>Date.now()?1.5:1);
-const GILD_LV=ulvl('gilding'),gildCost=i=>bRate(i)*4000; /* 20,000 to 52,000 coins: the town's luxury upgrade */
+const GILD_LV=ulvl('gilding'),gildCost=i=>lvC(bRate(i)*4000); /* 20,000 to 52,000 coins: the town's luxury upgrade */
 function gild(i){if(G.lvl<GILD_LV||G.done[i]!==2||sprLv(i)<SPRUCE.length||(G.gild&&G.gild[i]))return;const c=gildCost(i);if(G.coins<c)return;
   tillUpdate();G.coins-=c;G.gild=G.gild||{};G.gild[i]=1;fxB=i;note=BLD[i].n+' is gilded. It now earns '+fmtRate(bldRate(i)*townMul())+' coins an hour.';sfx('upgrade');buzz('success');persist();render();openBuilding(i)}
 const townMul=()=>(expHas(1)?1.1:1)*ledgerMul()*(storyAt('tomas')>=3?1.1:1)*(ruleOn('till')?1.25:1); /* bank ledgers, Tomas's story and Market week apply to every building */
@@ -2334,13 +2343,13 @@ function openTill(){
   openSheet('Town till',h);
 }
 function bankRow(k){
-  const V=k==='v',lv=bankLv(k),arr=V?VAULT:LEDGER,top=lv>=arr.length-1,cost=(V?VAULT_COST:LEDGER_COST)[lv];
+  const V=k==='v',lv=bankLv(k),arr=V?VAULT:LEDGER,top=lv>=arr.length-1,cost=lvC((V?VAULT_COST:LEDGER_COST)[lv]);
   const now=V?'Holds '+VAULT[lv]+' hours of earnings':lv?'The town earns '+Math.round(LEDGER[lv]*100)+'% more':'No bonus yet';
   const nx=top?'':V?'Next: '+VAULT[lv+1]+' hours':'Next: '+Math.round(LEDGER[lv+1]*100)+'% more';
   return '<div class="wk"><img src="art/'+(V?'ui-coin':'ui-album')+'.png" alt=""><div><b>'+(V?'Vault':'Ledgers')+' · level '+(lv+1)+'</b><small>'+now+'</small>'+(nx?'<small>'+nx+'</small>':'')+'</div>'+(top?'<span class="own">Top level ✓</span>':'<button class="btn" data-bank="'+k+'"'+(G.coins<cost?' disabled':'')+'>'+fmtN(cost)+' coins</button>')+'</div>';
 }
 function bankUp(k){
-  if(G.lvl<BANK_LV)return;const V=k==='v',lv=bankLv(k),arr=V?VAULT:LEDGER;if(lv>=arr.length-1)return;const cost=(V?VAULT_COST:LEDGER_COST)[lv];if(G.coins<cost)return;
+  if(G.lvl<BANK_LV)return;const V=k==='v',lv=bankLv(k),arr=V?VAULT:LEDGER;if(lv>=arr.length-1)return;const cost=lvC((V?VAULT_COST:LEDGER_COST)[lv]);if(G.coins<cost)return;
   tillUpdate();G.coins-=cost;G.bank[k]=lv+1;
   note=V?'Bigger vault: the till now holds '+VAULT[lv+1]+' hours of earnings.':'Better ledgers: the town now earns '+Math.round(LEDGER[lv+1]*100)+'% more.';
   sfx('gift');buzz('success');persist();render();openTill();
@@ -2357,11 +2366,11 @@ function openWorkshop(first,keep){
   if(G.lvl<ulvl('workshop')){openSheet('Workshop','<p>The workshop opens at level '+ulvl('workshop')+'. You are level '+G.lvl+'.</p><p>Here you spend coins to upgrade your crates, so they make better parts and sometimes cost no energy.</p>'+(G.vouch?'<p>Your free upgrade'+(G.vouch>1?'s are':' is')+' waiting for you here.</p>':''));return}
   const open=chainsIn(G);let list=LINES.filter(c=>open.includes(c));if(first&&list.includes(first))list=[first].concat(list.filter(c=>c!==first));
   let h='<p>Upgrade a crate so it makes better parts and sometimes costs no energy. Upgrades last for good.'+(G.lvl<ulvl('master')?' Master levels 6 and 7 open at level '+ulvl('master')+'.':'')+'</p>'+(G.vouch?'<p class="unlock">You have '+(G.vouch>1?G.vouch+' free upgrades':'a free upgrade')+'. Press Free on any crate to use '+(G.vouch>1?'one':'it')+'.</p>':'')+'<div class="prods">';
-  list.forEach(c=>{const i=crateLv(c),top=i>=crateMax(),cost=CRATE_COST[i];
+  list.forEach(c=>{const i=crateLv(c),top=i>=crateMax(),cost=lvC(CRATE_COST[i]);
     h+='<div class="wk"><img src="art/gen-'+c+'.png" alt=""><div><b>'+CH[c].genName+' · level '+(i+1)+'</b><small>'+crateText(i)+'</small>'+(top?'':'<small>Next: '+crateText(i+1)+'</small>')+'</div>'+(top?'<span class="own">Top level ✓</span>':'<div class="wkb">'+(G.vouch?'<button class="btn" data-vouch="'+c+'">Free</button>':'')+'<button class="btn'+(G.vouch?' alt':'')+'" data-up="'+c+'"'+(G.coins<cost?' disabled':'')+'>'+cost+' coins</button></div>')+'</div>'});
   openSheet('Workshop',h+'</div>');
 }
-function upgrade(c,free){const i=crateLv(c);if(i>=crateMax())return;const cost=CRATE_COST[i];if(free?!(G.vouch>0):G.coins<cost)return;
+function upgrade(c,free){const i=crateLv(c);if(i>=crateMax())return;const cost=lvC(CRATE_COST[i]);if(free?!(G.vouch>0):G.coins<cost)return;
   if(free)G.vouch--;else G.coins-=cost;G.crate[c]=i+1;note=CH[c].genName+' upgraded to level '+(i+2)+(free?' for free':'')+'.';achNote('crate');sfx('gift');buzz('success');persist();render();openWorkshop('',true)}
 
 /* ---------- daily tasks ---------- */
@@ -2415,9 +2424,9 @@ function shortParts(){
   (G.county||[]).forEach(o=>{const f=findReq(o.req,used);o.req.forEach((r,k)=>{if(f[k]<0)out.push({c:r[0],l:r[1],why:o.t})})});
   return out;
 }
-const restockCost=()=>50*Math.pow(2,market().rs);
+const restockCost=()=>lvC(50*Math.pow(2,market().rs));
 let ordC=null,ordL=3;
-const ordCost=l=>Math.round(2*mktCost(l)*(1+(G?G.lvl:1)/25)/10)*10; /* special orders follow the player's level */
+const ordCost=l=>Math.round(2*mktCost(l)*(1+Math.min(10,G?G.lvl:1)/25)/10)*10; /* special orders follow the player's level (through mktCost from level 10) */
 function orderHtml(){
   const ch=chainsIn(G);if(!ch.length)return'';if(!ordC||!ch.includes(ordC))ordC=ch[0];const top=G.lvl>=ulvl('bigmkt')?5:4;ordL=Math.max(2,Math.min(top,ordL));const p=ordCost(ordL);
   return '<h3>Made to order</h3><div class="ord"><div class="ordc">'+ch.map(c=>'<button class="'+(c===ordC?'on':'')+'" data-oc="'+c+'" aria-label="'+CH[c].label+'" aria-pressed="'+(c===ordC)+'"><img src="art/gen-'+c+'.png" alt=""></button>').join('')+'</div>'
@@ -2430,10 +2439,10 @@ function buyOrder(){
   note='Rosa made '+aName(CH[ordC].names[ordL-1])+' to order for '+p+' coins.'+(room?'':' It will arrive as soon as there is room in the yard.')+(ex?' '+ex:'');
   lastAct=G.act=Date.now();taskEvent('mkt');sfx('coin');buzz('light');persist();render();openMarket();
 }
-const SUP=[{k:'charm',n:'Lucky charm',lv:6,p:250,img:'art/ui-star.png',d:()=>'Lucky merges go from '+luckPct()+'% to '+3*luckPct()+'% for your next 20 merges.'},
- {k:'grease',n:'Crate grease',lv:8,p:300,img:'art/tool-6.png',d:'Your next 10 crate taps each make a part one level higher.'},
- {k:'coffee',n:'Coffee for Gus',lv:SHIFT_LV,p:250,img:'art/face-gus.png',d:'Gus fills his night-shift bin at once. Two a day.'},
- {k:'polish',n:'Golden polish',lv:ulvl('polish'),p:2000,img:'art/ui-coin.png',d:'Make one of your parts golden, so it pays triple.'}];
+const SUP=[{k:'charm',n:'Lucky charm',lv:6,get p(){return lvC(250)},img:'art/ui-star.png',d:()=>'Lucky merges go from '+luckPct()+'% to '+3*luckPct()+'% for your next 20 merges.'},
+ {k:'grease',n:'Crate grease',lv:8,get p(){return lvC(300)},img:'art/tool-6.png',d:'Your next 10 crate taps each make a part one level higher.'},
+ {k:'coffee',n:'Coffee for Gus',lv:SHIFT_LV,get p(){return lvC(250)},img:'art/face-gus.png',d:'Gus fills his night-shift bin at once. Two a day.'},
+ {k:'polish',n:'Golden polish',lv:ulvl('polish'),get p(){return lvC(2000)},img:'art/ui-coin.png',d:'Make one of your parts golden, so it pays triple.'}];
 function supRow(x){
   const m=market(),lock=G.lvl<x.lv;let st='',btn='';
   if(lock)st='';
@@ -2471,7 +2480,7 @@ function openMarket(){
   h+=spl<=0?'<p class="hintline">Today\'s special order is sold. Another comes with the next restock.</p>':sp?mktRow(sp,'s',0,sp.why):'<p class="hintline">Your work orders have everything they need right now.</p>';
   h+='<h3>On the shelf today</h3>'+m.items.map((it,k)=>mktRow(it,k,it.sold)).join('');
   h+=orderHtml()+suppliesHtml();
-  if(G.lvl>=SALV_LV){const left=SALV_MAX-(m.sv||0);h+='<div class="wk'+(left?'':' done')+'"><img src="art/ui-parcel.png" alt=""><div><b>Salvage crate</b><small>Three random parts from your crates. Each one: 50% level 2, 35% level 3, 15% level 4.</small><small>'+(left?left+' left today':'Sold out until tomorrow')+'</small></div>'+(left?'<button class="btn" id="salvGo"'+(G.coins<SALV_COST?' disabled':'')+'>'+SALV_COST+' coins</button>':'<span class="own">Sold ✓</span>')+'</div>'}
+  if(G.lvl>=SALV_LV){const left=SALV_MAX-(m.sv||0);h+='<div class="wk'+(left?'':' done')+'"><img src="art/ui-parcel.png" alt=""><div><b>Salvage crate</b><small>Three random parts from your crates. Each one: 50% level 2, 35% level 3, 15% level 4.</small><small>'+(left?left+' left today':'Sold out until tomorrow')+'</small></div>'+(left?'<button class="btn" id="salvGo"'+(G.coins<salvCost()?' disabled':'')+'>'+salvCost()+' coins</button>':'<span class="own">Sold ✓</span>')+'</div>'}
   h+='</div>';
   h+='<button class="btn alt" id="mktRe"'+(G.coins<restockCost()?' disabled':'')+'>Restock now · '+restockCost()+' coins</button><p class="hintline">Fresh stock arrives free in '+untilMidnight()+'.</p>';
   h+='<button class="linkbtn" data-bld="2">Upgrade the General Store</button>';
@@ -2512,18 +2521,18 @@ function openDecor(k){
   let h='<p>Each decoration makes every building on '+STREETS[k].n+' earn 5% more. '+n+' of '+DECO_SLOTS+' spots used, so the street earns '+Math.round(n*DECO_BONUS*100)+'% more now.</p>';
   h+='<h3>Pick a spot</h3><div class="dslots">'+a.map((d,j)=>{const D=d&&DECOR.find(x=>x.k===d);return '<button class="'+(j===decoSlot?'on':'')+'" data-dslot="'+j+'" aria-pressed="'+(j===decoSlot)+'" aria-label="Spot '+(j+1)+(D?', '+D.n:', empty')+'">'+(D?'<img src="art/deco-'+d+'.png" alt="">':'<span>+</span>')+'<small>'+(j+1)+'</small></button>'}).join('')+'</div>';
   h+='<p class="hintline">The spots run along the street from left to right, between the buildings.</p><h3>Decorations</h3>';
-  h+=DECOR.map(D=>{const cur=a[decoSlot]===D.k,own=!D.ex||(G.decoOwn&&G.decoOwn[D.k]),F=D.ex&&FAIRS.find(x=>x.k===D.ex);return '<div class="wk'+(cur?' done':own?'':' off')+'"><img src="art/deco-'+D.k+'.png" alt=""><div><b>'+D.n+'</b><small>'+(cur?'In spot '+(decoSlot+1):D.ex?(own?'Won at the '+F.n+' · +5% for the whole street':'Top prize of the '+F.n+' only'):'+5% for the whole street')+'</small></div>'+(cur?'<span class="own">Placed ✓</span>':D.ex?(own?'<button class="btn" data-deco="'+D.k+'">Place</button>':''):'<button class="btn" data-deco="'+D.k+'"'+(G.coins<D.p?' disabled':'')+'>'+fmtN(D.p)+' coins</button>')+'</div>'}).join('');
+  h+=DECOR.map(D=>{const cur=a[decoSlot]===D.k,own=!D.ex||(G.decoOwn&&G.decoOwn[D.k]),F=D.ex&&FAIRS.find(x=>x.k===D.ex);return '<div class="wk'+(cur?' done':own?'':' off')+'"><img src="art/deco-'+D.k+'.png" alt=""><div><b>'+D.n+'</b><small>'+(cur?'In spot '+(decoSlot+1):D.ex?(own?'Won at the '+F.n+' · +5% for the whole street':'Top prize of the '+F.n+' only'):'+5% for the whole street')+'</small></div>'+(cur?'<span class="own">Placed ✓</span>':D.ex?(own?'<button class="btn" data-deco="'+D.k+'">Place</button>':''):'<button class="btn" data-deco="'+D.k+'"'+(G.coins<lvC(D.p)?' disabled':'')+'>'+fmtN(lvC(D.p))+' coins</button>')+'</div>'}).join('');
   if(a[decoSlot])h+='<button class="btn alt" id="decoClear">Clear spot '+(decoSlot+1)+'</button>';
   openSheet('Decorate '+STREETS[k].n,h);sheetKind='decor';
 }
 function buyDeco(key){
-  const k=decoView,D=DECOR.find(x=>x.k===key);if(!D||G.lvl<DECOR_LV||!streetDone(k)||G.coins<D.p||(D.ex&&!(G.decoOwn&&G.decoOwn[D.k]))){sfx('no');return}
-  const a=G.decor[k],had=a[decoSlot]&&DECOR.find(x=>x.k===a[decoSlot]);G.coins-=D.p;a[decoSlot]=key;freshDeco=k*10+decoSlot;view=k;
+  const k=decoView,D=DECOR.find(x=>x.k===key);if(!D||G.lvl<DECOR_LV||!streetDone(k)||G.coins<lvC(D.p)||(D.ex&&!(G.decoOwn&&G.decoOwn[D.k]))){sfx('no');return}
+  const a=G.decor[k],had=a[decoSlot]&&DECOR.find(x=>x.k===a[decoSlot]);G.coins-=lvC(D.p);a[decoSlot]=key;freshDeco=k*10+decoSlot;view=k;
   note=D.n+' placed on '+STREETS[k].n+(had?', in place of the '+had.n.toLowerCase():'')+'. The street now earns '+Math.round(decoOn(k)*DECO_BONUS*100)+'% more.';
   const nx=a.findIndex(x=>!x);if(nx>=0)decoSlot=nx;lastAct=G.act=Date.now();sfx('upgrade');buzz('success');persist();render();focusTown();openDecor(k);setTimeout(()=>{freshDeco=-1},900);
 }
 function clearDeco(){const a=(G.decor||{})[decoView];if(!a||!a[decoSlot])return;a[decoSlot]=null;note='Spot '+(decoSlot+1)+' on '+STREETS[decoView].n+' is clear.';sfx('move');persist();render();openDecor(decoView)}
-function upBadge(i){if(G.lvl<SPRUCE_LV||G.done[i]!==2)return'';const t=sprLv(i);if(t>=SPRUCE.length||!sprOpen(t)||G.coins<bRate(i)*SPRUCE[t].k)return'';const x=(i%8)*100+50;
+function upBadge(i){if(G.lvl<SPRUCE_LV||G.done[i]!==2)return'';const t=sprLv(i);if(t>=SPRUCE.length||!sprOpen(t)||G.coins<lvC(bRate(i)*SPRUCE[t].k))return'';const x=(i%8)*100+50;
   return '<g class="upb"><circle cx="'+(x+37)+'" cy="64" r="10" fill="#3f9b5a" stroke="#fff" stroke-width="2.2"/><path d="M'+(x+37)+' 69.5v-11M'+(x+32)+' 63.5l5-5 5 5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'}
 function openBuilding(i){
   sheetKind='bld';const b=BLD[i],st=G.done[i],t=sprLv(i);
@@ -2535,7 +2544,7 @@ function openBuilding(i){
   if(st===2){
     if(G.lvl<SPRUCE_LV)h+='<p>Upgrades open at level '+SPRUCE_LV+'. They make a building earn more for the town till.</p>';
     else{h+='<h3 class="sec">Upgrades</h3><div class="prods">';
-      SPRUCE.forEach((sp,k)=>{const done=t>k,cost=bRate(i)*sp.k,op=sprOpen(k),ic=sp.veh?'<svg class="vic" viewBox="-24 -26 48 30" aria-hidden="true">'+vehSvg(i,0,0)+'</svg>':sp.lights?'<svg class="vic" viewBox="-24 -14 48 22" aria-hidden="true"><path d="M-22 -10Q0 6 22 -10" fill="none" stroke="#3a3328" stroke-width="1"/>'+[-15,-7.5,0,7.5,15].map((q,j)=>'<circle cx="'+q+'" cy="'+(-2+Math.abs(q)*Math.abs(q)/40-3.5).toFixed(1)+'" r="3" fill="'+['#ffd76a','#ff8a7a','#8fe0d4','#fff4c2','#c6a8ff'][j]+'" stroke="#3a3328" stroke-width=".6"/>').join('')+'</svg>':'<img src="'+sp.img+'" alt="">';
+      SPRUCE.forEach((sp,k)=>{const done=t>k,cost=lvC(bRate(i)*sp.k),op=sprOpen(k),ic=sp.veh?'<svg class="vic" viewBox="-24 -26 48 30" aria-hidden="true">'+vehSvg(i,0,0)+'</svg>':sp.lights?'<svg class="vic" viewBox="-24 -14 48 22" aria-hidden="true"><path d="M-22 -10Q0 6 22 -10" fill="none" stroke="#3a3328" stroke-width="1"/>'+[-15,-7.5,0,7.5,15].map((q,j)=>'<circle cx="'+q+'" cy="'+(-2+Math.abs(q)*Math.abs(q)/40-3.5).toFixed(1)+'" r="3" fill="'+['#ffd76a','#ff8a7a','#8fe0d4','#fff4c2','#c6a8ff'][j]+'" stroke="#3a3328" stroke-width=".6"/>').join('')+'</svg>':'<img src="'+sp.img+'" alt="">';
         h+='<div class="wk sm'+(done?' done':!op?' off':'')+'">'+ic+'<div><b>'+sprName(i,k)+'</b><small>'+(sp.veh?'Parked out front · ':sp.lights?'Glow at night · ':'')+'+'+fmtRate(sprStep(i)*townMul())+' coins an hour</small></div>'+(done?'<span class="own">Done ✓</span>':!op?'<span class="lock">'+(sp.veh?'After any plaque':'After a first vehicle')+'</span>':t===k?'<button class="btn" data-spruce="'+i+'"'+(G.coins<cost?' disabled':'')+'>'+fmtN(cost)+' coins</button>':'<span class="lock">After the '+sprName(i,k-1).toLowerCase()+'</span>')+'</div>'});
       h+='</div>'+(t>=SPRUCE.length?'<p class="hintline">Fully upgraded. It looks wonderful.</p>':'');
       if(t>=SPRUCE.length){if(G.gild&&G.gild[i])h+='<p class="hintline">Gilded: it earns 50% more.</p>';
@@ -2557,7 +2566,7 @@ function openBuilding(i){
 function buyRod(i){if(!ctxOn('rods')||G.done[i]!==2||hasRod(i))return;const c=rodCost(i);if(G.coins<c){sfx('no');return}
   G.coins-=c;G.rod=G.rod||{};G.rod[i]=1;note='A lightning rod now guards the '+BLD[i].n+'. Lightning can never damage it.';lastAct=G.act=Date.now();sfx('build');buzz('success');persist();render();openBuilding(i)}
 function spruce(i){
-  const t=sprLv(i);if(G.done[i]!==2||G.lvl<SPRUCE_LV||t>=SPRUCE.length||!sprOpen(t))return;const cost=bRate(i)*SPRUCE[t].k;if(G.coins<cost)return;
+  const t=sprLv(i);if(G.done[i]!==2||G.lvl<SPRUCE_LV||t>=SPRUCE.length||!sprOpen(t))return;const cost=lvC(bRate(i)*SPRUCE[t].k);if(G.coins<cost)return;
   tillUpdate();G.coins-=cost;G.spruce[i]=t+1;fxB=i;if(t+1===3)setTimeout(()=>ctxOpen('vehicles','The '+BLD[i].n+' has all three upgrades.'),900);if(SPRUCE[t].veh)setTimeout(()=>ctxOpen('lights','A vehicle is parked out front.'),900);if(SPRUCE[t].veh){freshVeh=i;view=Math.floor(i/8)}
   note=BLD[i].n+': '+(SPRUCE[t].veh?'the '+sprName(i,t).toLowerCase()+' is parked out front':SPRUCE[t].lights?'string lights are up':SPRUCE[t].n.toLowerCase()+' done')+'. It now earns '+fmtRate(bldRate(i)*townMul())+' coins an hour.';achNote('spruce');streetCheck();
   sfx('upgrade');buzz('success');persist();render();openBuilding(i);
@@ -2595,7 +2604,7 @@ function storyStep(id){
 
 /* ---------- salvage crates ---------- */
 function buySalvage(){
-  const m=market();if(G.lvl<SALV_LV||(m.sv||0)>=SALV_MAX||G.coins<SALV_COST)return;G.coins-=SALV_COST;m.sv=(m.sv||0)+1;
+  const m=market();if(G.lvl<SALV_LV||(m.sv||0)>=SALV_MAX||G.coins<salvCost())return;G.coins-=salvCost();m.sv=(m.sv||0)+1;
   const ch=chainsIn(G),got=[];for(let k=0;k<3;k++){const r=Math.random(),l=r<.5?2:r<.85?3:4,c=ch[Math.floor(Math.random()*ch.length)];G.pending.push({c,l});got.push(aName(CH[c].names[l-1]))}
   const room=G.board.filter(x=>!x).length>=3;note='';placePending();const ex=note;
   note='Salvage crate: '+got.slice(0,2).join(', ')+' and '+got[2]+'.'+(room?'':' Some will arrive when there is room in the yard.')+(ex?' '+ex:'');
@@ -2779,7 +2788,7 @@ const routeWk=()=>weekStr(new Date());
 function routeSeed(n){let x=(n*2654435761+12345)>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}}
 function routeReq(n,leg){const r=routeSeed(n*7+leg),pick=()=>LINES[Math.floor(r()*LINES.length)];
   return leg===0?[[pick(),7],[pick(),7]]:leg===1?[[pick(),7],[pick(),7],[pick(),6]]:[[pick(),8],[pick(),7],[pick(),7]]}
-const routeCost=(n,leg)=>Math.round([8000,15000,24000][leg]*(1+.06*Math.min(n,20))/500)*500; /* paid through the savings jar from v2 on, so priced against till income */
+const routeCost=(n,leg)=>lvC(Math.round([8000,15000,24000][leg]*(1+.06*Math.min(n,20))/500)*500); /* paid through the savings jar from v2 on, so priced against till income */
 const routeSt=()=>{if(!G.route||typeof G.route!=='object')G.route={wk:'',n:0,leg:0,done:0,runs:0};if(!Array.isArray(G.cards))G.cards=[];return G.route};
 function routeCur(){if(!G||!expDoneAll())return null;const r=routeSt(),wk=routeWk();
   if(r.wk!==wk&&!(G.fund&&G.fund.k==='route')){r.wk=wk;r.leg=0;r.done=0;r.n=r.runs||0} /* a leg being paid for finishes before the week turns over */
@@ -2828,7 +2837,7 @@ const CIVIC=[
 const civicOn=()=>!!G&&expDoneAll();
 const civicSt=()=>{if(!G.civic||typeof G.civic!=='object')G.civic={k:0,s:0};return G.civic};
 const civicHas=k=>!!(G&&G.civic&&G.civic.k>k);
-function civicCur(){if(!civicOn()||routeCur())return null; /* shares the express slot with route legs */const c=civicSt();if(c.k>=CIVIC.length)return null;const p=CIVIC[c.k];return{k:c.k,p,s:c.s,req:p.req[c.s],cost:Math.round((7000+2000*c.k)*(c.s?1.5:1)/500)*500}}
+function civicCur(){if(!civicOn()||routeCur())return null; /* shares the express slot with route legs */const c=civicSt();if(c.k>=CIVIC.length)return null;const p=CIVIC[c.k];return{k:c.k,p,s:c.s,req:p.req[c.s],cost:lvC(Math.round((7000+2000*c.k)*(c.s?1.5:1)/500)*500)}}
 function buildCivic(btn,paid){const x=civicCur();if(!x)return;let found=[],gb=0;
   if(!paid){found=findReq(x.req);if(found.some(f=>f<0))return;
     if(G.coins<x.cost){fundStart('civic',x.cost,found,btn,x.p.n+(x.s?', second stage':''));return}}
@@ -2870,7 +2879,7 @@ function setLivery(k){const L=LIVERY.find(x=>x.k===k);if(!L||!expDoneAll())retur
 const MUSEUM_COST=[20000,30000,45000,60000,80000,100000,130000,160000,200000];
 const musN=()=>Object.keys(G.museum||{}).length;
 const musMul=()=>1+.03*musN();
-function donate(c){if(G.lvl<ulvl('museum')||(G.museum&&G.museum[c]))return;const f=findReq([[c,8]])[0],cost=MUSEUM_COST[musN()];
+function donate(c){if(G.lvl<ulvl('museum')||(G.museum&&G.museum[c]))return;const f=findReq([[c,8]])[0],cost=lvC(MUSEUM_COST[musN()]);
   if(f<0){note='The museum wants your best: '+aName(CH[c].names[7].toLowerCase())+' (level 8).';sfx('no');openMuseum();return}
   if(G.coins<cost){note='Opening this exhibit costs '+fmtN(cost)+' coins.';sfx('no');openMuseum();return}
   G.board[f]=null;G.coins-=cost;G.museum=G.museum||{};G.museum[c]=1;lastAct=G.act=Date.now();
@@ -2879,7 +2888,7 @@ function donate(c){if(G.lvl<ulvl('museum')||(G.museum&&G.museum[c]))return;const
 function openMuseum(){
   sheetKind='museum';
   if(G.lvl<ulvl('museum')){openSheet('Town museum','<p>The town museum opens at level '+ulvl('museum')+'. You are level '+G.lvl+'.</p>');return}
-  const cost=MUSEUM_COST[musN()];
+  const cost=lvC(MUSEUM_COST[musN()]);
   let h='<p>Give Larkspur\'s finest work a home. Each exhibit takes one level 8 part of its line, plus coins. Every open exhibit adds 3% to all the XP you earn, for good.</p><p class="hintline">'+musN()+' of '+LINES.length+' exhibits open'+(musN()?', XP +'+Math.round((musMul()-1)*100)+'%':'')+'.'+(musN()<LINES.length?' The next one costs '+fmtN(cost)+' coins.':'')+'</p><div class="prods">';
   LINES.forEach(c=>{const done=G.museum&&G.museum[c],has=findReq([[c,8]])[0]>=0;
     h+='<div class="wk sm'+(done?' done':'')+'"><img src="art/'+c+'-8.png" alt=""><div><b>'+CH[c].label+' exhibit</b><small>'+(done?'Open: the '+CH[c].names[7].toLowerCase()+' on show.':'Needs '+aName(CH[c].names[7].toLowerCase())+' (level 8)'+(has?', which you have,':'')+' and '+fmtN(cost)+' coins.')+'</small></div>'
@@ -3002,7 +3011,7 @@ function grantPrize(p){
 function festNow(){
   if(!G||G.lvl<FEST_LV)return null;const wk=weekStr(new Date());
   if(!G.fest||G.fest.wk<wk){
-    const old=G.fest;G.fest={wk,t:0,got:[]};
+    const old=G.fest;G.fest={wk,t:0,got:[],mul:festMulFor(G.lvl)};
     if(old){const late=festAt().map((a,k)=>k).filter(k=>old.t>=festAt()[k]&&!old.got.includes(k));
       if(late.length){note='';late.forEach(k=>grantPrize(festPrize(k)));G.stats.fest=(G.stats.fest||0)+late.length;note='The '+festName(old.wk)+' is over, so your '+(late.length>1?late.length+' uncollected prizes were':'uncollected prize was')+' added for you. The '+festName(wk)+' starts now.'}}
     persist();
@@ -3310,7 +3319,7 @@ function adParcel(){if(adsLeft()<=0){offer=null;note='That is all the ad rewards
   showAd(()=>{const i=G.board.indexOf(null),pc=newParcel();pc.ad=1;offer=null;G.adDay.n++; /* counts toward the 5 a day, No ads included */
     if(i<0){G.pending.push(pc);note='A second parcel is waiting, with '+parcelText(pc)+' inside. It arrives as soon as there is room in the yard.';sfx('parcel');persist();render();return} /* the ad was watched, so the reward is never lost */
     G.board[i]=pc;note='A second parcel arrived, with '+parcelText(pc)+' inside.';sfx('parcel');persist();render(-1,i)})}
-const ePrice=()=>{const t=dayStr(new Date());if(G.ebuy.d!==t)G.ebuy={d:t,n:0};return Math.round(50*Math.pow(2,G.ebuy.n)*(G.story&&G.story.pearl>=3?.75:1))};
+const ePrice=()=>{const t=dayStr(new Date());if(G.ebuy.d!==t)G.ebuy={d:t,n:0};return lvC(50*Math.pow(2,G.ebuy.n)*(G.story&&G.story.pearl>=3?.75:1))};
 function coinEnergy(){
   tickEnergy();const p=ePrice();if(G.coins<p){note='40 energy costs '+p+' coins right now.';sfx('no');openShop();return}
   G.coins-=p;const lf=addEnergy(40);G.ebuy.n++;note='+40 energy for '+p+' coins.'+flaskNote(lf);sfx('spawn');persist();render();if(sheetKind==='zap')$('#sheet').hidden=true;else openShop();
