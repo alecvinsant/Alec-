@@ -242,6 +242,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .prods{display:grid;gap:7px}
 .prods h3{font:700 12px var(--body);letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:6px 0 0}
 .prod{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ptag{font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--mustard);color:#3b2a1e;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px;white-space:nowrap}
 .prod.best{border:2px solid var(--mustard);background:#fff7dc}
 .prod img{width:34px;height:34px;object-fit:contain}
 .prod b{display:block;font-size:14px}
@@ -1074,10 +1075,8 @@ BLD.push(
  {n:'Reading Room',c:'#b5532f',st:[[['post',7],['seed',7]],[['post',8],['lamp',7]]]},
  {n:'Lake Beacon',c:'#c44536',st:[[['lamp',7],['river',7]],[['lamp',8],['river',8]]]});
 const LINES=['tool','wood','seed','lamp','cloth','bake','farm','river','post'];
-/* XP needed to go from level l to l+1. Levels 1 and 2 stay quick; from level 3 each level asks 80% more than the old
-   curve, easing back to the old curve by level 30, so the first ten levels take about twice as long and each unlock gets
-   room to breathe. Late levels are unchanged. */
-const xpMul=l=>l<=2?1:l<=20?1.8:Math.max(1,1.8-(l-20)*.08);
+/* XP needed to go from level l to l+1. Levels 1 and 2 stay quick; from level 3 each level asks 80% more than the old curve. */
+const xpMul=l=>l<=2?1:1.8; /* the steeper curve now holds all the way up: levels after 20 no longer ease back to the old curve */
 const need=l=>Math.round((25*l+2*l*l)*xpMul(l)/5)*5;
 const UNLOCK={3:'tasks',4:'spruce',5:'wheel',6:'workshop',7:'rush',8:'festival',9:'seasons',10:'bank',11:'events',12:'shift',13:'contracts',14:'salvage',15:'story',16:'storms',17:'notice',18:'master',19:'weekly',20:'fires',21:'warehouse',22:'boldc',23:'bigmkt',24:'decor',25:'xp0',26:'chapters',
  27:'polish',28:'xp1',29:'task4',30:'county',31:'xp2',32:'crate8',33:'shed24',34:'xp3',35:'museum',37:'xp4',38:'gilding',39:'twocon',40:'xp5',42:'grandfest',43:'xp6',44:'luck5',45:'charter',46:'xp7',48:'tillplus',50:'mayor'};
@@ -1093,6 +1092,11 @@ const CRATE=[{b:.15,t:0,f:0},{b:.25,t:0,f:.05},{b:.30,t:.05,f:.10},{b:.35,t:.08,
 const CRATE_COST=[100,300,800,2000,5000,10000,20000];
 /* prices grow with the player's level so coins stay a choice: as listed up to level 10, then 5% more a level (x1.5 at 20, x2 at 30, x3 at 50).
    Every coin price goes through lvC where it is worked out, so the price shown is the price paid. The Evening Express stays as it is */
+/* what the town pays eases off as it grows: trains, townsfolk and county orders, the till and free prizes pay the full amount to
+   level 12, then 2% less each level, down to 60% from level 32. Coin packs are not touched. Together with costMul, coins stay
+   scarce: the big upgrades are something to save up for, or to buy coins for. */
+const payMul=()=>{const L=(typeof G!=='undefined'&&G&&G.lvl)||1;return L<=12?1:Math.max(.6,1-.02*(L-12))};
+const payC=x=>Math.max(1,Math.round(x*payMul()));
 const costMul=()=>1+.05*Math.max(0,((typeof G!=='undefined'&&G&&G.lvl)||1)-10);
 const lvC=x=>{const v=x*costMul();return v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50};
 const crateMax=()=>(G&&G.lvl>=ulvl('crate8')?8:G&&G.lvl>=ulvl('master')?7:5)-1;
@@ -1856,7 +1860,7 @@ const rwLv=()=>G?G.lvl:1;
 const rwZap=()=>maxE()/E_BASE;
 const rwRound=x=>x>=1000?Math.round(x/50)*50:x>=200?Math.round(x/10)*10:Math.max(5,Math.round(x/5)*5);
 function scaled(p){if(!p)return p;const q=Object.assign({},p),L=rwLv();
-  if(q.coins)q.coins=rwRound(q.coins*rwMul(L));if(q.zap)q.zap=rwRound(q.zap*rwZap());
+  if(q.coins)q.coins=rwRound(q.coins*rwMul(L)*payMul());if(q.zap)q.zap=rwRound(q.zap*rwZap());
   if(q.part)q.part=Math.max(q.part,Math.min(7,q.part+(L>=35?2:L>=20?1:0)));return q}
 const packCoins=b=>rwRound(b*rwMul(rwLv())),packZap=b=>rwRound(b*rwZap());
 const GIFTS=[{coins:20},{zap:20},{coins:40},{part:3},{coins:60,zap:20},{part:4},{coins:150,part:5}];
@@ -2319,7 +2323,7 @@ const bldRate=i=>G.dmg&&G.dmg[i]?0:(bRate(i)+sprStep(i)*sprLv(i))*decoMul(i)*(G.
 const GILD_LV=ulvl('gilding'),gildCost=i=>lvC(bRate(i)*4000); /* 20,000 to 52,000 coins: the town's luxury upgrade */
 function gild(i){if(G.lvl<GILD_LV||G.done[i]!==2||sprLv(i)<SPRUCE.length||(G.gild&&G.gild[i]))return;const c=gildCost(i);if(G.coins<c)return;
   tillUpdate();G.coins-=c;G.gild=G.gild||{};G.gild[i]=1;fxB=i;note=BLD[i].n+' is gilded. It now earns '+fmtRate(bldRate(i)*townMul())+' coins an hour.';sfx('upgrade');buzz('success');persist();render();openBuilding(i)}
-const townMul=()=>(expHas(1)?1.1:1)*ledgerMul()*(storyAt('tomas')>=3?1.1:1)*(ruleOn('till')?1.25:1); /* bank ledgers, Tomas's story and Market week apply to every building */
+const townMul=()=>payMul()*(expHas(1)?1.1:1)*ledgerMul()*(storyAt('tomas')>=3?1.1:1)*(ruleOn('till')?1.25:1); /* bank ledgers, Tomas's story and Market week apply to every building */
 const townRate=()=>G.done.reduce((a,d,i)=>a+(d===2?bldRate(i):0),0)*townMul();
 const fmtRate=r=>r>=10||Math.abs(r-Math.round(r))<.05?String(Math.round(r)):r.toFixed(1);
 function tillUpdate(){
@@ -2664,7 +2668,7 @@ const partEnergy=(c,l)=>{const k=CRATE[crateLv(c)],q=k.q||0,t=k.t||0,per=q*8+t*4
    Before, a flat 25 paid back more than the parts cost once crates were upgraded, so energy stopped running out. */
 const countyZap=(req,ch2)=>Math.max(5,Math.min(ch2?20:15,Math.round(req.reduce((a,r)=>a+partEnergy(r[0],r[1]),0)*(ch2?.3:.25))));
 function newCounty(){const ch=chainsIn(G),n=Math.random()<.5?3:2,req=[];for(let k=0;k<n;k++)req.push([ch[Math.floor(Math.random()*ch.length)],5+Math.floor(Math.random()*3)]);
-  const ch2=G.lvl>=ulvl('charter');return{t:COUNTY_TOWNS[Math.floor(Math.random()*COUNTY_TOWNS.length)],req,pay:Math.round(req.reduce((a,r)=>a+r[1]*r[1]*2.5,0)*(ch2?1.3:1)*(expHas(4)?1.2:1)),zap:countyZap(req,ch2)}}
+  const ch2=G.lvl>=ulvl('charter');return{t:COUNTY_TOWNS[Math.floor(Math.random()*COUNTY_TOWNS.length)],req,pay:payC(req.reduce((a,r)=>a+r[1]*r[1]*2.5,0)*(ch2?1.3:1)*(expHas(4)?1.2:1)),zap:countyZap(req,ch2)}}
 function countyFill(){if(!G.county)G.county=[];const want=Math.max(0,2-activeOrders().length-(!G.fund&&(expCur()||routeCur()||civicCur())?1:0)-(!G.fund&&chapCur()?1:0)); /* the express card (or a route leg, or a civic project) takes one of the two slots; one county order always stays */while(G.county.length<want)G.county.push(newCounty());if(G.county.length>want)G.county.length=want}
 function deliverCounty(k,btn){
   const o=G.county&&G.county[k];if(!o)return;const found=findReq(o.req);if(found.some(f=>f<0))return;
@@ -2836,8 +2840,8 @@ function fundTopUp(){if(!G.fund)return;const a=fundPay(G.coins);if(!a){note='You
   if(!fundCheck()){note=G.fund.n+': '+fmtN(G.fund.need-G.fund.paid)+' coins to go.';persist();render()}}
 function fundBar(){const f=$('#fund');if(!f)return;const x=G&&G.fund;if(!x){if(!f.hidden){f.hidden=true;if(typeof fit==='function')fit()}return}
   const pc=Math.min(100,Math.round(x.paid/x.need*100)),sig=x.n+'|'+x.paid+'|'+(G.coins>0);if(f.dataset.sig===sig&&!f.hidden)return;f.dataset.sig=sig;const was=f.hidden;
-  f.innerHTML='<div class="fdT"><b>'+x.n+'</b><small>Saving up · '+fmtN(x.paid)+' of '+fmtN(x.need)+' coins</small><i class="fdBar"><i style="width:'+pc+'%"></i></i></div><button class="btn" id="fundUp"'+(G.coins>0?'':' disabled')+'>Top up</button>';
-  f.setAttribute('aria-label',x.n+': '+fmtN(x.paid)+' of '+fmtN(x.need)+' coins saved');f.hidden=false;$('#fundUp').onclick=fundTopUp;if(was&&typeof fit==='function')fit()}
+  f.innerHTML='<div class="fdT"><b>'+x.n+'</b><small>Saving up · '+fmtN(x.paid)+' of '+fmtN(x.need)+' coins</small><i class="fdBar"><i style="width:'+pc+'%"></i></i></div>'+(G.coins>0||shopOff()?'<button class="btn" id="fundUp"'+(G.coins>0?'':' disabled')+'>Top up</button>':'<button class="btn" id="fundBuy">Get coins</button>');
+  f.setAttribute('aria-label',x.n+': '+fmtN(x.paid)+' of '+fmtN(x.need)+' coins saved');f.hidden=false;if($('#fundUp'))$('#fundUp').onclick=fundTopUp;if($('#fundBuy'))$('#fundBuy').onclick=()=>openShort(x.need-x.paid,x.n,fundTopUp);if(was&&typeof fit==='function')fit()}
 /* ---------- street chapters: the second act (from level 26) ----------
    Once a street is finished, one of its townsfolk has a bigger plan for it. Six chapters, one per street, three stages each,
    from level 26 to about 46, between the last restorations and the civic projects. Every stage changes the street drawing,
@@ -2894,7 +2898,7 @@ function buildChap(btn,paid){const x=chapCur();if(!x||(x.wait&&!paid))return;let
   if(!paid){found.forEach(f=>G.board[f]=null);G.coins+=gb-x.cost}const c=chapSt();sel=-1;lastGen=-1;lastAct=G.act=Date.now();let xp=x.req.reduce((a,q)=>a+6*q[1],0);
   view=x.p.st;const line=x.p.lines[x.s];
   if(c.s<2){c.s++;c.wait=Date.now()+CHAP_WAIT[c.s]*3600000;note=x.p.n+': '+x.p.stages[x.s].toLowerCase()+', done. Look at '+STREETS[x.p.st].n+'. The crews start on the next stage: it is ready in '+CHAP_WAIT[c.s]+' hours.';setTimeout(()=>sayLine(x.p.who,line,'happy'),700)}
-  else{c.k++;c.s=0;xp+=300;const lf=addEnergy(25);note=x.p.n+' is finished! '+x.p.perk+flaskNote(lf);bump('chap');
+  else{c.k++;c.s=0;xp+=150;const lf=addEnergy(25);note=x.p.n+' is finished! '+x.p.perk+flaskNote(lf);bump('chap');
     setTimeout(()=>{confettiAt(cR);fireworks(4)},500);setTimeout(()=>sayLine(x.p.who,line,'happy'),900)}
   addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');if(!paid)rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();flyImgs(flyIt,cR);
 }
@@ -3390,11 +3394,15 @@ function setRemind(on){
 const PRODUCTS={
  /* coin amounts grow with the town level (packCoins), so a pack is worth the same share of the till at level 40 as at level 10 */
  starter:{n:'Starter pack',price:'$1.99',get d(){return fmtN(packCoins(500))+' coins, '+packZap(100)+' energy and 2 extra shed slots. One time only.'},once:1,ic:'gift'},
- coins1:{n:'Pouch of coins',price:'$0.99',get d(){return fmtN(this.coins)+' coins'},get coins(){return packCoins(300)},ic:'coin'},
- coins2:{n:'Chest of coins',price:'$4.99',get d(){return fmtN(this.coins)+' coins'},get coins(){return packCoins(1800)},ic:'coin'},
- coins3:{n:'Wagon of coins',price:'$9.99',get d(){return fmtN(this.coins)+' coins'},get coins(){return packCoins(4000)},ic:'coin'},
+ coins1:{n:'Pouch of coins',price:'$0.99',get d(){return packLine(this.coins)},get coins(){return packCoins(300)},ic:'coin'},
+ coins2:{n:'Chest of coins',price:'$4.99',get d(){return packLine(this.coins)},get coins(){return packCoins(1800)},ic:'coin',tag:'Popular'},
+ coins3:{n:'Wagon of coins',price:'$9.99',get d(){return packLine(this.coins)},get coins(){return packCoins(4000)},ic:'coin',tag:'Best rate'},
  welcome:{n:'Welcome bundle',price:'$2.99',get d(){return fmtN(this.coins)+' coins, '+packZap(150)+' energy and a level 6 part. Offered once, for 24 hours.'},get coins(){return packCoins(1200)},once:1,ic:'gift'},
  noads:{n:'No more ads',price:'$3.99',d:'Every ad reward is yours at once, with no video to watch.',once:1,ic:'star'}};
+/* the first purchase of any kind doubles the coins in a coin pack (Pouch, Chest or Wagon): a reason to try the shop once */
+const firstDouble=()=>!!(G&&!G.buys);
+const packGet=id=>PRODUCTS[id].coins*(firstDouble()&&/^coins/.test(id)?2:1);
+const packLine=c=>firstDouble()?fmtN(2*c)+' coins. Double, because it is your first buy.':fmtN(c)+' coins';
 /* the welcome bundle: offered once, to a player who has bought nothing, the first time they run out of energy from level 8. It lasts 24 hours and never comes back */
 const WELCOME_LV=8,WELCOME_MS=24*3600000;
 const welcomeOn=()=>!!(G&&G.welcome&&!G.owned.welcome&&Date.now()<G.welcome.t+WELCOME_MS);
@@ -3407,15 +3415,25 @@ function grant(id,later){
   const p=PRODUCTS[id];if(!p)return;if(p.once&&G.owned[id])return;
   if(id==='starter'){G.coins+=packCoins(500);addEnergy(packZap(100));G.shedCap+=2}
   if(id==='welcome'){addEnergy(packZap(150));grantPrize({part:6})}
-  if(p.coins)G.coins+=p.coins;if(p.once)G.owned[id]=1;G.buys=(G.buys||0)+1;
-  note=p.n+' added. Thank you.';sfx('gift');persist();pushCloud();render();if(later)toast(p.n+' has arrived. Thank you!',3500);else if(sheetKind==='zap'){$('#sheet').hidden=true;render()}else openShop();
+  const got=p.coins?packGet(id):0;if(got)G.coins+=got;if(p.once)G.owned[id]=1;G.buys=(G.buys||0)+1;
+  note=p.n+' added'+(got?': +'+fmtN(got)+' coins':'')+'. Thank you.';
+  if(buyFor&&buyFor.id===id){const f=buyFor.f;buyFor=null;sfx('gift');persist();pushCloud();$('#sheet').hidden=true;f();render();return}sfx('gift');persist();pushCloud();render();if(later)toast(p.n+' has arrived. Thank you!',3500);else if(sheetKind==='zap'){$('#sheet').hidden=true;render()}else openShop();
 }
 /* the store app calls this for purchases that finished outside the normal flow: approved later, or interrupted when the app closed.
    restoreOnly: an older purchase, so only what lasts (No ads, the Starter pack's shed slots) comes back */
 window.larkspurGrant=(id,restoreOnly)=>{const p=PRODUCTS[id];if(!p||!G)return false;if(p.once&&G.owned[id])return true;
   if(restoreOnly){if(p.once){if(id==='starter')G.shedCap+=2;G.owned[id]=1;persist();render()}return true}
   grant(id,1);return true};
-let payId='';
+let payId='',buyFor=null; /* buyFor: what to finish once a pack bought from a "short of coins" offer arrives */
+/* short of coins: show the packs, smallest that covers the gap first, and finish the job (then) once the coins arrive */
+function openShort(need,label,then){
+  if(shopOff()){note=label+' needs '+fmtN(need)+' more coins. The town till and your orders bring more.';sfx('no');render();return}
+  sheetKind='short';const ids=['coins1','coins2','coins3'],fit=ids.find(id=>packGet(id)>=need)||'coins3';
+  const row=id=>{const p=PRODUCTS[id];return'<div class="prod'+(id===fit?' best':'')+'"><img src="art/ui-coin.png" alt=""><div><b>'+p.n+(p.tag?' <em class="ptag">'+p.tag+'</em>':'')+'</b><small>'+p.d+(id===fit?(p.d.endsWith('.')?' ':'. ')+(packGet(id)>=need?'Covers it.':'Gets you closest.'):'')+'</small></div><button class="btn" data-buy="'+id+'" data-for="1">'+priceOf(id)+'</button></div>'};
+  buyFor=null;shortThen={need,then};
+  openSheet('Short of coins','<p><b>'+label+'</b> needs <b>'+fmtN(need)+'</b> more coins.</p><div class="prods">'+[fit].concat(ids.filter(i=>i!==fit)).map(row).join('')+'</div><button class="linkbtn" id="toEarn">Free ways to earn coins</button>');
+}
+let shortThen=null;
 function buy(id){track('buy',{id});
   const p=PRODUCTS[id];if(!p||(p.once&&G.owned[id])||(id==='welcome'&&!welcomeOn()))return;
   if(shopOff()){toast('The shop is not available in this copy of the game.',4000);return}
@@ -3454,19 +3472,19 @@ function adParcel(){if(adsLeft()<=0){offer=null;note='That is all the ad rewards
     G.board[i]=pc;note='A second parcel arrived, with '+parcelText(pc)+' inside.';sfx('parcel');persist();render(-1,i)})}
 const ePrice=()=>{const t=dayStr(new Date());if(G.ebuy.d!==t)G.ebuy={d:t,n:0};return lvC(50*Math.pow(2,G.ebuy.n)*(G.story&&G.story.pearl>=3?.75:1))};
 function coinEnergy(){
-  tickEnergy();const p=ePrice();if(G.coins<p){note='40 energy costs '+p+' coins right now.';sfx('no');openShop();return}
-  G.coins-=p;const lf=addEnergy(40);G.ebuy.n++;note='+40 energy for '+p+' coins.'+flaskNote(lf);sfx('spawn');persist();render();if(sheetKind==='zap')$('#sheet').hidden=true;else openShop();
+  tickEnergy();const p=ePrice();if(G.coins<p){openShort(p-G.coins,'40 energy',coinEnergy);return}
+  G.coins-=p;const lf=addEnergy(40);G.ebuy.n++;note='+40 energy for '+p+' coins.'+flaskNote(lf);sfx('spawn');persist();render();if(sheetKind==='zap'||sheetKind==='short')$('#sheet').hidden=true;else openShop();
 }
 function openShop(){
   sheetKind='shop';const row=(ic,n,d,btn,cls)=>'<div class="prod'+(cls||'')+'"><img src="art/ui-'+ic+'.png" alt=""><div><b>'+n+'</b><small>'+d+'</small></div>'+btn+'</div>';
   const pb=id=>PRODUCTS[id].once&&G.owned[id]?'<span class="own">Owned ✓</span>':shopOff()?'<button class="btn" disabled>Not available</button>':'<button class="btn" data-buy="'+id+'">'+priceOf(id)+'</button>';
-  const pr=(id,cls)=>row(PRODUCTS[id].ic,PRODUCTS[id].n,PRODUCTS[id].d,pb(id),cls);
+  const pr=(id,cls)=>row(PRODUCTS[id].ic,PRODUCTS[id].n+(PRODUCTS[id].tag?' <em class="ptag">'+PRODUCTS[id].tag+'</em>':''),PRODUCTS[id].d,pb(id),cls);
   let h='<button class="linkbtn top" id="toEarn">Free ways to earn coins and energy</button>';h+=shopOff()?'<p class="testnote">Purchases are not available in this copy of the game.</p>':!TEST_SHOP?'':'<p class="testnote"><b>Test mode.</b> Nothing here charges real money. Purchases work for real once the game is in the App Store and Google Play.</p>';
-  h+='<div class="prods"><h3>No money needed</h3>'+(mktOpen()?'<div class="prod"><img src="art/face-rosa.png" alt=""><div><b>Rosa\'s market</b><small>Parts for coins, with new stock every day.</small></div><button class="btn alt" id="toMkt">Visit</button></div>':'')+row('energy','40 energy','Paid for with coins. The price doubles with each buy and resets every day.','<button class="btn alt" id="e40"'+(G.coins<ePrice()?' disabled':'')+'>'+fmtN(ePrice())+' coins</button>')
+  h+='<div class="prods"><h3>No money needed</h3>'+(mktOpen()?'<div class="prod"><img src="art/face-rosa.png" alt=""><div><b>Rosa\'s market</b><small>Parts for coins, with new stock every day.</small></div><button class="btn alt" id="toMkt">Visit</button></div>':'')+row('energy','40 energy','Paid for with coins. The price doubles with each buy and resets every day.','<button class="btn alt" id="e40"'+(G.coins<ePrice()&&shopOff()?' disabled':'')+'>'+fmtN(ePrice())+' coins</button>')
     +row('energy','20 energy',G.owned.noads?adsLeft()+' left today.':'Watch a short ad. '+adsLeft()+' left today.','<button class="btn alt" id="adE"'+(adsLeft()<=0?' disabled':'')+'>'+(G.owned.noads?'Collect':'Watch')+'</button>');
   if(welcomeOn())h+='<h3>Welcome offer · ends in <span class="wEnd">'+hm(G.welcome.t+WELCOME_MS-Date.now())+'</span></h3>'+pr('welcome',' best');
   if(!G.owned.starter)h+='<h3>Best value</h3>'+pr('starter',' best');
-  h+='<h3>Coins</h3><p class="hintline">Coin packs grow with your town: from level 9, every level adds more coins to each pack.</p>'+pr('coins1')+pr('coins2')+pr('coins3')+'<h3>For good</h3>'+pr('noads')+'</div><button class="linkbtn" id="restore">Restore purchases</button>';
+  h+='<h3>Coins</h3><p class="hintline">'+(firstDouble()?'<b>Your first buy doubles the coins in any coin pack.</b> ':'')+'Coin packs grow with your town: every level adds more coins to each pack.</p>'+pr('coins1')+pr('coins2')+pr('coins3')+'<h3>For good</h3>'+pr('noads')+'</div><button class="linkbtn" id="restore">Restore purchases</button>';
   openSheet('Shop',h);
 }
 
@@ -3516,9 +3534,9 @@ function openNoEnergy(){if(G.energy<1)funnel('wall');
   let h='<p>Energy refills by 1 every 2 minutes. The next one comes in <b id="zNext">'+clock(next)+'</b>, and the tank is full again in '+hm(full)+'.</p><div class="prods">';
   if(G.res>0)h+=row('ui-energy','Backup energy',G.res+' energy saved. It pours in by itself when you run out.','<button class="btn" id="zRes">Use it now</button>',' best');
   if(welcomeOn())h+='<h3>Welcome offer · ends in <span class="wEnd">'+hm(G.welcome.t+WELCOME_MS-now)+'</span></h3>'+row('ui-gift',PRODUCTS.welcome.n,PRODUCTS.welcome.d,pb('welcome'),' best');
-  h+='<h3>Keep going</h3>'+row('ui-energy','40 energy','Paid for with coins. The price doubles with each buy and resets every day.','<button class="btn alt" id="e40"'+(G.coins<ePrice()?' disabled':'')+'>'+fmtN(ePrice())+' coins</button>');
+  h+='<h3>Keep going</h3>'+row('ui-energy','40 energy','Paid for with coins. The price doubles with each buy and resets every day.','<button class="btn alt" id="e40"'+(G.coins<ePrice()&&shopOff()?' disabled':'')+'>'+fmtN(ePrice())+' coins</button>');
   if(adsLeft()>0)h+=row('ui-energy','20 energy',G.owned.noads?adsLeft()+' left today.':'Watch a short ad. '+adsLeft()+' left today.','<button class="btn alt" id="adE">'+(G.owned.noads?'Collect':'Watch')+'</button>');
-  if(!shopOff()){h+='<h3>Coins</h3>';if(!G.owned.starter&&!welcomeOn())h+=row('ui-gift',PRODUCTS.starter.n,PRODUCTS.starter.d,pb('starter'),' best');h+=row('ui-coin',PRODUCTS.coins1.n,PRODUCTS.coins1.d,pb('coins1'))+row('ui-coin',PRODUCTS.coins2.n,PRODUCTS.coins2.d,pb('coins2'))}
+  if(!shopOff()){h+='<h3>Coins</h3>';if(!G.owned.starter&&!welcomeOn())h+=row('ui-gift',PRODUCTS.starter.n,PRODUCTS.starter.d,pb('starter'),' best');h+=row('ui-coin',PRODUCTS.coins1.n,PRODUCTS.coins1.d,pb('coins1'))+row('ui-coin',PRODUCTS.coins2.n+' <em class="ptag">Popular</em>',PRODUCTS.coins2.d,pb('coins2'))}
   h+='</div><button class="btn alt" id="zShop">See the whole shop</button><button class="linkbtn" id="toEarn">All the free ways to earn energy and coins</button>';
   openSheet('Out of energy',h);
 }
@@ -3553,6 +3571,7 @@ function makeReq(){
   else if(G.lvl>=RUSH_LV&&G.tut>=9&&Math.random()<RUSH_P){const rl=Math.max(2,l-1);G.req={who:id,c,l:rl,pay:2*(rl*rl*3+5),rush:1,until:Date.now()+RUSH_MS,bonus:{c:ch[Math.floor(Math.random()*ch.length)],l:Math.max(3,Math.min(6,l))}};sfx('rush');buzz('light')}
   if(ruleOn('neighbor'))G.req.pay=Math.round(G.req.pay*1.5);
   if(expHas(2))G.req.pay=Math.round(G.req.pay*1.25); /* the express mail car */
+  G.req.pay=payC(G.req.pay);
 }
 const askLine=q=>FOLK[q.who].n.split(' ')[0]+': "'+(q.open?'The '+BLD[q.open-1].n+' is ready to open its doors. All it needs is '+aName(CH[q.c].names[q.l-1])+'.':q.story&&STORY[q.who]&&storyAt(q.who)<3?STORY[q.who].s[storyAt(q.who)][0].replace('{x}',aName(CH[q.c].names[q.l-1])):q.rush?'Rush job! I need '+aName(CH[q.c].names[q.l-1])+' in the next three minutes.':FOLK[q.who].ask.replace('{x}',CH[q.c].names[q.l-1].toLowerCase()))+'"';
 function giveReq(btn){
@@ -3577,7 +3596,7 @@ function newTrain(){
   const st=G.done.reduce((a,b)=>a+b,0),ex=G.lvl>=36&&Math.random()<.2,long=!ex&&G.lvl>=11&&Math.random()<.3,n=ex?4:long?3:st>=4&&Math.random()<.5?2:1,req=[];
   for(let k=0;k<n;k++)req.push([ch[Math.floor(Math.random()*ch.length)],Math.max(2,Math.min(6,2+Math.floor(st/5)+Math.floor(Math.random()*2)))]);
   if(long)ctxOpen('longtrain','A longer freight train just pulled in.');if(ex)ctxOpen('express','Express freight just pulled in.');
-  G.train={req,until:Date.now()+(ex?360000:long?300000:240000)*(chapHas(0)?1.25:1),pay:Math.round(req.reduce((a,r)=>a+r[1]*r[1]*3,0)*(ex?2:long?1.5:1)*(storyAt('ida')>=3?1.2:1)*(ruleOn('freight')?1.25:1)*(expHas(0)?1.25:1)),zap:lateZap(ex?25:long?15:10),long:long?1:0,ex:ex?1:0};
+  G.train={req,until:Date.now()+(ex?360000:long?300000:240000)*(chapHas(0)?1.25:1),pay:payC(req.reduce((a,r)=>a+r[1]*r[1]*3,0)*(ex?2:long?1.5:1)*(storyAt('ida')>=3?1.2:1)*(ruleOn('freight')?1.25:1)*(expHas(0)?1.25:1)),zap:lateZap(ex?25:long?15:10),long:long?1:0,ex:ex?1:0};
 }
 const tg=ms=>storyAt('hattie')>=3?ms/2:ms; /* Hattie's timetable halves the wait for trains */
 function trainTick(){
@@ -4153,7 +4172,7 @@ $('#shB').addEventListener('click',e=>{{const nx=e.target.closest('[data-next]')
   const pd=e.target.closest('[data-ped]');if(pd){buyPed(+pd.dataset.ped);return}
   {const nd=e.target.closest('.need[data-c]');if(nd){toast(needNote(nd.dataset.c,+nd.dataset.l),6000);return}}
   {const er=e.target.closest('[data-earn]');if(er){earnGo(er.dataset.earn);return}}if(e.target.closest('#toEarn')){openEarn();return}if(e.target.closest('#toToday')){openGift('today');return}
-  const bb=e.target.closest('[data-buy]');if(bb){buy(bb.dataset.buy);return}
+  const bb=e.target.closest('[data-buy]');if(bb){if(bb.dataset.for&&shortThen)buyFor={id:bb.dataset.buy,f:shortThen.then};buy(bb.dataset.buy);return}
   if(e.target.closest('#zShop')){openShop();return}if(e.target.closest('#zRes')){$('#sheet').hidden=true;tickEnergy();const u=pourRes(true);note=u?'+'+u+' energy from your backup.'+(G.res?' '+G.res+' is still saved.':''):'Your energy is full. Keep the backup for when you run low.';sfx(u?'flask':'no');persist();render();return}
   if(e.target.closest('#e40')){coinEnergy();return}if(e.target.closest('#adE')){adEnergy();return}if(e.target.closest('#restore'))restore()});
 $('#scene').addEventListener('click',e=>{if(e.target.closest('#scSkip')){sceneQ=[];nextLine();return}nextLine()});
