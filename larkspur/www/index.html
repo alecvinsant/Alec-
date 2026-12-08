@@ -1685,11 +1685,18 @@ function spawn(idx){
   if(free)rise('Free tap',document.querySelector('.cell[data-i="'+to+'"]'));
 }
 const combo={n:0,t:0}; /* the merge combo: not saved, it only lasts a few seconds */
+/* merging away the last pair of a part an open card needs asks once: merging the same pair again within 8 seconds goes ahead */
+let mGuard=null;
+function guardMerge(a){if(!G||G.tut<9)return false;const k=a.c+a.l,w=wanted();if(!w.has(k)||w.has(a.c+(a.l+1)))return false;
+  if(G.board.filter(x=>x&&x.c===a.c&&x.l===a.l&&!x.bin).length>2)return false;
+  const now=Date.now();if(mGuard&&mGuard.k===k&&now-mGuard.t<8000){mGuard=null;return false}
+  mGuard={k,t:now};note='A card needs '+aName(CH[a.c].names[a.l-1])+'. Merging this pair uses them up. Merge again to do it anyway.';sfx('no');buzz('light');return true}
 function act(from,to){
   if(from===to)return;const a=G.board[from],b=G.board[to];if(!a)return;
   if(a.deb||(b&&b.deb)){sel=-1;note='Storm debris stays put. Tap it to clear it for 1 energy.';sfx('no');render();return}let pop=-1,nl=0,luck='',fl=0,cb=0;const wc=G.charm>0;lastAct=G.act=Date.now();
   if(!b){G.board[to]=a;G.board[from]=null;sfx('move')}
   else if(a.e&&b.e){G.board[to]={e:a.e+b.e};G.board[from]=null;fl=a.e+b.e;sfx('move')}
+  else if(a.c&&b.c&&a.c===b.c&&a.l===b.l&&a.l<8&&guardMerge(a)){sel=-1;render();return}
   else if(a.c&&b.c&&a.c===b.c&&a.l===b.l&&a.l<8){nl=a.l+1;if(wc)G.charm--;if(G.tut>=9&&Math.random()<(luckBase()+(storyAt('otis')>=3?.01:0))*(wc||evOn('luck')?3:1)*(ruleOn('lucky')?2:1)){luck=nl<8&&Math.random()<.5?'jump':'twin'; /* a jump never skips past a part an open card wants: give a spare of it instead */
     if(luck==='jump'){const w=wanted();if(w.has(a.c+nl)&&!w.has(a.c+(nl+1)))luck='twin'}}if(luck==='jump')nl++;
     G.board[to]={c:a.c,l:nl};if(a.gold||b.gold)G.board[to].gold=1;G.board[from]=luck==='twin'?{c:a.c,l:nl}:null;pop=to;sfx(luck?'lucky':'merge',a.l,(to%COLS)/(COLS-1)*1.2-.6);buzz(luck?'medium':'light');if(G.tut===1)G.tut=2;
