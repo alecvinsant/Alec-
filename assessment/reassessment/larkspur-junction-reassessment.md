@@ -216,3 +216,17 @@ The rest of the path to 70 is unchanged:
 - release keys and a device test pass;
 - soft-launch retention data;
 - a decision on making energy truly scarce late in the game, which would slow progress.
+
+
+### Batch 6 follow-up: 2-energy taps after level 31
+
+The 3-day late-game bot run now ends 9 of 10 sessions out of energy (0 before). It makes 27% fewer parts and fills 29% fewer orders.
+
+| Category | Weight | Was | Now | Why |
+|---|---|---|---|---|
+| Difficulty balancing | 3 | 6 | 7 | Late energy, the reason this was held, is now a real limit (measured) |
+| Resource and economic balancing | 5 | 6 | 7 | Coins (batch 5) and energy (now) are both scarce, and both have something to buy them for |
+
+Retention and engagement are not lowered, but the risk in N-4 is now larger: the slower late game is now slower still for players who don't pay.
+
+**New total: 638 + 3 + 5 = 646, so 64.6, reported as 65 / 100.**

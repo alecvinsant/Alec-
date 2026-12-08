@@ -79,3 +79,23 @@ The same automated player ran 3 game days from my level 58 save twice, once on t
 **No measurable difference for this player.** The taper only changes what is *added* (level-ups, prizes, backup room). Late in the game most energy comes from the refill (1 every 2 minutes, about 720 a day). The bot plays about 80 minutes a day and never uses that much. A player who plays longer each day will feel the smaller backup and smaller prizes; a casual player won't.
 
 To make energy truly scarce late in the game, the refill or the tap cost has to change, for example 2 energy per tap on crates at level 5 and above. That slows progress, which you asked me not to do after level 30, so I've left it for your decision.
+
+## Follow-up: 2 energy a tap on big crates (your go-ahead)
+
+From level 31, crates at level 5 and up take **2 energy a tap**. Free taps from crate upgrades are still free. Lower crates and the seasonal crate still take 1.
+- Those crates show a small "2⚡" badge.
+- Gus explains it the first time it applies.
+- The workshop says so from level 25.
+- With 1 energy left, the game says the crate needs 2. If no 1-energy crate is left, it opens the energy offers.
+- Levels 1–30 are unchanged. Checked by `fix-checks/check-heavy.js`: 2 energy on the level 58 save, 1 on the level 20 save, no page errors.
+
+The same 3-day bot run from my level 58 save, now with three builds:
+
+| | Batch 5 | Batch 6 taper | **2-energy taps** |
+|---|---|---|---|
+| Minutes played | 241 | 240 | **178** |
+| Parts made | 4,806 | 4,826 | **3,520 (−27%)** |
+| Orders filled | 210 | 207 | **150 (−29%)** |
+| Sessions that ended out of energy | 0 of 10 | 0 of 10 | **9 of 10** |
+
+Late in the game energy now runs out in almost every session, so the energy offers (coins, ads or purchase) come up where they matter. The cost is about 27% less progress per day for a player who doesn't buy energy. That is the trade-off you accepted; watch it in the soft launch (finding N-4).
