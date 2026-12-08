@@ -1012,7 +1012,7 @@ const expTank=o=>o&&o.exp&&o.exp.c>5?10:0; /* the express sleeping car */
 const maxE=()=>maxFor(G?G.lvl:1)+expTank(G)+(chapHas(2)?10:0); /* energy never goes above this; anything extra goes to backup energy */
 const NATIVE=window.LarkspurNative||null; /* the store app supplies purchase(id), restore() and showRewardedAd() */
 const IN_APP=!!(NATIVE||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())); /* running inside the App Store or Google Play app */
-const TEST_SHOP=!IN_APP;
+const TEST_SHOP=!IN_APP&&(location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/[?&]testshop\b/.test(location.search)); /* the test shop only runs locally or with ?testshop, never on a hosted web copy (I-3) */
 if(IN_APP)document.documentElement.classList.add('native'); /* in case Capacitor arrived after the head script ran */ /* only a browser copy gets the free test shop and test ads; the store app never gives purchases away */
 const CH={
  tool:{label:'Tools',gen:'🗄️',genName:'Tool cabinet',icons:['🔩','🔧','🔨','🪚','⛏️','🧰','⚙️','🚂'],names:['Bolt','Wrench','Hammer','Saw','Pickaxe','Toolkit','Gearworks','Engine']},
@@ -1643,7 +1643,10 @@ function activeOrders(){const a=[],have=chainsIn(G);for(let i=0;i<BLD.length&&a.
   if(BLD[i].st[G.done[i]].some(r=>!have.includes(r[0])))break;a.push(i)}return a}
 function findReq(req,used){
   used=used||new Set();const out=[];
-  for(const r of req){let f=-1;for(let i=0;i<N;i++){const it=G.board[i];if(it&&it.c===r[0]&&it.l===r[1]&&!used.has(i)){f=i;break}}out.push(f);if(f>=0)used.add(f)}
+  for(const r of req){let f=-1;for(let i=0;i<N;i++){const it=G.board[i];if(it&&it.c===r[0]&&it.l===r[1]&&!used.has(i)){f=i;break}}
+    /* the order strip (used.share): a part another card already counts on still counts here, so both cards show ready and the player picks which one gets it */
+    if(f<0&&used.share)for(let i=0;i<N;i++){const it=G.board[i];if(it&&it.c===r[0]&&it.l===r[1]&&!out.includes(i)){f=i;break}}
+    out.push(f);if(f>=0)used.add(f)}
   return out;
 }
 function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs)fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x&&!x.wait)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
@@ -1684,7 +1687,8 @@ function spawn(idx){
   if(G.energy<1){note='Out of energy. It refills by 1 every 2 minutes, up to '+maxE()+'.';offer=adsLeft()>0?{kind:'energy',note}:null;sfx('no');render();
     if(G.tut>=9&&Date.now()-zapAt>45000&&$('#sheet').hidden&&$('#scene').hidden&&$('#lvlup').hidden)openNoEnergy();else maybeAskRemind();return}
   let to=emptyNear(idx);if(to<0&&autoRack(idx))to=emptyNear(idx);if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
-  const g=G.board[idx].g,cs=CRATE[crateLv(g)],q=cs.q||0,r=Math.random(),l=r<q?4:r<q+cs.t?3:(r<cs.b?2:1),free=cs.f>0&&Math.random()<cs.f,gd=G.lvl>=GOLD_LV&&Math.random()<GOLD_P*(evOn('gold')?6:1)*(ruleOn('gold')?2:1);
+  let g=G.board[idx].g,cs=CRATE[crateLv(g)],q=cs.q||0,r=Math.random(),l=r<q?4:r<q+cs.t?3:(r<cs.b?2:1),free=cs.f>0&&Math.random()<cs.f,gd=G.lvl>=GOLD_LV&&Math.random()<GOLD_P*(evOn('gold')?6:1)*(ruleOn('gold')?2:1);
+  if(gd&&evOn('gold'))l=Math.max(l,q>0?4:cs.t>0?3:2); /* a gold rush gives golden parts at the crate's best level, so they help instead of cluttering the yard */
   if(!free){G.energy--;if(G.energy<1&&pourRes())rise('+'+lastPour+' backup energy',$('#refill'))}const gr=G.grease>0,lv=gr?Math.min(8,l+1):l;if(gr)G.grease--;G.board[to]=gd?{c:g,l:lv,gold:1}:{c:g,l:lv};note=rackMsg;rackMsg='';lastGen=idx;markSeen(g,lv);if(gd){goldFound(g,lv);faceFx(back('gus')?'gus':'hattie','surprised','A golden one!',document.querySelector('.cell[data-i="'+to+'"]'))}if(gr&&!G.grease)note=(note?note+' ':'')+'Your crate grease has run out.';if(G.tut===0)G.tut=1;taskEvent('spawn');sfx('spawn',0,(to%COLS)/(COLS-1)*1.2-.6);persist();render(-1,to);
   if(free)rise('Free tap',document.querySelector('.cell[data-i="'+to+'"]'));
 }
@@ -1785,11 +1789,13 @@ function tidy(){
   if(RM)return;G.board.forEach((it,i)=>{const c=document.querySelector('.cell[data-i="'+i+'"]'),r=it&&before.get(it);if(!c||!r||!c.animate)return;const n=c.getBoundingClientRect(),dx=r.left-n.left,dy=r.top-n.top;
     if(dx||dy)c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)',delay:Math.min(160,i*4)})})}
 /* the full-yard tip names the shed when it has room: nothing else on screen points to it */
-function yardFullNote(){return shedUsed()<G.shedCap?'The yard is full. Drag a part onto the shed to store it, merge a pair, or sell one.':'The yard and the shed are both full. Merge a pair, or sell a part you do not need.'}
+function yardFullNote(){const nc=G.tut>=9&&!G.board.some(x=>x&&x.g),n=typeof clutter==='function'?clutter(clutGold()).length:0;
+  if(nc)return n?'Every crate is on the rack and the yard is full. Clear '+n+' unneeded parts to make room.':'Every crate is on the rack. Sell or merge a part, then bring a crate back from the shed.';
+  return shedUsed()<G.shedCap?'The yard is full. Drag a part onto the shed to store it, merge a pair, or sell one.':'The yard and the shed are both full. Merge a pair, or sell a part you do not need.'}
 /* clear clutter: low-level parts that nothing wants right now (no card, train, stall or exhibition, and no card wants a higher part of
    that line to merge toward), sold in one go after a preview. Golden ones too, unless the player ticks Keep golden parts */
 const CLUT_MAX=5,clutGold=()=>!(G&&G.keepGold);
-function clutter(gold){const w=wanted(),top={};w.forEach(k=>{const m=k.match(/^(.*?)(\d+)$/);if(m)top[m[1]]=Math.max(top[m[1]]||0,+m[2])});
+function clutter(gold){const w=wanted(),top={};w.forEach(k=>{const m=String(k).match(/^(.*?)(\d+)$/);if(m)top[m[1]]=Math.max(top[m[1]]||0,+m[2])});
   return G.board.map((it,i)=>it&&it.c&&!it.g&&!it.bin&&!it.p&&!it.deb&&!it.fire&&!it.e&&it.l<=CLUT_MAX&&(gold||!it.gold)&&!w.has(it.c+it.l)&&!((top[it.c]||0)>it.l)?i:-1).filter(i=>i>=0)}
 function openClutter(){sheetKind='clutter';const ids=clutter(clutGold()),ng=clutter(true).length-clutter(false).length;
   let h;if(!ids.length)h='<p>Everything in the yard has a use right now. Nothing to clear.</p>'+(ng>0?'<label class="clg"><input type="checkbox" id="clutGold" checked> Keep golden parts ('+ng+')</label>':'');
@@ -3422,7 +3428,7 @@ const welcomeSold=()=>!shopOff()&&!(NATIVE&&NATIVE.purchase&&!(NATIVE.prices&&NA
 function welcomeStart(){if(!G.welcome&&G.lvl>=WELCOME_LV&&!G.buys&&!G.owned.starter&&welcomeSold()){G.welcome={t:Date.now()};persist(true)}}
 const hm=ms=>{const m=Math.max(1,Math.ceil(ms/60000)),h=Math.floor(m/60);return h?h+' h '+(m%60)+' min':m+' min'};
 const priceOf=id=>(NATIVE&&NATIVE.prices&&NATIVE.prices[id])||PRODUCTS[id].price;
-const shopOff=()=>IN_APP&&!(NATIVE&&NATIVE.purchase); /* the store app without its purchase connection: nothing is sold, and nothing is given away */
+const shopOff=()=>(IN_APP&&!(NATIVE&&NATIVE.purchase))||(!IN_APP&&!TEST_SHOP); /* the store app without its purchase connection: nothing is sold, and nothing is given away */
 function grant(id,later){
   const p=PRODUCTS[id];if(!p)return;if(p.once&&G.owned[id])return;
   if(id==='starter'){G.coins+=packCoins(500);addEnergy(packZap(100));G.shedCap+=2}
@@ -3984,8 +3990,9 @@ function render(pop,drop){
     const sv=sellVal(it),b2=document.createElement('button');b2.className='btn alt';b2.textContent='Sell · '+sv;b2.setAttribute('aria-label','Sell for '+sv+' coins');
     b2.onclick=()=>{const i=sel,was=G.board[i];G.coins+=sv;G.board[i]=null;sel=-1;
       note='Sold the '+(was.gold?'golden ':'')+CH[was.c].names[was.l-1].toLowerCase()+' for '+sv+' coins.';sold={it:was,sv,note};sfx('sell');placePending();persist();render()};
-    if(exhOn()&&exhOk(it)&&!wanted(1).has(it.c+8)){const i=sel;b2.className='btn';b2.textContent='Exhibit';b2.setAttribute('aria-label','Enter it at the county exhibition for XP and coins');b2.onclick=()=>exhibit(i)}
-    w.appendChild(b1);w.appendChild(b2);info.appendChild(w)}
+    w.appendChild(b1);w.appendChild(b2);
+    if(exhOn()&&exhOk(it)&&!wanted(1).has(it.c+8)){const i=sel,b3=document.createElement('button');b3.className='btn';b3.textContent='Exhibit';b3.setAttribute('aria-label','Enter it at the county exhibition for XP and coins');b3.onclick=()=>exhibit(i);w.appendChild(b3)} /* Sell stays beside Exhibit: one set of verbs at every level */
+    info.appendChild(w)}
   if(sold&&sold.note===note&&note){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn alt';b.textContent='Undo';
     b.onclick=()=>{const s=sold;sold=null;if(s&&s.many){if(G.coins<s.sv){note='The coins from that sale are already spent, so it cannot be undone.';render();return}let back=0;s.many.forEach(([j,it])=>{const k=G.board[j]?G.board.indexOf(null):j;if(k>=0){G.board[k]=it;back++}});G.coins-=Math.round(s.sv*back/s.many.length);note=back<s.many.length?'There was room for only '+back+' of them.':'';sfx('move');persist();render();return}
       const i=G.board.indexOf(null);if(!s||i<0||G.coins<s.sv){note=!s?'':i<0?'There is no room in the yard to put it back.':'The coins from that sale are already spent, so it cannot be undone.';render();return}
@@ -3998,7 +4005,7 @@ function render(pop,drop){
   if(sel>=0&&G.board[sel]&&G.board[sel].e){const w=document.createElement('div');w.className='acts';const b1=document.createElement('button');b1.className='btn alt';b1.textContent='Store';b1.onclick=()=>store(sel);w.appendChild(b1);info.appendChild(w)}
   setH('#shedN',shedUsed()+'<small>/'+G.shedCap+'</small>');$('#giftBtn').classList.toggle('has',giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady()||festReady(festNow())||(()=>{const c=conBoard();return!!c&&c.seen!==c.day&&c.offers.length>0&&!c.active.length})());
   /* orders */
-  const os=document.createDocumentFragment(),used=new Set();
+  const os=document.createDocumentFragment(),used=new Set();used.share=1;
   activeOrders().forEach(bi=>{
     const b=BLD[bi],req=b.st[G.done[bi]],found=findReq(req,used),el=document.createElement('div');el.className='order';
     el.innerHTML='<div><b>'+b.n+'</b><small>Stage '+(G.done[bi]+1)+' of 2</small></div>'+needHtml(req,found);
