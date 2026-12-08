@@ -1,0 +1,27 @@
+2026-12-08T18:25 session 1 L6 103 / 400 XP E0 C1048 5 of 40 restored | Front Street gen 478
+2026-12-08T22:01 session 2 L8 401 / 590 XP E9 C2733 7 of 40 restored | Front Street gen 526
+2026-12-09T07:40 session 3 L10 378 / 810 XP E14 C3557 11 of 40 restored | Fairground Row gen 526
+2026-12-09T12:53 session 4 L11 500 / 930 XP E0 C4244 13 of 40 restored | Fairground Row gen 324
+2026-12-09T18:21 session 5 L12 110 / 1060 XP E0 C6014 13 of 40 restored | Fairground Row gen 281
+2026-12-09T22:05 session 6 L13 92 / 1195 XP E12 C7428 Collect 3 | Fairground Row gen 523
+2026-12-10T07:52 session 7 L13 1022 / 1195 XP E0 C10100 Collect 3 | Fairground Row gen 431
+2026-12-10T12:38 session 8 L14 745 / 1335 XP E0 C13900 15 of 40 restored | Fairground Row gen 433
+2026-12-10T18:27 session 9 L14 1312 / 1335 XP E0 C16200 15 of 40 restored | Fairground Row gen 268
+2026-12-10T21:23 session 10 L15 314 / 1485 XP E0 C17300 15 of 40 restored | Fairground Row gen 213
+2026-12-11T07:55 session 11 L15 1119 / 1485 XP E0 C17400 18 of 40 restored | Orchard Lane gen 367
+2026-12-11T12:36 session 12 L16 441 / 1640 XP E0 C17800 20 of 40 restored | Orchard Lane gen 342
+2026-12-11T18:28 session 13 L16 1017 / 1640 XP E0 C19500 21 of 40 restored | Orchard Lane gen 263
+2026-12-11T21:33 session 14 L16 1396 / 1640 XP E0 C20600 Collect 3 | Orchard Lane gen 161
+2026-12-12T08:06 session 15 L17 885 / 1805 XP E31 C23100 22 of 40 restored | Orchard Lane gen 494
+2026-12-12T12:31 session 16 L17 1660 / 1805 XP E0 C24400 23 of 40 restored | Orchard Lane gen 317
+2026-12-12T18:12 session 17 L18 643 / 1975 XP E0 C27400 Collect 4 | Orchard Lane gen 345
+2026-12-12T22:00 session 18 L18 1255 / 1975 XP E0 C27200 27 of 40 restored | Harbor Row gen 262
+2026-12-13T07:53 session 19 L18 1918 / 1975 XP E0 C26500 29 of 40 restored | Harbor Row gen 252
+2026-12-13T12:42 session 20 L19 648 / 2155 XP E0 C29400 Collect 3 | Harbor Row gen 314
+2026-12-13T18:29 session 21 L19 1464 / 2155 XP E0 C32300 29 of 40 restored | Harbor Row gen 385
+2026-12-13T21:43 session 22 L19 2008 / 2155 XP E0 C34700 29 of 40 restored | Harbor Row gen 275
+2026-12-14T18:28 session 23 L20 968 / 2340 XP E0 C33600 30 of 40 restored | Harbor Row gen 453
+2026-12-14T21:48 session 24 L20 1584 / 2340 XP E0 C36700 30 of 40 restored | Harbor Row gen 244
+2026-12-15T07:42 session 25 L20 2332 / 2340 XP E0 C36100 30 of 40 restored | Harbor Row gen 372
+2026-12-15T12:26 session 26 L21 2 / 2645 XP E140 C37100 30 of 40 restored | Harbor Row gen 0
+DONE 2026-12-15T12:26:11.400Z L21 30 of 40 restored {"taps":10111,"drags":7688,"gen":8849,"merges":7688,"sells":0,"orders":253,"sessions":26,"overlays":385}

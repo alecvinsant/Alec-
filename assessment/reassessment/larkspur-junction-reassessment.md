@@ -165,3 +165,32 @@ The original assessment projected about 62 if all P0 and P1 items were done. The
 5. **One new mechanic per seasonal fair**, plus a stall shortcut when the yard is full (N-3). Variety +1.
 
 Together that's about 63-64 on these weights. Beyond that needs production scale (audio, live events, animation), as the original assessment said.
+
+
+## Addendum: after batch 5
+
+Batch 5 (`../fixes-batch-5.md`) targeted N-1, N-2, N-3 and the gaps named in the table above. I re-scored only the categories where a listed reason for the old score was addressed and measured.
+
+| Category | Weight | Was | Now | Why |
+|---|---|---|---|---|
+| Onboarding and tutorials | 4 | 7 | 8 | Exact levels and one part per card are now taught: a guide page shown the first time the merge guard fires, and in the full guide |
+| Gameplay depth | 5 | 5 | 6 | Coins become a choice at level 10 (paint), not 25. Friendship hearts now change play (energy perks) |
+| Resource and economic balancing | 5 | 5 | 6 | N-1 measured: 37.1k coins at level 20, down from 45.4k (original 39.4k), with a coin sink alongside. Energy late is still plentiful, and the perks add a little more |
+| Visual quality | 4 | 6 | 7 | The street's coin bubbles and arrows, which crowded the late street, are about a third smaller and sit above the roofs |
+| Animation quality | 3 | 5 | 6 | A construction stage (scaffolding) in the in-street restore. Squash and stretch on merges was already there |
+| UI/UX design | 4 | 6 | 7 | N-2 fixed (12.3M, "3h 5m"). Stall shortcut for N-3. Nothing overflows from 320 to 768 px with 12 million coins |
+| App Store competitiveness | 3 | 4 | 5 | New store screenshots and preview video from the current game, now in the repository |
+
+**New total: 601 + 4 + 5 + 5 + 4 + 3 + 4 + 3 = 629, so 62.9, reported as 63 / 100** (was 60).
+
+**Why not 70.** The remaining gap is in heavy-weight categories that I can't move from here:
+- Player retention (weight 7) and engagement (5) are predictions, and without real-player data I won't raise them further.
+- Professional polish (4) is held by the placeholder release keys and the missing device test pass.
+- Music and sound weren't heard.
+- Replayability (2) and originality (3) would need new mechanics, such as a distinct twist for each seasonal fair.
+
+Reaching about 70 realistically needs:
+- release keys and a device test pass (polish +1, commercial +1);
+- a soft launch with real retention numbers (retention and engagement, up to +1 each if they hold);
+- a new mechanic for each fair (variety and originality +1);
+- hand-painted building variants instead of colour filters (originality, visual).

@@ -22,7 +22,17 @@ These changes target the reassessment's open findings (N-1 to N-3) and the categ
 
 ## Bot run C: fresh game to level 21
 
-BOT_RESULTS
+The same automated player as run A in the reassessment, from a fresh game on the same start date and simulated clock. It doesn't paint, visit the fair stall or buy energy, so these coin totals are what a player has who spends nothing on the new paint.
+
+| Level reached | Run A (batch 4) coins | Run C (batch 5) coins | Run C game day |
+|---|---|---|---|
+| 12 | 8,313 | 7,684 | 2 |
+| 14 | 16,800 | 16,800 | 3 |
+| 16 | 23,800 | 21,100 | 4 |
+| 18 | 33,700 | 27,700 | 6 |
+| 20 | 45,400 | **37,100** | 8 |
+
+At level 20 the player has 18% fewer coins than after batch 4, and fewer than the original game's 39,400. Repainting one building at that level costs about 2,400 coins, so a player who repaints a street spends most of what they have saved. Level 20 now comes on day 8 (day 7 in run A): pay is lower, so builds wait longer for coins. There were 0 forced sells, as in run A, and 0 page errors in 26 sessions. Logs are in `evidence/fix-bot-batch5/`.
 
 ## Still open
 
