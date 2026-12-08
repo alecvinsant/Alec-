@@ -58,8 +58,8 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .s1,.s2{filter:drop-shadow(2px 3px 0 rgba(34,49,58,.22))}
 .shd{fill:#22313a;opacity:.14}.s0 .shd{opacity:.05}
 .scaf path{fill:none;stroke:#a8733f;stroke-width:2.5;stroke-linecap:round}
-.fresh .bld,.fresh .bimg{animation:rebuilt .7s;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes rebuilt{0%{transform:scaleY(.55)}60%{transform:scaleY(1.1)}}
+.fresh .bld,.fresh .bimg{animation:rebuilt 1.1s;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rebuilt{0%{transform:scaleY(.55);filter:saturate(0) brightness(1.25)}55%{transform:scaleY(1.1);filter:saturate(.4) brightness(1.15)}100%{filter:none}}
 /* work orders */
 #orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #fund{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;border-radius:12px;background:var(--paper);border:2px solid #b8860b;box-shadow:0 2px 0 rgba(0,0,0,.08)}#fund[hidden]{display:none}
@@ -780,6 +780,10 @@ body.played .cell.gen .pi{margin-bottom:0}
 #reveal .rv-k{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#6b4a00}
 #reveal .rv-n{font:400 34px/1.05 var(--display);color:#2a2117;text-shadow:0 2px 0 #fff4c2}
 #reveal .rv-art{position:relative;height:min(330px,42vh);aspect-ratio:92/115;margin:4px 0}
+#reveal .rv-art.car img,#reveal .rv-art.street img,#reveal .rv-art.street .rv-scaf{display:none}.rv-art .rv-street{display:none}
+#reveal .rv-art.street{aspect-ratio:auto;width:min(360px,92vw);height:auto}.rv-art.street .rv-street{display:block;position:relative;aspect-ratio:800/190;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.35);border:3px solid #fff7dc}
+.rv-street>div{position:absolute;inset:0}.rv-street svg{width:100%;height:100%;display:block}#reveal.go .rv-street .bf{animation:rvbf 1.4s 1.1s ease-in-out forwards}@keyframes rvbf{to{opacity:0}}
+.fresh .dust circle{fill:#efe3c8;stroke:#d8c7a2;stroke-width:1.2;opacity:0;animation:dust 1.2s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes dust{0%{opacity:.95;transform:translate(0,0) scale(.35)}100%{opacity:0;transform:translate(var(--dx),-16px) scale(1.7)}}
 #reveal .rv-art.car img{display:none}.rv-art .rv-car{display:none}.rv-art.car .rv-car{display:grid;place-items:center;gap:14px;height:100%}.rv-art.car{aspect-ratio:auto;width:min(340px,86vw)}
 .rv-car svg{width:78%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}.rv-car .rv-tr{width:100%}
 .xpark{cursor:pointer}
@@ -798,7 +802,7 @@ body.played .cell.gen .pi{margin-bottom:0}
 #reveal.go .rv-p,#reveal.go .rv-who,#reveal.go .rv-go{animation:rvin .5s ease-out both;animation-delay:1.1s}#reveal.go:not(.long) .rv-p,#reveal.go:not(.long) .rv-who,#reveal.go:not(.long) .rv-go{animation-delay:.45s}
 #reveal.go .rv-n{animation:rvin .5s ease-out both}@keyframes rvin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #reveal.big .rv-n{font-size:40px}
-@media(prefers-reduced-motion:reduce){#reveal .rv-rays,#reveal.go *{animation:none!important}#reveal .rv-ruin,#reveal .rv-scaf{opacity:0}}
+@media(prefers-reduced-motion:reduce){#reveal .rv-street .bf{display:none}#reveal .rv-rays,#reveal.go *{animation:none!important}#reveal .rv-ruin,#reveal .rv-scaf{opacity:0}}
 
 .stag.otag{background:#b5532f}
 .order.civic{border-top-color:#b5532f}
@@ -1293,7 +1297,7 @@ const $=s=>document.querySelector(s);
 const setT=(q,v)=>{const e=typeof q==='string'?$(q):q;v=String(v);if(e&&e.textContent!==v)e.textContent=v},
   setH=(q,v)=>{const e=typeof q==='string'?$(q):q;if(e&&e._h!==v){e.innerHTML=v;e._h=v}};
 let ordSig='',fitRO=null;
-let G=null,sel=-1,view=0,note='',freshB=-1,lastAct=Date.now(),drag=null,lastGen=-1,tillReady=false,lastXPk=-1,lastFestT=-1,fxB=-1,binSel=-1;
+let G=null,sel=-1,view=0,note='',freshB=-1,freshT=0,lastAct=Date.now(),drag=null,lastGen=-1,tillReady=false,lastXPk=-1,lastFestT=-1,fxB=-1,binSel=-1;
 
 /* ---------- sound and music, all synthesized in the browser ---------- */
 let AC=null,sfxBus=null,musBus=null,noiseBuf=null;
@@ -1714,7 +1718,7 @@ function deliver(bi,btn){
   const cost=bCost(bi);if(G.coins<cost){note='Building the '+BLD[bi].n+' costs '+cost+' coins, and you have '+G.coins+'. Earn more from requests, freight trains and the town till.';sel=-1;sfx('no');render();return}
   const flyIt=grabCells(found),bEl=Math.floor(bi/8)===view?document.querySelector('#town [data-b="'+bi+'"]'):null,tEl=bEl||(btn&&btn.closest('.order')),tR=tEl&&tEl.getBoundingClientRect();
   const gb=goldBonus(found,2);found.forEach(f=>G.board[f]=null);
-  tillUpdate();G.coins+=gb-cost;G.done[bi]++;track('build',{b:bi,st:G.done[bi]});sel=-1;lastGen=-1;freshB=bi;if(G.tut>=2&&G.tut<9){G.tut=9;G.guided=1;G.nextTrain=Math.max(G.nextTrain||0,Date.now()+45000);funnel('tutorial');setTimeout(()=>{note='Well done! That is the game: make parts, merge, build. How to play is always in the menu.';render()},1400)}view=Math.floor(bi/8);lastAct=G.act=Date.now();
+  tillUpdate();G.coins+=gb-cost;G.done[bi]++;track('build',{b:bi,st:G.done[bi]});sel=-1;lastGen=-1;if(G.done[bi]===2&&G.tut>=9)rvB=bi;else{freshB=bi;freshT=Date.now()+1500};if(G.tut>=2&&G.tut<9){G.tut=9;G.guided=1;G.nextTrain=Math.max(G.nextTrain||0,Date.now()+45000);funnel('tutorial');setTimeout(()=>{note='Well done! That is the game: make parts, merge, build. How to play is always in the menu.';render()},1400)}view=Math.floor(bi/8);lastAct=G.act=Date.now();
   note=BLD[bi].n+(G.done[bi]===2?' is fully restored':' is patched up')+' for '+cost+' coins.'+(gb?' Golden parts paid back '+gb+'.':'');
   if(G.done[bi]===2&&BLD[bi].unlock){G.pending.push(BLD[bi].unlock);note+=' A '+CH[BLD[bi].unlock].genName.toLowerCase()+' rolled into the yard.'}
   {const k=Math.floor(bi/8);if(G.done[bi]===2&&streetDone(k)&&k+1<NS&&streetOpen(k+1)){view=k+1;note+=' '+STREETS[k+1].n+' is open.'}}
@@ -2899,16 +2903,16 @@ const CHAP_WAIT=[0,6,10]; /* hours the crews work after stage 1 and stage 2, so 
 function chapTell(){const c0=G&&G.chap;if(c0&&c0.wait&&Date.now()>=c0.wait&&!uiBusy()){c0.wait=0;persist();const y=chapCur();if(y){note=y.p.n+': the crews are ready for the next stage, '+y.p.stages[y.s].toLowerCase()+'.';render()}return}
   const x=chapCur();if(!x||x.s||G.chap.told>=x.k||G.tut<9||uiBusy())return;G.chap.told=x.k;persist();
   view=x.p.st;render();sayLine(x.p.who,x.p.open,'happy');note='New chapter: '+x.p.n+'. Its card is in your work orders.'}
-function buildChap(btn,paid){const x=chapCur();if(!x||(x.wait&&!paid))return;let found=[],gb=0;
+function buildChap(btn,paid){const x=chapCur();if(!x||(x.wait&&!paid))return;let found=[],gb=0,snap=null;
   if(!paid){found=findReq(x.req);if(found.some(f=>f<0))return;
     if(G.coins<x.cost){fundStart('chap',x.cost,found,btn,x.p.n+': '+x.p.stages[x.s].toLowerCase());return}}
   btn=btn||$('#fund');const card=btn&&(btn.closest('.order')||btn),cR=card&&card.getBoundingClientRect(),flyIt=grabCells(found);gb=paid?0:goldBonus(found,2);
   if(!paid){found.forEach(f=>G.board[f]=null);G.coins+=gb-x.cost}const c=chapSt();sel=-1;lastGen=-1;lastAct=G.act=Date.now();let xp=x.req.reduce((a,q)=>a+6*q[1],0);
   view=x.p.st;const line=x.p.lines[x.s];
   if(c.s<2){c.s++;c.wait=Date.now()+CHAP_WAIT[c.s]*3600000;note=x.p.n+': '+x.p.stages[x.s].toLowerCase()+', done. Look at '+STREETS[x.p.st].n+'. The crews start on the next stage: it is ready in '+CHAP_WAIT[c.s]+' hours.';setTimeout(()=>sayLine(x.p.who,line,'happy'),700)}
-  else{c.k++;c.s=0;xp+=150;const lf=addEnergy(25);note=x.p.n+' is finished! '+x.p.perk+flaskNote(lf);bump('chap');
-    setTimeout(()=>{confettiAt(cR);fireworks(4)},500);setTimeout(()=>sayLine(x.p.who,line,'happy'),900)}
-  addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');if(!paid)rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();flyImgs(flyIt,cR);
+  else{drawTown();snap={b:townSnap()};c.k++;c.s=0;xp+=150;const lf=addEnergy(25);note=x.p.n+' is finished! '+x.p.perk+flaskNote(lf);bump('chap');
+    setTimeout(()=>{confettiAt(cR);revealStreet('Street chapter finished',x.p.n,x.p.perk,snap,()=>{fireworks(4);sayLine(x.p.who,line,'happy')})},500)}
+  addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');if(!paid)rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();if(snap){view=x.p.st;drawTown();snap.a=townSnap()}flyImgs(flyIt,cR);
 }
 function openChapters(){sheetKind='chap';const c=G.chap||{k:0,s:0};
   let h='<p>Once a street is finished, one of its townsfolk has a bigger plan for it. Each chapter has three stages, changes its street for good, and leaves a lasting perk.</p><div class="prods">';
@@ -2983,14 +2987,14 @@ const civicOn=()=>!!G&&expDoneAll();
 const civicSt=()=>{if(!G.civic||typeof G.civic!=='object')G.civic={k:0,s:0};return G.civic};
 const civicHas=k=>!!(G&&G.civic&&G.civic.k>k);
 function civicCur(){if(!civicOn()||routeCur())return null; /* shares the express slot with route legs */const c=civicSt();if(c.k>=CIVIC.length)return null;const p=CIVIC[c.k];return{k:c.k,p,s:c.s,req:p.req[c.s],cost:lvC(Math.round((7000+2000*c.k)*(c.s?1.5:1)/500)*500)}}
-function buildCivic(btn,paid){const x=civicCur();if(!x)return;let found=[],gb=0;
+function buildCivic(btn,paid){const x=civicCur();if(!x)return;let found=[],gb=0,snap=null;
   if(!paid){found=findReq(x.req);if(found.some(f=>f<0))return;
     if(G.coins<x.cost){fundStart('civic',x.cost,found,btn,x.p.n+(x.s?', second stage':''));return}}
   btn=btn||$('#fund');const card=btn&&(btn.closest('.order')||btn),cR=card&&card.getBoundingClientRect(),flyIt=grabCells(found);gb=paid?0:goldBonus(found,2);
   if(!paid){found.forEach(f=>G.board[f]=null);G.coins+=gb-x.cost}const c=civicSt();sel=-1;lastGen=-1;lastAct=G.act=Date.now();let xp=x.req.reduce((a,q)=>a+6*q[1],0);
   if(c.s===0){c.s=1;note=x.p.n+': halfway there, for '+fmtN(x.cost)+' coins.'}
-  else{c.k++;c.s=0;xp+=500;view=x.p.st;note=x.p.n+' is finished. Look at '+STREETS[x.p.st].n+'!';bump('civic');setTimeout(()=>{confettiAt(cR);fireworks(6)},500);setTimeout(()=>sayLine(x.p.who,x.p.line,'happy'),900)}
-  addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();flyImgs(flyIt,cR);
+  else{view=x.p.st;drawTown();snap={b:townSnap()};c.k++;c.s=0;xp+=500;note=x.p.n+' is finished. Look at '+STREETS[x.p.st].n+'!';bump('civic');setTimeout(()=>{confettiAt(cR);revealStreet('Town project finished',x.p.n,STREETS[x.p.st].n+' will never look the same.',snap,()=>{fireworks(6);sayLine(x.p.who,x.p.line,'happy')})},500)}
+  addXP(xp);taskEvent('deliver');festTickets(10,btn);buzz('success');rise('−'+fmtN(x.cost)+' coins',btn);sfx('build');placePending();persist();render();if(snap){view=x.p.st;drawTown();snap.a=townSnap()}flyImgs(flyIt,cR);
 }
 /* what the finished projects look like on each street (in the 800 x 190 street drawing) */
 function civicArt(v){let h='';if(!G||!G.civic)return h;
@@ -3739,7 +3743,19 @@ function showTitle(){
 function slideTown(d){sfx('swish');if(RM)return;const t=document.querySelector('#townScroll .tw');if(!t)return;t.classList.remove('sl','sr');void t.offsetWidth;t.classList.add(d<0?'sl':'sr');const off=()=>t.classList.remove('sl','sr');t.addEventListener('animationend',off,{once:true});clearTimeout(t._sl);t._sl=setTimeout(off,500)} /* a left-over slide class collapsed the strip */
 /* the restoration reveal: the ruin gives way to the restored building, full screen. The long version plays for the first
    few buildings and for every finished street; after that a short one, and a tap skips it at any time. */
-let rvThen=null,rvT=0;
+let rvThen=null,rvT=0,rvB=-1; /* rvB: the building whose in-street moment plays once its reveal closes */
+/* the in-street restore moment: dust puffs at the building's feet while it springs up from grey into colour */
+function dustSvg(i){const x=(i%8)*100+50;let h='<g class="dust" aria-hidden="true">';[[-34,-26,9],[-18,-12,11],[0,-4,12],[18,12,11],[34,26,9],[-26,-30,7],[26,30,7]].forEach(([o,dx,r],n)=>{h+='<circle cx="'+(x+o)+'" cy="'+(158-(n>4?10:0))+'" r="'+r+'" style="--dx:'+dx+'px;animation-delay:'+(n*40)+'ms"/>'});return h+'</g>'}
+/* the street reveal, for civic projects and street chapters: the street before and after, full screen */
+function townSnap(){const t=$('#town');return t?t.outerHTML.replace(/ id="town"/,'').replace(/<svg /,'<svg class="rvs" '):''}
+function revealStreet(kick,name,text,snap,then){const el=$('#reveal');if(!el){if(then)then();return}
+  el.querySelector('.rv-k').textContent=kick;el.querySelector('.rv-n').textContent=name;el.querySelector('.rv-p').textContent=text;el.querySelector('.rv-who').hidden=true;
+  const art=el.querySelector('.rv-art');art.classList.add('street');let sv=art.querySelector('.rv-street');if(!sv){sv=document.createElement('div');sv.className='rv-street';art.appendChild(sv)}
+  sv.innerHTML='<div class="aft">'+snap.a+'</div><div class="bf">'+snap.b+'</div>';
+  el.classList.toggle('long',true);el.classList.toggle('big',false);el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+  el.hidden=false;rvThen=()=>{art.classList.remove('street');if(then)then()};rvT=Date.now();sfx('street');buzz('success');
+  if(!RM)setTimeout(()=>{if(!el.hidden)burstAt(sv.getBoundingClientRect(),20)},1700);
+  clearTimeout(reveal.t);reveal.t=setTimeout(revealEnd,5600)}
 function reveal(bi,then){
   const el=$('#reveal');if(!el||G.tut<9){if(then)then();return}
   const k=Math.floor(bi/8),all=bi<TOWN&&townDone(),st=streetDone(k);G.rvN=(G.rvN||0)+1;persist(true);
@@ -3754,7 +3770,7 @@ function reveal(bi,then){
   if(!RM)setTimeout(()=>{if(!el.hidden)burstAt(el.querySelector('.rv-art').getBoundingClientRect(),all||st?26:14)},long?1500:700);
   clearTimeout(reveal.t);reveal.t=setTimeout(revealEnd,long?(all||st?6500:4800):2600);
 }
-function revealEnd(){const el=$('#reveal');if(!el||el.hidden)return;el.hidden=true;const f=rvThen;rvThen=null;render();if(f)f();setTimeout(showLevel,300)}
+function revealEnd(){const el=$('#reveal');if(!el||el.hidden)return;el.hidden=true;if(rvB>=0){freshB=rvB;freshT=Date.now()+1500;rvB=-1}const f=rvThen;rvThen=null;render();if(f)f();setTimeout(showLevel,300)}
 $('#reveal').addEventListener('click',()=>{if(Date.now()-rvT>350)revealEnd()});
 function celebrate(bi){
   const box=document.querySelector('.townbox');if(!box)return;const k=Math.floor(bi/8),all=bi<TOWN&&townDone(),st=streetDone(k);
@@ -3848,12 +3864,12 @@ function shape(i){
 function drawTown(){
   let h=(artB?'<image'+(STREETS[view].br?' class="brsc"':'')+' href="art/scene-'+STREETS[view].sc+'.png" x="0" y="0" width="800" height="190" preserveAspectRatio="none"/>':SCENE)+chapArt(view,false);{const fd=fairOn()&&fairDef();if(fd)h+=bunting(fd.col);else if(G.done.slice(view*8,view*8+8).every(d=>d===2))h+=bunting()}
   if(G.ev&&G.ev.k==='storm'&&G.ev.done&&G.ev.clean)h+=rainbowSvg();
-  for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+'<text class="lbl" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
+  for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+(i===freshB&&!RM?dustSvg(i):'')+'<text class="lbl" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
   h+=decoArt(view)+civicArt(view)+chapArt(view,true)+expParked(view);
   tillUpdate();tillReady=Math.floor(G.till||0)>=TILL_MIN;
   let top='';freshVeh=-1;for(let i=view*8;i<view*8+8;i++){const u=upBadge(i);if(u)top+='<g data-b="'+i+'">'+u+'</g>';if(G.dmg&&G.dmg[i]){const x=(i%8)*100+50;top+='<g class="dmgb" data-b="'+i+'"><circle cx="'+(x-36)+'" cy="64" r="11" fill="#c2574f" stroke="#fff" stroke-width="2.2"/><path d="M'+(x-36)+' 57.5v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="'+(x-36)+'" cy="70" r="1.8" fill="#fff"/></g>'}}
   if(tillReady)for(let i=view*8;i<view*8+8;i++)if(G.done[i]===2){const x=(i%8)*100+50;top+='<g class="tillc"><circle cx="'+x+'" cy="72" r="17" fill="#fff7dc" stroke="#b8860b" stroke-width="2.5"/><image href="art/ui-coin.png" x="'+(x-13)+'" y="59" width="26" height="26"/></g>'}
-  setH('#town',h);setH('#ttb',top);freshB=-1;
+  setH('#town',h);setH('#ttb',top);if(Date.now()>freshT)freshB=-1;
   $('#stName').textContent=STREETS[view].n;$('#stPrev').disabled=view===0;
   const nx=view+1<NS&&streetOpen(view+1);$('#stNext').disabled=!nx;$('#stNext').title=view+1<NS&&!nx?(STREETS[view+1].br?'The branch line to Silver Lake opens at level '+BR_LV+', once the Express engine is built':'Opens when '+STREETS[view].n+' is finished'):'';
   tillChip();ambLights();if(tvOpen)tvRender();
