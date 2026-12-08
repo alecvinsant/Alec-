@@ -295,7 +295,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .cell .firei svg{width:100%;height:100%}
 @keyframes flick{from{transform:translateX(-50%) scale(1,1)}to{transform:translateX(-50%) scale(1.08,.92)}}
 @keyframes burn{from{background-color:#fff3e6}to{background-color:#ffd9bf}}
-.paints{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 8px}.pnt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 2px;border:1.5px solid #d8c9a8;border-radius:10px;background:#fffaf0;font:inherit;color:inherit;cursor:pointer}.pnt i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8a7a5a}.pnt b{font-size:11px;line-height:1.1;text-align:center}.pnt small{font-size:10px;opacity:.8}.pnt.on{border-color:#2f7d4f;background:#eef7ea}
+.paints{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 8px}.pnt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 2px;border:1.5px solid #d8c9a8;border-radius:10px;background:#fffaf0;font:inherit;color:inherit;cursor:pointer}.pnt img{width:40px;height:50px;object-fit:contain}.pnt b{font-size:11px;line-height:1.1;text-align:center}.pnt small{font-size:10px;opacity:.8}.pnt.on{border-color:#2f7d4f;background:#eef7ea}
 .bimg.dmg{filter:grayscale(.85) brightness(.72) contrast(1.05)}
 .sdmg{filter:grayscale(.8) brightness(.8)}
 .dmgfx .smoke{fill:#6b6f73;opacity:0;animation:smoke 2.7s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -785,6 +785,7 @@ body.played .cell.gen .pi{margin-bottom:0}
 #reveal .rv-art.street{aspect-ratio:auto;width:min(360px,92vw);height:auto}.rv-art.street .rv-street{display:block;position:relative;aspect-ratio:800/190;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.35);border:3px solid #fff7dc}
 .rv-street>div{position:absolute;inset:0}.rv-street svg{width:100%;height:100%;display:block}#reveal.go .rv-street .bf{animation:rvbf 1.4s 1.1s ease-in-out forwards}@keyframes rvbf{to{opacity:0}}
 .fresh .scaf{animation:scaf 1.3s ease-in forwards;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes twg{to{opacity:.6}}.cwrow{display:flex;justify-content:center;gap:2px;margin:2px 0 8px}.cwrow img{width:36px;height:45px;object-fit:contain}.cwgrid{display:grid;gap:2px;max-width:340px;margin:0 auto}.cwc,.cwx{aspect-ratio:1;min-width:0}.cwc{position:relative;border:1.5px solid #8a7a5a;border-radius:4px;background:#fffdf6;font:700 clamp(12px,4vw,18px)/1 inherit;color:#22313a;padding:0;cursor:pointer}.cwc sup{position:absolute;left:2px;top:1px;font-size:8px;font-weight:600;opacity:.7}.cwc.on{background:#fbecc4}.cwc.cur{background:#f2c14e;border-color:#8a5a00}.cwc.ok{background:#dcefd6;color:#2f7d4f}.cwclue{margin:8px 2px;min-height:2.6em}.cwkeys div{display:flex;justify-content:center;gap:3px;margin:3px 0}.cwkeys button{flex:1;max-width:34px;min-height:44px;border:1px solid #c7b693;border-radius:6px;background:#fffaf0;font:600 15px inherit;color:#22313a;padding:0;cursor:pointer}.cwlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.cwlist p{margin:3px 0;cursor:pointer}.cwlist p.on{font-weight:700}.cwlist p.ok{text-decoration:line-through;opacity:.6}.twbed{font-size:26px;width:44px;text-align:center}.twrace{position:relative;height:34px;margin:6px 4px;border-radius:17px;background:linear-gradient(#bfe3ef,#7fc0d6);font-size:22px}.twrace span{position:absolute;top:3px;transition:left .5s}.twrace i{position:absolute;right:6px;top:3px;font-style:normal}.twglow{animation:twg 2.4s ease-in-out infinite alternate}
 @keyframes scaf{0%,45%{opacity:1;transform:none}100%{opacity:0;transform:translateY(18px) scaleY(.8)}}
 .dust circle{fill:#efe3c8;stroke:#d8c7a2;stroke-width:1.2;opacity:0;animation:dust 1.2s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes dust{0%{opacity:.95;transform:translate(0,0) scale(.35)}100%{opacity:0;transform:translate(var(--dx),-16px) scale(1.7)}}
 #reveal .rv-art.car img{display:none}.rv-art .rv-car{display:none}.rv-art.car .rv-car{display:grid;place-items:center;gap:14px;height:100%}.rv-art.car{aspect-ratio:auto;width:min(340px,86vw)}
@@ -1010,7 +1011,7 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
 const COLS=7,ROWS=6,N=COLS*ROWS,REGEN=120000; /* one energy every 2 minutes */
 const E_BASE=100,E_STEP=2,E_TOP=50; /* the energy tank holds 100 at level 1 and 2 more at every level up to level 50 */
 const maxFor=l=>E_BASE+E_STEP*(Math.min(l||1,E_TOP)-1);
-const lvGift=l=>Math.min(40,16+2*Math.max(0,l-10)+Math.min(l,10)); /* energy that comes with each new level: 18 at level 2, 26 at level 10, then 2 more a level up to 40 */
+const lvGift=l=>l>30?Math.max(20,40-(l-30)):Math.min(40,16+2*Math.max(0,l-10)+Math.min(l,10)); /* tapers after level 30 so energy stays worth buying */ /* energy that comes with each new level: 18 at level 2, 26 at level 10, then 2 more a level up to 40 */
 const expTank=o=>o&&o.exp&&o.exp.c>5?10:0; /* the express sleeping car */
 const maxE=()=>maxFor(G?G.lvl:1)+expTank(G)+(chapHas(2)?10:0); /* energy never goes above this; anything extra goes to backup energy */
 const NATIVE=window.LarkspurNative||null; /* the store app supplies purchase(id), restore() and showRewardedAd() */
@@ -1623,7 +1624,7 @@ function pourRes(force){if(!G||!(G.res>0))return 0;if(G.energy>=1&&!force)return
   G.energy+=u;G.res-=u;lastPour=u;if(G.energy>=maxE())G.last=Date.now();return u}
 /* energy stops at the limit; the rest goes to backup energy (G.res), never to the yard. Backup holds at most one full
    tank (flaskCap), so saved energy cannot pile up without end late in the game. */
-const flaskCap=()=>maxE();
+const flaskCap=()=>Math.round(maxE()*(G&&G.lvl>30?Math.max(.4,1-(G.lvl-30)*.03):1)); /* backup energy holds less late in the game */
 const flaskTotal=()=>G.res||0;
 let flaskSpill=0; /* energy the last addEnergy call could not keep: the flask was full */
 function addEnergy(n){
@@ -1652,7 +1653,7 @@ function findReq(req,used){
     out.push(f);if(f>=0)used.add(f)}
   return out;
 }
-function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs)fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x&&!x.wait)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
+function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs){fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});twWants().forEach(o=>w.add(o.c+o.l))}if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x&&!x.wait)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
 function emptyNear(idx){
   const x0=idx%COLS,y0=Math.floor(idx/COLS);let best=[],bd=1e9;
   for(let i=0;i<N;i++){if(G.board[i])continue;const d=Math.abs(i%COLS-x0)+Math.abs(Math.floor(i/COLS)-y0);if(d<bd){bd=d;best=[i]}else if(d===bd)best.push(i)}
@@ -1761,7 +1762,7 @@ function markSeen(c,l){
   achNote('album');
 }
 /* sheet families (R7): one colour and icon per kind of sheet, so they stop looking alike */
-const SFAM=[['today',/^(Today|Weekly festival|Seasonal events|Contracts)$/,'ui-gift'],['town',/^(Town till|Town museum|The Evening Express|Express routes|Decorate |Your progress)/,'ui-train'],
+const SFAM=[['today',/^(Today|Weekly festival|Weekly crossword|Seasonal events|Contracts)$/,'ui-gift'],['town',/^(Town till|Town museum|The Evening Express|Express routes|Decorate |Your progress)/,'ui-train'],
  ['yard',/^(Workshop|Storage shed|The peddler|Collection album)/,'ui-shed'],['shop',/^(Shop|Out of energy|Earn and grow)/,'ui-coin']];
 const SKIND={gift:'today',fest:'today',fair:'today',con:'today',bld:'town',till:'town',museum:'town',express:'town',routes:'town',decor:'town',prog:'town',workshop:'yard',shed:'yard',ped:'yard',album:'yard',market:'yard',shop:'shop',zap:'shop',earn:'shop'};
 function famOf(t){const r=SFAM.find(f=>f[1].test(t));if(r)return r;if(FAIRS.some(F=>F.n===t))return SFAM[0];if(BLD.some(b=>b.n===t))return['town',0,'ui-star'];const k=SKIND[sheetKind];return k?SFAM.find(f=>f[0]===k):['help',0,'ui-help']} /* the title first; the kind for titles that change (the weekly festival) */
@@ -1880,7 +1881,7 @@ function openAlbum(){
    x8 at 40 and x12 at 50. Energy prizes grow with the tank, and prize parts go up a level at 20 and again at 35. */
 const rwMul=l=>l<=8?1:1+Math.pow(l-8,1.5)/25;
 const rwLv=()=>G?G.lvl:1;
-const rwZap=()=>maxE()/E_BASE;
+const rwZap=()=>Math.min(maxE(),maxFor(30))/E_BASE; /* energy prizes stop growing at level 30 */
 const rwRound=x=>x>=1000?Math.round(x/50)*50:x>=200?Math.round(x/10)*10:Math.max(5,Math.round(x/5)*5);
 function scaled(p){if(!p)return p;const q=Object.assign({},p),L=rwLv();
   if(q.coins)q.coins=rwRound(q.coins*rwMul(L)*payMul());if(q.zap)q.zap=rwRound(q.zap*rwZap());
@@ -2171,6 +2172,7 @@ function openGift(tab){
   if(hasT)h+='<div class="ptabs"><button data-gtab="today"'+(giftTab==='today'?' class="on"':'')+'>Today'+(i.ready||wheelReady()||fairReady()?' <i class="dot"></i>':'')+'</button><button data-gtab="tasks"'+(giftTab==='tasks'?' class="on"':'')+'>Tasks'+(tasksToday()?' '+tasksToday().list.filter(taskDone).length+'/'+tasksToday().list.length:'')+(claimable()||weekClaimable()?' <i class="dot"></i>':'')+'</button></div>';
   if(giftTab==='today'){
   h+=fairCard();
+  if(G.lvl>=CW_LV){cwNow();const S=G.cw,n=cwNow().words.length;h+='<h3 class="sec">Weekly challenge</h3><div class="prods"><div class="wk"><img src="art/bld-'+CODE[3]+'-done.png" alt=""><div><b>Weekly crossword</b><small>'+(S.done?'Crossword Row is restored. New puzzle in '+untilMonday()+'.':S.solved.length+' of '+n+' words. Each one restores a house on Crossword Row.')+'</small></div><button class="btn'+(S.done?' alt':'')+'" id="toCw">'+(S.solved.length||S.done?'Open':'Play')+'</button></div></div>'}
   {const f=festNow(),cb=conBoard();if(f||cb){h+='<div class="prods">';
     if(f)h+='<div class="wk"><img src="art/ui-star.png" alt=""><div><b>Weekly festival</b><small>'+fmtN(f.t)+' tickets'+(festReady(f)?'. A prize is ready!':'')+'</small></div><button class="btn'+(festReady(f)?'':' alt')+'" id="toFest">Open</button></div>';
     if(cb){const a=cb.active.slice().sort((x,y)=>x.until-y.until)[0];h+='<div class="wk"><img src="art/ui-coin.png" alt=""><div><b>Contracts</b><small>'+(a?'Your contract is due at '+conDue(a)+'.':cb.offers.length+' on the board today.')+'</small></div><button class="btn'+(!a&&cb.seen!==cb.day&&cb.offers.length?'':' alt')+'" id="toCon">Open</button></div>'}
@@ -2596,7 +2598,7 @@ function openBuilding(i){
       if(t>=SPRUCE.length){if(G.gild&&G.gild[i])h+='<p class="hintline">Gilded: it earns 50% more.</p>';
         else if(G.lvl>=GILD_LV){const c=gildCost(i);h+='<div class="wk sm"><img src="art/deco-statue.png" alt=""><div><b>Gild it</b><small>Earns 50% more for the town till</small></div><button class="btn" data-gild="'+i+'"'+(G.coins<c?' disabled':'')+'>'+fmtN(c)+' coins</button></div>'}
         else h+='<p class="hintline">At level '+GILD_LV+' you can gild it so it earns 50% more.</p>'}}
-    if(G.lvl>=PAINT_LV){const pc=paintCost(i),cur=paintOf(i);h+='<h3 class="sec">Paint</h3><div class="paints">'+PAINTS.map((q,k)=>'<button class="pnt'+(k===cur?' on':'')+'" data-paint="'+i+'" data-k="'+k+'"'+(k===cur?' aria-pressed="true"':'')+'><i style="background:'+(q.sw||'linear-gradient(135deg,#c98a4a,#7a9a6a)')+'"></i><b>'+q.n+'</b><small>'+(k===cur?'Now':k?fmtN(pc)+' coins':'Free')+'</small></button>').join('')+'</div>'}
+    if(G.lvl>=PAINT_LV){const pc=paintCost(i),cur=paintOf(i);h+='<h3 class="sec">Paint</h3><div class="paints">'+PAINTS.map((q,k)=>'<button class="pnt'+(k===cur?' on':'')+'" data-paint="'+i+'" data-k="'+k+'"'+(k===cur?' aria-pressed="true"':'')+'><img src="art/'+(k?'paint/bld-'+CODE[i]+'-p'+k:'bld-'+CODE[i]+'-done')+'.png" alt=""><b>'+q.n+'</b><small>'+(k===cur?'Now':k?fmtN(pc)+' coins':'Free')+'</small></button>').join('')+'</div>'}
     else h+='<p class="hintline">At level '+PAINT_LV+' you can repaint it in a new color.</p>';
     if(ctxOn('rods')){h+='<h3 class="sec">Storm protection</h3><div class="prods"><div class="wk sm'+(hasRod(i)?' done':'')+'"><svg class="vic" viewBox="-12 -26 24 28" aria-hidden="true"><path d="M0 2V-18" stroke="#9a5b2c" stroke-width="2"/><path d="M0 -18V-25" stroke="#c98a4a" stroke-width="1.5" stroke-linecap="round"/><circle cx="0" cy="-17" r="3" fill="#d6914f" stroke="#7a4520" stroke-width=".8"/><path d="M5 -24L9 -17H6L9 -11" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-linejoin="round"/></svg><div><b>Lightning rod</b><small>'+(hasRod(i)?'Lightning cannot damage it':'Lightning can never damage it')+'</small></div>'+(hasRod(i)?'<span class="own">Fitted ✓</span>':'<button class="btn" data-rod="'+i+'"'+(G.coins<rodCost(i)?' disabled':'')+'>'+fmtN(rodCost(i))+' coins</button>')+'</div></div>'+(G.lvl<STORM_LV?'<p class="hintline">Storms reach Larkspur at level '+STORM_LV+'.</p>':'')}
   }else{h+='<p class="hintline">'+(activeOrders().includes(i)?'It is one of your work orders right now.':'Restore the buildings before it first.')+'</p><h3 class="sec">What it needs</h3><div class="prods">';
@@ -3291,6 +3293,7 @@ function openFair(){
   h+='</div>';
   if(f.stall.every(o=>o.done)){const t=dayStr(new Date());h+=f.more===t?'<p class="hintline">New stall orders in '+untilMidnight()+'.</p>':'<button class="btn alt" id="fairMore"'+(!G.owned.noads&&adsLeft()<=0?' disabled':'')+'>'+adWord('Three more orders')+'</button>'}
   else h+='<p class="hintline">Parts the stall wants have a gold border in the yard. New orders every day.</p>';
+  h+=twHtml(F);
   h+='<h3 class="sec">Prizes</h3><div class="prods">';
   FAIR_AT.forEach((a,k)=>{const p=fairPrize(k,F),got=f.got.includes(k),ok=f.r>=a,tx=prizeText(p);
     h+='<div class="wk sm'+(got?' done':ok?' ready':'')+(k===FAIR_AT.length-1&&!got&&!ok?' chest':'')+'"><img src="'+prizeImg(p)+'" alt=""><div><b>'+tx.charAt(0).toUpperCase()+tx.slice(1)+'</b><small>'+a+' ribbons</small></div>'+(got?'<span class="own">Collected ✓</span>':ok?'<button class="btn" data-fairp="'+k+'">Collect</button>':'<span class="lock">'+(a-f.r)+' to go</span>')+'</div>'});
@@ -3305,6 +3308,136 @@ function claimFair(k){const f=fairOn();if(!f||f.got.includes(k)||f.r<FAIR_AT[k])
   if(f.got.length===FAIR_AT.length){bump('fair');note+=' You won every prize!'}sfx('gift');buzz('success');persist();render();openFair()}
 function moreStall(){const f=fairOn(),t=dayStr(new Date());if(!f||f.more===t||!f.stall.every(o=>o.done))return;if(!G.owned.noads&&adsLeft()<=0)return;
   showAd(()=>{if(!G.owned.noads)G.adDay.n++;f.more=t;f.stall=fairStall(fairDef());note='Three more stall orders.';sfx('parcel');persist();render();openFair()})}
+
+/* ---------- each fair's own twist (batch 6): Blossom beds, Regatta race, Harvest table, Winter Lights lamps ---------- */
+const TW_GROW=3*3600e3,TW_RACE=2*3600e3;
+const twBase=()=>Math.max(3,Math.min(6,3+Math.floor(G.lvl/10)));
+const twPick=(lines,l)=>{const ch=chainsIn(G).concat(['ev'+(fairDef()||{}).k]),ok=lines.filter(c=>ch.includes(c)||c.startsWith('ev'));const c=ok.length?ok[Math.floor(Math.random()*ok.length)]:ch[0];return{c,l:Math.max(2,Math.min(7,l)),done:0}};
+const TWN={blossom:{n:'Flower beds',d:'Plant a Blossom part in a bed. In 3 hours it has grown two levels, ready to pick.'},
+ regatta:{n:'The river race',d:'Start the day\'s race, then fill three gates before the boat reaches the bridge in 2 hours. Win all three for the trophy.'},
+ harvest:{n:'The long table',d:'Each guest brings a dish request. Fill every seat for the feast prize. A new table is laid the next day.'},
+ lights:{n:'Light Front Street',d:'Eight lamps along Front Street, each wanting a part. Every lamp you light glows on the street. Light all eight for the grand prize.'}};
+function twState(){const f=fairOn(),F=fairDef();if(!f||!F)return null;const t=dayStr(new Date()),B=twBase();
+  if(!f.tw||f.tw.k!==F.k){f.tw={k:F.k};
+    if(F.k==='blossom')f.tw.beds=[null,null,null];
+    if(F.k==='lights')f.tw.lamps=[0,1,2,3,4,5,6,7].map(i=>twPick(i%3===0?['evlights']:i%3===1?['lamp']:['cloth','wood'],2+Math.floor(i*(B-1)/7)));
+    persist(true)}
+  const w=f.tw;
+  if(F.k==='harvest'&&w.day!==t){w.day=t;w.fed=0;const g=Object.keys(FOLK).filter(id=>id!==F.host&&back(id)).slice(0,5);
+    w.seats=(g.length?g:['hattie']).map((who,i)=>Object.assign({who},twPick(i%2?['bake','farm']:['evharvest','bake'],B-1+(i%2))));persist(true)}
+  if(F.k==='regatta'&&w.race&&!w.race.over&&Date.now()>w.race.end){w.race.over=1;persist(true)}
+  return w}
+/* the parts the twist still wants, for gold borders */
+function twWants(){const w=twState();if(!w)return[];const o=[];
+  (w.lamps||[]).forEach(x=>{if(!x.done)o.push(x)});(w.seats||[]).forEach(x=>{if(!x.done)o.push(x)});
+  if(w.race&&!w.race.over)w.race.gates.forEach(x=>{if(!x.done)o.push(x)});return o}
+function twRib(n,btn){const f=fairOn();if(!f)return 0;const was=FAIR_AT.filter(a=>f.r>=a).length;f.r+=n;return FAIR_AT.filter(a=>f.r>=a).length>was}
+function twGive(o){const found=findReq([[o.c,o.l]]);if(found[0]<0)return false;const gb=goldBonus(found,3);G.board[found[0]]=null;G.coins+=gb;o.done=1;addXP(2*o.l);festTickets(3);return true}
+function twAct(a,k){const w=twState(),f=fairOn();if(!w||!f)return;let msg='',prize=false,big=null;lastAct=G.act=Date.now();
+  if(a==='plant'){if(w.beds[k])return;let best=-1;G.board.forEach((x,i)=>{if(x&&x.c==='evblossom'&&x.l<=6&&(best<0||x.l>G.board[best].l))best=i});
+    if(best<0){note='Plant needs a Blossom basket part (level 6 or lower) in the yard.';sfx('no');render();return}
+    w.beds[k]={l:G.board[best].l,t:Date.now()};G.board[best]=null;msg='Planted. Come back in 3 hours.';sfx('move')}
+  if(a==='pick'){const b=w.beds[k];if(!b||Date.now()-b.t<TW_GROW)return;w.beds[k]=null;const nl=Math.min(8,b.l+2);note='';grantPrize({part:nl,c:'evblossom'});prize=twRib(6);msg='Picked a '+EVL.blossom.names[nl-1].toLowerCase()+' and 6 ribbons.';sfx('gift')}
+  if(a==='race'){const t=dayStr(new Date());if(w.raceDay===t)return;const B=twBase();w.raceDay=t;w.race={end:Date.now()+TW_RACE,gates:[twPick(['evregatta'],B-1),twPick(['river'],B),twPick(['cloth','lamp','river'],B)]};msg='And they\'re off! Fill the three gates before the boat reaches the bridge.';sfx('deliver')}
+  if(a==='gate'){const r=w.race,o=r&&r.gates[k];if(!o||o.done||r.over)return;if(!twGive(o))return;prize=twRib(8);msg='Gate cleared: +8 ribbons.';
+    if(r.gates.every(x=>x.done)){r.over=1;r.won=1;w.wins=(w.wins||0)+1;prize=twRib(25)||prize;big={part:twBase()+1,c:'evregatta',gold:1};msg='Your boat won the race! +33 ribbons and a golden trophy part.'}sfx('deliver')}
+  if(a==='seat'){const o=w.seats&&w.seats[k];if(!o||o.done)return;if(!twGive(o))return;prize=twRib(6);msg=FOLK[o.who].n.split(' ')[0]+' sits down to eat: +6 ribbons.';
+    if(w.seats.every(x=>x.done)&&!w.fed){w.fed=1;prize=twRib(30)||prize;big=scaled({coins:60,zap:15});msg='Every seat is full and the feast begins! +36 ribbons, '+prizeText(big)+'.'}sfx('deliver')}
+  if(a==='lamp'){const o=w.lamps&&w.lamps[k];if(!o||o.done)return;if(!twGive(o))return;prize=twRib(6);msg='Lamp '+(k+1)+' is lit: +6 ribbons.';
+    if(w.lamps.every(x=>x.done)&&!w.all){w.all=1;prize=twRib(40)||prize;big={part:7,c:'evlights',gold:1};msg='All of Front Street is lit! +46 ribbons and a golden '+EVL.lights.names[6].toLowerCase()+'.';setTimeout(()=>sayLine('hattie','Look at that. Every lamp lit, end to end. I haven\'t seen the street this bright since I was a girl.','happy'),600)}
+    view=0;sfx('deliver')}
+  if(big){const b=note;note='';grantPrize(big);note=b+(note?' '+note:'')}
+  note=msg+(prize?' A prize is ready to collect.':'')+(note&&a==='pick'?' '+note:'');buzz('success');placePending();persist();render();openFair()}
+function twHtml(F){const w=twState();if(!w)return'';const T=TWN[F.k],now=Date.now();let h='<h3 class="sec">This year\'s twist: '+T.n+'</h3><p class="hintline">'+T.d+'</p><div class="prods">';
+  const row=(img,b,s,btn,done)=>'<div class="wk sm'+(done?' done':'')+'">'+img+'<div><b>'+b+'</b><small>'+s+'</small></div>'+btn+'</div>';
+  const slot=(o,act,k,lbl,who)=>{const have=findReq([[o.c,o.l]])[0]>=0;return row(who?'<img src="art/face-'+who+'.png" alt="">':pic({c:o.c,l:o.l}),(who?FOLK[who].n.split(' ')[0]+': ':'')+CH[o.c].names[o.l-1],lbl+' · '+CH[o.c].label+' level '+o.l,o.done?'<span class="own">Done ✓</span>':'<button class="btn" data-tw="'+act+'" data-k="'+k+'"'+(have?'':' disabled')+'>'+(have?'Give':'Not in yard')+'</button>',o.done)};
+  if(F.k==='blossom')w.beds.forEach((b,k)=>{const left=b?TW_GROW-(now-b.t):0,st=!b?'':left<=0?'🌸':left<TW_GROW/2?'🌿':'🌱';
+    h+=row('<span class="twbed">'+(st||'🟫')+'</span>','Bed '+(k+1),!b?'Empty':left>0?'Growing from a '+EVL.blossom.names[b.l-1].toLowerCase()+' · ready in '+clock(left):'Ready: '+EVL.blossom.names[Math.min(8,b.l+2)-1].toLowerCase(),!b?'<button class="btn" data-tw="plant" data-k="'+k+'">Plant</button>':left<=0?'<button class="btn" data-tw="pick" data-k="'+k+'">Pick</button>':'<span class="lock">Growing</span>',false)});
+  if(F.k==='regatta'){const r=w.race,t=dayStr(new Date());
+    if(!r||(r.over&&w.raceDay!==t))h+=row('<span class="twbed">🚣</span>','Today\'s race','Three gates, two hours. Wins so far: '+(w.wins||0),'<button class="btn" data-tw="race" data-k="0">Start</button>',false);
+    else{const p=r.over?1:Math.min(1,1-(r.end-now)/TW_RACE);h+='<div class="twrace"><span style="left:calc('+(p*100).toFixed(1)+'% - 12px)">🚣</span><i>🌉</i></div><p class="hintline">'+(r.won?'You won today\'s race! A new race tomorrow.':r.over?'The boat reached the bridge. A new race tomorrow.':'The boat reaches the bridge in '+clock(r.end-now)+'.')+'</p>';
+      r.gates.forEach((o,k)=>{h+=r.over&&!o.done?row(pic({c:o.c,l:o.l}),'Gate '+(k+1),'Missed','<span class="lock">Missed</span>',false):slot(o,'gate',k,'Gate '+(k+1)+' · +8 ribbons')})}}
+  if(F.k==='harvest')w.seats.forEach((o,k)=>{h+=slot(o,'seat',k,'+6 ribbons',o.who)});
+  if(F.k==='lights')w.lamps.forEach((o,k)=>{h+=slot(o,'lamp',k,'Lamp '+(k+1)+' · +6 ribbons')});
+  return h+'</div>'+(F.k==='harvest'&&w.fed?'<p class="hintline">The feast is over. A new table tomorrow.</p>':'')}
+/* Winter Lights: lit lamps stand between the buildings on Front Street */
+function twArt(v){if(v!==0)return'';const f=fairOn();const w=f&&f.tw;if(!w||w.k!=='lights')return'';let h='<g class="twl" aria-hidden="true">';
+  w.lamps.forEach((o,i)=>{const x=i*100+96;h+='<path d="M'+x+' 166V128" stroke="#2f3a3a" stroke-width="2"/><rect x="'+(x-3.5)+'" y="120" width="7" height="9" rx="1.5" fill="'+(o.done?'#ffe39a':'#56605d')+'" stroke="#2f3a3a" stroke-width="1"/>'+(o.done?'<circle class="twglow" cx="'+x+'" cy="124" r="10" fill="#ffd76a" opacity=".35"/>':'')});return h+'</g>'}
+
+/* ---------- weekly challenge street: the Larkspur crossword (batch 6) ----------
+   A new puzzle every Monday, the same for everyone, built from a seeded shuffle of the word bank below. Each solved word
+   restores one house on Crossword Row; finishing the row pays the weekly prize. Hints cost energy. */
+const CW_LV=8,CW_HINT=5;
+const CW_BANK=[['HATTIE','Larkspur\'s stationmaster'],['ROSA','She keeps the General Store'],['PEARL','Cook at the lunch counter'],['GUS','His father built the water tower'],['IDA','Ferry captain who doesn\'t like trains'],
+ ['OTIS','Showman with a cardboard hat'],['ABEL','He fixed the town sign'],['CORNELIUS','The mayor with the sash'],['BISCUIT','The depot dog'],['TOMAS','Orchard keeper with a weather-wise knee'],
+ ['DEPOT','Where the trains stop in town'],['HOTEL','Rooms for travellers on Front Street'],['BAKERY','Bread and buns, Fairground Row'],['CAROUSEL','Painted horses go round and round'],['WINDMILL','Its sails grind the grain'],
+ ['BARN','Where the hay is kept'],['CREAMERY','Butter and cheese are made here'],['BOATHOUSE','Shelter for rowing boats'],['LIGHTHOUSE','Its lamp guides ships home'],['LIBRARY','Quiet please: books inside'],
+ ['BANK','Coins kept safe in a vault'],['OBSERVATORY','Stargazers\' dome'],['GREENHOUSE','Glass house for seedlings'],['BANDSTAND','Music on summer evenings'],['ICEHOUSE','Winter blocks kept for summer'],
+ ['TRAIN','Engine and its cars'],['RAILS','Steel lines the train runs on'],['SIGNAL','Lamp or arm that says stop or go'],['LANTERN','Lamp you can carry'],['WHISTLE','Sound a steam engine makes'],
+ ['CABOOSE','Last car on a freight train'],['TICKET','Pay for your seat with this'],['PLATFORM','Wait here for the train'],['FREIGHT','Goods carried by rail'],['ENGINE','It pulls the train'],
+ ['STEAM','Old engines run on it'],['TRACK','Rails and sleepers together'],['CARGO','A load of goods'],['CRATE','Wooden box for parts'],['HAMMER','Tool for nails'],
+ ['MERGE','Join two of a kind'],['RIBBON','Fair prize you can pin on'],['HARVEST','Gathering in the crops'],['REGATTA','Boat races on the river'],['BLOSSOM','Spring flowers on the fruit trees'],
+ ['PARCEL','Wrapped delivery'],['ORCHARD','Rows of fruit trees'],['RIVER','Water that flows to the sea'],['FERRY','Boat that carries folk across'],['BRIDGE','Way over the river'],
+ ['TOWER','Tall building, like the clock\'s'],['CLOCK','It keeps the town on time'],['BELL','It rings at the school'],['STORM','Thunder, lightning and rain'],['RAINBOW','Colours after the rain'],
+ ['LAMP','Light on a post'],['BUNTING','Strings of little flags'],['ANCHOR','It holds a boat in place'],['SAIL','Cloth that catches the wind'],['APPLE','Fruit for cider'],
+ ['CIDER','Pressed apple drink'],['WHEAT','Grain for flour'],['BREAD','Baked loaf'],['HONEY','Made in the bee yard'],['TOWN','Larkspur Junction, for one'],
+ ['STREET','Front, Harbor or Summit'],['MARKET','Stalls of things to buy'],['MAYOR','Head of the town council'],['POST','Letters and stamps office'],['OPERA','Sung drama at the grand house'],
+ ['JUNCTION','Where railway lines meet'],['SHED','Store parts here for later'],['YARD','Where you merge your parts'],['ENERGY','Each tap uses some'],['COINS','Money in Larkspur'],
+ ['FAIR','Seasonal celebration'],['FESTIVAL','Weekly prize celebration'],['STATION','Grand building for trains'],['LETTER','It comes by post'],['GARDEN','Where flowers grow']].filter(w=>w[0].length<=9);
+function cwRng(seed){let a=0;for(const ch of seed)a=(a*31+ch.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* builds the week's puzzle: words placed crossword-style on a 13 x 13 board, then cropped */
+function cwBuild(seed){const R=cwRng(seed),N=10;let best=null;
+  for(let tr=0;tr<40;tr++){const bank=CW_BANK.slice().sort(()=>R()-.5),g={},words=[];
+    const at=(r,c)=>g[r+','+c],fits=(w,r,c,d)=>{let cross=0;const dr=d?1:0,dc=d?0:1;
+      if(r<0||c<0||r+dr*(w.length-1)>=N||c+dc*(w.length-1)>=N)return-1;if(at(r-dr,c-dc)||at(r+dr*w.length,c+dc*w.length))return-1;
+      for(let i=0;i<w.length;i++){const rr=r+dr*i,cc=c+dc*i,x=at(rr,cc);if(x){if(x!==w[i])return-1;cross++}else if(at(rr+dc,cc+dr)||at(rr-dc,cc-dr))return-1}return cross};
+    const put=(e,r,c,d)=>{const w=e[0];for(let i=0;i<w.length;i++)g[(r+(d?i:0))+','+(c+(d?0:i))]=w[i];words.push({w,clue:e[1],r,c,d})};
+    const first=bank.find(e=>e[0].length>=6&&e[0].length<=8);put(first,4,Math.floor((N-first[0].length)/2),0);
+    for(const e of bank){if(words.length>=8)break;if(words.some(x=>x.w===e[0]))continue;const w=e[0];let opts=[];
+      for(const x of words)for(let i=0;i<x.w.length;i++)for(let j=0;j<w.length;j++)if(x.w[i]===w[j]){const d=x.d?0:1,r=x.d?x.r+i:x.r-j,c=x.d?x.c-j:x.c+i,f=fits(w,r,c,d);if(f>0)opts.push([r,c,d,f])}
+      if(opts.length){opts.sort((a,b)=>b[3]-a[3]||R()-.5);put(e,...opts[0].slice(0,3))}}
+    const score=words.length*10+words.reduce((a,x)=>a+0,0);if(!best||score>best.score)best={words,score};if(words.length>=8)break}
+  const W=best.words,r0=Math.min(...W.map(x=>x.r)),c0=Math.min(...W.map(x=>x.c));W.forEach(x=>{x.r-=r0;x.c-=c0});
+  const rows=Math.max(...W.map(x=>x.r+(x.d?x.w.length:1))),cols=Math.max(...W.map(x=>x.c+(x.d?1:x.w.length)));
+  const starts={};W.slice().sort((a,b)=>a.r-b.r||a.c-b.c).forEach(x=>{const k=x.r+','+x.c;if(!starts[k])starts[k]=Object.keys(starts).length+1;x.n=starts[k]});
+  W.forEach((x,i)=>{x.i=i;x.cells=[...x.w].map((_,k)=>(x.r+(x.d?k:0))+','+(x.c+(x.d?0:k)))});return{words:W,rows,cols,starts}}
+let cwP=null,cwSel=null;
+function cwNow(){const wk=weekStr(new Date());if(!cwP||cwP.wk!==wk){cwP=cwBuild('larkspur'+wk);cwP.wk=wk}
+  if(!G.cw||G.cw.wk!==wk){const last=G.cw;G.cw={wk,fill:{},solved:[],hints:0,t0:0,done:0,weeks:last?last.weeks||0:0,streak:last&&last.done&&last.wk===weekStr(new Date(Date.now()-7*864e5))?last.streak||0:0};persist(true)}
+  return cwP}
+const cwAns=p=>{const a={};p.words.forEach(x=>x.cells.forEach((k,i)=>a[k]=x.w[i]));return a};
+const cwReady=()=>G&&G.lvl>=CW_LV&&cwNow()&&!G.cw.done;
+function cwHouses(p){return'<div class="cwrow" aria-label="Crossword Row: '+G.cw.solved.length+' of '+p.words.length+' houses restored">'+p.words.map((x,i)=>{const b=(i*5+3)%TOWN;return'<img src="art/bld-'+CODE[b]+'-'+(G.cw.solved.includes(i)?'done':'ruin')+'.png" alt="">'}).join('')+'</div>'}
+function cwBox(){const p=cwNow(),a=cwAns(p),S=G.cw;if(!cwSel||!p.words[cwSel.w])cwSel={w:p.words.findIndex((x,i)=>!S.solved.includes(i)),k:0};if(cwSel.w<0)cwSel={w:0,k:0};
+  const cur=p.words[cwSel.w],on=new Set(cur.cells),ck=cur.cells[cwSel.k],locked=new Set();S.solved.forEach(i=>p.words[i].cells.forEach(k=>locked.add(k)));
+  let h=cwHouses(p)+'<div class="cwgrid" style="grid-template-columns:repeat('+p.cols+',1fr)">';
+  for(let r=0;r<p.rows;r++)for(let c=0;c<p.cols;c++){const k=r+','+c;if(!a[k]){h+='<i class="cwx"></i>';continue}
+    h+='<button class="cwc'+(on.has(k)?' on':'')+(k===ck?' cur':'')+(locked.has(k)?' ok':'')+'" data-cw="'+k+'">'+(p.starts[k]?'<sup>'+p.starts[k]+'</sup>':'')+(S.fill[k]||'')+'</button>'}
+  h+='</div><p class="cwclue"><b>'+cur.n+(cur.d?' down':' across')+'</b> '+cur.clue+' ('+cur.w.length+')</p><div class="cwkeys">'+['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(row=>'<div>'+[...row].map(ch=>'<button data-cwk="'+ch+'"'+(ch==='<'?' aria-label="Delete"':'')+'>'+(ch==='<'?'⌫':ch)+'</button>').join('')+'</div>').join('')+'</div>'
+  +'<div class="acts two"><button class="btn alt" id="cwHint"'+(S.done?' disabled':'')+'>Reveal a letter · '+CW_HINT+' energy</button><button class="btn alt" id="cwNext">Next clue</button></div>'
+  +'<h3 class="sec">Clues</h3><div class="cwlist">'+[0,1].map(d=>'<div><b>'+(d?'Down':'Across')+'</b>'+p.words.filter(x=>x.d===d).sort((x,y)=>x.n-y.n).map(x=>'<p data-cwl="'+x.i+'" class="'+(S.solved.includes(x.i)?'ok':'')+(x.i===cwSel.w?' on':'')+'">'+x.n+'. '+x.clue+'</p>').join('')+'</div>').join('')+'</div>'
+  +(S.done?'<p class="hintline"><b>Crossword Row is restored!</b> Solved with '+S.hints+' hint'+(S.hints===1?'':'s')+'. A new puzzle on Monday.</p>':'<p class="hintline">Each word restores a house. Restore the row for '+prizeText(cwPrize())+'. New puzzle in '+untilMonday()+'.</p>');
+  setH('#cwBox',h)}
+const cwPrize=()=>scaled({zap:30,part:5,gold:1});
+function openCw(){if(G.lvl<CW_LV){openSheet('Weekly crossword','<p>The weekly crossword opens at level '+CW_LV+'.</p>');return}cwNow();sheetKind='cw';if(!G.cw.t0){G.cw.t0=Date.now();persist(true)}
+  openSheet('Weekly crossword','<p class="hintline">A new puzzle every Monday, built from the town and the railway. Weeks completed: '+(G.cw.weeks||0)+(G.cw.streak>1?' · '+G.cw.streak+' in a row':'')+'.</p><div id="cwBox"></div>');cwBox()}
+function cwCheck(i){const p=cwNow(),S=G.cw,x=p.words[i];if(S.solved.includes(i)||!x.cells.every((k,j)=>S.fill[k]===x.w[j]))return false;
+  S.solved.push(i);const c=scaled({coins:15}).coins;G.coins+=c;note=x.w.charAt(0)+x.w.slice(1).toLowerCase()+'! A house on Crossword Row is restored. +'+c+' coins.';sfx('build');
+  if(S.solved.length===p.words.length&&!S.done){S.done=1;S.weeks=(S.weeks||0)+1;S.streak=(S.streak||0)+1;const pz=cwPrize(),b=note;note='';grantPrize(pz);note='Crossword Row is restored! '+prizeText(pz)+'.'+(note?' '+note:'');bump('cw');sfx('gift');buzz('success')}
+  return true}
+function cwType(ch){if(sheetKind!=='cw'||!G.cw||G.cw.done)return;const p=cwNow(),S=G.cw,x=p.words[cwSel.w];if(!x)return;const locked=k=>S.solved.some(i=>p.words[i].cells.includes(k));
+  if(ch==='<'){let k=cwSel.k;if(!S.fill[x.cells[k]]||locked(x.cells[k]))k=Math.max(0,k-1);if(!locked(x.cells[k]))delete S.fill[x.cells[k]];cwSel.k=k}
+  else{let k=cwSel.k;if(locked(x.cells[k])&&S.fill[x.cells[k]]===ch){cwSel.k=Math.min(k+1,x.cells.length-1);cwBox();return} /* typing through a solved letter */
+    while(k<x.cells.length-1&&locked(x.cells[k]))k++;if(!locked(x.cells[k]))S.fill[x.cells[k]]=ch;cwSel.k=Math.min(k+1,x.cells.length-1);
+    let any=false;p.words.forEach((w,i)=>{if(w.cells.includes(x.cells[k])&&cwCheck(i))any=true});if(any){const nx=p.words.findIndex((w,i)=>!S.solved.includes(i));if(nx>=0&&S.solved.includes(cwSel.w))cwSel={w:nx,k:0}}else sfx('pop')}
+  lastAct=G.act=Date.now();persist();render();cwBox()}
+function cwTap(k){const p=cwNow(),hits=p.words.filter(x=>x.cells.includes(k));if(!hits.length)return;const same=hits.find(x=>x.i===cwSel.w);
+  const w=same&&p.words[cwSel.w].cells[cwSel.k]===k&&hits.length>1?hits.find(x=>x.i!==cwSel.w):same||hits[0];cwSel={w:w.i,k:w.cells.indexOf(k)};cwBox()}
+function cwHint(){const p=cwNow(),S=G.cw,x=p.words[cwSel.w];if(S.done||!x)return;const k=x.cells.find((c,j)=>S.fill[c]!==x.w[j]);if(!k)return;tickEnergy();
+  if(G.energy<CW_HINT){note='A hint costs '+CW_HINT+' energy.';sfx('no');render();return}G.energy-=CW_HINT;S.hints++;S.fill[k]=x.w[x.cells.indexOf(k)];
+  p.words.forEach((w,i)=>{if(w.cells.includes(k))cwCheck(i)});if(S.solved.includes(cwSel.w)){const nx=p.words.findIndex((w,i)=>!S.solved.includes(i));if(nx>=0)cwSel={w:nx,k:0}}persist();render();cwBox()}
+function cwNext(){const p=cwNow(),S=G.cw,n=p.words.length;for(let s=1;s<=n;s++){const i=(cwSel.w+s)%n;if(!S.solved.includes(i)||S.done){cwSel={w:i,k:0};break}}cwBox()}
+document.addEventListener('keydown',e=>{if(sheetKind!=='cw'||$('#sheet').hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[a-z]$/i.test(e.key)){cwType(e.key.toUpperCase());e.preventDefault()}else if(e.key==='Backspace'){cwType('<');e.preventDefault()}});
 
 /* ---------- townsfolk friendship ---------- */
 const hearts=id=>(G.friend&&G.friend[id])||0;
@@ -3888,7 +4021,7 @@ function drawTown(){
   let h=(artB?'<image'+(STREETS[view].br?' class="brsc"':'')+' href="art/scene-'+STREETS[view].sc+'.png" x="0" y="0" width="800" height="190" preserveAspectRatio="none"/>':SCENE)+chapArt(view,false);{const fd=fairOn()&&fairDef();if(fd)h+=bunting(fd.col);else if(G.done.slice(view*8,view*8+8).every(d=>d===2))h+=bunting()}
   if(G.ev&&G.ev.k==='storm'&&G.ev.done&&G.ev.clean)h+=rainbowSvg();
   for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+(i===freshB&&!RM?dustSvg(i):'')+'<text class="lbl" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
-  h+=decoArt(view)+civicArt(view)+chapArt(view,true)+expParked(view);
+  h+=decoArt(view)+twArt(view)+civicArt(view)+chapArt(view,true)+expParked(view);
   tillUpdate();tillReady=Math.floor(G.till||0)>=TILL_MIN;
   let top='';freshVeh=-1;for(let i=view*8;i<view*8+8;i++){const u=upBadge(i);if(u)top+='<g data-b="'+i+'">'+u+'</g>';if(G.dmg&&G.dmg[i]){const x=(i%8)*100+50;top+='<g class="dmgb" data-b="'+i+'"><circle cx="'+(x-36)+'" cy="64" r="11" fill="#c2574f" stroke="#fff" stroke-width="2.2"/><path d="M'+(x-36)+' 57.5v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="'+(x-36)+'" cy="70" r="1.8" fill="#fff"/></g>'}}
   if(tillReady)for(let i=view*8;i<view*8+8;i++)if(G.done[i]===2){const x=(i%8)*100+50;top+='<g class="tillc"><circle cx="'+x+'" cy="62" r="19" fill="transparent"/><circle cx="'+x+'" cy="62" r="12" fill="#fff7dc" stroke="#b8860b" stroke-width="2"/><image href="art/ui-coin.png" x="'+(x-9.5)+'" y="52.5" width="19" height="19"/></g>'}
@@ -3909,7 +4042,7 @@ CODE.push('silver-lake-halt','boat-rental','lakeside-inn','bait-and-tackle','bat
 OPEN_WHO.push('hattie','ida','rosa','ida','pearl','otis','abel','ida');
 OPEN_LINE.push("A halt with a name board and a lamp. The Belle stops at Silver Lake now, Tuesdays and Saturdays.","Twelve rowboats, all sound. Mind the third one, she pulls left.","Clean sheets and a lake view. Half of Larkspur has booked a weekend already.","Worms, flies, line and gossip. The tackle shop sells all four.","Hot baths after a cold swim. The doctor calls it medicinal. I call it lovely.","A band on the water on a summer night. You can hear it from the far shore.","Books, a stove and a window on the lake. Nobody hurries in here.","The beacon's lit. Boats find their way home, and so do trains.");
 let artB=false;{const im=new Image();im.onload=()=>{artB=true;if(G)drawTown()};im.src='art/bld-depot-done.png'}
-function bimg(i){const x=(i%8)*100+50,st=G.done[i];let h='<image class="bimg'+(i>=TOWN?' br':'')+(st===2&&G.gild&&G.gild[i]?' gild':'')+(st===2&&G.dmg&&G.dmg[i]?' dmg':'')+'"'+(st===2&&paintOf(i)&&!(G.dmg&&G.dmg[i])?' style="filter:'+PAINTS[paintOf(i)].f+(G.gild&&G.gild[i]?' drop-shadow(0 0 3px #ffd34d) drop-shadow(0 0 7px rgba(255,196,60,.65))':'')+'"':'')+' href="art/'+(tvOpen?'hd/':'')+'bld-'+CODE[i]+(st===2?'-done':'-ruin')+'.png" x="'+(x-46)+'" y="52" width="92" height="115"/>';
+function bimg(i){const x=(i%8)*100+50,st=G.done[i];let h='<image class="bimg'+(i>=TOWN?' br':'')+(st===2&&G.gild&&G.gild[i]?' gild':'')+(st===2&&G.dmg&&G.dmg[i]?' dmg':'')+'" href="art/'+(st===2&&paintOf(i)?'paint/bld-'+CODE[i]+'-p'+paintOf(i):(tvOpen?'hd/':'')+'bld-'+CODE[i]+(st===2?'-done':'-ruin'))+'.png" x="'+(x-46)+'" y="52" width="92" height="115"/>';
   if(st===1)h+='<g class="scaf"><path d="M'+(x-42)+' 167V100M'+(x+42)+' 167V100M'+(x-46)+' 146H'+(x+46)+'M'+(x-46)+' 122H'+(x+46)+'M'+(x-42)+' 146L'+(x+42)+' 122"/></g>';return h}
 /* ---------- where parts come from ---------- */
 const chainFrom=c=>BLD.findIndex(b=>b.unlock===c); /* the building that brings a crate; -1: in the yard from the start */
@@ -4189,7 +4322,7 @@ $('#privBtn').onclick=()=>{$('#menu').hidden=true;try{Promise.resolve(NATIVE.adP
 /* Android back button (the store app calls this): close whatever is open, top first */
 const BACK={reveal:'#reveal .rv-go',guide:'#gSkip',cloudq:'#cqNo',lvlup:'#luGo',remq:'#remNo',ad:'#adNo',pay:'#payNo',confirm:'#newNo',help:'#helpClose',sheet:'#shX',menu:'#menuClose',tview:'#tvX'};
 window.larkspurBack=()=>{if(!$('#scene').hidden){nextLine();return true}const id=Object.keys(BACK).find(k=>!$('#'+k).hidden);if(!id)return false;$(BACK[id]).click();return true};
-$('#shB').addEventListener('click',e=>{{const nx=e.target.closest('[data-next]');if(nx){const f=NEXT_GO[+nx.dataset.next];if(f)f();return}}if(e.target.closest('#toFest')){openFest();return}if(e.target.closest('#toCon')){openContracts();return}{const mu=e.target.closest('[data-museum]');if(mu){donate(mu.dataset.museum);return}const xb=e.target.closest('[data-exh]');if(xb){exhEnter(xb.dataset.exh==='open'?'open':+xb.dataset.exh);return}const lv=e.target.closest('[data-livery]');if(lv){setLivery(lv.dataset.livery);return}if(e.target.closest('#toRoutes')){openRoutes();return}}const sl=e.target.closest('.slot[data-k]');if(sl){unstore(+sl.dataset.k);return}if(e.target.closest('#rackGo')){rackIdle();return}
+$('#shB').addEventListener('click',e=>{{const nx=e.target.closest('[data-next]');if(nx){const f=NEXT_GO[+nx.dataset.next];if(f)f();return}}if(e.target.closest('#toFest')){openFest();return}if(e.target.closest('#toCw')){openCw();return}{const q=e.target.closest('[data-cwk]');if(q){cwType(q.dataset.cwk);return}const c=e.target.closest('[data-cw]');if(c){cwTap(c.dataset.cw);return}const l=e.target.closest('[data-cwl]');if(l){cwSel={w:+l.dataset.cwl,k:0};cwBox();return}if(e.target.closest('#cwHint')){cwHint();return}if(e.target.closest('#cwNext')){cwNext();return}}if(e.target.closest('#toCon')){openContracts();return}{const mu=e.target.closest('[data-museum]');if(mu){donate(mu.dataset.museum);return}const xb=e.target.closest('[data-exh]');if(xb){exhEnter(xb.dataset.exh==='open'?'open':+xb.dataset.exh);return}const lv=e.target.closest('[data-livery]');if(lv){setLivery(lv.dataset.livery);return}if(e.target.closest('#toRoutes')){openRoutes();return}}const sl=e.target.closest('.slot[data-k]');if(sl){unstore(+sl.dataset.k);return}if(e.target.closest('#rackGo')){rackIdle();return}
   if(e.target.closest('#slotBuy')){const c=slotCost();if(G.coins>=c&&G.shedCap<shedMax()){G.coins-=c;G.shedCap++;sfx('spawn');persist();render();openShed()}return}
   const fv=e.target.closest('[data-vouch]');if(fv){upgrade(fv.dataset.vouch,true);return}
   const up=e.target.closest('[data-up]');if(up){upgrade(up.dataset.up);return}
@@ -4217,7 +4350,7 @@ $('#shB').addEventListener('click',e=>{{const nx=e.target.closest('[data-next]')
   if(e.target.closest('#wheelGo')){spinWheel(false);return}if(e.target.closest('#wheelAd')){spinWheel(true);return}
   if(e.target.closest('#giftX2')){showAd(()=>claimGift(true));return}
   const cn=e.target.closest('[data-con]');if(cn){if(cn.dataset.tight&&!cn.dataset.sure){cn.dataset.sure=1;cn.textContent='Take anyway?';return}takeCon(cn.dataset.con);return}const cq=e.target.closest('[data-conq]');if(cq){if(cq.dataset.sure){quitCon(+cq.dataset.conq)}else{cq.dataset.sure=1;cq.textContent='Lose deposit?'}return}
-  const fsd=e.target.closest('[data-stall]');if(fsd){deliverStall(+fsd.dataset.stall);return}const fp=e.target.closest('[data-fairp]');if(fp){claimFair(+fp.dataset.fairp);return}
+  const twb=e.target.closest('[data-tw]');if(twb){twAct(twb.dataset.tw,+twb.dataset.k);return}const fsd=e.target.closest('[data-stall]');if(fsd){deliverStall(+fsd.dataset.stall);return}const fp=e.target.closest('[data-fairp]');if(fp){claimFair(+fp.dataset.fairp);return}
   if(e.target.closest('#fairGo')){openFair();return}if(e.target.closest('#fairMore')){moreStall();return}
   const pd=e.target.closest('[data-ped]');if(pd){buyPed(+pd.dataset.ped);return}
   {const nd=e.target.closest('.need[data-c]');if(nd){toast(needNote(nd.dataset.c,+nd.dataset.l),6000);return}}
