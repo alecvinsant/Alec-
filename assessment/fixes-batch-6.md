@@ -67,4 +67,15 @@ The aim is that energy runs out late in the game, so the energy offers (coins or
 
 ## Late-game energy: bot comparison
 
-ENERGY_RESULTS
+The same automated player ran 3 game days from my level 58 save twice, once on the batch 5 build and once on this one. Logs are in `evidence/fix-bot-batch6/`.
+
+| | Batch 5 | Batch 6 |
+|---|---|---|
+| Sessions | 10 | 10 |
+| Minutes played | 241 | 240 |
+| Taps | 5,480 | 5,514 |
+| Sessions that ended out of energy | 0 | 0 |
+
+**No measurable difference for this player.** The taper only changes what is *added* (level-ups, prizes, backup room). Late in the game most energy comes from the refill (1 every 2 minutes, about 720 a day). The bot plays about 80 minutes a day and never uses that much. A player who plays longer each day will feel the smaller backup and smaller prizes; a casual player won't.
+
+To make energy truly scarce late in the game, the refill or the tap cost has to change, for example 2 energy per tap on crates at level 5 and above. That slows progress, which you asked me not to do after level 30, so I've left it for your decision.

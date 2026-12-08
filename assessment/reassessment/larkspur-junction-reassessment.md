@@ -194,3 +194,25 @@ Reaching about 70 realistically needs:
 - a soft launch with real retention numbers (retention and engagement, up to +1 each if they hold);
 - a new mechanic for each fair (variety and originality +1);
 - hand-painted building variants instead of colour filters (originality, visual).
+
+
+## Addendum: after batch 6
+
+Batch 6 (`../fixes-batch-6.md`) added a twist for each seasonal fair, the weekly crossword challenge, repainted building art for Paint, and a late-game energy taper.
+
+| Category | Weight | Was | Now | Why |
+|---|---|---|---|---|
+| Gameplay variety | 4 | 6 | 7 | The four fairs are no longer one template: beds that grow, a timed race, a daily table, lamps that light the street. Plus a weekly word puzzle |
+| Originality | 3 | 5 | 6 | A railway-town crossword that restores a street, inside a merge game, is unusual for the genre. The fair twists tie each season to the town |
+| Replayability | 2 | 2 | 3 | A fresh puzzle every week, the same for everyone, with a streak. Still no new-game or alternate-town mode |
+
+Not raised:
+- **Difficulty and economy:** the energy taper made no measurable difference in the late-game bot run.
+- **Visual quality:** the repaints are good, but they're still variants of the same drawings.
+
+**New total: 629 + 4 + 3 + 2 = 638, so 63.8, reported as 64 / 100** (was 63).
+
+The rest of the path to 70 is unchanged:
+- release keys and a device test pass;
+- soft-launch retention data;
+- a decision on making energy truly scarce late in the game, which would slow progress.
