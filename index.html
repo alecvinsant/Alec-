@@ -730,7 +730,7 @@ const ivText = s => (IVN[Math.abs(s)] || s + ' half steps') + (s < 0 ? ' DOWN' :
 
 // ---------- state ----------
 const KEY = 'voice-coach-v1', VER = 2;
-const fresh = () => ({ v: VER, savedAt: 0, settings: { focus: 'both', audio: 'speaker', vol: 0.8, rec: true, keep: true }, gate: 0.001, gv: 2, songs: [], songPrefs: null, range: null, reach: null, assessments: [], skills: null, levels: {}, streak: {}, best: {}, log: [], plan: null, days: [], backupAt: 0, draft: null, persisted: false });
+const fresh = () => ({ v: VER, savedAt: 0, settings: { focus: 'both', audio: 'speaker', noise: 'std', vol: 0.8, rec: true, keep: true }, gate: 0.001, gv: 2, songs: [], songPrefs: null, range: null, reach: null, assessments: [], skills: null, levels: {}, streak: {}, best: {}, log: [], plan: null, days: [], backupAt: 0, draft: null, persisted: false });
 let S = fresh();
 // ---- validation: anything loaded (from storage or a pasted backup) is checked field by field ----
 const isNum = x => typeof x === 'number' && isFinite(x);
@@ -753,7 +753,7 @@ function sanitize(o) {
   if (!o || typeof o !== 'object') return d;
   const st = o.settings || {};
   d.settings = {
-    focus: PINFO[st.focus] || st.focus === 'both' ? st.focus : 'both', audio: st.audio === 'phones' ? 'phones' : 'speaker',
+    focus: PINFO[st.focus] || st.focus === 'both' ? st.focus : 'both', audio: st.audio === 'phones' ? 'phones' : 'speaker', noise: ['off', 'car'].includes(st.noise) ? st.noise : 'std',
     vol: nOr(st.vol, 0.8, 0.2, 1), rec: st.rec !== false, keep: st.keep !== false
   };
   d.savedAt = nOr(o.savedAt, 0, 0, 9e15); d.backupAt = nOr(o.backupAt, 0, 0, 9e15); d.gate = o.gv === 2 ? nOr(o.gate, 0.001, 0.0004, 0.006) : 0.001; d.gv = 2; // thresholds saved before the room-check fix were often far too high d.persisted = !!o.persisted;
@@ -936,14 +936,17 @@ const AE = {
     this.init();
     if (dm != null) droneOn(dm);
   },
-  async micOn() {
+  async micOn(plain) {
     if (this.stream && this.stream.getAudioTracks().some(t => t.readyState === 'live')) return false;
     const md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { const e = new Error('No microphone access in this view'); e.name = 'NoApi'; throw e; }
     if (this.micUsed && !this.stream) this.rebuild();
     this.micUsed = true;
     try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { }
-    const st = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    // the phone's own call-style processing is used only in the loud-place setting: it can dull held notes
+    const car = S.settings.noise === 'car' && !plain;
+    const st = await md.getUserMedia({ audio: { echoCancellation: car, noiseSuppression: car, autoGainControl: false } });
+    nrReset();
     const c = this.ctx;
     this.stream = st;
     // if the system takes the microphone away (a call, a headset unplugged), stop cleanly instead of scoring silence
@@ -983,6 +986,62 @@ const AE = {
   }
 };
 
+// ---------- background-noise filter ----------
+// Learns the steady background (engine and road rumble, fans, air conditioning, room hiss) from moments
+// when no voice is heard, then removes it from each listening frame by spectral subtraction before the
+// pitch is measured. Learning pauses while a voice is heard, so a long held note is never taken for noise,
+// and the estimate is a median over recent quiet moments, so a cough or a door doesn't count as background.
+const NR = { n: 0, k: 32, re: null, im: null, pw: null, sm: null, ring: null, fill: 0, pos: 0, tick: 0, noise: null, col: null };
+function nrReset() { NR.hang = 0; NR.warm = false; NR.fill = 0; NR.pos = 0; NR.tick = 0; NR.noise = null; if (NR.sm) NR.sm.fill(0); if (NR.prev) NR.prev.fill(0); }
+const nrOn = () => S.settings.noise !== 'off';
+// b: one frame of microphone samples, filtered in place. Returns the frame's power spectrum.
+function denoise(b, sr) {
+  const n = b.length, half = n >> 1;
+  if (NR.n !== n) { NR.n = n; NR.re = new Float32Array(n); NR.im = new Float32Array(n); NR.pw = new Float32Array(half + 1); NR.sm = new Float32Array(half + 1); NR.ring = Array.from({ length: NR.k }, () => new Float32Array(half + 1)); NR.col = new Float32Array(NR.k); NR.prev = new Float32Array(half + 1); nrReset(); }
+  const re = NR.re, im = NR.im, pw = NR.pw;
+  re.set(b); im.fill(0);
+  fftMag(re, im);
+  for (let k = 0; k <= half; k++) pw[k] = re[k] * re[k] + im[k] * im[k];
+  // Wiener gain with a decision-directed signal-to-noise estimate (Ephraim & Malah), which avoids the
+  // warbling "musical noise" that plain subtraction leaves behind
+  const hp = Math.ceil(55 * n / sr), N = NR.noise, beta = 1.5, fl = 0.03, P = NR.prev;
+  for (let k = 0; k <= half; k++) {
+    let g = 1;
+    if (k < hp) g = 0; // below the lowest sung note: rumble only
+    else if (N) {
+      const nk = beta * (N[Math.max(0, k - 1)] + 2 * N[k] + N[Math.min(half, k + 1)]) / 4 + 1e-20, post = pw[k] / nk;
+      const prio = 0.96 * P[k] / nk + 0.04 * Math.max(post - 1, 0);
+      g = Math.max(fl, prio / (1 + prio));
+      P[k] = g * g * pw[k];
+    }
+    re[k] *= g; im[k] *= g;
+    if (k > 0 && k < half) { re[n - k] *= g; im[n - k] *= g; }
+  }
+  for (let i = 0; i < n; i++) im[i] = -im[i];
+  fftMag(re, im);
+  for (let i = 0; i < n; i++) b[i] = re[i] / n;
+  return pw;
+}
+// called after each frame's pitch check: quiet frames teach the filter what the background sounds like
+function nrLearn(voiced) {
+  const pw = NR.pw, sm = NR.sm, half = NR.n >> 1;
+  if (!pw) return;
+  for (let k = 0; k <= half; k++) sm[k] = NR.warm ? sm[k] * 0.7 + pw[k] * 0.3 : pw[k];
+  NR.warm = true;
+  // wait half a second after any voice, so brief dropouts inside a held note are never learned as noise
+  if (voiced) { NR.hang = 30; return; }
+  if (NR.hang > 0) { NR.hang--; return; }
+  if (NR.tick++ & 1) return;
+  NR.ring[NR.pos].set(sm); NR.pos = (NR.pos + 1) % NR.k; NR.fill = Math.min(NR.k, NR.fill + 1);
+  if (NR.fill < 6) return;
+  const N = NR.noise || (NR.noise = new Float32Array(half + 1)), c = NR.col, F = NR.fill, mid = F >> 1;
+  for (let k = 0; k <= half; k++) {
+    for (let j = 0; j < F; j++) c[j] = NR.ring[j][k];
+    const s = c.subarray(0, F).sort();
+    N[k] = s[mid] * 1.2;
+  }
+}
+
 // ---------- live pitch tracking ----------
 const DET = { on: false, last: 0, hist: [], frames: [], cur: null };
 let LAT = 0.03;
@@ -1005,6 +1064,10 @@ function detect(now) {
   const b = AE.buf;
   if (AE.an.getFloatTimeDomainData) AE.an.getFloatTimeDomainData(b);
   else { const u = AE.u8 || (AE.u8 = new Uint8Array(b.length)); AE.an.getByteTimeDomainData(u); for (let i = 0; i < b.length; i++) b[i] = (u[i] - 128) / 128; }
+  let s0 = 0;
+  for (let i = 0; i < b.length; i++) s0 += b[i] * b[i];
+  const raw = Math.sqrt(s0 / b.length);
+  if (nrOn()) denoise(b, AE.ctx.sampleRate);
   let s = 0;
   for (let i = 0; i < b.length; i++) s += b[i] * b[i];
   const r = Math.sqrt(s / b.length);
@@ -1020,6 +1083,7 @@ function detect(now) {
   H.push(m); if (H.length > 3) H.shift();
   let mm = m;
   if (m != null && H.length === 3 && H[0] != null && H[1] != null) mm = median(H);
+  if (nrOn()) nrLearn(m != null || H.some(x => x != null));
   let br = null;
   if (mm != null && AE.fbuf && AE.an.getFloatFrequencyData) {
     AE.an.getFloatFrequencyData(AE.fbuf);
@@ -1029,7 +1093,7 @@ function detect(now) {
     for (let i = Math.round(2000 / bw), e = Math.min(F.length - 1, Math.round(4000 / bw)); i <= e; i++) ph += Math.pow(10, F[i] / 10);
     if (pl > 0 && ph > 0) br = 10 * Math.log10(ph / pl);
   }
-  const fr = { t: now - LAT, m: mm, c, r, b: br };
+  const fr = { t: now - LAT, m: mm, c, r, raw, b: br };
   DET.frames.push(fr);
   if (DET.frames.length > 700) DET.frames.splice(0, 200);
   DET.cur = fr;
@@ -2200,7 +2264,7 @@ function astBuild(key, A) {
   return [];
 }
 function astScore(key, tr, raw) {
-  if (key === 'quiet') { const rs = raw.frames.map(f => f.r).sort((a, b) => a - b); return { rms: rs.length ? rs[Math.floor(rs.length * 0.25)] : 0.001, label: 'Room' }; }
+  if (key === 'quiet') { const q = k => { const rs = raw.frames.map(f => f[k] == null ? f.r : f[k]).sort((a, b) => a - b); return rs.length ? rs[Math.floor(rs.length * 0.25)] : 0.001; }; return { rms: q('r'), room: q('raw'), label: 'Room' }; }
   if (key === 'speak') { const v = raw.frames.filter(f => f.m != null).map(f => f.m), rs = raw.frames.map(f => f.r).sort((a, b) => a - b); return { speak: v.length >= 15 ? median(v) : null, n: v.length, loud: rs.length ? rs[Math.floor(rs.length * 0.9)] : 0, label: 'Speaking' }; }
   if (key === 'low' || key === 'high' || key === 'fals') return { notes: stableNotes(raw.frames, 0.35, 0.7, 0.8).map(s => s.m), label: tr.label };
   if (key === 'glide') return scGlide(tr, raw);
@@ -2220,8 +2284,10 @@ function astSummary(key, rs, A) {
     // The listening threshold sits just above the room's steady noise. It is capped low because a
     // phone microphone with its processing off picks up a normal speaking voice quite faintly.
     S.gate = clamp(n * 3, 0.0004, 0.006); save();
-    A.noise = n;
-    return { ok: true, text: n < 0.002 ? 'Nice and quiet.' : n < 0.008 ? 'A little background noise. That’s fine.' : 'It’s noisy here. Scores will be more reliable somewhere quieter.' };
+    const room = v[0].room == null ? n : v[0].room;
+    A.noise = room;
+    const filt = nrOn() && room >= 0.002;
+    return { ok: true, text: (room < 0.002 ? 'Nice and quiet.' : room < 0.008 ? 'A little background noise.' : room < 0.03 ? 'Noticeable background noise.' : 'It’s loud here.') + (filt ? (n < 0.008 ? ' The noise filter is taking care of it.' : ' The noise filter can’t remove all of it; scores will be more reliable somewhere quieter, or try the “Car or loud place” setting.') : room < 0.002 ? '' : room < 0.008 ? ' That’s fine.' : ' Scores will be more reliable somewhere quieter, or turn on the noise filter in Setup.') };
   }
   if (key === 'speak') {
     const r = v[0];
@@ -2242,7 +2308,7 @@ function astSummary(key, rs, A) {
     const held = Object.keys(cnt).map(Number).filter(k => cnt[k] + (cnt[k - 1] || 0) + (cnt[k + 1] || 0) >= 4);
     const pool = held.length ? held : ns.map(Math.round);
     const m = key === 'low' ? Math.min(...pool) : Math.max(...pool);
-    if (key === 'low') { A.low = m; return { ok: true, text: 'Lowest clear note: <b>' + nn(m) + '</b>.' }; }
+    if (key === 'low') { A.low = m; return { ok: true, text: 'Lowest clear note: <b>' + nn(m) + '</b>.' + (A.noise >= 0.03 ? ' Low rumble (an engine, traffic) can hide your very lowest notes, so your true bottom may be lower. Check it again somewhere quieter.' : '') }; }
     if (key === 'high') {
       if (A.low != null && m - A.low < 7) return { ok: false, text: 'I heard ' + nn(m) + ' as your top, which is close to your bottom note. Slide up further and hold the top note for a second.' };
       A.high = m; return { ok: true, text: 'Highest full-voice note: <b>' + nn(m) + '</b>' + (A.low != null ? ', a range of ' + (m - A.low) + ' half steps (' + (m - A.low >= 12 ? (Math.round((m - A.low) / 12 * 10) / 10) + ' octaves' : 'under an octave') + ').' : '.') };
@@ -3029,7 +3095,9 @@ function showHow() {
 
 async function micCheck(btn) {
   if (!AE.init()) return;
-  try { await AE.micOn(); loopStart(); } catch (e) { micSheet(e); return; }
+  // the plain microphone: the car setting's echo cancellation would remove the very note being checked
+  if (AE.stream) { AE.micOff(); loopStop(); }
+  try { await AE.micOn(true); loopStart(); } catch (e) { micSheet(e); return; }
   btn.disabled = true; btn.textContent = 'Listening…';
   const t0 = AE.ctx.currentTime + 0.25;
   AE.note(60, t0, 1.8, 'piano', 1.3);
@@ -3223,6 +3291,7 @@ function renderSetup() {
   let h = '<div class="wrap"><section class="sec"><h2>Setup</h2>';
   h += '<div class="field"><b>Which part are you training for?</b><div style="display:flex;flex-wrap:wrap;gap:8px">' + seg('focus', st.focus, FOCI.slice(0, 3)) + seg('focus', st.focus, FOCI.slice(3)) + '</div><p>Steers range work up or down, which line you sing in the harmony exercises, and the goals on your keyboard. “Tenor & bass” alternates by day.</p></div>';
   h += '<div class="field"><b>How are you listening?</b>' + seg('audio', st.audio, [['phones', 'Earbuds'], ['speaker', 'Phone speaker']]) + '<p>With the speaker, exercises play first and then listen, and backing parts are turned down so the mic hears you, not the phone. Wired earbuds are best for the harmony exercises and singing along with a recording. Bluetooth earbuds such as AirPods switch to a low-quality call mic and add delay, so use the phone speaker instead of them.</p></div>';
+  h += '<div class="field"><b>Background noise</b>' + seg('noise', st.noise || 'std', [['std', 'Filter on'], ['car', 'Car or loud place'], ['off', 'Off']]) + '<p>' + (st.noise === 'car' ? 'Strongest setting: your phone’s own call-style noise suppression is switched on as well as the app’s noise filter. It handles engine, road and crowd noise best, but it was built for speech, so long held notes can fade or measure shorter. Use it when the standard filter can’t hear you.' : st.noise === 'off' ? 'No filtering: the app hears exactly what the microphone hears. Best in a quiet room when you want the most faithful tone and loudness readings.' : 'The app learns the steady background (engine rumble, fans, air conditioning, hiss) from the moments you’re not singing and removes it before it listens for your pitch. It pauses learning while you sing, so held notes are safe. Recommended everywhere.') + '</p><p class="mut">In a car, practise only when parked or as a passenger: the exercises need you to watch the screen. Hold the phone closer to your mouth (a forearm’s length), and wired earbuds keep the car speakers out of the microphone. Your recorded takes are saved as heard, without filtering.</p></div>';
   h += '<div class="field"><b>Mic check</b><p>Plays a C4 through the phone speaker (take earbuds out) and checks that the app hears it in tune. Run it once on each new phone or browser before trusting your scores.</p><div class="btnrow"><button class="btn sm" data-act="micCheck">Run mic check</button></div></div>';
   h += '<div class="field"><b>Record my takes</b>' + seg('rec', st.rec === false ? 'off' : 'on', [['on', 'On'], ['off', 'Off']]) + '<p>Each round is recorded so you can play it back from the results. Practice takes are cleared when you leave the exercise.</p></div>';
   h += '<div class="field"><b>Keep voice-check recordings</b>' + seg('keep', st.keep === false ? 'off' : 'on', [['on', 'On'], ['off', 'Off']]) + '<p>Saves the long tone from each voice check on this device (your first and five most recent), so you can hear how your voice has changed.</p></div>';
@@ -3315,6 +3384,7 @@ const ACT = {
   openEx10: () => { hideSheet(); closeRunner(); openRunner('ex', 10); },
   focus: b => { S.settings.focus = b.dataset.v; if (S.plan && lastA()) S.plan.days = planDays(nowScores()); save(); render(); },
   audio: b => { S.settings.audio = b.dataset.v; save(); render(); },
+  noise: b => { S.settings.noise = b.dataset.v; if (AE.stream) { AE.micOff(); loopStop(); } nrReset(); save(); render(); },
   exportFile: () => {
     // pages shown inside Claude can't download files; give the copyable code instead
     if (inFrame) { if (TAB !== 'setup') go('setup'); ACT.copy(); return; }
