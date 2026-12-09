@@ -195,7 +195,8 @@ async function buyEnergy(s) {
 
 function plan(s) {
   const items = s.cells.filter(c => c.line && !c.gen && !c.locked && c.lv);
-  const free = s.cells.filter(c => !c.src).length;
+  /* a cell is free only if it holds nothing: debris, parcels, flasks and the shed bin have no part picture but fill the cell */
+  const free = s.cells.filter(c => !/\b(debris|parcel|flask|bin|gen|item)\b/.test(c.cls)).length;
   const gens = s.cells.filter(c => c.gen);
   // demands from every card (including those already met), cards in order
   const demands = [];
@@ -226,12 +227,12 @@ async function step() {
   if (lastDailyDay !== dayIdx && lv >= 3) { await dailyRoutine(); return 'daily'; }
   if (s.till) { await click(s.till); st.till++; return 'till'; }
   // press any ready card button (Build / Load / Give)
-  for (const o of s.orders) if (o.btn && !o.btn.dis && /Build|Load|Give|Deliver|Send|Finish|Fill|Start|Restore|Ship/.test(o.btn.text)) {
+  for (const o of s.orders) if (o.btn && !o.btn.dis && /Build|Load|Give|Deliver|Send|Finish|Fill|Start|Restore|Ship|Run|Fix|Meet/.test(o.btn.text)) {
     if (o.needs.length && o.needs.some(n => n.still)) continue;
-    if (/Build/.test(o.btn.text) && parseNum(o.btn.text.replace(/^\D+/, '')) > parseNum(s.coins)) continue;
+    if (/Build|Run|Fix/.test(o.btn.text) && parseNum(o.btn.text.replace(/^\D+/, '')) > parseNum(s.coins)) continue;
     const ck = o.title + '|' + o.btn.text + '|' + s.coins; if (noop[ck] >= 2) continue; noop[ck] = (noop[ck] || 0) + 1;
     await click(o.btn); await sleep(600);
-    if (/Build|Restore|Finish/.test(o.btn.text)) st.builds++; else if (/Load|Ship|Send/.test(o.btn.text)) st.loads++; else st.gives++;
+    if (/Run/.test(o.btn.text)) st.legs = (st.legs || 0) + 1; else if (/Fix/.test(o.btn.text)) st.repairs = (st.repairs || 0) + 1; else if (/Build|Restore|Finish/.test(o.btn.text)) st.builds++; else if (/Load|Ship|Send/.test(o.btn.text)) st.loads++; else st.gives++;
     log('claims.jsonl', { lvl: s.lvl, day: dayIdx, card: o.title, btn: o.btn.text, coins: s.coins });
     return 'claim';
   }
@@ -246,6 +247,13 @@ async function step() {
     }
   }
   const energy = energyNow(s);
+  // what a player does with the odd tiles: open parcels, drink a flask when low, clear storm debris when the yard is tight
+  const parcel = s.cells.find(c => /\bparcel\b/.test(c.cls));
+  if (parcel && p.free > 0) { await click(parcel); st.parcels = (st.parcels || 0) + 1; return 'parcel'; }
+  const flask = s.cells.find(c => /\bflask\b/.test(c.cls));
+  if (flask && energy < 4) { await click(flask); st.flasks = (st.flasks || 0) + 1; return 'flask'; }
+  const deb = s.cells.find(c => /\bdebris\b/.test(c.cls));
+  if (deb && p.free <= 2 && energy >= 1) { await click(deb); st.debris = (st.debris || 0) + 1; return 'debris'; }
   // tap a crate for an unmet demand
   const genFor = l => p.gens.find(g => g.genLine === l && g.ready && energy >= (g.cost2 ? 2 : 1));
   if (p.free > 0 && energy > 0) {
