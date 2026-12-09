@@ -1,8 +1,51 @@
 # Larkspur Junction: independent assessment (v3)
 
-*Date: 9 December 2026. Build: the Larkspur branch head (commit 5d26a05). I made no changes to the game.*
+*9 December 2026 · Build: the Larkspur branch head (commit 5d26a05) · I made no changes to the game.*
 
-> **Status: interim.** The fresh-save playthrough is still running (currently around level 33 of the 56 required). Sections 4 (levels 31+), 8, 12, 15 and 16 will be completed when it finishes. Everything else reflects play to date.
+## Summary
+
+**Verdict:** a charming, stable, well-written merge-to-restore game with a real identity. **It is not launch-ready.** Release configuration is unfinished and native purchases and ads are untested. Its design weakness is the late game: after level 20, visible progress slows sharply while each level takes longer.
+
+| | |
+|---|---|
+| **Overall score** | **59 / 100** (weighted; section 12) |
+| **Personal enjoyment** | **6 / 10** |
+| **Potential after P0 + P1 fixes** | **about 72 / 100** |
+| **Classification** | **Beta-quality product.** Launch is blocked by the 5 release-check failures (section 11). |
+| **Playthrough** | Fresh save to **level 40** (simulated day 45) by on-screen play only. **Levels 41–56 were not played**; section 4 covers them from the source and marks that assessment theoretical. |
+
+**Top findings:**
+
+1. **The first two weeks are delightful.** A building, a townsperson or a street almost every level; excellent order cards; strong reveal moments; a unique weekly town crossword.
+2. **L20–24 has nothing to build.** After that, levels slow to about **3–4 simulated days each** (L32–40). At the measured rate, L56 is about four months of daily play.
+3. **The economy is lopsided.** Coins pile up while energy is the only limit: 206 of 213 sessions ended on energy, none on coins. The coin-for-energy offer that fixes this exists, but it is hidden behind a 0-energy tap and listed below a paid bundle.
+4. **The best story beat arrives too late.** The agent's-report arc ("the railway board wants the agent's report on Larkspur Junction") only starts at L34.
+5. **Very stable.** No game errors in 45 simulated days and 178 sessions. One real bug: an arrival scene is lost if the app closes during a reveal.
+6. **Launch blockers:** placeholder payment key, sample ad ids, iOS bundle not synced, no store listing, crash reporting off. Native flows are untested.
+
+Each claim is tagged **[OBS]** (observed in play), **[MEASURED]**, **[SRC]** (read from source), **[UNTESTED]**, **[OPINION]** or **[MARKET]**.
+
+### Contents
+
+1. Playthrough and limits
+2. Onboarding
+3. Core mechanics
+4. Level progression
+5. Visuals
+6. UI/UX
+7. Audio
+8. Engagement and retention
+9. Technical QA
+10. Identity and competition
+11. App Store and commercial readiness
+12. Scores
+13. Strengths
+14. Recommendations
+15. Roadmap
+16. Verdict
+17. Appendices
+
+---
 
 
 ## 1. How I played, and what I could not test
@@ -12,14 +55,14 @@
 | Part | How | Levels |
 |---|---|---|
 | Hand play, fresh save | Phone-sized touch viewport (390×844), taps and drags only, real waiting | 1–4 in full; feature checks at 10 and 24 |
-| **Run A, fresh save** (the main playthrough) | A small player program that sees only what is on screen (cards, yard, buttons, dialogs) and acts only by tapping and dragging, like a person. When energy runs out it "puts the phone down" until the next play session (9:00, 12:30, 17:00, 21:00) by moving the browser clock forward. | 1 → __RUNA_END__ |
+| **Run A, fresh save** (the main playthrough) | A small player program that sees only what is on screen (cards, yard, buttons, dialogs) and acts only by tapping and dragging, like a person. When energy runs out it "puts the phone down" until the next play session (9:00, 12:30, 17:00, 21:00) by moving the browser clock forward. | 1 → **40** (stopped at simulated day 45) |
 | Run B, my hand save | Same player program, continuing my hand save from level 10 | 10 → 24 |
 | QA save | Edge cases by hand | — |
 
 **What the player program does and does not do:**
 
 - It does: tap crates, merge toward what the cards ask for, press Build / Load / Give, collect the till, take the daily gift, tasks and wheel, buy workshop crate upgrades with spare coins, and read every dialog before closing it. Every dialog it saw is logged with its text.
-- It does not: watch ads, buy anything, edit the save, add energy or coins, or skip levels.
+- It does not: watch ads, spend real money, edit the save, add energy or coins, or skip levels. From L31 it spends *in-game coins* on energy through the game's own out-of-energy sheet, as a player would.
 - It plays a little *more efficiently* than a casual player, because it never idles mid-session. It plays *less fully* than an engaged player: it ignored event stall orders, the crossword, contracts and decorations.
 
 **Waiting is simulated, not skipped.** Energy refills at its normal rate while the clock moves forward. Every real level-up, dialog and reward still happened on screen.
@@ -31,8 +74,12 @@
 - **Two harness problems affected the runs (not game bugs):**
   1. Killing the browser without a clean close lost the last unsaved second of play twice, rolling a save back by one level. I fixed the harness and replayed those levels.
   2. The player program got stuck once in the Today sheet for about 30 minutes of real time at level 24. No game time passed and it was fixed.
-- **Storms and fires** unlocked (L16, L20) but never happened during my sessions, so they are untested.
-- __LATE_LIMITS__
+- **Storms and fires:** storms unlocked at L16 and the first one came at L35 (its intro card seen; the program did not fit lightning rods deliberately). Fires unlocked at L20 and never happened by L40. Both are effectively untested.
+- **The playthrough stops at level 40, not 56.** Run A reached L40 on simulated day 45 and then stopped when the player program's background process hit this environment's time limit. I did not restart it. **Levels 41–56 and beyond were not played.** Section 4 assesses them from the source and labels that assessment theoretical. At the measured rate (about 3,000 XP per simulated day around L35–40), L56 would take about 80 more simulated days of play.
+- **Three more harness problems** were found and fixed during the run. They distort a few logged numbers, flagged where they appear:
+  1. From 10,000 coins (L25–31) the program misread "10.4k" as 10 and stopped spending, so those coin balances are overstated.
+  2. Before L31 it never tapped a crate at 0 energy, so it never saw the out-of-energy sheet and its coin-for-energy offer. From L31 it did, and bought 40 energy 129 times.
+  3. At L31 it tapped 2-energy crates with 1 energy, inflating that level's tap count.
 
 ### Tags used in this report
 
@@ -46,9 +93,34 @@
 ### Running log (condensed; the full log is in Appendix A)
 
 
-## 1b. Running log
+### Running log (condensed)
 
-*In progress: the playthrough is still running.*
+The full, timestamped log with every tag is in `docs/evidence/v3/playthrough-log.md`. Key moments in order:
+
+| When | Level | What happened | How I felt / what it means |
+|---|---|---|---|
+| 0:00 | 1 | Illustrated title screen, "Tap to play". Hattie: "So you're the agent they sent to close us down." | Strong hook in one line. |
+| 0:01 | 1 | Nine "how to play" cards before the first tap | Too much reading; I'd skip. |
+| 0:02 | 1 | First merge (two bolts → wrench). The card turns green, READY. | Instantly clear and satisfying. |
+| 0:03 | 1→2 | First Build: a scaffold flash, and the tower is still grey. Second Build: full "RESTORED Water Tower" reveal, dog trots by, Gus arrives. | Stage 1 feels like nothing; stage 2 is the best moment of the hour. |
+| 0:05 | 2 | Tapped Next once too often after a dialog, and Tidy reshuffled my whole yard (three times in session 1) | Annoyed; it feels like the game's fault. |
+| 0:10 | 4 | 13-row menu; "Earn and grow" lists about 15 systems and "still to come…" | Impressed by the care, overwhelmed by the amount. |
+| Day 0 | 5→6 | First energy-out, 3.5 h wait | Expected for the genre; fine on day 1. |
+| Day 1 | 10 | Weekly crossword: solved CAROUSEL and ORCHARD, and two houses restored on Crossword Row | **Best surprise in the game.** |
+| Day 1 | 10 | Wheel won 50 coins while I held 3,628 | Prize felt worthless. |
+| Day 2–3 | 13–15 | Orchard Lane done (Tomas: "Trees don't care that the town left"); Harbor Row; Abel finally fixes the misspelled sign | Lovely small payoffs. |
+| Day 5 | 17 | The Larkspur Belle under a tarp; the Evening Express plot; the mayor returns | Best writing so far; a real mid-game goal. |
+| Day 6 | 20 | "40 of 40 restored": all five streets done | Felt like an ending. |
+| Day 6–8 | 20–24 | No new buildings; county orders (111 of 241 claims) and Express cars | Flat stretch; first real urge to stop. |
+| Day 8 (hand) | 24 | Winter Lights seasonal event: delivered parts, and lamp 1 lit on Front Street at dusk | A good, visible reward. Event orders are hidden in the Today sheet. |
+| Day 9–10 | 24–26 | **Silver Lake**, a second town of 8 buildings. Hattie: "That's two towns the railway can't close now." | Relief: new things to build. |
+| Day 12 | 27 | First street chapter: the Front Street streetcar (timed stages) | Nice; the town changes again. |
+| Day 15–17 | 30–31 | Coins piled up; the first out-of-energy sheet offers 40 energy for coins (price doubles daily). Crates of level 5+ now cost 2 energy a tap. | The coin sink works but was hidden; 2-energy crates feel like a penalty for upgrading. |
+| Day 20 | 32 | Hill Farms chapter (Orchard Lane); crate level 8 | — |
+| Day 26 | 34 | **The opening hook returns**: the railway board wants "the agent's report on Larkspur Junction". | Great beat, but 34 levels late. |
+| Day 29 | 35 | First storm (announced at L16), the museum | Systems arriving long after being announced. |
+| Day 35 | 37 | Abel: "Start with the facts. Forty buildings. Then the people. Then, if you must, the numbers." | Writing is consistently good. |
+| Day 45 | **40** | Express nearly done; the Summit cable car chapter starts. **Playthrough stops here** (harness time limit). | By now a level takes 3–4 days; enjoyment is carried by story beats, not play. |
 
 
 ## 2. First impressions and onboarding
@@ -124,8 +196,8 @@ The table below covers the systems I met by level 24. "Observed" means I used th
 - **Variety.** Low in the yard, moderate around it. The 30+ systems are mostly reward channels: wheel, gift, tasks, chest, festival, weekly challenges, bank, notices, parcels, golden parts. They feel different on paper and the same in the hand.
 - **Player freedom.** Low to moderate. Three cards at a time and an ordered list of streets. You choose the order of the cards on screen, not what to build.
 - **Economy (observed).**
-  - Coins pile up early: 3,628 unspent at L10 on my hand save, 6,546 at L24, and 6,160 at L24 in run A.
-  - Energy is the constraint: **every one of 80+ play sessions across both runs ended "out of energy"**, and none ended on a coin shortage.
+  - Coins pile up early: 1,078 at L10 and 6,160 at L24 in run A (which bought upgrades with spare coins), and 6,546 at L24 on my hand save. My hand save showed 3,628 at L10, but an early version of the player program that never spent had advanced it from L4.
+  - Energy is the constraint: **206 of 213 play sessions across both runs ended on energy** (7 of those with 1 energy left and only 2-energy crates). The other 7 waited on chapter construction timers ("Crews at work · Ready in 2–8 h"). None ended on a coin shortage.
   - There *is* a strong coin sink: tapping a crate at 0 energy opens an "Out of energy" sheet that sells 40 energy for coins. The price doubles with each buy (100 → 200 → 410 → 820 → 1,650 → 3,300 at L31) and resets daily. Once the player program used it (from L31), 13 buys over three days took coins from about 43k to about 3k.
   - So coins *are* energy, but the game never says so in the yard. The sheet is reached only by tapping a crate with no energy, the $2.99 welcome bundle is listed above the coin option, and flat coin prizes (a 50-coin wheel win) still feel worthless.
   - From L31, upgraded crates (level 5+) cost **2 energy a tap**. That turns the workshop upgrades the game encourages into a hidden cost, announced by one line from Gus and a small "2⚡" badge.
@@ -140,7 +212,7 @@ The table below covers the systems I met by level 24. "Observed" means I used th
 - **Repetition and grind.** The single biggest issue after L20.
   - The first five streets (40 buildings) were finished by **level 20** in both runs (around simulated day 6).
   - L20–24 has no new buildings, only Express cars, county orders and requests.
-  - New areas then arrive more slowly: Silver Lake (8 buildings, L24–26), street chapters (L26+), the Hill Farms (10 buildings, from L32).
+  - New content then arrives more slowly: Silver Lake (8 buildings, L24–26), then street chapters, which are 3-stage projects per street: the Front Street streetcar (L27), balloons over the fairground (L29), the Hill Farms (L32+) and the Summit cable car (L40).
   - The yard action is identical throughout; only the numbers grow. Measured pace slows from about one level per half-day (L15) to about one level per three simulated days (L32).
 - **Interconnectivity.** Good in places. Every action feeds the festival, new parts pay album coins, and Express cars give permanent perks. Elsewhere it is weak: building upgrades, the bank and the wheel hardly touch the core decisions.
 
@@ -169,7 +241,17 @@ Times are simulated play time from a fresh save, for run A (fresh save, 4 sessio
 | 15 | 3 | 452 | 751 | 1,385 |
 | 20 | 6 | 640 | 1,611 | 2,340 |
 | 24 | 8 | 841 | 6,160 | 3,715 |
-__PACE_ROWS__
+| 25 | 9 | 676 | 10.4k* | 4,140 |
+| 30 | 15 | 2,264 | 18.5k* | 6,630 |
+| 32 | 20 | (17,439†) | 3,173 | 7,405 |
+| 35 | 29 | 2,995 | 2,249 | 8,645 |
+| 40 | **45 (stop)** | 3,599 | 13.6k | 10,920 |
+| 56 | ~125 (projected) | — | — | 19,945 |
+
+\* Inflated: from 10,000 coins the player program misread "10.4k" as 10 and stopped spending until L31 (a harness bug, fixed).
+† Inflated by no-op taps on 2-energy crates (another harness issue, fixed at L32).
+
+**Projection (theoretical).** Between L35 and L40, run A earned about 3,000 XP a simulated day. That was 4 sessions a day played to empty, plus 129 coin-for-energy buys over the run, no ads and no purchases. L40 → L56 needs 238,885 XP [SRC formula], about **80 more days at that rate. So L56 lands around day 125, roughly four months** of committed daily play. A player who watches the 5 daily energy ads gets about 100 extra energy a day, roughly 10–15% faster.
 
 ### Levels 1–5 (first ~30 minutes)
 
@@ -187,7 +269,7 @@ __PACE_ROWS__
 - **Difficulty:** low. The first energy-out at L5→6 brought a 3.5-hour wait in run A.
 - **Speed:** fast, 112–236 taps a level, about 1 day total.
 - **New content:** workshop (L6), rush orders (L7), festival (L8), seasonal events (L9), the bank (L10), weekly crossword. The Today sheet opens on relaunch with wheel, crossword, festival and gift.
-- **Rewards:** coins start to pile up (1,078 at L10 in run A; 3,628 on my hand save).
+- **Rewards:** coins start to build up (1,078 at L10 in run A).
 - **Repetitiveness:** low. The streets (Front Street → Fairground) keep the town changing.
 - **Motivation:** the town; the crossword is a delight.
 - **Accomplishment:** good.
@@ -212,7 +294,80 @@ __PACE_ROWS__
   - longer waits (overnight between levels from L11);
   - the yard full of crates;
   - systems announced (storms, fires) that never actually happened in my sessions.
-- **Opportunities:** R8 (the town finishes too early), R15 (clutter).
+- **Opportunities:** R8 (no buildings between L20 and L24), R15 (clutter).
+
+### Levels 21–30 (days 7–15)
+
+- **Enjoyment:** fair (5–6/10).
+- **Difficulty:** low. **Speed:** slowing, from 546 to 2,264 taps a level, about 1.5 days a level by L28.
+- **New content:**
+  - warehouse (L21), bold contracts (L22), bigger market (L23), decorations (L24);
+  - Express cars 1–4 (each with a permanent perk);
+  - **Silver Lake**, a second town of 8 buildings (L24–26). Hattie: "That's two towns the railway can't close now";
+  - street chapters (L26+), with the Front Street streetcar at L27 and balloons over the fairground at L29;
+  - golden polish (L27), a fourth daily task (L29), county orders (main card type from L20).
+- **Rewards:** Silver Lake and the first chapters are welcome visible payoffs. Express perks are real. Coin rewards are meaningless.
+- **Repetitiveness:** high at L20–24, with no buildings at all and county orders dominating. It eases at L24–29.
+- **Motivation:** the Express and Silver Lake.
+- **Accomplishment:** good at Silver Lake's completion (L26).
+- **Abandonment risks:** **the L20–24 gap** is the first big drop-off risk.
+- **Opportunities:** R8 (move Silver Lake to L20, county towns), R7.
+
+### Levels 31–40 (days 17–45)
+
+- **Enjoyment:** fair to low (4–5/10).
+- **Difficulty:** low. **Speed:** slow, about **3 days a level** (L32–38) and 4 days at L38–39; about 3,000–3,600 taps a level.
+- **New content:**
+  - 2-energy crates (L31, a hidden cost);
+  - crate level 8 (L32), bigger shed (L33);
+  - **the agent's report story** (L34, then every three levels);
+  - the town museum and **the first storm** (L35);
+  - golden buildings (L38), a second contract (L39);
+  - Express cars 5–8 (the Express finishes around L39–40);
+  - chapters: the Hill Farms (Orchard Lane, from L32) and the Summit cable car (L40).
+- **Rewards:** the report scenes are the best writing since L17 ("Start with the facts. Forty buildings. Then the people. Then, if you must, the numbers."). Otherwise rewards are percentages (+20% county pay, +10 tank) that are hard to feel.
+- **Repetitiveness:** high. The yard is unchanged since L1.
+- **Motivation:** the story and the Express.
+- **Accomplishment:** modest. A level is a number that comes every three days.
+- **Abandonment risks:** the three-day level pace, and 2-energy crates making the energy wall harder.
+- **Opportunities:** flatten the XP curve (R8), bring the story forward (R14), yard variety (R15/R18).
+
+### Levels 41–50, 51–56 and beyond [NOT PLAYED: theoretical, from source]
+
+**Stopping point:** run A stopped at **level 40, simulated day 45**, when the player program's background process reached its time limit. Levels 41–56 were **not played**.
+
+The source shows the following content. All of it is **[SRC], not observed**:
+
+- **Unlocks:**
+  - grand festival (L42: three extra festival prizes);
+  - Express routes ("when the Evening Express is finished");
+  - luckier merges (L44: about 5 in 100);
+  - county charters (L45: county orders pay 30% more and bring energy);
+  - a richer till (L48: +10%);
+  - **"mayor of Larkspur" at L50**: after L50 every level adds a mayor's chest of 300 coins, a parcel and a level 5 part.
+  - Every one of these is a percentage or a prize; none is a new activity.
+- **Energy tank:** stops growing at L50, and level energy gifts taper from 40 at L30 to 20 by L50 ("so energy stays worth buying", source comment).
+- **Agent's report beats:** at L43, 46, 49, 52, 55, 58 and 61, so story continues past L56.
+- **XP per level:** rises from 10,920 (L40) to 16,250 (L50) and 19,945 (L56).
+
+**Theoretical assessment:**
+
+- L41–50 likely plays like L31–40 at a slower pace (about 4–5 days a level). The mayor at L50 is a meaningful milestone.
+- L51–56 looks like a pure grind: each level about 6–7 days, with a mayor's chest as the reward.
+- Beyond L56 there is content (report beats to L61, chapters, events, the weekly crossword), but no new systems in the unlock table after L50.
+- Reaching L56 would therefore feel like a number, not an accomplishment, unless the report story lands its ending.
+
+I cannot verify any of this without playing it.
+
+### Bottlenecks and imbalances found
+
+1. **L20–24: content drought.** There are no new buildings for four levels.
+2. **XP curve after L30.** The multiplier keeps climbing to 2.6 while energy income flattens, giving 3+ days a level.
+3. **Coin surplus vs energy scarcity.** The coin-for-energy offer is the fix, but it is hidden.
+4. **2-energy crates at L31.** A late, quiet rule change.
+5. **Announced-but-absent features.** Storms were announced at L16 and first happened at L35.
+
+**Does reaching higher levels feel meaningful?** Up to L20, yes: each level brings a building, a face and a system. From L30, mostly no. Levels arrive every few days and bring a percentage perk. The exceptions are the Express cars, the chapters and the report scenes, and those are what the late game should be built around.
 
 
 ## 5. Visual design and artistic quality
@@ -270,14 +425,54 @@ __PACE_ROWS__
 
 ## 8. Player engagement, retention and replayability
 
-*In progress: the playthrough is still running.*
+### What pulls a player back (observed)
+
+- **Short-term goals are excellent.** There are always three cards on screen, each close to done, plus a freight train with a countdown. "One more build" works.
+- **Anticipation.** Every level-up card names the next unlock. The level star lists every future unlock with its level. The town strip shows the next ruined building.
+- **Emotional investment.** Townsfolk arrive one by one with a line of personality. Their buildings are theirs (Pearl's lunch counter, Otis's picture house). Restoring them feels like helping someone. This is the game's strongest retention asset and it is underused (2–3 lines per character arrival; three-part stories from L15).
+- **Daily structure.** A gift calendar, tasks, a wheel, a crossword each week, a seasonal event in December (Winter Lights) and a weekly town notice. Plenty, arguably too much (section 3).
+- **Ownership.** You can see your town, upgrade buildings and pick paint colours. In practice the town view is static and the upgrades hard to see, so ownership is weaker than it should be.
+- **Long-term structure (observed in run A):** five streets (L1–20) → Silver Lake (L24–26) → street chapters (L26+: the streetcar, balloons, hill farms, the Summit cable car) → the Evening Express, car by car (L20–41+) → the agent's report story (L34+, every three levels) → the museum (L35) → the mayor (L50) [SRC].
+
+### What pushes a player away
+
+- **Energy walls.** 206 of 213 sessions in both runs ended on energy; none ended on coins. From L11, levels need overnight waits; from L30, about three days of four-sessions-a-day play per level.
+- **The same action from L1 to L56.** The yard never changes: same board, same merge, same crates. Content changes are new destinations for the parts, not new things to do with them.
+- **Shrinking visible change.** In the first hour a building changes every few minutes. By L30, a building changes every day or two.
+- **Reward inflation.** Coin prizes of 50–300 against balances of 3,000–12,000.
+
+### Answers
+
+| Question | Answer |
+|---|---|
+| Would I voluntarily continue after the first session? | **Yes.** The first 30 minutes are genuinely delightful. |
+| Would I return tomorrow? | **Yes.** The crossword, the next street and the energy refill are good reasons. |
+| Still interested after one week? | **Probably**, around L15–20: the town is nearly done and the Larkspur Belle story starts. |
+| After one month? | **Doubtful.** At day 30 run A was at L35. The mid-game (L20–35) is mostly county orders and Express cars at about three days a level, and the story hook only returns at L34. |
+| After reaching L56? | **Not tested; I stopped at L40.** From what L31–40 was like and what the source shows for L41–56 (percentage perks, the mayor at L50, report beats every three levels): only for the story ending, and only if levels came faster than one every 4–7 days. [Theoretical] |
+| Would I recommend it? | **Yes, with a caveat**, to someone who likes cozy restoration games and word puzzles: "the first two weeks are lovely". |
+| Strongest reason to continue | The townsfolk and the town: seeing a ruin become someone's shop, with a line of dialogue. |
+| Strongest reason to stop | Energy waits combined with an unchanging yard. Past L20 you wait longer for less visible change. |
+| Most likely abandonment point | **Between L20 and L26** (simulated days 6–10). The five streets are done, nothing new is built for four levels, and county orders take over. Second risk point: **L30–35**, when each level takes about three days. |
+
+### Retention through better play, not pressure
+
+These are the non-manipulative versions (details in section 14):
+
+1. Keep visible change frequent all the way through: fill the L20–24 gap, turn county orders into restoring towns, flatten the XP curve after L30 (R8).
+2. Make waiting optional with coins the player already earned: show the coin-for-energy offer in the yard (R7).
+3. Pay off the opening hook earlier (R14).
+4. Expand the crossword, the one activity that does not use energy (R18).
+5. Make the town a place to visit: walking townsfolk, visible upgrades (R10).
+
+Avoid streak penalties: the "missing a day starts the week again" gift rule could become "pick up where you left off".
 
 
 ## 9. Technical performance and quality assurance
 
-**Test coverage.** Hand play on a 390x844 touch phone viewport (levels 1 to 4 fully by hand; feature checks by hand at level 10), two UI-driven autoplayer runs (only on-screen taps and drags; waiting simulated by advancing the clock), a fresh QA save for edge cases, five screen sizes, frame-time measurement with and without 4x CPU throttling, an audio capture, and the project's release checker. Native-only features (purchases, rewarded ads, notifications, iCloud save, haptics) were **not** tested; they need a device.
+**Test coverage.** Hand play on a 390x844 touch phone viewport (levels 1 to 4 fully by hand; feature checks by hand at level 10), two UI-driven player-program runs (only on-screen taps and drags; waiting simulated by advancing the clock; run A from a fresh save to L40), a fresh QA save for edge cases, five screen sizes, frame-time measurement with and without 4x CPU throttling, an audio capture, and the project's release checker. Native-only features (purchases, rewarded ads, notifications, iCloud save, haptics) were **not** tested; they need a device.
 
-**Stability (observed).** No JavaScript errors or crashes appeared in the console during any hand session. The autoplayer runs' error logs are summarised in the playthrough appendix.
+**Stability (observed).** No JavaScript errors and no crashes in any session: hand play, run B (L10–24) and run A, which covered 45 simulated days, 178 play sessions, about 67,000 crate taps and 43,000 merges, and 129 energy purchases. Both page errors and console errors were captured. The only errors logged were the player program's own, at shutdown. Saves reopened correctly after every clean close.
 
 **Performance (measured).** Normal device: p50 16 ms, p95 19 ms, max 35 ms per frame during rapid crate taps. With 4x CPU throttling (a rough stand-in for an older phone): p95 55 ms, p99 83 ms, 15 frames over 50 ms in 5 seconds, so visible hitches during tap bursts. The town view stays smooth (p95 31 ms throttled). JS heap about 4 MB. The page is bundled locally (569 KB HTML, 13 MB of art in 279 files); it was interactive within 1.5 s every time.
 
@@ -298,6 +493,9 @@ __PACE_ROWS__
 | Q11 | Hitching on slow devices | Yard | Rapid crate taps at 4x CPU throttle | <33 ms frames | p95 55 ms | Low/Medium | Update only changed cells instead of re-rendering |
 | Q12 | Timers trust the device clock | Trains | Move the clock back | Clamp to a sane maximum | "Next train · 1d 8h" | Low | Clamp nextTrain to now + max interval on load |
 | Q13 | Quiet audio master | Everywhere | Measure output | about -16 LUFS | -24.5 LUFS | Low | Raise master gain / limiter |
+| Q14 | Taps on a 2-energy crate with 1 energy do nothing but show a note | L31+ | Upgrade a crate to level 5, play down to 1 energy, tap it | Crate greyed out, or the out-of-energy sheet opens | Tap ignored with a footer note; easy to tap repeatedly | Low/Medium | Grey out 2-cost crates below 2 energy; open the energy sheet on tap |
+| Q15 | Paid bundle listed above the free coin option when out of energy | Out-of-energy sheet (seen at L31) | Tap a crate at 0 energy during the welcome window | Free/coin options first | "Welcome bundle $2.99" first, coin option second | Low (trust) | Order: backup energy, coins, ad, then paid |
+| Q16 | Features announced long before they happen | Storms (L16), fires (L20) | Play from L16 | First storm soon after the unlock card | First storm at L35 in run A; no fire seen by L40 | Low (design) | Trigger the first storm or fire within a level of its unlock |
 
 
 ## 10. Game identity and competitive positioning
@@ -313,12 +511,12 @@ __PACE_ROWS__
 **What feels generic or derivative:** energy-gated crate tapping, a 7-day login calendar that resets on a missed day, a lucky wheel, a battle-pass-like festival track, coin packs with "Popular / Best rate" tags, a 24-hour one-time welcome bundle. These are standard and fine, but none is improved on.
 
 **Versus the category leaders (market knowledge, not measured):**
-- *Merge Mansion*: wins on mystery-driven story and cinematic presentation; Larkspur has warmer characters but far less narrative pull after the first street.
+- *Merge Mansion*: wins on mystery-driven story and cinematic presentation; Larkspur has warmer characters, but its central question (the agent's report) is dormant from the first minute until L34.
 - *Travel Town*: wins on a very large board, generator variety and frequent events; Larkspur's 7x6 board fills quickly by mid-game.
 - *Love & Pies / Gossip Harbor*: win on character drama and voice; Larkspur's dialogue is charming but short (two or three lines per character arrival).
 - *Township / Homescapes*-style restoration: win on a living, animated town; Larkspur's town is mostly static.
 
-**Lessons to take without losing identity:** make the town a place (animation, ambient life, visible upgrades); give the story a question the player wants answered (who wants the town closed and why?); concentrate the many small systems into a few deep ones.
+**Lessons to take without losing identity:** make the town a place (animation, ambient life, visible upgrades); pay off the opening question (the agent's report) in week one, not week four; concentrate the many small systems into a few deep ones.
 
 ## 11. App Store and commercial potential
 
@@ -344,7 +542,7 @@ Plus: crash reporting (Sentry DSN) is off, and no signing team is set. Positives
 - **Rewarded ads:** for energy (5 a day), a double daily gift and wheel re-spins.
 - **The welcome bundle:** in run A it appeared at the top of the first "Out of energy" sheet the player program opened, at L31. That was late only because the program never tapped at 0 energy before then; in the source it can appear from L8.
 - **Coins already buy energy** at a doubling daily price, so coin packs are really energy packs.
-- **The design is fair** (no interstitials, prices plain). The value case is muddy, though: early coin balances are large (3,628 at L10) and the coin-for-energy option is easy to miss. A non-spender who does not find it feels the energy wall without seeing that their coins are the answer.
+- **The design is fair** (no interstitials, prices plain). The value case is muddy, though: coin balances build up (6,160 at L24 in run A) and the coin-for-energy option is easy to miss. A non-spender who does not find it feels the energy wall without seeing that their coins are the answer.
 
 **Readiness classification:** **beta-quality product.** Gameplay is complete and stable through the levels I reached, with no crashes; it is held back from release-candidate status by the five configuration blockers above, by missing crash reporting, by under-tested native purchase/ad/notification flows, and by the balance and late-game issues below.
 
@@ -353,7 +551,46 @@ Plus: crash reporting (Sentry DSN) is off, and no signing team is set. Positives
 
 ## 12. Scores
 
-*In progress: the playthrough is still running.*
+Scored against commercial mobile games in the same category (Travel Town, Merge Mansion, Love & Pies, Gossip Harbor), not against other indie projects. A 7 means "competitive with good commercial games"; a 9 or 10 means "category-leading". The weight is each category's share of the overall score.
+
+| Category | Weight | Score | Justification |
+|---|---|---|---|
+| First impressions | 4 | **8** | The illustrated title, a one-line hook and the stage-2 Water Tower reveal within three minutes. Minus the nine-card rules carousel and the empty band on the title screen. [OBS] |
+| Onboarding and tutorials | 4 | **6** | In-play teaching is excellent (contextual tips, What's next, READY cards). Undermined by the up-front carousel, the frozen "0:00" train card, one part ticking two cards and feature overload by L4–10. [OBS] |
+| Ease of learning | 3 | **8** | Tap, drag, exact level: anyone gets it in a minute. [OBS] |
+| Core gameplay | 8 | **7** | A clean, satisfying merge-to-order loop with real "stop merging now" decisions. Nothing new happens in the yard from L1 to L40. [OBS] |
+| Gameplay depth | 4 | **5** | Decisions are mostly energy allocation. Contracts and the exact-level rule add some. Most systems add rewards rather than choices. [OBS] |
+| Gameplay variety | 4 | **4** | The yard action never changes. Variety lives in reward wrappers (wheel, festival, tasks, weekly challenges) that feel alike. The crossword is the exception. [OBS] |
+| Progression and pacing | 7 | **4** | Superb to L20; a four-level drought at L20–24. Then levels slow to ~3 days (L32–38) and 4 days (L39) [MEASURED], and the projection puts L56 around day 125 [SRC + MEASURED]. |
+| Difficulty balancing | 2 | **6** | No fail state, which suits the audience. The challenge is energy, not skill. 2-energy crates at L31 are a quiet difficulty spike. [OBS] |
+| Resource and economic balancing | 5 | **4** | Coins pile up early while energy is the only limit (206 of 213 sessions ended on energy; none on coins). The coin-for-energy sink works but is hidden. Building upgrades pay back in ~114 h. [OBS] |
+| Visual quality | 5 | **7** | Consistent, charming illustration: 48 buildings, 10 characters × 3 expressions, 72 readable parts. Weak stage-1 builds and a plain yard. [OBS] |
+| Artistic direction | 4 | **8** | A cohesive storybook-Americana railway town with on-theme typography. A clear identity. [OBS] |
+| Animation quality | 3 | **5** | The reveal is well staged. Elsewhere it is static: the town has no walking people, the yard no idle motion, and combo floaters stack. [OBS] |
+| UI/UX design | 5 | **7** | Order cards, the 8-step ladder, Clear N and What's next are excellent. Feature sprawl, a 13-row flat menu, the gift button reopening sub-pages, and the Next/Tidy overlap. [OBS] |
+| Mobile usability | 4 | **6** | Portrait, one screen, yard in thumb reach. Targets 19–42 pt (<44) [MEASURED]; unreadable labels at 320 px. |
+| Music and sound design | 3 | **5** | All effects wired to events; two synthesized music cues; quiet master (−24.5 LUFS) [MEASURED]. I did not *listen*, so this score rests on measurement and source and carries less weight in my judgment. |
+| Atmosphere and immersion | 3 | **6** | Writing and art create warmth. The static town, no ambience and two music loops limit immersion. [OBS + MEASURED] |
+| Originality | 4 | **6** | The genre is well worn. The railway-as-mechanics, the weekly town crossword and the agent's-report frame are distinctive. [OBS] |
+| Player engagement | 5 | **6** | Strong first week. Engagement after L20 relies on story beats and timers. [OBS] |
+| Player retention potential | 6 | **5** | Day-1 and day-7 pull is good. Month-one pull is weak: ~3 days a level, an unchanging yard, and the story hook back only at L34. [OBS + OPINION] |
+| Replayability | 1 | **3** | One save, no reason to start over. The weekly crossword and seasonal events give some rhythm. [OBS] |
+| Content depth | 3 | **7** | A lot of content: 6 areas (5 streets plus Silver Lake), 8 Express cars, street chapters, a report story to L61, ~45 systems. Depth is not the problem; pacing is. [OBS + SRC] |
+| Technical stability | 4 | **8** | Zero game errors over 45 simulated days, 178 sessions and ~67k taps; saves survive clean restarts. Minus the lost-scene bug and untested native code. [OBS] |
+| Professional polish | 3 | **6** | Mostly polished, with copy slips ("A oil drum"), small targets, stacked floaters and the release config unfinished. [OBS] |
+| App Store competitiveness | 3 | **5** | Attractive screenshots and art, but launch is blocked by config, and the late game would show in reviews ("gets slow after level 30"). [OBS + MARKET] |
+| Commercial potential | 3 | **5** | Fair monetization in a crowded genre. The crossword plus cozy railway angle is a real hook for an adult audience. [MARKET] |
+| **Overall (weighted)** | **100** | **59 / 100** | |
+| Personal enjoyment (separate, not weighted) | — | **6 / 10** | I enjoyed the first two hours a lot (8), the first week (7), and found L30–40 a chore relieved by good writing (4). |
+
+**Why these weights:**
+
+- The categories that decide whether a mobile game keeps players carry the most weight: core gameplay (8), progression (7), retention (6), plus economy, engagement, visuals and UI at 5 each. That is 46% of the total.
+- Presentation (first impressions, art, animation, audio, atmosphere) is 22%.
+- Technical and commercial readiness is 13%.
+- Replayability is weighted 1 because this genre is played once, long.
+
+No category is N/A. The audio score carries the caveat that I measured rather than listened. Native purchases, ads and notifications are not scored separately: they sit inside "App Store competitiveness" and "Technical stability" as untested items.
 
 
 ## 13. What the game does well (keep these)
@@ -445,7 +682,7 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 
 ### R7. Make coins visibly mean energy (economy)
 
-- **Problem:** coins pile up early (3,628 at L10 and 6,546 at L24 on my hand save) while energy is the only constraint. Every one of 80+ sessions ended "out of energy" [OBS].
+- **Problem:** coins pile up early (6,160 at L24 in run A; 6,546 at L24 on my hand save) while energy is the only constraint. 206 of 213 sessions ended on energy, the rest on chapter construction timers, and none on coins [OBS].
   - The game does sell 40 energy for coins at a doubling daily price, and that sink works well [OBS from L31].
   - But it only appears after tapping a crate at 0 energy, below a $2.99 welcome bundle.
   - Meanwhile flat coin prizes (a 50-coin wheel win) feel worthless.
@@ -457,7 +694,7 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 - **Integration:** all existing surfaces.
 - **Impact:** removes the main early frustration (energy-out with a big unused balance) and makes every coin reward feel real. **Complexity:** S–M.
 - **Risk:** slightly lower energy IAP demand. Measure conversion before and after.
-- **Success:** median coin balance at L10 under ~1,500; more sessions continue past the first energy-out.
+- **Success:** median coin balance at L24 under ~3,000; more sessions continue past the first energy-out.
 
 ### R7b. Be upfront about 2-energy crates
 
@@ -472,7 +709,7 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 
 - **Problem:**
   - The first five streets (40 buildings) were finished by **L20** in both runs [OBS]. L20–24 then has no buildings at all, only county orders and Express cars. County orders were 111 of 241 claims in run A by L24.
-  - New areas later arrive slowly: Silver Lake (8 buildings, L24–26), chapters (L26+), the Hill Farms (10, from L32).
+  - After Silver Lake (8 buildings, L24–26), the only new things to build are street chapters: one 3-stage project per street, each taking several days.
   - XP per level keeps rising (7,405 at L32; 19,945 at L56 [SRC]). Measured pace fell to about **3 simulated days per level at L32**.
   - Visible change per hour played drops sharply just as levels get longer.
 - **Solution:**
@@ -526,11 +763,15 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
   - Add 2–3 more music cues (street-specific or seasonal).
 - **Complexity:** S (loudness) to M (content). **Success:** loudness reading; settings data on music-off rate.
 
-### R14. A story question that carries the mid-game
+### R14. Bring the story question forward
 
-- **Problem:** the hook ("you were sent to close us down") is never developed. Who sent the agent, and why? Townsfolk stories are three self-contained parts [OBS].
-- **Solution:** a light through-line mystery revealed one line per chapter (L26+), resolved at the Express's first run and at the mayor (L50). Letters from "the Company", for example.
-- **Integration:** it reuses the scene system and chapters. **Complexity:** M (writing). **Success:** chapter completion; L26→L50 retention.
+- **Problem:** the hook ("So you're the agent they sent to close us down") is the best line in the game, but it lies dormant from minute one until **L34**. There, the railway board asks for "the agent's report on Larkspur Junction", which opens an arc of report beats every three levels up to L61 [OBS L34; SRC]. In run A, L34 came after about 26 simulated days of daily play, so most players will never see the payoff of the opening line.
+- **Solution:** seed it early and keep it alive:
+  - one report beat at L5, L10, L15 and L20 (the agent drafting, then hesitating);
+  - make the "Due by the end of the year" deadline visible as a gentle chapter goal;
+  - let the townsfolk stories (L15) reference it.
+- **Integration:** reuses the existing `rp` scene system. **Complexity:** S–M (writing plus four beats).
+- **Success:** day-7 and day-30 retention; chapter scene skip rate.
 
 ### R15. Clutter in the yard
 
@@ -566,16 +807,180 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 
 ## 15. Prioritized development roadmap
 
-*In progress: the playthrough is still running.*
+Effort is for one developer who knows the codebase. "Art" means it needs new or edited images.
+
+### Priority 0: critical (before any release)
+
+| # | Recommendation | Current problem | Proposed solution | Player impact | Complexity | Effort | Dependencies | Acceptance criteria |
+|---|---|---|---|---|---|---|---|---|
+| R1 | Finish release configuration | Placeholder RevenueCat key; AdMob sample ids; iOS bundle not synced; no store listing; Sentry off; no signing team | Real keys and ids, `cap sync`, listing, Sentry DSN, team | Purchases and ads work; crashes are visible | Low | 1–2 days (plus account set-up) | Apple/Google/RevenueCat/AdMob accounts | `npm run check` all green |
+| R2 | Device test pass for native features | IAP, restore, rewarded ads, notifications and iCloud are untested | A scripted checklist on 2 iPhones and 1 Android | No "paid and got nothing" reviews | Medium | 2–3 days | R1 | Every checklist item passes on every device |
+| R3 | Persist pending story scenes | Closing during a reveal loses the arrival scene | `pendingScenes` in the save; play on launch | The story is never lost | Low | 0.5 day | — | Reload mid-reveal, and the scene plays on reopen |
+| R4 | Next/Tidy guard | One extra tap after dialogs tidies the yard | 400 ms input guard plus undo | No accidental board scrambles | Low | 2 hours | — | Rapid double-tap on Next never tidies |
+| R5 | Fair short-of-coins sheet | Coin packs shown for 1-coin gaps (store build) | "Need N more", free ways first; packs only for big gaps, never before L10 | Trust, fewer "greedy" reviews | Low | 0.5 day | — | No pack sheet for gaps under one hour's income |
+
+### Priority 1: high-impact improvements
+
+| # | Recommendation | Current problem | Proposed solution | Player impact | Complexity | Effort | Dependencies | Acceptance criteria |
+|---|---|---|---|---|---|---|---|---|
+| R8 | Re-pace L20+ | No buildings L20–24; ~3–4 days a level from L32; L56 at ~day 125 | Silver Lake from L20; cap the XP multiplier at ~2.2; XP from chapters and county deliveries; county towns visibly restore (later) | A visible change at least daily through L40 | Low (curve) to High (county scenes) | 1 day curve; 1–2 weeks with county scenes (art) | Balance sheet | Simulated L30–40 pace ≤1.5 days a level; no level range without a build |
+| R7 | Coins visibly mean energy | Big coin balances; coin-for-energy hidden behind a 0-energy tap and below a paid bundle; flat coin prizes | Offer in the yard footer at 0 energy; coin option above the bundle; scale prizes to the energy price; point What's next at crate upgrades | Fewer frustrated energy-outs; coin rewards feel real | Low–Medium | 2–3 days | — | Median L24 balance <3,000; more sessions continue past the first energy-out |
+| R6 | Two-card opening | Nine rule cards before the first tap; frozen train card; one part ticks two cards | Keep 2 cards, move 7 to first-use moments; hide the train card in the guide; per-card part allocation | Faster first fun | Low–Medium | 1–2 days | — | First build under 60 s; tutorial funnel drop-off reduced |
+| R14 | Story hook earlier | The agent's-report arc starts at L34 (day 26) | Report beats at L5/10/15/20; a visible "report due" goal | A reason to keep going in weeks 1–3 | Low–Medium | 2–3 days (writing) | — | D7/D30 retention; scene skip rate |
+| R9 | Fewer, deeper reward systems | Five goal lists plus wheel, bank and parcels | One Town Board (daily/weekly/festival); the wheel folded into the gift; bank into till; event orders on the order strip | Less noise; each reward matters | Medium | 1 week | Save migration | Today sheet ≤4 rows; menu opens per session down |
+| R7b | Upfront 2-energy crates | Rule change at L31 announced by one line; no-op taps at 1 energy | Workshop warning before purchase; bigger badge; grey out below 2 energy | No "upgrades made it worse" | Low | 0.5 day | — | Zero no-op crate taps in a play test |
+| R12 | Touch targets | 19–42 pt targets; unreadable labels at 320 px | Hit-area padding to 44 pt; label minimum | Fewer mis-taps | Low | 1 day | — | DOM audit: all targets ≥44 pt |
+
+### Priority 2: quality and polish
+
+| # | Recommendation | Current problem | Proposed solution | Player impact | Complexity | Effort | Dependencies | Acceptance criteria |
+|---|---|---|---|---|---|---|---|---|
+| R11 | Visible stage 1 | Stage 1 of every build is a scaffold flash | A cleaned-up overlay set (generic first, per-building later) | Every Build feels like progress | Medium | 2–4 days (art) | Art | Every stage changes the building image |
+| R10 | Living town | Static town, 45% empty sky, invisible upgrades | Foreground props and parallax; walking townsfolk (≤6); bigger upgrade props; day/night tint | Ownership, delight | Medium–High | 1–2 weeks (art) | Art; perf budget | Town view p95 <33 ms at 4× throttle; walkers visible |
+| R13 | Audio | −24.5 LUFS; two cues; no ambience | Master to −16 LUFS; ambience per street; reveal sting; level-pitched merges | Polish, immersion | Low → Medium | 0.5 day loudness; 1 week content | — | Measured −16 ±1 LUFS |
+| R15 | Yard clutter | 10–13 crates; stacked combo floaters | Crate rack/dock; a single combo counter | A cleaner board | Medium | 3–5 days | — | ≥50% free cells at L24 in a test save |
+| R16 | Copy and small UI fixes | "A oil drum"; "1 coins"; gift button reopens sub-pages; two "Open" buttons; clock-trusting timers; flat menu | Helpers, labels, a timer clamp; split settings from features | Professional feel | Low | 1–2 days | — | Issue list Q4–Q9 and Q12 closed |
+| R17 | Frame pacing | p95 55 ms at 4× throttle during tap bursts | Diff-render changed cells only | Smooth on old phones | Medium | 2–3 days | — | p95 <33 ms at 4× throttle |
+| Q16 | Announced features arrive | Storms announced at L16, first at L35; fires not seen by L40 | Trigger the first storm or fire within a level of unlock | Promises kept | Low | 0.5 day | — | First storm ≤L17, first fire ≤L21 |
+
+### Priority 3: content expansion
+
+| # | Recommendation | Current problem | Proposed solution | Player impact | Complexity | Effort | Dependencies | Acceptance criteria |
+|---|---|---|---|---|---|---|---|---|
+| R18a | Daily mini crossword | The best feature appears once a week | A 4–5 word daily mini that pays energy | A non-energy daily activity | Medium | 1 week (plus clue writing) | — | Daily mini completion rate |
+| R8b | County towns | County orders are faceless (111 of 241 claims by L24) | One illustrated stop per county town that restores as you deliver | A late-game reason to build | High | 2–4 weeks (art) | R8 | Visible change per county delivery chain |
+| R18b | Express routes and destinations | The finished Express has routes (source) but little to see | A destination postcard scene per route | A late-game goal with payoff | Medium–High | 1–2 weeks | Express | Route completion rate |
+| R18c | Visible decorations | Decorations and upgrades too small to see | Large street props that change the skyline | Customization | Medium | 1 week (art) | R10 | Decoration purchase rate |
+
+### Priority 4: future opportunities
+
+| # | Recommendation | Current problem | Proposed solution | Player impact | Complexity | Effort | Dependencies | Acceptance criteria |
+|---|---|---|---|---|---|---|---|---|
+| P4a | Postcard sharing | No organic sharing | A "send a postcard of your street" image | Word of mouth | Medium | 1 week | R10 | Share rate |
+| P4b | iPad layout | iPhone-only; phone column on iPad | A two-pane layout | A larger audience | Medium | 1–2 weeks | — | iPad screenshots pass review |
+| P4c | Localization | English only | Start with Spanish, German, French | A larger audience | Medium | Ongoing | String extraction | Localized store pages |
+| P4d | Post-56 endgame | Only percentage perks and chests after L50 [SRC] | A rotating "county season" of new towns and events | Long-term players stay | High | Months | R8b | D90 retention |
+
+### Highest impact for least effort
+
+1. **R4** Next/Tidy guard (2 hours).
+2. **R3** pending scenes (half a day).
+3. **R5** fair short-of-coins sheet (half a day).
+4. **R7b** 2-energy warning (half a day).
+5. **R13** loudness to −16 LUFS (half a day).
+6. **R8**, XP curve part only (1 day).
+7. **R7**, coin offer in the yard footer and on top of the sheet (1–2 days).
+8. **R12** touch targets (1 day).
+9. **Q16** first storm and fire soon after unlock (half a day).
+
+### The 10 changes that together improve the game most
+
+1. **R1 + R2:** make it launchable and verify native flows. Nothing else matters if purchases or ads break.
+2. **R8:** re-pace L20+ (fill L20–24, flatten the XP curve, XP from chapters).
+3. **R7:** make coins visibly buy energy.
+4. **R14:** bring the agent's-report story forward.
+5. **R6:** two-card opening, with the rest taught in context.
+6. **R9:** consolidate the overlapping reward systems.
+7. **R10:** bring the town to life.
+8. **R11:** visible stage-1 builds.
+9. **R3 + R4 + R5:** the trust bugs (lost scenes, accidental Tidy, early paywall).
+10. **R18a:** daily mini crossword.
 
 
 ## 16. Final verdict
 
-*In progress: the playthrough is still running.*
+*This verdict covers verified play from a fresh save to **level 40** (simulated day 45). Levels 41–56 were not played; where they matter below, the answer is marked theoretical.*
+
+1. **Is the game genuinely fun?** Yes, for the first one to two weeks. Merging toward exact-level orders and watching a ruin become someone's shop is satisfying, and the writing is warm and funny. From about L30 the fun thins: the same yard action, three or more days a level, and rewards that are percentages.
+2. **Easy to learn, difficult to master?** Easy to learn, yes. Difficult to master, no. There is no skill ceiling beyond energy efficiency. That fits the cozy audience, but it means depth has to come from goals and story, not mechanics.
+3. **Enough variety for long-term interest?** Not in the yard; the action at L40 is identical to L1. Around the yard there is a lot (Silver Lake, chapters, the Express, events, the crossword), but much of it is reward wrapping rather than new things to do.
+4. **Does progression feel meaningful?** Up to L20, very much: every level brings a building, a face or a street. L20–24 is empty. L24–29 recovers with Silver Lake and chapters. From L30, a level is mostly a number that arrives every few days.
+5. **Distinct identity?** Yes. A railway town brought back by the agent sent to close it, with trains as real mechanics, a town-written crossword, and Hattie, Gus, Rosa, Pearl, Otis, Ida, Abel, Tomas and Cornelius. It is clearly its own game within a familiar genre.
+6. **Does it look and feel professionally developed?** Mostly. The art and UI are at the level of a good commercial game. The motion and staging are not: a static town, plain yard and weak stage-1 builds. The unfinished release configuration is the main sign it is not yet a shipped product.
+7. **Would I download it?** Yes, from the screenshots and the description; the title art and premise sell it.
+8. **Would I keep playing voluntarily?** For about two to three weeks. I would most likely drift away between L30 and L35, waiting days for levels, unless the story had already hooked me.
+9. **Would I recommend it?** Yes, to cozy-game and word-puzzle players, with the caveat that it slows down a lot after the first couple of weeks.
+10. **Would I spend money?** Possibly the $3.99 no-ads, to support a fair game. Not coin packs, because I always had coins. Energy is what I wanted, and coins already buy it.
+11. **Ready for App Store release?** **No.** The project's own release check fails five items (payment key, ad ids, iOS sync, store listing), crash reporting is off, and native purchases and ads have never been tested on a device. Once those are fixed, the game itself is a **beta-quality product**, close to a release candidate for the first 20 levels and not for the late game.
+12. **What prevents it from being exceptional?** Pacing and presence. The game front-loads its delights and stretches the rest, and the town you build does not feel alive.
+13. **Single biggest weakness:** progression after L20. There is a four-level gap with nothing to build, then levels that take three to four days each, on an unchanged core action. L56 projects to about four months of daily play.
+14. **Single biggest strength:** the restoration-plus-townsfolk loop, with its writing. Every building belongs to someone, and each payoff comes with a line worth reading.
+15. **What would elevate it from good to outstanding?**
+    - Re-pace the late game so something visibly changes every day.
+    - Make coins buy the energy players want, visibly.
+    - Bring the agent's-report story to the first week.
+    - Make the town a living place.
+    - Turn the crossword into a daily ritual.
+16. **Realistic commercial potential after the recommended improvements [MARKET, no figures]:**
+    - A credible, well-reviewed niche title in cozy merge-restoration, with a distinctive word-puzzle hook.
+    - Competing head-on with the category leaders needs live-ops cadence (events, new county towns) and marketing spend that this report cannot assess.
+    - Its most realistic path is strong store-page appeal plus good word of mouth among adult casual players, supported by an honest monetization model that reviews will reward.
+
+### Ratings
+
+| | Score |
+|---|---|
+| **Current overall** | **59 / 100** |
+| **Personal enjoyment** | **6 / 10** |
+| **Potential overall** (after P0 + P1, plus R10 and R11 from P2) | **about 72 / 100** |
+
+**Assumptions behind the potential rating:**
+
+- The release configuration and native flows pass on device (R1, R2).
+- The L20+ re-pace brings L30–40 to about 1–1.5 days a level, with a visible change daily.
+- The coin-for-energy offer is surfaced, and coin prizes scale.
+- The story hook appears in week one.
+- The opening is cut to two cards.
+- The town gains foreground and walking townsfolk.
+- Stage-1 builds change visibly.
+
+The biggest score gains come from progression and pacing (4 → 7), economy (4 → 7), retention (5 → 7), onboarding (6 → 8), polish (6 → 8) and stability (8 → 9).
+
+It does **not** assume new core mechanics. The core gameplay score stays at 7, because the yard action itself would be unchanged. To go beyond about 75, the yard needs variety: special parts, street-themed boards or a second activity.
 
 
-## Appendices
+## Appendix A: evidence and how to reproduce
 
-*In progress: the playthrough is still running.*
+All under `docs/evidence/v3/`:
+
+| File | What it is |
+|---|---|
+| `playthrough-log.md` | The full running log with [OBS]/[SRC]/[MEASURED] tags, including the corrections I made as I learned more |
+| `hand/01…27-*.jpg` | Hand-play screenshots: title, first screen, tutorial, first merge, weak stage 1, Water Tower reveal, Tidy under Next, menu, market, album, What's next, gift, wheel (50 of 3,628), crossword, building upgrades, town view, symbols and big text, Clear N, 320 px, iPad, Today at L24, Winter Lights, lamp lit, L24 yard, workshop |
+| `run-a/levels/L02…L40.jpg` | Run A (fresh save): the screen at each level-up |
+| `run-a/levels.jsonl` | Per level: sim day, clock, coins, energy, taps, merges, wait minutes, builds |
+| `run-a/sessions.jsonl` | Every play session and why it ended (213 across both runs) |
+| `run-a/overlays.jsonl` | The text of every dialog, scene, reveal and sheet seen |
+| `run-a/claims.jsonl`, `spend.jsonl` | Every Build/Load/Give/Deliver, and every coin spend (upgrades, 40-energy buys) |
+| `run-a/errors.jsonl` | Captured page and console errors. There are none from the game; the entries are the player program's own, at shutdown |
+| `run-b/*` | The same, for my hand save from L10 to L24 |
+| `audio-spectrogram.png` | The recorded game audio with loudness measurement |
+| `contact-buildings.png`, `contact-faces.png` | All restored buildings and all character portraits |
+| `tools/bot.js` | The player program: reads only what is on screen, acts only by taps and drags |
+| `tools/server.js`, `tools/audiohook.js` | The hand-play control harness and the audio recorder |
+
+**To reproduce run A:**
+
+1. Serve `larkspur/www` locally.
+2. Run:
+   ```
+   PROFILE=<empty dir> OUT=<out dir> TARGET=56 node tools/bot.js
+   ```
+   with Playwright installed.
+
+The program saves its simulated clock to `OUT/state.json` and resumes from it.
+
+## Appendix B: what was not tested
+
+- **Levels 41–56 and beyond.** The run stopped at L40.
+- **Native features:** in-app purchases, restore, rewarded ads, notifications, iCloud save, haptics.
+- **Listening to the audio.** It was measured, not heard.
+- **Not played by the program:**
+  - fires (never triggered by L40);
+  - lightning rods (no rods fitted on purpose);
+  - seasonal stall orders (played only by hand, briefly, at L24);
+  - contracts (Easy/Fair/Bold read by hand, none taken);
+  - decorations, the museum and golden buildings.
+- **Device performance.** Frames were measured in desktop Chromium with CPU throttling, not on phones.
 
 

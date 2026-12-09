@@ -1,0 +1,1003 @@
+{"lvl":"1","day":0,"card":"Water Tower","btn":"Build10","coins":"100"}
+{"lvl":"1","day":0,"card":"Water Tower","btn":"Build25","coins":"95"}
+{"lvl":"2","day":0,"card":"Depot","btn":"Build35","coins":"96"}
+{"lvl":"2","day":0,"card":"Depot","btn":"Build65","coins":"107"}
+{"lvl":"3","day":0,"card":"General Store","btn":"Build25","coins":"96"}
+{"lvl":"3","day":0,"card":"General Store","btn":"Build65","coins":"115"}
+{"lvl":"3","day":0,"card":"Lunch Counter","btn":"Build70","coins":"90"}
+{"lvl":"3","day":0,"card":"Freight train","btn":"Load +75","coins":"38"}
+{"lvl":"4","day":0,"card":"Rosa","btn":"Give +53","coins":"171"}
+{"lvl":"4","day":0,"card":"Lunch Counter","btn":"Build100","coins":"315"}
+{"lvl":"4","day":0,"card":"Schoolhouse","btn":"Build40","coins":"223"}
+{"lvl":"4","day":0,"card":"Schoolhouse","btn":"Build80","coins":"250"}
+{"lvl":"4","day":0,"card":"Hotel","btn":"Build100","coins":"241"}
+{"lvl":"5","day":0,"card":"Freight train","btn":"Load +123","coins":"282"}
+{"lvl":"5","day":0,"card":"Hattie","btn":"Give +53","coins":"423"}
+{"lvl":"5","day":0,"card":"Freight train","btn":"Load +96","coins":"630"}
+{"lvl":"5","day":0,"card":"Hotel","btn":"Build150","coins":"836"}
+{"lvl":"5","day":0,"card":"Clock Tower","btn":"Build150","coins":"770"}
+{"lvl":"6","day":0,"card":"Rosa","btn":"Give +53","coins":"698"}
+{"lvl":"6","day":0,"card":"Clock Tower","btn":"Build200","coins":"776"}
+{"lvl":"7","day":0,"card":"Grand Station","btn":"Build200","coins":"541"}
+{"lvl":"7","day":0,"card":"Pearl","btn":"Give +80","coins":"399"}
+{"lvl":"7","day":0,"card":"Grand Station","btn":"Build150","coins":"346"}
+{"lvl":"7","day":0,"card":"Bandstand","btn":"Build55","coins":"371"}
+{"lvl":"7","day":0,"card":"Bandstand","btn":"Build70","coins":"343"}
+{"lvl":"7","day":0,"card":"Bakery","btn":"Build90","coins":"309"}
+{"lvl":"7","day":0,"card":"Bakery","btn":"Build140","coins":"279"}
+{"lvl":"7","day":0,"card":"Carousel","btn":"Build55","coins":"376"}
+{"lvl":"7","day":0,"card":"Gus","btn":"Give +84","coins":"333"}
+{"lvl":"8","day":0,"card":"Carousel","btn":"Build160","coins":"572"}
+{"lvl":"8","day":0,"card":"Fire Hall","btn":"Build140","coins":"538"}
+{"lvl":"8","day":0,"card":"Fire Hall","btn":"Build170","coins":"499"}
+{"lvl":"8","day":0,"card":"Ferris Wheel","btn":"Build170","coins":"419"}
+{"lvl":"8","day":1,"card":"Hattie","btn":"Give +56","coins":"338"}
+{"lvl":"8","day":1,"card":"Ferris Wheel","btn":"Build200","coins":"784"}
+{"lvl":"9","day":1,"card":"Picture House","btn":"Build200","coins":"836"}
+{"lvl":"9","day":1,"card":"Freight train","btn":"Load +105","coins":"730"}
+{"lvl":"9","day":1,"card":"Rosa","btn":"Give +84","coins":"856"}
+{"lvl":"9","day":1,"card":"Picture House","btn":"Build230","coins":"675"}
+{"lvl":"9","day":1,"card":"Windmill","btn":"Build230","coins":"947"}
+{"lvl":"9","day":1,"card":"Pearl","btn":"Give +84","coins":"726"}
+{"lvl":"10","day":1,"card":"Windmill","btn":"Build270","coins":"941"}
+{"lvl":"10","day":1,"card":"Fair Gate","btn":"Build270","coins":"555"}
+{"lvl":"10","day":1,"card":"Fair Gate","btn":"Build350","coins":"1073"}
+{"lvl":"10","day":1,"card":"Farmhouse","btn":"Build70","coins":"985"}
+{"lvl":"10","day":1,"card":"Farmhouse","btn":"Build90","coins":"939"}
+{"lvl":"11","day":1,"card":"Barn","btn":"Build130","coins":"858"}
+{"lvl":"11","day":1,"card":"Barn","btn":"Build190","coins":"797"}
+{"lvl":"11","day":1,"card":"Cider Press","btn":"Build190","coins":"700"}
+{"lvl":"11","day":1,"card":"Cider Press","btn":"Build280","coins":"647"}
+{"lvl":"11","day":1,"card":"Greenhouse","btn":"Build230","coins":"928"}
+{"lvl":"11","day":1,"card":"Greenhouse","btn":"Build270","coins":"883"}
+{"lvl":"11","day":1,"card":"Bee Yard","btn":"Build180","coins":"652"}
+{"lvl":"11","day":1,"card":"Bee Yard","btn":"Build260","coins":"663"}
+{"lvl":"11","day":2,"card":"Creamery","btn":"Build260","coins":"1202"}
+{"lvl":"12","day":2,"card":"Creamery","btn":"Build470","coins":"1275"}
+{"lvl":"12","day":2,"card":"Market Hall","btn":"Build330","coins":"1215"}
+{"lvl":"12","day":2,"card":"Otis","btn":"Give +107","coins":"1162"}
+{"lvl":"12","day":2,"card":"Market Hall","btn":"Build570","coins":"1479"}
+{"lvl":"12","day":2,"card":"Harvest Hall","btn":"Build380","coins":"651"}
+{"lvl":"13","day":2,"card":"Rosa","btn":"Give +101","coins":"1144"}
+{"lvl":"13","day":2,"card":"Harvest Hall","btn":"Build520","coins":"930"}
+{"lvl":"13","day":2,"card":"Boathouse","btn":"Build150","coins":"809"}
+{"lvl":"13","day":2,"card":"Fish Market","btn":"Build170","coins":"719"}
+{"lvl":"13","day":2,"card":"Boathouse","btn":"Build170","coins":"576"}
+{"lvl":"13","day":2,"card":"Fish Market","btn":"Build210","coins":"449"}
+{"lvl":"13","day":2,"card":"Chandlery","btn":"Build260","coins":"311"}
+{"lvl":"13","day":2,"card":"Chandlery","btn":"Build390","coins":"645"}
+{"lvl":"13","day":2,"card":"Ice House","btn":"Build310","coins":"491"}
+{"lvl":"13","day":2,"card":"Abel","btn":"Give +56","coins":"222"}
+{"lvl":"13","day":2,"card":"Ice House","btn":"Build310","coins":"332"}
+{"lvl":"13","day":2,"card":"Customs House","btn":"Build360","coins":"383"}
+{"lvl":"14","day":2,"card":"Lighthouse","btn":"Build450","coins":"451"}
+{"lvl":"14","day":3,"card":"Customs House","btn":"Build640","coins":"770"}
+{"lvl":"14","day":3,"card":"Hattie","btn":"Give +56","coins":"396"}
+{"lvl":"14","day":3,"card":"Lighthouse","btn":"Build590","coins":"865"}
+{"lvl":"14","day":3,"card":"Ferry Dock","btn":"Build520","coins":"1440"}
+{"lvl":"14","day":3,"card":"Gus","btn":"Give +56","coins":"1438"}
+{"lvl":"14","day":3,"card":"Ferry Dock","btn":"Build770","coins":"2571"}
+{"lvl":"15","day":3,"card":"Steamboat Landing","btn":"Build540","coins":"790"}
+{"lvl":"15","day":3,"card":"Steamboat Landing","btn":"Build710","coins":"1147"}
+{"lvl":"15","day":3,"card":"Post Office","btn":"Build190","coins":"926"}
+{"lvl":"15","day":3,"card":"Post Office","btn":"Build230","coins":"778"}
+{"lvl":"15","day":3,"card":"Library","btn":"Build350","coins":"648"}
+{"lvl":"15","day":3,"card":"Library","btn":"Build350","coins":"401"}
+{"lvl":"15","day":3,"card":"Ida","btn":"Give +129","coins":"299"}
+{"lvl":"15","day":3,"card":"Bank","btn":"Build350","coins":"578"}
+{"lvl":"15","day":3,"card":"Newspaper Office","btn":"Build500","coins":"530"}
+{"lvl":"15","day":4,"card":"Newspaper Office","btn":"Build500","coins":"889"}
+{"lvl":"15","day":4,"card":"Bank","btn":"Build580","coins":"935"}
+{"lvl":"15","day":4,"card":"Newspaper Office","btn":"Build490","coins":"492"}
+{"lvl":"16","day":4,"card":"Infirmary","btn":"Build600","coins":"736"}
+{"lvl":"16","day":4,"card":"Opera House","btn":"Build690","coins":"831"}
+{"lvl":"16","day":4,"card":"Infirmary","btn":"Build850","coins":"951"}
+{"lvl":"16","day":4,"card":"Hattie","btn":"Give +84","coins":"942"}
+{"lvl":"16","day":4,"card":"Opera House","btn":"Build1150","coins":"1152"}
+{"lvl":"16","day":4,"card":"Observatory","btn":"Build790","coins":"811"}
+{"lvl":"16","day":4,"card":"Observatory","btn":"Build900","coins":"2067"}
+{"lvl":"17","day":5,"card":"Town Hall","btn":"Build930","coins":"1086"}
+{"lvl":"17","day":5,"card":"Otis","btn":"Give +120","coins":"452"}
+{"lvl":"17","day":5,"card":"Town Hall","btn":"Build1400","coins":"2193"}
+{"lvl":"17","day":5,"card":"Long freight","btn":"Load +366","coins":"1163"}
+{"lvl":"17","day":5,"card":"Tomas","btn":"Give +85","coins":"1772"}
+{"lvl":"17","day":5,"card":"Locomotive","btn":"Build3.3k","coins":"988"}
+{"lvl":"17","day":5,"card":"County order","btn":"Deliver +115","coins":"61"}
+{"lvl":"17","day":5,"card":"County order","btn":"Deliver +135","coins":"218"}
+{"lvl":"17","day":5,"card":"County order","btn":"Deliver +94","coins":"413"}
+{"lvl":"17","day":5,"card":"County order","btn":"Deliver +160","coins":"719"}
+{"lvl":"17","day":5,"card":"Freight train","btn":"Load +81","coins":"918"}
+{"lvl":"18","day":5,"card":"County order","btn":"Deliver +139","coins":"1524"}
+{"lvl":"18","day":5,"card":"County order","btn":"Deliver +115","coins":"1941"}
+{"lvl":"18","day":5,"card":"Hattie","btn":"Give +85","coins":"2124"}
+{"lvl":"18","day":5,"card":"County order","btn":"Deliver +179","coins":"1268"}
+{"lvl":"18","day":5,"card":"County order","btn":"Deliver +156","coins":"1570"}
+{"lvl":"18","day":5,"card":"Freight train","btn":"Load +78","coins":"2380"}
+{"lvl":"18","day":5,"card":"Tomas","btn":"Give +82","coins":"2380"}
+{"lvl":"18","day":5,"card":"Locomotive","btn":"Build2.6k","coins":"2676"}
+{"lvl":"18","day":5,"card":"Locomotive","btn":"Build4k","coins":"395"}
+{"lvl":"18","day":5,"card":"County order","btn":"Deliver +154","coins":"147"}
+{"lvl":"18","day":6,"card":"Pearl","btn":"Give +120","coins":"-209"}
+{"lvl":"18","day":6,"card":"County order","btn":"Deliver +199","coins":"1114"}
+{"lvl":"18","day":6,"card":"County order","btn":"Deliver +179","coins":"1838"}
+{"lvl":"18","day":6,"card":"County order","btn":"Deliver +179","coins":"2292"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +134","coins":"2838"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +179","coins":"551"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +188","coins":"860"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +129","coins":"1153"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +87","coins":"1710"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +87","coins":"1866"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +173","coins":"2314"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +150","coins":"2629"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +106","coins":"428"}
+{"lvl":"19","day":6,"card":"Pearl","btn":"Give +79","coins":"829"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +234","coins":"979"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +256","coins":"1642"}
+{"lvl":"19","day":6,"card":"Rosa","btn":"Give +112","coins":"2713"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +211","coins":"2885"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +192","coins":"466"}
+{"lvl":"19","day":6,"card":"County order","btn":"Deliver +150","coins":"939"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +169","coins":"1683"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +87","coins":"1901"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +126","coins":"2110"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +121","coins":"2693"}
+{"lvl":"20","day":6,"card":"Freight train","btn":"Load +145","coins":"2940"}
+{"lvl":"20","day":6,"card":"Gus","btn":"Give +92","coins":"2940"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +142","coins":"768"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +166","coins":"1481"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +121","coins":"2169"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +124","coins":"2779"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +184","coins":"3080"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +124","coins":"758"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +181","coins":"945"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +142","coins":"1291"}
+{"lvl":"20","day":6,"card":"County order","btn":"Deliver +102","coins":"1796"}
+{"lvl":"20","day":7,"card":"County order","btn":"Deliver +144","coins":"2956"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +121","coins":"652"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +80","coins":"830"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +159","coins":"1111"}
+{"lvl":"21","day":7,"card":"Otis","btn":"Give +92","coins":"1330"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +137","coins":"1647"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +177","coins":"1838"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +156","coins":"2503"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +173","coins":"3243"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +80","coins":"340"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +194","coins":"606"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +177","coins":"1360"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +98","coins":"1603"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +80","coins":"1740"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +194","coins":"1965"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +157","coins":"2572"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +138","coins":"2833"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +173","coins":"3076"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +138","coins":"182"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +137","coins":"409"}
+{"lvl":"21","day":7,"card":"Freight train","btn":"Load +173","coins":"582"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +137","coins":"863"}
+{"lvl":"21","day":7,"card":"County order","btn":"Deliver +215","coins":"1954"}
+{"lvl":"22","day":7,"card":"Otis","btn":"Give +84","coins":"2832"}
+{"lvl":"22","day":7,"card":"Tender","btn":"Build3.3k","coins":"2940"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +186","coins":"192"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +131","coins":"904"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +114","coins":"1062"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +151","coins":"1244"}
+{"lvl":"22","day":7,"card":"Freight train","btn":"Load +83","coins":"1856"}
+{"lvl":"22","day":7,"card":"Hattie","btn":"Give +85","coins":"1856"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +94","coins":"2048"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +169","coins":"2325"}
+{"lvl":"22","day":7,"card":"Tender","btn":"Build5.3k","coins":"3201"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +189","coins":"90"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +149","coins":"754"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +94","coins":"984"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +111","coins":"1166"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +94","coins":"1286"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +131","coins":"1401"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +206","coins":"1769"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +149","coins":"2041"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +94","coins":"2286"}
+{"lvl":"22","day":7,"card":"Gus","btn":"Give +120","coins":"1489"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +94","coins":"2526"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +131","coins":"2710"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +189","coins":"3047"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +94","coins":"3270"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +114","coins":"3847"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +131","coins":"4383"}
+{"lvl":"23","day":7,"card":"Long freight","btn":"Load +374","coins":"1293"}
+{"lvl":"23","day":7,"card":"Abel","btn":"Give +66","coins":"1934"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +181","coins":"2324"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +142","coins":"2592"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +125","coins":"2920"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +125","coins":"3528"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +142","coins":"4499"}
+{"lvl":"23","day":8,"card":"Tomas","btn":"Give +66","coins":"5830"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +125","coins":"5946"}
+{"lvl":"23","day":8,"card":"Tender","btn":"Build5.8k","coins":"6266"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +178","coins":"588"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +106","coins":"1791"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +109","coins":"2029"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +125","coins":"2731"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +125","coins":"3335"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +90","coins":"3903"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +197","coins":"5051"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +90","coins":"5302"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +90","coins":"5634"}
+{"lvl":"23","day":8,"card":"County order","btn":"Deliver +73","coins":"5795"}
+{"lvl":"24","day":8,"card":"Otis","btn":"Give +84","coins":"6178"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +178","coins":"6452"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +85","coins":"6778"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +169","coins":"7108"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +85","coins":"7357"}
+{"lvl":"24","day":8,"card":"Freight train","btn":"Load +151","coins":"7769"}
+{"lvl":"24","day":8,"card":"Otis","btn":"Give +120","coins":"8376"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +139","coins":"8686"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +139","coins":"1821"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +188","coins":"2485"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +70","coins":"2744"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +169","coins":"2985"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +104","coins":"3290"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +137","coins":"3789"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +104","coins":"3992"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +172","coins":"5609"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +85","coins":"5847"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +119","coins":"6049"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +104","coins":"6324"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +172","coins":"7021"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +85","coins":"7271"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +119","coins":"7846"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +104","coins":"8059"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +119","coins":"8337"}
+{"lvl":"24","day":9,"card":"Ida","btn":"Give +63","coins":"9831"}
+{"lvl":"24","day":9,"card":"County order","btn":"Deliver +169","coins":"10.1k"}
+{"lvl":"25","day":9,"card":"Mail car","btn":"Build4.7k","coins":"11.0k"}
+{"lvl":"25","day":9,"card":"Silver Lake Halt","btn":"Build780","coins":"6260"}
+{"lvl":"25","day":9,"card":"Freight train","btn":"Load +72","coins":"5684"}
+{"lvl":"25","day":9,"card":"Tomas","btn":"Give +84","coins":"6035"}
+{"lvl":"25","day":9,"card":"Silver Lake Halt","btn":"Build920","coins":"6235"}
+{"lvl":"25","day":9,"card":"Boat Rental","btn":"Build780","coins":"6182"}
+{"lvl":"25","day":9,"card":"Boat Rental","btn":"Build1050","coins":"5778"}
+{"lvl":"25","day":9,"card":"Lakeside Inn","btn":"Build780","coins":"4812"}
+{"lvl":"25","day":9,"card":"Otis","btn":"Give +84","coins":"5140"}
+{"lvl":"25","day":9,"card":"Lakeside Inn","btn":"Build1450","coins":"5250"}
+{"lvl":"25","day":9,"card":"Bait and Tackle","btn":"Build920","coins":"3978"}
+{"lvl":"25","day":9,"card":"Bait and Tackle","btn":"Build1050","coins":"3305"}
+{"lvl":"25","day":9,"card":"Bathhouse","btn":"Build1050","coins":"2399"}
+{"lvl":"25","day":9,"card":"Bathhouse","btn":"Build1050","coins":"1565"}
+{"lvl":"25","day":9,"card":"Lake Pavilion","btn":"Build1050","coins":"1663"}
+{"lvl":"25","day":9,"card":"Cornelius","btn":"Give +73","coins":"652"}
+{"lvl":"25","day":9,"card":"Lake Pavilion","btn":"Build1250","coins":"1250"}
+{"lvl":"25","day":10,"card":"Reading Room","btn":"Build1050","coins":"1222"}
+{"lvl":"25","day":10,"card":"Mail car","btn":"Build7.1k","coins":"884"}
+{"lvl":"25","day":10,"card":"County order","btn":"Deliver +81","coins":"74"}
+{"lvl":"25","day":10,"card":"County order","btn":"Deliver +81","coins":"241"}
+{"lvl":"25","day":10,"card":"Tomas","btn":"Give +120","coins":"388"}
+{"lvl":"25","day":10,"card":"County order","btn":"Deliver +81","coins":"571"}
+{"lvl":"25","day":10,"card":"County order","btn":"Deliver +164","coins":"892"}
+{"lvl":"25","day":10,"card":"County order","btn":"Deliver +129","coins":"1131"}
+{"lvl":"25","day":10,"card":"Reading Room","btn":"Build1250","coins":"1269"}
+{"lvl":"25","day":10,"card":"County order","btn":"Deliver +129","coins":"693"}
+{"lvl":"25","day":10,"card":"County order","btn":"Deliver +99","coins":"945"}
+{"lvl":"26","day":10,"card":"Lake Beacon","btn":"Build1100","coins":"1205"}
+{"lvl":"26","day":10,"card":"Lake Beacon","btn":"Build1100","coins":"1304"}
+{"lvl":"26","day":10,"card":"Gus","btn":"Give +81","coins":"-421"}
+{"lvl":"26","day":10,"card":"County order","btn":"Deliver +109","coins":"807"}
+{"lvl":"26","day":10,"card":"County order","btn":"Deliver +109","coins":"985"}
+{"lvl":"26","day":10,"card":"County order","btn":"Deliver +124","coins":"1329"}
+{"lvl":"26","day":10,"card":"Lake Beacon","btn":"Build1450","coins":"1724"}
+{"lvl":"26","day":10,"card":"Long freight","btn":"Load +307","coins":"1867"}
+{"lvl":"26","day":10,"card":"Otis","btn":"Give +70","coins":"2222"}
+{"lvl":"26","day":10,"card":"County order","btn":"Deliver +153","coins":"2570"}
+{"lvl":"26","day":10,"card":"County order","btn":"Deliver +91","coins":"3520"}
+{"lvl":"26","day":10,"card":"County order","btn":"Deliver +77","coins":"3686"}
+{"lvl":"26","day":10,"card":"County order","btn":"Deliver +107","coins":"3891"}
+{"lvl":"26","day":11,"card":"Freight train","btn":"Load +68","coins":"2966"}
+{"lvl":"26","day":11,"card":"Abel","btn":"Give +57","coins":"3062"}
+{"lvl":"26","day":11,"card":"County order","btn":"Deliver +169","coins":"4493"}
+{"lvl":"26","day":11,"card":"County order","btn":"Deliver +139","coins":"4809"}
+{"lvl":"26","day":11,"card":"County order","btn":"Deliver +153","coins":"5220"}
+{"lvl":"26","day":11,"card":"County order","btn":"Deliver +93","coins":"5648"}
+{"lvl":"26","day":11,"card":"Pearl","btn":"Give +70","coins":"5794"}
+{"lvl":"26","day":11,"card":"County order","btn":"Deliver +153","coins":"5939"}
+{"lvl":"26","day":11,"card":"County order","btn":"Deliver +169","coins":"6814"}
+{"lvl":"26","day":11,"card":"County order","btn":"Deliver +153","coins":"7326"}
+{"lvl":"26","day":11,"card":"Tomas","btn":"Give +164","coins":"8409"}
+{"lvl":"26","day":11,"card":"Mail car","btn":"Build5.4k","coins":"8770"}
+{"lvl":"26","day":11,"card":"Lay the rails","btn":"Build1.1k","coins":"3717"}
+{"lvl":"26","day":11,"card":"Freight train","btn":"Load +136","coins":"2805"}
+{"lvl":"26","day":11,"card":"Hattie","btn":"Give +87","coins":"2971"}
+{"lvl":"26","day":11,"card":"Freight train","btn":"Load +68","coins":"3252"}
+{"lvl":"26","day":11,"card":"Pearl","btn":"Give +101","coins":"3335"}
+{"lvl":"26","day":11,"card":"Freight train","btn":"Load +136","coins":"3650"}
+{"lvl":"26","day":11,"card":"Tomas","btn":"Give +205","coins":"3834"}
+{"lvl":"27","day":11,"card":"Freight train","btn":"Load +136","coins":"4570"}
+{"lvl":"27","day":11,"card":"Tomas","btn":"Give +205","coins":"4970"}
+{"lvl":"27","day":11,"card":"Freight train","btn":"Load +129","coins":"5404"}
+{"lvl":"27","day":11,"card":"Cornelius","btn":"Give +67","coins":"5590"}
+{"lvl":"27","day":11,"card":"Freight train","btn":"Load +64","coins":"6075"}
+{"lvl":"27","day":11,"card":"Abel","btn":"Give +67","coins":"6181"}
+{"lvl":"27","day":12,"card":"Tomas","btn":"Give +83","coins":"8149"}
+{"lvl":"27","day":12,"card":"String the overhead wire","btn":"Build1.7k","coins":"8364"}
+{"lvl":"27","day":12,"card":"Freight train","btn":"Load +129","coins":"6992"}
+{"lvl":"27","day":12,"card":"Otis","btn":"Give +67","coins":"7220"}
+{"lvl":"27","day":12,"card":"Long freight","btn":"Load +290","coins":"7808"}
+{"lvl":"27","day":12,"card":"Abel","btn":"Give +83","coins":"8159"}
+{"lvl":"27","day":12,"card":"Freight train","btn":"Load +64","coins":"8440"}
+{"lvl":"27","day":12,"card":"Hattie","btn":"Give +67","coins":"8589"}
+{"lvl":"27","day":12,"card":"Freight train","btn":"Load +129","coins":"8919"}
+{"lvl":"27","day":12,"card":"Ida","btn":"Give +67","coins":"9504"}
+{"lvl":"27","day":12,"card":"Long freight","btn":"Load +290","coins":"691"}
+{"lvl":"27","day":12,"card":"Tomas","btn":"Give +205","coins":"1005"}
+{"lvl":"27","day":12,"card":"Freight train","btn":"Load +129","coins":"1451"}
+{"lvl":"27","day":12,"card":"Rosa","btn":"Give +67","coins":"1841"}
+{"lvl":"27","day":12,"card":"Long freight","btn":"Load +290","coins":"2481"}
+{"lvl":"27","day":12,"card":"Tomas","btn":"Give +67","coins":"2821"}
+{"lvl":"27","day":12,"card":"Otis","btn":"Give +67","coins":"4246"}
+{"lvl":"27","day":12,"card":"Freight train","btn":"Load +129","coins":"4991"}
+{"lvl":"27","day":12,"card":"Pearl","btn":"Give +205","coins":"5147"}
+{"lvl":"27","day":12,"card":"Freight train","btn":"Load +64","coins":"5559"}
+{"lvl":"27","day":12,"card":"Hattie","btn":"Give +96","coins":"5647"}
+{"lvl":"27","day":12,"card":"Freight train","btn":"Load +129","coins":"6004"}
+{"lvl":"27","day":12,"card":"Otis","btn":"Give +83","coins":"6400"}
+{"lvl":"27","day":12,"card":"Roll out the streetcar","btn":"Build2.2k","coins":"6953"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +73","coins":"4822"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +88","coins":"4991"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +101","coins":"5124"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +88","coins":"5324"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +117","coins":"5602"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +118","coins":"5894"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +131","coins":"6254"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +90","coins":"6469"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +117","coins":"7464"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +103","coins":"7665"}
+{"lvl":"27","day":12,"card":"County order","btn":"Deliver +129","coins":"7891"}
+{"lvl":"27","day":12,"card":"Rosa","btn":"Give +150","coins":"8074"}
+{"lvl":"27","day":13,"card":"County order","btn":"Deliver +88","coins":"9873"}
+{"lvl":"27","day":13,"card":"County order","btn":"Deliver +131","coins":"10.1k"}
+{"lvl":"27","day":13,"card":"County order","btn":"Deliver +118","coins":"10.6k"}
+{"lvl":"27","day":13,"card":"County order","btn":"Deliver +86","coins":"10.9k"}
+{"lvl":"27","day":13,"card":"County order","btn":"Deliver +101","coins":"11.1k"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +88","coins":"12.1k"}
+{"lvl":"28","day":13,"card":"Baggage car","btn":"Build6.5k","coins":"13.0k"}
+{"lvl":"28","day":13,"card":"Baggage car","btn":"Build6.5k","coins":"6942"}
+{"lvl":"28","day":13,"card":"Freight train","btn":"Load +64","coins":"986"}
+{"lvl":"28","day":13,"card":"Baggage car","btn":"Build9.3k","coins":"2680"}
+{"lvl":"28","day":13,"card":"Tomas","btn":"Give +150","coins":"18"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +138","coins":"387"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +124","coins":"1129"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +56","coins":"1780"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +110","coins":"2139"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +110","coins":"2582"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +81","coins":"3171"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +97","coins":"3621"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +138","coins":"4085"}
+{"lvl":"28","day":13,"card":"Pearl","btn":"Give +90","coins":"4405"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +138","coins":"4970"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +96","coins":"5367"}
+{"lvl":"28","day":13,"card":"County order","btn":"Deliver +96","coins":"5590"}
+{"lvl":"28","day":14,"card":"Pearl","btn":"Give +90","coins":"4704"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +122","coins":"6262"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +136","coins":"6615"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +109","coins":"7126"}
+{"lvl":"28","day":14,"card":"Freight train","btn":"Load +61","coins":"7462"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +136","coins":"7571"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +151","coins":"7921"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +69","coins":"8521"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +83","coins":"9025"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +83","coins":"9617"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +151","coins":"726"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +110","coins":"1109"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +151","coins":"2147"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +69","coins":"2400"}
+{"lvl":"28","day":14,"card":"Cornelius","btn":"Give +78","coins":"2526"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +83","coins":"2711"}
+{"lvl":"28","day":14,"card":"County order","btn":"Deliver +97","coins":"2914"}
+{"lvl":"29","day":14,"card":"County order","btn":"Deliver +97","coins":"3733"}
+{"lvl":"29","day":14,"card":"County order","btn":"Deliver +81","coins":"3905"}
+{"lvl":"29","day":14,"card":"County order","btn":"Deliver +81","coins":"4349"}
+{"lvl":"29","day":14,"card":"Stitch the first balloon","btn":"Build1.8k","coins":"4798"}
+{"lvl":"29","day":14,"card":"Ida","btn":"Give +205","coins":"3101"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +122","coins":"3544"}
+{"lvl":"29","day":14,"card":"Ida","btn":"Give +270","coins":"3544"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +61","coins":"3936"}
+{"lvl":"29","day":14,"card":"Ida","btn":"Give +270","coins":"4278"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +61","coins":"5045"}
+{"lvl":"29","day":14,"card":"Rosa","btn":"Give +90","coins":"5118"}
+{"lvl":"29","day":14,"card":"Ida","btn":"Give +270","coins":"6054"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +122","coins":"6839"}
+{"lvl":"29","day":14,"card":"Ida","btn":"Give +205","coins":"7000"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +122","coins":"7452"}
+{"lvl":"29","day":14,"card":"Tomas","btn":"Give +78","coins":"7628"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +61","coins":"8130"}
+{"lvl":"29","day":14,"card":"Tomas","btn":"Give +63","coins":"8461"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +61","coins":"8524"}
+{"lvl":"29","day":14,"card":"Fire up the burner","btn":"Build2.7k","coins":"8980"}
+{"lvl":"29","day":14,"card":"Rosa","btn":"Give +78","coins":"6767"}
+{"lvl":"29","day":14,"card":"Freight train","btn":"Load +61","coins":"7057"}
+{"lvl":"29","day":14,"card":"Abel","btn":"Give +78","coins":"7200"}
+{"lvl":"29","day":15,"card":"Long freight","btn":"Load +273","coins":"7785"}
+{"lvl":"29","day":15,"card":"Ida","btn":"Give +270","coins":"8109"}
+{"lvl":"29","day":15,"card":"Long freight","btn":"Load +273","coins":"8657"}
+{"lvl":"29","day":15,"card":"Abel","btn":"Give +63","coins":"9239"}
+{"lvl":"29","day":15,"card":"Abel","btn":"Give +63","coins":"10.6k"}
+{"lvl":"29","day":15,"card":"Launch the flotilla","btn":"Build3.5k","coins":"11.0k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +96","coins":"7688"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +124","coins":"8633"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +124","coins":"9083"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +138","coins":"9847"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +151","coins":"10.2k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +83","coins":"12.0k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +69","coins":"12.2k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +136","coins":"12.7k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +97","coins":"13.1k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +122","coins":"13.4k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +69","coins":"13.6k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +110","coins":"14.1k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +124","coins":"16.5k"}
+{"lvl":"29","day":15,"card":"Hattie","btn":"Give +78","coins":"16.7k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +97","coins":"16.8k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +122","coins":"17.1k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +83","coins":"17.5k"}
+{"lvl":"29","day":15,"card":"County order","btn":"Deliver +84","coins":"17.7k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +83","coins":"18.5k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +96","coins":"19.1k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +56","coins":"19.7k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +151","coins":"20.2k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +110","coins":"22.3k"}
+{"lvl":"30","day":15,"card":"Tomas","btn":"Give +90","coins":"22.4k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +124","coins":"22.7k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +136","coins":"23.1k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +136","coins":"23.7k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +138","coins":"24.4k"}
+{"lvl":"30","day":15,"card":"County order","btn":"Deliver +124","coins":"24.9k"}
+{"lvl":"30","day":16,"card":"Ida","btn":"Give +205","coins":"25.6k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +124","coins":"27.1k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +109","coins":"27.7k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +111","coins":"28.2k"}
+{"lvl":"30","day":16,"card":"Freight train","btn":"Load +61","coins":"28.2k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +151","coins":"28.7k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +81","coins":"29.7k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +97","coins":"30.1k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +124","coins":"30.6k"}
+{"lvl":"30","day":16,"card":"Otis","btn":"Give +63","coins":"30.8k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +96","coins":"31.0k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +84","coins":"31.4k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +97","coins":"31.6k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +69","coins":"31.7k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +136","coins":"33.5k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +111","coins":"33.7k"}
+{"lvl":"30","day":16,"card":"Rosa","btn":"Give +90","coins":"34.2k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +83","coins":"34.8k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +109","coins":"35.0k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +96","coins":"35.5k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +138","coins":"35.8k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +56","coins":"36.2k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +110","coins":"37.8k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +110","coins":"38.1k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +84","coins":"38.7k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +81","coins":"38.9k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +124","coins":"39.2k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +124","coins":"39.5k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +81","coins":"41.5k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +69","coins":"41.7k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +83","coins":"41.9k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +69","coins":"42.1k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +124","coins":"42.3k"}
+{"lvl":"30","day":16,"card":"County order","btn":"Deliver +109","coins":"42.9k"}
+{"lvl":"30","day":17,"card":"County order","btn":"Deliver +81","coins":"44.4k"}
+{"lvl":"30","day":17,"card":"County order","btn":"Deliver +84","coins":"44.6k"}
+{"lvl":"31","day":17,"card":"Dining car","btn":"Build7.5k","coins":"45.4k"}
+{"lvl":"31","day":17,"card":"County order","btn":"Deliver +110","coins":"39.1k"}
+{"lvl":"31","day":17,"card":"Tomas","btn":"Give +63","coins":"39.3k"}
+{"lvl":"31","day":17,"card":"Freight train","btn":"Load +61","coins":"41.0k"}
+{"lvl":"31","day":17,"card":"Tomas","btn":"Give +63","coins":"40.6k"}
+{"lvl":"31","day":17,"card":"Dining car","btn":"Build12k","coins":"21.9k"}
+{"lvl":"31","day":18,"card":"Dining car","btn":"Build12k","coins":"12.1k"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +109","coins":"998"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +82","coins":"1173"}
+{"lvl":"31","day":18,"card":"Ida","btn":"Give +205","coins":"1503"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +116","coins":"1806"}
+{"lvl":"31","day":18,"card":"Hattie","btn":"Give +63","coins":"1707"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +166","coins":"2965"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +115","coins":"3888"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +100","coins":"5442"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +116","coins":"6015"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +181","coins":"7648"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +149","coins":"8518"}
+{"lvl":"31","day":18,"card":"County order","btn":"Deliver +134","coins":"6731"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +131","coins":"8384"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +163","coins":"9265"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +100","coins":"9567"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +97","coins":"9715"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +82","coins":"9875"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +149","coins":"10.1k"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +100","coins":"1462"}
+{"lvl":"31","day":19,"card":"Cornelius","btn":"Give +78","coins":"1607"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +149","coins":"3930"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +115","coins":"4659"}
+{"lvl":"31","day":19,"card":"Freight train","btn":"Load +61","coins":"5251"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +149","coins":"5441"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +134","coins":"6647"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +82","coins":"7260"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +82","coins":"7418"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +82","coins":"7580"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +82","coins":"7720"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +115","coins":"7781"}
+{"lvl":"31","day":19,"card":"County order","btn":"Deliver +97","coins":"7580"}
+{"lvl":"31","day":20,"card":"County order","btn":"Deliver +163","coins":"8343"}
+{"lvl":"31","day":20,"card":"County order","btn":"Deliver +100","coins":"9018"}
+{"lvl":"31","day":20,"card":"County order","btn":"Deliver +166","coins":"9323"}
+{"lvl":"31","day":20,"card":"County order","btn":"Deliver +68","coins":"9549"}
+{"lvl":"31","day":20,"card":"Hattie","btn":"Give +405","coins":"9973"}
+{"lvl":"31","day":20,"card":"Abel","btn":"Give +405","coins":"11.4k"}
+{"lvl":"31","day":20,"card":"County order","btn":"Deliver +198","coins":"1841"}
+{"lvl":"32","day":20,"card":"Plough the hill fields","btn":"Build2.5k","coins":"4372"}
+{"lvl":"32","day":20,"card":"Gus","btn":"Give +96","coins":"2113"}
+{"lvl":"32","day":20,"card":"Long freight","btn":"Load +273","coins":"2468"}
+{"lvl":"32","day":20,"card":"Rosa","btn":"Give +405","coins":"3047"}
+{"lvl":"32","day":20,"card":"Freight train","btn":"Load +61","coins":"3623"}
+{"lvl":"32","day":20,"card":"Abel","btn":"Give +405","coins":"3771"}
+{"lvl":"32","day":20,"card":"Hattie","btn":"Give +96","coins":"4108"}
+{"lvl":"32","day":20,"card":"Freight train","btn":"Load +61","coins":"4358"}
+{"lvl":"32","day":20,"card":"Cornelius","btn":"Give +96","coins":"4358"}
+{"lvl":"32","day":20,"card":"Freight train","btn":"Load +122","coins":"4715"}
+{"lvl":"32","day":20,"card":"Pearl","btn":"Give +405","coins":"4088"}
+{"lvl":"32","day":20,"card":"Long freight","btn":"Load +273","coins":"4757"}
+{"lvl":"32","day":20,"card":"Abel","btn":"Give +117","coins":"5095"}
+{"lvl":"32","day":21,"card":"Sow the crops","btn":"Build3.8k","coins":"6461"}
+{"lvl":"32","day":21,"card":"Abel","btn":"Give +96","coins":"2682"}
+{"lvl":"32","day":21,"card":"Long freight","btn":"Load +273","coins":"3066"}
+{"lvl":"32","day":21,"card":"Otis","btn":"Give +405","coins":"3411"}
+{"lvl":"32","day":21,"card":"Pearl","btn":"Give +96","coins":"4169"}
+{"lvl":"32","day":21,"card":"Freight train","btn":"Load +61","coins":"4265"}
+{"lvl":"32","day":21,"card":"Ida","btn":"Give +135","coins":"4479"}
+{"lvl":"32","day":21,"card":"Freight train","btn":"Load +122","coins":"4779"}
+{"lvl":"32","day":21,"card":"Abel","btn":"Give +405","coins":"5017"}
+{"lvl":"32","day":21,"card":"Freight train","btn":"Load +122","coins":"5577"}
+{"lvl":"32","day":21,"card":"Cornelius","btn":"Give +405","coins":"7113"}
+{"lvl":"32","day":21,"card":"Long freight","btn":"Load +273","coins":"7746"}
+{"lvl":"32","day":21,"card":"Tomas","btn":"Give +117","coins":"8073"}
+{"lvl":"32","day":21,"card":"Bring in the harvest","btn":"Build5.1k","coins":"9744"}
+{"lvl":"32","day":21,"card":"County order","btn":"Deliver +116","coins":"4998"}
+{"lvl":"32","day":21,"card":"County order","btn":"Deliver +131","coins":"5145"}
+{"lvl":"32","day":21,"card":"Cornelius","btn":"Give +96","coins":"5612"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +163","coins":"7373"}
+{"lvl":"32","day":22,"card":"Pearl","btn":"Give +117","coins":"7587"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +82","coins":"7802"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +68","coins":"7935"}
+{"lvl":"32","day":22,"card":"Freight train","btn":"Load +61","coins":"8120"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +149","coins":"8234"}
+{"lvl":"32","day":22,"card":"Hattie","btn":"Give +405","coins":"8464"}
+{"lvl":"32","day":22,"card":"Freight train","btn":"Load +61","coins":"8878"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +149","coins":"9280"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +97","coins":"10.3k"}
+{"lvl":"32","day":22,"card":"Ida","btn":"Give +405","coins":"10.4k"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +149","coins":"452"}
+{"lvl":"32","day":22,"card":"Rosa","btn":"Give +405","coins":"631"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +146","coins":"2351"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +134","coins":"2702"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +97","coins":"2899"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +181","coins":"4317"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +198","coins":"4376"}
+{"lvl":"32","day":22,"card":"Long freight","btn":"Load +273","coins":"5039"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +198","coins":"4213"}
+{"lvl":"32","day":22,"card":"County order","btn":"Deliver +68","coins":"4432"}
+{"lvl":"32","day":23,"card":"County order","btn":"Deliver +134","coins":"5783"}
+{"lvl":"32","day":23,"card":"County order","btn":"Deliver +181","coins":"6573"}
+{"lvl":"32","day":23,"card":"County order","btn":"Deliver +149","coins":"6862"}
+{"lvl":"32","day":23,"card":"County order","btn":"Deliver +97","coins":"7065"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +132","coins":"7849"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +115","coins":"9021"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +82","coins":"9197"}
+{"lvl":"33","day":23,"card":"Sleeping car","btn":"Build9.6k","coins":"9609"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +115","coins":"13"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +100","coins":"2140"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +68","coins":"3944"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +82","coins":"4245"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +82","coins":"3972"}
+{"lvl":"33","day":23,"card":"County order","btn":"Deliver +100","coins":"4117"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +100","coins":"5913"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +166","coins":"6295"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +101","coins":"6922"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +181","coins":"6991"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +68","coins":"7187"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +181","coins":"8329"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +100","coins":"8621"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +163","coins":"8995"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +115","coins":"8945"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +116","coins":"7597"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +82","coins":"8264"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +132","coins":"9428"}
+{"lvl":"33","day":24,"card":"Ida","btn":"Give +405","coins":"11.3k"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +134","coins":"12.1k"}
+{"lvl":"33","day":24,"card":"County order","btn":"Deliver +132","coins":"12.8k"}
+{"lvl":"33","day":24,"card":"Sleeping car","btn":"Build13k","coins":"13.2k"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +116","coins":"1460"}
+{"lvl":"33","day":25,"card":"Abel","btn":"Give +96","coins":"1614"}
+{"lvl":"33","day":25,"card":"Gus","btn":"Give +96","coins":"2284"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +115","coins":"4387"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +97","coins":"4592"}
+{"lvl":"33","day":25,"card":"Gus","btn":"Give +117","coins":"4752"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +131","coins":"4949"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +100","coins":"5167"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +116","coins":"5354"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +68","coins":"5515"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +132","coins":"6139"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +115","coins":"6762"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +134","coins":"7147"}
+{"lvl":"33","day":25,"card":"County order","btn":"Deliver +115","coins":"5830"}
+{"lvl":"33","day":26,"card":"County order","btn":"Deliver +97","coins":"7581"}
+{"lvl":"33","day":26,"card":"County order","btn":"Deliver +149","coins":"8307"}
+{"lvl":"33","day":26,"card":"Pearl","btn":"Give +405","coins":"8919"}
+{"lvl":"33","day":26,"card":"County order","btn":"Deliver +166","coins":"10.0k"}
+{"lvl":"33","day":26,"card":"County order","btn":"Deliver +115","coins":"10.9k"}
+{"lvl":"33","day":26,"card":"County order","btn":"Deliver +132","coins":"11.2k"}
+{"lvl":"33","day":26,"card":"County order","btn":"Deliver +68","coins":"11.4k"}
+{"lvl":"34","day":26,"card":"County order","btn":"Deliver +149","coins":"12.8k"}
+{"lvl":"34","day":26,"card":"County order","btn":"Deliver +163","coins":"12.9k"}
+{"lvl":"34","day":26,"card":"Rosa","btn":"Give +78","coins":"13.5k"}
+{"lvl":"34","day":26,"card":"Sleeping car","btn":"Build14k","coins":"14.5k"}
+{"lvl":"34","day":26,"card":"County order","btn":"Deliver +163","coins":"1610"}
+{"lvl":"34","day":26,"card":"County order","btn":"Deliver +100","coins":"2013"}
+{"lvl":"34","day":26,"card":"Pearl","btn":"Give +63","coins":"2731"}
+{"lvl":"34","day":26,"card":"County order","btn":"Deliver +132","coins":"3320"}
+{"lvl":"34","day":26,"card":"County order","btn":"Deliver +115","coins":"4149"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +134","coins":"6570"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +131","coins":"7252"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +131","coins":"7518"}
+{"lvl":"34","day":27,"card":"Pearl","btn":"Give +63","coins":"7793"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +131","coins":"8016"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +149","coins":"8559"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +149","coins":"8976"}
+{"lvl":"34","day":27,"card":"Freight train","btn":"Load +61","coins":"9138"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +97","coins":"9355"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +82","coins":"10.6k"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +68","coins":"10.7k"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +166","coins":"340"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +82","coins":"1152"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +97","coins":"2658"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +100","coins":"3268"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +134","coins":"3622"}
+{"lvl":"34","day":27,"card":"Abel","btn":"Give +63","coins":"4254"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +97","coins":"5289"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +115","coins":"5743"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +166","coins":"6119"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +82","coins":"6930"}
+{"lvl":"34","day":27,"card":"County order","btn":"Deliver +82","coins":"5378"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +115","coins":"7139"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +68","coins":"8060"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +115","coins":"8377"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +100","coins":"8730"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +82","coins":"8944"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +163","coins":"10.7k"}
+{"lvl":"34","day":28,"card":"Otis","btn":"Give +270","coins":"11.3k"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +166","coins":"12.2k"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +149","coins":"12.7k"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +82","coins":"13.0k"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +100","coins":"14.3k"}
+{"lvl":"34","day":28,"card":"Tomas","btn":"Give +63","coins":"14.5k"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +181","coins":"16.1k"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +82","coins":"16.4k"}
+{"lvl":"34","day":28,"card":"County order","btn":"Deliver +149","coins":"17.0k"}
+{"lvl":"34","day":29,"card":"County order","btn":"Deliver +198","coins":"19.7k"}
+{"lvl":"34","day":29,"card":"County order","btn":"Deliver +82","coins":"20.4k"}
+{"lvl":"34","day":29,"card":"Abel","btn":"Give +270","coins":"20.6k"}
+{"lvl":"34","day":29,"card":"County order","btn":"Deliver +163","coins":"21.2k"}
+{"lvl":"34","day":29,"card":"County order","btn":"Deliver +181","coins":"1352"}
+{"lvl":"34","day":29,"card":"County order","btn":"Deliver +181","coins":"1899"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +166","coins":"3853"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +198","coins":"4584"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +149","coins":"5179"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +131","coins":"5784"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +115","coins":"7157"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +166","coins":"7689"}
+{"lvl":"35","day":29,"card":"Otis","btn":"Give +63","coins":"8729"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +131","coins":"8174"}
+{"lvl":"35","day":29,"card":"County order","btn":"Deliver +166","coins":"8498"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +100","coins":"10.2k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +149","coins":"10.9k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +100","coins":"11.3k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +181","coins":"11.9k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +97","coins":"12.8k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +181","coins":"14.5k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +149","coins":"15.3k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +198","coins":"16.1k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +131","coins":"16.9k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +68","coins":"17.5k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +82","coins":"17.4k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +115","coins":"18.6k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +68","coins":"18.8k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +166","coins":"19.5k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +163","coins":"20.1k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +134","coins":"18.9k"}
+{"lvl":"35","day":30,"card":"Cornelius","btn":"Give +63","coins":"19.5k"}
+{"lvl":"35","day":30,"card":"County order","btn":"Deliver +100","coins":"16.3k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +166","coins":"18.2k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +82","coins":"18.5k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +116","coins":"18.8k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +134","coins":"19.2k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +132","coins":"19.8k"}
+{"lvl":"35","day":31,"card":"Ida","btn":"Give +270","coins":"20.3k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +166","coins":"22.0k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +132","coins":"22.3k"}
+{"lvl":"35","day":31,"card":"Hattie","btn":"Give +90","coins":"22.7k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +149","coins":"23.5k"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +132","coins":"1995"}
+{"lvl":"35","day":31,"card":"Freight train","btn":"Load +61","coins":"2274"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +115","coins":"2121"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +134","coins":"3744"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +181","coins":"4688"}
+{"lvl":"35","day":31,"card":"County order","btn":"Deliver +115","coins":"5114"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +149","coins":"5977"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +100","coins":"6640"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +134","coins":"7025"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +82","coins":"7828"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +97","coins":"8000"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +166","coins":"8450"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +115","coins":"10.6k"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +100","coins":"11.2k"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +82","coins":"11.5k"}
+{"lvl":"35","day":32,"card":"County order","btn":"Deliver +100","coins":"11.7k"}
+{"lvl":"36","day":32,"card":"Parlor car","btn":"Build11k","coins":"14.5k"}
+{"lvl":"36","day":32,"card":"Raise the masts","btn":"Build3.5k","coins":"3825"}
+{"lvl":"36","day":33,"card":"Otis","btn":"Give +63","coins":"4893"}
+{"lvl":"36","day":33,"card":"Rig the sails","btn":"Build5.2k","coins":"5202"}
+{"lvl":"36","day":33,"card":"Express freight","btn":"Load +486","coins":"32"}
+{"lvl":"36","day":33,"card":"Otis","btn":"Give +63","coins":"898"}
+{"lvl":"36","day":33,"card":"Express freight","btn":"Load +486","coins":"1328"}
+{"lvl":"36","day":33,"card":"Rosa","btn":"Give +90","coins":"2057"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +61","coins":"2335"}
+{"lvl":"36","day":33,"card":"Hattie","btn":"Give +63","coins":"2660"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +61","coins":"3114"}
+{"lvl":"36","day":33,"card":"Abel","btn":"Give +63","coins":"3442"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +61","coins":"3686"}
+{"lvl":"36","day":33,"card":"Pearl","btn":"Give +78","coins":"3686"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +122","coins":"4059"}
+{"lvl":"36","day":33,"card":"Otis","btn":"Give +63","coins":"3902"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +122","coins":"4366"}
+{"lvl":"36","day":33,"card":"Pearl","btn":"Give +63","coins":"4515"}
+{"lvl":"36","day":33,"card":"Gus","btn":"Give +63","coins":"6091"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +61","coins":"6154"}
+{"lvl":"36","day":33,"card":"Pearl","btn":"Give +63","coins":"6374"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +122","coins":"6679"}
+{"lvl":"36","day":33,"card":"Cornelius","btn":"Give +63","coins":"6679"}
+{"lvl":"36","day":33,"card":"Express freight","btn":"Load +486","coins":"7137"}
+{"lvl":"36","day":33,"card":"Gus","btn":"Give +63","coins":"8341"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +122","coins":"8869"}
+{"lvl":"36","day":33,"card":"Abel","btn":"Give +90","coins":"9222"}
+{"lvl":"36","day":33,"card":"Load the first cargo","btn":"Build6.9k","coins":"9823"}
+{"lvl":"36","day":33,"card":"County order","btn":"Deliver +68","coins":"2965"}
+{"lvl":"36","day":33,"card":"Freight train","btn":"Load +122","coins":"2379"}
+{"lvl":"36","day":33,"card":"County order","btn":"Deliver +166","coins":"3104"}
+{"lvl":"36","day":33,"card":"County order","btn":"Deliver +134","coins":"3831"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +166","coins":"5671"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +100","coins":"6356"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +100","coins":"6959"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +149","coins":"7186"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +163","coins":"7439"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +100","coins":"7635"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +132","coins":"7443"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +116","coins":"6960"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +163","coins":"5861"}
+{"lvl":"36","day":34,"card":"Cornelius","btn":"Give +63","coins":"6096"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +149","coins":"7932"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +100","coins":"5905"}
+{"lvl":"36","day":34,"card":"Gus","btn":"Give +78","coins":"7818"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +149","coins":"7971"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +100","coins":"8246"}
+{"lvl":"36","day":34,"card":"Gus","btn":"Give +90","coins":"8821"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +131","coins":"10.2k"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +149","coins":"10.9k"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +68","coins":"11.4k"}
+{"lvl":"36","day":34,"card":"County order","btn":"Deliver +134","coins":"11.8k"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +134","coins":"13.3k"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +166","coins":"13.8k"}
+{"lvl":"36","day":35,"card":"Cornelius","btn":"Give +90","coins":"14.0k"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +134","coins":"14.2k"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +115","coins":"14.4k"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +198","coins":"15.9k"}
+{"lvl":"36","day":35,"card":"Parlor car","btn":"Build16k","coins":"16.1k"}
+{"lvl":"36","day":35,"card":"Gus","btn":"Give +63","coins":"1345"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +115","coins":"3039"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +166","coins":"4573"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +115","coins":"4875"}
+{"lvl":"36","day":35,"card":"County order","btn":"Deliver +68","coins":"5465"}
+{"lvl":"37","day":35,"card":"County order","btn":"Deliver +115","coins":"6213"}
+{"lvl":"37","day":35,"card":"County order","btn":"Deliver +163","coins":"6481"}
+{"lvl":"37","day":35,"card":"Cornelius","btn":"Give +63","coins":"7063"}
+{"lvl":"37","day":35,"card":"County order","btn":"Deliver +115","coins":"6250"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +134","coins":"8148"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +68","coins":"8352"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +149","coins":"8486"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +82","coins":"8698"}
+{"lvl":"37","day":36,"card":"Gus","btn":"Give +63","coins":"9148"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +149","coins":"9328"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +149","coins":"11.3k"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +134","coins":"11.9k"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +181","coins":"12.5k"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +115","coins":"13.1k"}
+{"lvl":"37","day":36,"card":"Long freight","btn":"Load +273","coins":"13.7k"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +134","coins":"15.3k"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +163","coins":"15.8k"}
+{"lvl":"37","day":36,"card":"Parlor car","btn":"Build16k","coins":"16.0k"}
+{"lvl":"37","day":36,"card":"Gus","btn":"Give +63","coins":"374"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +134","coins":"1860"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +82","coins":"2431"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +97","coins":"2882"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +131","coins":"3184"}
+{"lvl":"37","day":36,"card":"County order","btn":"Deliver +68","coins":"3348"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +132","coins":"4139"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +116","coins":"4765"}
+{"lvl":"37","day":37,"card":"Abel","btn":"Give +90","coins":"4939"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +149","coins":"5414"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +163","coins":"7183"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +166","coins":"8131"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +116","coins":"8366"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +97","coins":"8809"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +115","coins":"9059"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +149","coins":"9772"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +115","coins":"11.7k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +82","coins":"12.6k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +82","coins":"12.8k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +97","coins":"13.4k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +132","coins":"13.6k"}
+{"lvl":"37","day":37,"card":"Ida","btn":"Give +78","coins":"14.2k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +132","coins":"15.6k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +97","coins":"15.8k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +100","coins":"15.9k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +116","coins":"16.1k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +166","coins":"16.5k"}
+{"lvl":"37","day":37,"card":"County order","btn":"Deliver +181","coins":"15.8k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +100","coins":"17.0k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +181","coins":"18.6k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +131","coins":"19.3k"}
+{"lvl":"37","day":38,"card":"Hattie","btn":"Give +63","coins":"19.8k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +149","coins":"19.9k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +149","coins":"21.3k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +100","coins":"22.1k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +131","coins":"22.3k"}
+{"lvl":"37","day":38,"card":"Freight train","btn":"Load +122","coins":"22.5k"}
+{"lvl":"37","day":38,"card":"Hattie","btn":"Give +90","coins":"22.6k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +149","coins":"24.1k"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +132","coins":"1262"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +101","coins":"1326"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +149","coins":"1179"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +132","coins":"3003"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +100","coins":"3647"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +163","coins":"3809"}
+{"lvl":"37","day":38,"card":"Ida","btn":"Give +78","coins":"4313"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +115","coins":"4488"}
+{"lvl":"37","day":38,"card":"County order","btn":"Deliver +115","coins":"5410"}
+{"lvl":"38","day":38,"card":"County order","btn":"Deliver +149","coins":"4345"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +100","coins":"6717"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +134","coins":"7368"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +68","coins":"7947"}
+{"lvl":"38","day":39,"card":"Abel","btn":"Give +63","coins":"8073"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +149","coins":"8288"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +181","coins":"8662"}
+{"lvl":"38","day":39,"card":"Abel","btn":"Give +90","coins":"10.7k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +166","coins":"10.9k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +181","coins":"10.2k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +68","coins":"10.8k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +149","coins":"9549"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +132","coins":"10.5k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +100","coins":"12.5k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +68","coins":"12.6k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +166","coins":"10.0k"}
+{"lvl":"38","day":39,"card":"Otis","btn":"Give +63","coins":"10.6k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +163","coins":"12.3k"}
+{"lvl":"38","day":39,"card":"County order","btn":"Deliver +68","coins":"12.9k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +134","coins":"14.0k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +97","coins":"15.7k"}
+{"lvl":"38","day":40,"card":"Hattie","btn":"Give +63","coins":"15.8k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +131","coins":"16.0k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +97","coins":"16.5k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +115","coins":"17.0k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +132","coins":"17.6k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +82","coins":"17.8k"}
+{"lvl":"38","day":40,"card":"Hattie","btn":"Give +63","coins":"19.3k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +115","coins":"19.5k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +163","coins":"19.8k"}
+{"lvl":"38","day":40,"card":"Freight train","btn":"Load +61","coins":"20.0k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +100","coins":"19.9k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +100","coins":"21.7k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +116","coins":"21.9k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +131","coins":"22.1k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +115","coins":"22.7k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +82","coins":"23.2k"}
+{"lvl":"38","day":40,"card":"Pearl","btn":"Give +63","coins":"23.0k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +132","coins":"24.8k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +97","coins":"25.0k"}
+{"lvl":"38","day":40,"card":"County order","btn":"Deliver +131","coins":"25.2k"}
+{"lvl":"38","day":40,"card":"Freight train","btn":"Load +61","coins":"25.4k"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +132","coins":"1904"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +115","coins":"3408"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +68","coins":"3581"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +100","coins":"3948"}
+{"lvl":"38","day":41,"card":"Freight train","btn":"Load +122","coins":"4287"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +100","coins":"4535"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +131","coins":"5102"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +131","coins":"6730"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +132","coins":"7013"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +134","coins":"7680"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +116","coins":"8451"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +149","coins":"8900"}
+{"lvl":"38","day":41,"card":"Freight train","btn":"Load +61","coins":"9513"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +166","coins":"11.3k"}
+{"lvl":"38","day":41,"card":"Gus","btn":"Give +63","coins":"11.6k"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +198","coins":"13.2k"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +163","coins":"13.5k"}
+{"lvl":"38","day":41,"card":"Freight train","btn":"Load +61","coins":"14.1k"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +100","coins":"14.2k"}
+{"lvl":"38","day":41,"card":"County order","btn":"Deliver +163","coins":"14.0k"}
+{"lvl":"38","day":42,"card":"County order","btn":"Deliver +181","coins":"16.3k"}
+{"lvl":"38","day":42,"card":"County order","btn":"Deliver +132","coins":"17.4k"}
+{"lvl":"38","day":42,"card":"County order","btn":"Deliver +181","coins":"18.2k"}
+{"lvl":"38","day":42,"card":"Gus","btn":"Give +63","coins":"18.9k"}
+{"lvl":"38","day":42,"card":"County order","btn":"Deliver +166","coins":"19.0k"}
+{"lvl":"38","day":42,"card":"County order","btn":"Deliver +100","coins":"20.9k"}
+{"lvl":"38","day":42,"card":"County order","btn":"Deliver +115","coins":"21.5k"}
+{"lvl":"38","day":42,"card":"Gus","btn":"Give +90","coins":"21.6k"}
+{"lvl":"38","day":42,"card":"County order","btn":"Deliver +115","coins":"21.8k"}
+{"lvl":"39","day":42,"card":"Observation car","btn":"Build16k","coins":"17.3k"}
+{"lvl":"39","day":42,"card":"County order","btn":"Deliver +97","coins":"1120"}
+{"lvl":"39","day":42,"card":"County order","btn":"Deliver +181","coins":"4870"}
+{"lvl":"39","day":42,"card":"County order","btn":"Deliver +100","coins":"4870"}
+{"lvl":"39","day":42,"card":"Pearl","btn":"Give +63","coins":"5454"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +166","coins":"6314"}
+{"lvl":"39","day":43,"card":"Freight train","btn":"Load +122","coins":"7936"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +132","coins":"8219"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +68","coins":"8779"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +166","coins":"8935"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +97","coins":"9173"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +163","coins":"9453"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +68","coins":"9683"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +131","coins":"9736"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +166","coins":"11.7k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +131","coins":"11.9k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +134","coins":"12.1k"}
+{"lvl":"39","day":43,"card":"Abel","btn":"Give +63","coins":"12.3k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +116","coins":"12.3k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +100","coins":"12.2k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +101","coins":"11.6k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +68","coins":"11.8k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +149","coins":"10.6k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +68","coins":"10.7k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +163","coins":"9695"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +132","coins":"10.1k"}
+{"lvl":"39","day":43,"card":"County order","btn":"Deliver +166","coins":"12.3k"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +163","coins":"14.9k"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +149","coins":"15.5k"}
+{"lvl":"39","day":44,"card":"Observation car","btn":"Build16k","coins":"16.1k"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +132","coins":"148"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +131","coins":"407"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +97","coins":"957"}
+{"lvl":"39","day":44,"card":"Gus","btn":"Give +63","coins":"2405"}
+{"lvl":"39","day":44,"card":"Freight train","btn":"Load +122","coins":"3017"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +166","coins":"2141"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +97","coins":"2372"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +100","coins":"2601"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +100","coins":"4549"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +131","coins":"4715"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +115","coins":"4996"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +97","coins":"5599"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +149","coins":"4446"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +97","coins":"6234"}
+{"lvl":"39","day":44,"card":"County order","btn":"Deliver +82","coins":"6710"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +198","coins":"9163"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +134","coins":"9477"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +82","coins":"9683"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +134","coins":"10.1k"}
+{"lvl":"39","day":45,"card":"Gus","btn":"Give +63","coins":"10.3k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +97","coins":"10.4k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +131","coins":"10.6k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +115","coins":"10.8k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +115","coins":"11.0k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +149","coins":"10.7k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +149","coins":"8905"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +134","coins":"9153"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +163","coins":"7896"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +68","coins":"8505"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +132","coins":"8938"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +163","coins":"10.8k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +163","coins":"12.8k"}
+{"lvl":"39","day":45,"card":"County order","btn":"Deliver +68","coins":"13.0k"}
+{"lvl":"40","day":45,"card":"Raise the pylons","btn":"Build4.5k","coins":"13.7k"}
