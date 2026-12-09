@@ -924,10 +924,24 @@ const AE = {
     this.nodes.forEach(r => { try { r.a.gain.cancelScheduledValues(t); r.a.gain.setTargetAtTime(0, t, 0.02); r.oscs.forEach(o => { try { o.stop(t + 0.12); } catch (e) { } }); } catch (e) { } });
     this.nodes.clear();
   },
+  // Safari on iPhone can feed a reopened microphone into an audio context that already had one and
+  // deliver pure silence. So each time the microphone starts again, the audio context starts fresh,
+  // exactly as on first use. This runs before any await so it stays inside the user's tap.
+  rebuild() {
+    const dm = DRONE.m;
+    previewStop(); droneOff(); this.stopAll();
+    const old = this.ctx;
+    this.ctx = null;
+    if (old) { try { old.onstatechange = null; old.close(); } catch (e) { } }
+    this.init();
+    if (dm != null) droneOn(dm);
+  },
   async micOn() {
-    if (this.stream && this.stream.getAudioTracks().some(t => t.readyState === 'live')) return;
+    if (this.stream && this.stream.getAudioTracks().some(t => t.readyState === 'live')) return false;
     const md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { const e = new Error('No microphone access in this view'); e.name = 'NoApi'; throw e; }
+    if (this.micUsed && !this.stream) this.rebuild();
+    this.micUsed = true;
     try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { }
     const st = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     const c = this.ctx;
@@ -945,6 +959,20 @@ const AE = {
     this.half = new Float32Array(this.an.fftSize >> 1);
     this.fbuf = new Float32Array(this.an.frequencyBinCount);
     if (c.state !== 'running') { try { await c.resume(); } catch (e) { } }
+    return true;
+  },
+  // true once the microphone delivers any sound at all. A working microphone is never perfectly
+  // silent (there is always some room or circuit noise), so a run of exact zeros means a dead feed.
+  async alive(ms) {
+    const t0 = performance.now();
+    while (performance.now() - t0 < ms) {
+      const an = this.an;
+      if (!an) return false;
+      if (an.getFloatTimeDomainData) { const b = new Float32Array(an.fftSize); an.getFloatTimeDomainData(b); if (b.some(x => x !== 0)) return true; }
+      else { const u = new Uint8Array(an.fftSize); an.getByteTimeDomainData(u); if (u.some(x => x !== 128)) return true; }
+      await sleep(80);
+    }
+    return false;
   },
   micOff() {
     if (this.stream) this.stream.getTracks().forEach(t => t.stop());
@@ -961,7 +989,7 @@ let LAT = 0.03;
 const RO = { t: 0, s: '' };
 function loopStart() {
   if (DET.on) return;
-  DET.on = true; DET.frames = []; DET.hist = [];
+  DET.on = true; DET.frames = []; DET.hist = []; DET.last = 0; DET.cur = null;
   LAT = (AE.an.fftSize / 2) / AE.ctx.sampleRate + (AE.ctx.baseLatency || 0);
   requestAnimationFrame(tick);
 }
@@ -2188,6 +2216,7 @@ function astSummary(key, rs, A) {
   const v = rs.filter(r => r && !r.skip);
   if (key === 'quiet') {
     const n = v.length ? v[0].rms : 0.003;
+    if (!(n > 1e-5)) { AE.micOff(); loopStop(); return { ok: false, text: 'I heard no sound at all from the microphone, not even background noise, so it isn’t working right now. Close any app or tab that might be using it, then tap Redo this step. If it stays silent, reload the page (your progress is saved).' }; }
     S.gate = clamp(n * 1.8, 0.002, 0.015); save();
     A.noise = n;
     return { ok: true, text: n < 0.004 ? 'Nice and quiet.' : n < 0.015 ? 'A little background noise. That’s fine.' : 'It’s noisy here. Scores will be more reliable somewhere quieter.' };
@@ -2710,8 +2739,14 @@ let WL = null;
 async function wakeOn() { try { if ('wakeLock' in navigator && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } } catch (e) { } }
 function wakeOff() { try { if (WL) WL.release(); } catch (e) { } WL = null; }
 async function ensureMic() {
-  try { await AE.micOn(); loopStart(); return true; }
+  let fresh;
+  try { fresh = await AE.micOn(); loopStart(); }
   catch (e) { micSheet(e); return false; }
+  if (fresh && !(await AE.alive(1800))) { AE.micOff(); loopStop(); deadMicSheet(); return false; }
+  return true;
+}
+function deadMicSheet() {
+  sheet('<h2>The microphone is sending silence</h2><p>Your browser opened the microphone, but no sound is coming through, not even background noise.</p><ul class="obs"><li>Make sure no call, voice memo, video app or other browser tab is using the microphone.</li><li>If you use Bluetooth earbuds, try wired ones or the phone’s own microphone.</li><li>Still silent? Reload this page. Your progress is saved.</li></ul><div class="btnrow"><button class="btn" data-act="micRetry">Try again</button><button class="btn ghost" data-act="reload">Reload page</button></div>');
 }
 async function startRun() {
   if (RUN.going) return;
@@ -3217,6 +3252,8 @@ const ACT = {
   ex: b => openRunner('ex', +b.dataset.id),
   free: () => openRunner('free'),
   start: () => startRun(),
+  micRetry: () => { hideSheet(); startRun(); },
+  reload: () => location.reload(),
   stop: () => stopRun('Stopped'),
   replay: () => { RUN.restart = true; },
   skip: () => { RUN.skip = true; },
