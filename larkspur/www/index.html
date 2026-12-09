@@ -1738,8 +1738,10 @@ function deliver(bi,btn){
   addXP(req.reduce((a,r)=>a+3*r[1],0));taskEvent('deliver');festTickets(10,btn);buzz('success');achNote('bld');streetCheck();
   if(gb)payFly(gb,tR,430);rise('−'+cost+' coins',btn);sfx('build');placePending();persist();render();focusTown();
   flyImgs(flyIt,tR);{const full=G.done[bi]===2;setTimeout(()=>{restoreFx(bi,full);if(full)confettiAt(tR)},400);if(full)setTimeout(()=>celebrate(bi),650)}
-  if(G.done[bi]===2){const k=Math.floor(bi/8);setTimeout(()=>reveal(bi,()=>{play('b'+bi);if(streetDone(k))play('st'+k)}),900)}
+  /* the arrival scenes are saved as pending before the reveal, so closing the app mid-reveal never loses them */
+  if(G.done[bi]===2){const k=Math.floor(bi/8);G.pendScn=(G.pendScn||[]).concat(['b'+bi],streetDone(k)?['st'+k]:[]);persist();setTimeout(()=>reveal(bi,flushScn),900)}
 }
+function flushScn(){const q=G.pendScn||[];G.pendScn=[];q.forEach(k=>play(k));persist()}
 function tap(idx,kb){
   /* a tap uses what it lands on (crate, parcel, flask, bin, debris, crows, fire) or selects a part to see it.
      Parts only move by dragging; a keyboard can still move the selected part with Enter, for accessibility. */
@@ -1785,12 +1787,17 @@ function openAbout(){
 const slotCost=()=>lvC(50*(G.shedCap-5-(G.owned&&G.owned.starter?2:0)-(expHas(3)?4:0)));
 /* tidy the yard: crates first, then parts grouped by line from high level to low, then parcels and flasks */
 function tidyRank(it){if(it.deb)return[5,0,0,0];if(it.g)return[0,LINES.indexOf(it.g),0,0];if(it.bin)return[1,0,0,0];if(it.c)return[2,LINES.indexOf(it.c),-it.l,it.gold?0:1];if(it.p)return[3,0,0,0];return[4,0,-(it.e||0),0]}
+/* taps that land within half a second of a dialog button are leftovers from that dialog (its Next sits over Tidy) */
+let ovTapAt=0;document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#scene,#lvlup,#reveal,#sheet,#guide,#help,#confirm,#menu,#pay,#ad'))ovTapAt=Date.now()},true);
+let tidyUndo=null; /* the yard before the last Tidy, offered back until the yard changes */
+const boardSig=()=>JSON.stringify(G.board);
+function untidy(){if(!tidyUndo||tidyUndo.j!==boardSig())return;G.board=tidyUndo.b;tidyUndo=null;sel=-1;note='The yard is back the way you had it.';sfx('swish');persist();render()}
 function tidy(){
-  if(drag)return;const before=new Map();G.board.forEach((it,i)=>{const c=document.querySelector('.cell[data-i="'+i+'"]');if(it&&c)before.set(it,c.getBoundingClientRect())});
+  if(drag||Date.now()-ovTapAt<500)return;const before=new Map();G.board.forEach((it,i)=>{const c=document.querySelector('.cell[data-i="'+i+'"]');if(it&&c)before.set(it,c.getBoundingClientRect())});
   const items=G.board.filter(Boolean).sort((a,b)=>{const x=tidyRank(a),y=tidyRank(b);for(let k=0;k<4;k++)if(x[k]!==y[k])return x[k]-y[k];return 0});
   const nb=Array(N).fill(null);items.forEach((it,k)=>{nb[k]=it});
   if(nb.every((it,i)=>it===G.board[i])){note='The yard is already tidy.';render();return}
-  G.board=nb;sel=-1;binSel=-1;lastGen=-1;lastAct=G.act=Date.now();note='Yard tidied: crates first, then each line from its highest part down, so pairs sit side by side.';
+  const old=G.board.slice();G.board=nb;tidyUndo={b:old,j:boardSig()};sel=-1;binSel=-1;lastGen=-1;lastAct=G.act=Date.now();note='Yard tidied: crates first, then each line from its highest part down. Tap Undo to put it back.';
   sfx('swish');buzz('light');persist();render();
   if(RM)return;G.board.forEach((it,i)=>{const c=document.querySelector('.cell[data-i="'+i+'"]'),r=it&&before.get(it);if(!c||!r||!c.animate)return;const n=c.getBoundingClientRect(),dx=r.left-n.left,dy=r.top-n.top;
     if(dx||dy)c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)',delay:Math.min(160,i*4)})})}
@@ -3597,10 +3604,13 @@ let payId='',buyFor=null; /* buyFor: what to finish once a pack bought from a "s
 /* short of coins: show the packs, smallest that covers the gap first, and finish the job (then) once the coins arrive */
 function openShort(need,label,then){
   if(shopOff()){note=label+' needs '+fmtN(need)+' more coins. The town till and your orders bring more.';sfx('no');render();return}
+  /* a small gap is never a sales pitch: before level 10, or when about an hour of the till covers it, say how to close it for free */
+  if(G.lvl<10||need<=Math.max(60,townRate())){tillUpdate();const t=Math.floor(G.till||0);
+    note=label+' needs '+fmtN(need)+' more coin'+(need===1?'':'s')+'. '+(t>=need?'Collect the town till ('+fmtN(t)+' waiting) to cover it.':'Load a train, fill a request or sell a spare part, and you will have it soon.');sfx('no');render();return}
   sheetKind='short';const ids=['coins1','coins2','coins3'],fit=ids.find(id=>packGet(id)>=need)||'coins3';
   const row=id=>{const p=PRODUCTS[id];return'<div class="prod'+(id===fit?' best':'')+'"><img src="art/ui-coin.png" alt=""><div><b>'+p.n+(p.tag?' <em class="ptag">'+p.tag+'</em>':'')+'</b><small>'+p.d+(id===fit?(p.d.endsWith('.')?' ':'. ')+(packGet(id)>=need?'Covers it.':'Gets you closest.'):'')+'</small></div><button class="btn" data-buy="'+id+'" data-for="1">'+priceOf(id)+'</button></div>'};
   buyFor=null;shortThen={need,then};
-  openSheet('Short of coins','<p><b>'+label+'</b> needs <b>'+fmtN(need)+'</b> more coins.</p><div class="prods">'+[fit].concat(ids.filter(i=>i!==fit)).map(row).join('')+'</div><button class="linkbtn" id="toEarn">Free ways to earn coins</button>');
+  openSheet('Short of coins','<p><b>'+label+'</b> needs <b>'+fmtN(need)+'</b> more coins.</p><button class="linkbtn" id="toEarn">Free ways to earn coins first</button><div class="prods">'+[fit].concat(ids.filter(i=>i!==fit)).map(row).join('')+'</div>');
 }
 let shortThen=null;
 function buy(id){track('buy',{id});
@@ -3718,6 +3728,7 @@ let sceneQ=[];
 /* the agent's report: one beat when the player has reached its level, nothing else is on screen, and the last beat was a while ago */
 const RP_LV=Object.keys(SCENES).filter(k=>/^rp\d+$/.test(k)).map(k=>+k.slice(2)).sort((a,b)=>a-b);
 function storyTick(){if(!G||G.tut<9||drag||uiBusy()||lvPend||Date.now()-lastAct<1500)return;
+  if(G.pendScn&&G.pendScn.length){flushScn();return}
   if(branchOpen()&&!G.told.br0){funnel('branch');note='The branch line is open: Silver Lake is on your work orders.';play('br0');render();return}
   if(exhOn()&&!G.told.exh0){note='The county exhibition is open: enter level 8 parts from the town museum, or with Exhibit in the yard.';play('exh0');render();return}
   if(Date.now()-(G.rpT||0)<600000)return;
@@ -4152,7 +4163,7 @@ function render(pop,drop){
       G.coins-=s.sv;G.board[i]=s.it;note='';sfx('move');persist();render(-1,i)};w.appendChild(b);info.appendChild(w)}
   if(offer&&offer.note===note&&note){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn';
     b.textContent=offer.kind==='energy'?adWord('+20 energy'):adWord('Another parcel');b.onclick=offer.kind==='energy'?adEnergy:adParcel;w.appendChild(b);info.appendChild(w)}
-  if(G.tut>=9&&sel<0&&!(binSel>=0)&&!info.querySelector('.acts')&&G.board.filter(Boolean).length>=4){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn alt';b.id='tidyBtn';b.textContent='Tidy';b.setAttribute('aria-label','Tidy the yard: sort parts by kind and level');b.onclick=tidy;w.appendChild(b);
+  if(G.tut>=9&&sel<0&&!(binSel>=0)&&!info.querySelector('.acts')&&G.board.filter(Boolean).length>=4){const w=document.createElement('div');w.className='acts';const b=document.createElement('button');b.className='btn alt';b.id='tidyBtn';{const u=tidyUndo&&tidyUndo.j===boardSig();b.textContent=u?'Undo':'Tidy';b.setAttribute('aria-label',u?'Undo the tidy: put the yard back':'Tidy the yard: sort parts by kind and level');b.onclick=u?untidy:tidy}w.appendChild(b);
     {const n=clutter(clutGold()).length,free=G.board.filter(x=>!x).length;if(n>=3&&free<=8){const c=document.createElement('button');c.className='btn';c.id='clutBtn';c.textContent='Clear '+n;c.setAttribute('aria-label','Clear clutter: sell '+n+' parts nothing needs right now, after a preview');c.onclick=openClutter;w.appendChild(c);w.classList.add('two')}
      const ev=evParts();if(ev>=3&&free<=8&&fairOn()){const c=document.createElement('button');c.className='btn';c.id='stallBtn';c.textContent='Stall';c.setAttribute('aria-label','Open the fair stall: '+ev+' seasonal parts are in the yard');c.onclick=openFair;w.appendChild(c);w.classList.add('two')}}
     info.appendChild(w)}
