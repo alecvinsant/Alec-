@@ -955,7 +955,7 @@ Every check below ran in a browser (Playwright, a 390x844 phone viewport) agains
 | R5 | Small shortfalls (under level 10, or under an hour of town income) show a note instead of the coin sheet; the free ways now come before the packs | Same test | Small gap: note only. Large gap: sheet with "Free ways to earn coins first" above the packs |
 | R8 | Levels 21+ need about 23% less XP (L30 5,100; L40 8,400; L56 15,345); county orders give 5 XP a part (was 3), builds 8 (was 6); the branch line opens at L21 (was 25) | `tools/tests/p1-fixes.test.js` reads the curve | Values as listed. **Not yet played through**, so the effect on days per level is unmeasured |
 | R7 | At 0–1 energy with enough coins: a "+40 energy · price" footer button and a "Turn coins into energy" item in What's next. The out-of-energy sheet now lists coins first, then the ad, then the welcome offer | p1-fixes test | Footer bought 40 energy for 55 coins without opening a sheet; the sheet order is as described |
-| R7b | The 2-energy tag on crates is bigger, and the workshop's next-upgrade line says "From level 31, takes 2 energy a tap" | Visual check | Shown. **Not done:** greying out 2-energy crates at 1 energy |
+| R7b | The 2-energy tag on crates is bigger; the workshop's next-upgrade line says "From level 31, takes 2 energy a tap"; at 1 energy a 2-energy crate is greyed out and its label says so | `tools/tests/p1-heavy-crate.test.js` | Greyed at 1 energy, normal at 5; a tap at 1 energy explains instead of failing silently; 1-energy crates stay live |
 | R6 | The six rule cards after the tutorial are gone for players who finish it. Coins, locked crates, town growth and energy each get their card when they first matter. Players who skip still get the short carousel. During the tutorial the train card reads "First train · Comes after your first build" instead of a frozen 0:00 | p1-fixes (real tutorial taps) and a contextual-card test | Flag set at the first build; "Earn coins" and "Your town grows" appeared at the right moments; train label as described |
 | R6 | A part that two cards both count on now shows a dashed amber chip with a ⇄ badge, and its screen-reader label says another card is counting on it. This covers every card in the strip, trains and requests included | `tools/tests/p1-shared-part.test.js` | One marker, dashed border, label read correctly |
 | R14 | Four early story beats (L6, L12, L18, L24) carry the railway-report thread before L34 | p1-fixes test plays the L6 beat | The L6 scene played through the normal story timer |
@@ -970,7 +970,6 @@ All tests reported zero page errors. The P0 test was run again after the P1 chan
 - **R1, needs the owner's accounts:** the real RevenueCat key, AdMob app and rewarded-unit ids, a Sentry DSN, the signing team, and `npm run sync` on a Mac (the iOS web bundle is not in the repository).
 - **R2:** the device checklist has not been run. Purchases, restore, ads, notifications and iCloud remain **[UNTESTED]**.
 - **R9 (fewer reward systems):** only the labels were clarified. The full consolidation is a week-scale redesign and needs the owner's decision first.
-- **R7b:** greying out 2-energy crates at 1 energy.
 - **P2 and P3** (R10, R11, R13, R15, R17, Q16, R18): not started.
 - **A fresh-save playthrough of the changed build** is needed to measure the new pacing.
 
