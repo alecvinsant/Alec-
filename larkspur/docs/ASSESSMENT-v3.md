@@ -1,6 +1,6 @@
 # Larkspur Junction: independent assessment (v3)
 
-*9 December 2026 · Build: the Larkspur branch head (commit 5d26a05) · I made no changes to the game.*
+*9 December 2026 · Build: the Larkspur branch head (commit 5d26a05) · I made no changes to the game during the assessment. Afterwards, with the owner's approval, the P0 and P1 fixes were made; section 17 lists them and how each was tested. The scores rate the game as assessed.*
 
 ## Summary
 
@@ -43,7 +43,8 @@ Each claim is tagged **[OBS]** (observed in play), **[MEASURED]**, **[SRC]** (re
 14. Recommendations
 15. Roadmap
 16. Verdict
-17. Appendices
+17. Changes made after the assessment
+18. Appendices
 
 ---
 
@@ -127,7 +128,7 @@ The full, timestamped log with every tag is in `docs/evidence/v3/playthrough-log
 
 **Title screen (observed).** A strong first frame: an illustrated wooden logo wrapped in larkspur flowers, a sunset station scene with a steam train, water tower and clock tower, the line "Merge parts. Rebuild a railway town." and one large "Tap to play" button. It tells you the genre and the fantasy in under two seconds. The one weakness is composition: a large empty peach band sits between the logo and the scene (roughly a quarter of the screen), which makes it feel slightly unfinished on tall phones. *(Note for the record: under browser automation the game skips the title screen because `navigator.webdriver` is true; I hid that flag to see what players see.)*
 
-**First 30 seconds (observed).** Hattie Bell, the stationmaster, opens with "So you're the agent they sent to close us down." It is a good hook: a premise, a relationship and a stake in one line. Three lines later the dialogue closes and a **nine-card "how to play" carousel** appears before the first tap: make parts, merge, build, exact parts, new crates/locks, earning coins, energy and backup energy, shed/sell/tidy, and the level star/gift/menu. Each card has a small animated illustration and is well written, but nine rules before any play is too many; by card five a new player is reading about locked crates and backup energy they cannot yet see. Most players will press Skip or forget.
+**First 30 seconds (observed).** Hattie Bell, the stationmaster, opens with "So you're the agent they sent to close us down." It is a good hook: a premise, a relationship and a stake in one line. Three lines later a hands-on, three-step tutorial begins (tap a crate, merge, build), and the first build follows within about a minute. *[Corrected after publication: my first pass said a nine-card carousel came before the first tap. That was wrong. My early test harness pressed Skip on the tutorial coach, and only a player who skips sees all nine rule cards. A player who follows the tutorial gets six rule cards after the first build: exact parts, new crates, earning coins, energy, a full yard and the growing town.]* Those six cards are well written and illustrated, but they still front-load rules the player cannot yet see in play (locked crates, a full yard).
 
 **First five minutes (observed).** Once play starts, the game teaches well through play:
 - The first goal is tiny (merge two bolts into a wrench) and the order card turns green with a READY tag and ticks. Very readable.
@@ -145,7 +146,7 @@ The full, timestamped log with every tag is in `docs/evidence/v3/playthrough-log
 
 **How quickly it becomes enjoyable.** The merge-to-restore loop is satisfying from the second minute; the first truly delightful moment is the stage-2 Water Tower reveal at about minute two. By minute ten (level 4) I had restored four buildings, met four townsfolk and unlocked daily tasks and upgrades. The game earns goodwill fast; the risk is that it then keeps adding systems faster than the player can value them.
 
-**Verdict on onboarding:** strong in-play teaching undermined by a front-loaded rules carousel and too many early surfaces. Cut the carousel to two cards (tap a crate; drag to merge) and move the other seven to the moments they become relevant, which the game already does well elsewhere.
+**Verdict on onboarding:** strong in-play teaching, slightly undermined by a six-card rules carousel straight after the first build, and by too many early surfaces. Move those cards to the moments they become relevant, which the game already does well elsewhere.
 
 
 ## 3. Core gameplay and mechanics
@@ -200,7 +201,7 @@ The table below covers the systems I met by level 24. "Observed" means I used th
   - Energy is the constraint: **206 of 213 play sessions across both runs ended on energy** (7 of those with 1 energy left and only 2-energy crates). The other 7 waited on chapter construction timers ("Crews at work · Ready in 2–8 h"). None ended on a coin shortage.
   - There *is* a strong coin sink: tapping a crate at 0 energy opens an "Out of energy" sheet that sells 40 energy for coins. The price doubles with each buy (100 → 200 → 410 → 820 → 1,650 → 3,300 at L31) and resets daily. Once the player program used it (from L31), 13 buys over three days took coins from about 43k to about 3k.
   - So coins *are* energy, but the game never says so in the yard. The sheet is reached only by tapping a crate with no energy, the $2.99 welcome bundle is listed above the coin option, and flat coin prizes (a 50-coin wheel win) still feel worthless.
-  - From L31, upgraded crates (level 5+) cost **2 energy a tap**. That turns the workshop upgrades the game encourages into a hidden cost, announced by one line from Gus and a small "2⚡" badge.
+  - From L31, upgraded crates (level 5+) cost **2 energy a tap**. That turns the workshop upgrades the game encourages into a hidden cost, announced by a line from Gus, a small "2⚡" badge and a workshop line shown from L25 *(corrected: my first pass missed the workshop line)*.
 - **Character progression.** Townsfolk arrive with 2–3 lines each, gain hearts and get a 3-part story from L15. Charming but thin. There is no player avatar, which is normal for the genre.
 - **Unlockable content.** A new system almost every level from 3 to 50 (from source: `UNLOCK` table, about 45 entries). That keeps "what's next" curiosity alive, but by L10 the player is juggling more surfaces than they can value.
 - **Exploration and discovery.** The town view and album silhouettes give mild discovery. Each street has a theme: fairground, harbor, lake, civic.
@@ -260,7 +261,7 @@ Times are simulated play time from a fresh save, for run A (fresh save, 4 sessio
 - **New content:** crates, merging, Build / Load / Give, trains, daily tasks (L3), building upgrades (L4), the wheel (L5).
 - **Rewards:** feel generous and visible; the stage-2 reveals are the high points.
 - **Repetitiveness:** none yet. **Motivation:** curiosity about the next building and character. **Accomplishment:** strong.
-- **Abandonment risks:** the 9-card rules carousel before the first tap; the Next/Tidy mis-tap; the weak stage-1 builds.
+- **Abandonment risks:** the six rule cards after the first build (nine for players who skip the tutorial); the Next/Tidy mis-tap; the weak stage-1 builds.
 - **Opportunities:** R6, R4, R11.
 
 ### Levels 6–10 (first day)
@@ -402,11 +403,11 @@ I cannot verify any of this without playing it.
 - Destructive actions confirm: New game shows a clear warning with "Start over / Keep playing".
 
 **Problems (measured or observed).**
-- **Touch targets below 44 pt** at 390 px width: top-bar buttons 42x36, level star 32x32, street arrows 19x20, till chip 105x22, town-view button 32x32, order part icons 32x32 (28x28 at 320 px).
+- **Touch targets.** *[Corrected: my first pass measured the visible boxes, not the tap areas.]* The game already enlarges most hit areas with invisible padding: top-bar pills about 46x46, level star 46x48, street arrows 43x44, town button 48x48. Only the part chips on order cards (28–36 px) had no padding. That is low severity.
 - **Next/Tidy overlap** after dialogues (see onboarding).
 - **Menu is a flat list of 13 identical rows** mixing navigation (Workshop, Market, Album), settings (sound, music, text, symbols), and dangerous actions (New game). Settings and features should be separated.
 - **Features are scattered.** The festival and crossword are only reachable from the gift sheet; the workshop only from the menu or a crate's footer; building upgrades only by tapping a building. The gift button reopens whatever sub-page was last open (it reopened the crossword instead of Today), and the Today page ends up with two "Open" buttons.
-- **Build is enabled when you are short of coins.** On the web build it explains; in the store build (source) it opens a "Short of coins" sheet that lists coin packs first, even when the shortfall is one coin at level 3.
+- **Short of coins.** *[Corrected: Build never opens the coin sheet; it shows a note.]* The "Short of coins" sheet opens from painting (level 10+), the coin-energy offer and the "Get coins" link on a savings bar. In those places it listed coin packs above the free ways, even for small gaps. That is low severity.
 - **Copy slips:** "A oil drum rolled into the yard", aria-label "Sell for 1 coins".
 - **Notifications stack in the footer** as a single line of text; important events (a train leaving, a rush order expiring) are easy to miss.
 
@@ -485,11 +486,11 @@ Avoid streak penalties: the "missing a day starts the week again" gift rule coul
 | Q3 | Dialogue Next button overlaps Tidy | After any dialogue | Tap Next one extra time after "Close" | Nothing | Tidy rearranges the whole yard | Medium (UX) | Move Tidy, or ignore taps for 400 ms after a dialogue closes |
 | Q4 | Train card frozen at "Arrives in 0:00 · Waiting" | First minutes | Start a new game, follow the guided steps | Card hidden or says "after the tutorial" | Shows 0:00 indefinitely | Low | Hide the train card until the guide ends |
 | Q5 | One part ticks two cards | Level 1–2 | Have one level-3 hammer; Water Tower and Depot both want one | Only the first card ticks | Both cards tick | Low | Allocate parts to cards in order when computing ticks |
-| Q6 | Short-of-coins opens a paywall for tiny shortfalls | Any Build with coins < cost | Press Build 1 coin short (store build, from source) | Message plus free ways first | Coin-pack sheet first | Low/Medium (trust) | Lead with free ways; show packs only for larger gaps |
+| Q6 | Short-of-coins sheet leads with packs for small gaps *(corrected: Build shows a note; the sheet opens from painting, the energy offer and "Get coins")* | Paint at L10+ with a small shortfall | Paint a building a few coins short | Message plus free ways first | Coin-pack sheet first | Low (trust) | Lead with free ways; show packs only for larger gaps |
 | Q7 | Gift button reopens last sub-page | Today sheet | Open crossword from Today, close, tap gift | Today page | Crossword | Low | Always open Today |
 | Q8 | Two "Open" buttons on Today | Today sheet | Start the crossword | Distinct labels | Crossword and Festival both "Open" | Low | "Crossword" / "Festival" labels |
 | Q9 | Grammar | Toasts, aria | Restore Lunch Counter; select a level-1 part | "An oil drum", "Sell for 1 coin" | "A oil drum", "Sell for 1 coins" | Trivial | a/an and plural helpers |
-| Q10 | Small touch targets | Top bar, town strip, order icons | Measure at 390 px | ≥44x44 pt | 19x20 to 42x36 | Medium (mobile) | Enlarge hit areas (padding, not art) |
+| Q10 | Small touch targets *(corrected: most controls already have padded hit areas)* | Order-card part chips only | Measure the hit areas at 390 px | ≥44x44 pt | 28–36 px | Low | Enlarge hit areas (padding, not art) |
 | Q11 | Hitching on slow devices | Yard | Rapid crate taps at 4x CPU throttle | <33 ms frames | p95 55 ms | Low/Medium | Update only changed cells instead of re-rendering |
 | Q12 | Timers trust the device clock | Trains | Move the clock back | Clamp to a sane maximum | "Next train · 1d 8h" | Low | Clamp nextTrain to now + max interval on load |
 | Q13 | Quiet audio master | Everywhere | Measure output | about -16 LUFS | -24.5 LUFS | Low | Raise master gain / limiter |
@@ -555,8 +556,8 @@ Scored against commercial mobile games in the same category (Travel Town, Merge 
 
 | Category | Weight | Score | Justification |
 |---|---|---|---|
-| First impressions | 4 | **8** | The illustrated title, a one-line hook and the stage-2 Water Tower reveal within three minutes. Minus the nine-card rules carousel and the empty band on the title screen. [OBS] |
-| Onboarding and tutorials | 4 | **6** | In-play teaching is excellent (contextual tips, What's next, READY cards). Undermined by the up-front carousel, the frozen "0:00" train card, one part ticking two cards and feature overload by L4–10. [OBS] |
+| First impressions | 4 | **8** | The illustrated title, a one-line hook and the stage-2 Water Tower reveal within three minutes. Minus the rules carousel after the first build and the empty band on the title screen. [OBS] |
+| Onboarding and tutorials | 4 | **6** | In-play teaching is excellent (contextual tips, What's next, READY cards). Undermined by the rules carousel after the first build *(my first pass wrongly placed it before the first tap; I left the score unchanged because the other faults stand)*, the frozen "0:00" train card, one part ticking two cards and feature overload by L4–10. [OBS] |
 | Ease of learning | 3 | **8** | Tap, drag, exact level: anyone gets it in a minute. [OBS] |
 | Core gameplay | 8 | **7** | A clean, satisfying merge-to-order loop with real "stop merging now" decisions. Nothing new happens in the yard from L1 to L40. [OBS] |
 | Gameplay depth | 4 | **5** | Decisions are mostly energy allocation. Contracts and the exact-level rule add some. Most systems add rewards rather than choices. [OBS] |
@@ -664,16 +665,16 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 
 ### R5. Make the short-of-coins sheet fair
 
-- **Problem:** in the store build, pressing Build while short of coins opens a sheet that lists coin packs first, even for a 1-coin gap at level 3 [SRC; web build shows a note]. This reads as a paywall to a new player and invites "greedy" reviews.
+- **Problem:** the "Short of coins" sheet (from painting at L10+, the coin-energy offer and "Get coins") lists coin packs above the free ways, even for small gaps [OBS]. *(Corrected: my first pass said Build opens it. Build only shows a note.)* This reads as a paywall to a new player and invites "greedy" reviews.
 - **Solution:**
   - Disable Build with a "need 12 more" label when the gap is small.
   - Lead with the free ways (till, trains, sell clutter).
   - Show packs only when the gap is larger than an hour of normal income, and never before level 10.
 - **Complexity:** S. **Success:** no paywall sheet in a fresh-save session to level 10; review sentiment.
 
-### R6. Cut the opening rules carousel from nine cards to two
+### R6. Move the rules carousel to first-use moments
 
-- **Problem:** nine rule cards before the first tap, covering locks, backup energy, the shed and selling [OBS]. The game already teaches these well in context; the up-front copy is redundant and front-loads reading.
+- **Problem:** six rule cards straight after the first build, and nine for a player who skips the tutorial [OBS]. *(Corrected: my first pass said nine cards before the first tap.)* The game already teaches these well in context; the up-front copy is redundant and front-loads reading.
 - **Solution:**
   - Keep "tap a crate" and "drag two to merge".
   - Show the other seven when they first matter: a first locked part, first full yard, first energy-out. The game already has this mechanism (the CTX cards and the "Exact parts" tip).
@@ -698,7 +699,7 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 
 ### R7b. Be upfront about 2-energy crates
 
-- **Problem:** from L31, crates at level 5+ cost 2 energy a tap [OBS]. The upgrades the game encouraged now drain energy twice as fast, announced by one scene line and a small "2⚡" badge. With 1 energy left, taps on those crates silently do nothing except show a note.
+- **Problem:** from L31, crates at level 5+ cost 2 energy a tap [OBS]. The upgrades the game encouraged now drain energy twice as fast, announced by one scene line, a small "2⚡" badge and a workshop line from L25 that is easy to miss. With 1 energy left, taps on those crates silently do nothing except show a note.
 - **Solution:**
   - Say it in the workshop *before* purchase ("from level 31, crates at level 5 and above cost 2 energy a tap").
   - Make the badge larger.
@@ -749,7 +750,7 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 
 ### R12. Touch targets and small-screen fixes
 
-- **Problem:** at 390 px wide, targets measured 19×20 to 42×36 pt [MEASURED], below Apple's 44 pt guideline. Town labels are unreadable at 320 px wide.
+- **Problem:** *(corrected)* most controls already have padded hit areas of 43–48 px; only the part chips on order cards (28–36 px) lacked padding [MEASURED]. Town labels are hard to read at 320 px wide.
 - **Solution:** enlarge the hit areas with padding, not art; give the street arrows a 44 pt hit area; set a minimum label size, or hide labels below 360 px.
 - **Complexity:** S. **Success:** all interactive targets ≥44 pt in a DOM audit.
 
@@ -825,11 +826,11 @@ Effort is for one developer who knows the codebase. "Art" means it needs new or 
 |---|---|---|---|---|---|---|---|---|
 | R8 | Re-pace L20+ | No buildings L20–24; ~3–4 days a level from L32; L56 at ~day 125 | Silver Lake from L20; cap the XP multiplier at ~2.2; XP from chapters and county deliveries; county towns visibly restore (later) | A visible change at least daily through L40 | Low (curve) to High (county scenes) | 1 day curve; 1–2 weeks with county scenes (art) | Balance sheet | Simulated L30–40 pace ≤1.5 days a level; no level range without a build |
 | R7 | Coins visibly mean energy | Big coin balances; coin-for-energy hidden behind a 0-energy tap and below a paid bundle; flat coin prizes | Offer in the yard footer at 0 energy; coin option above the bundle; scale prizes to the energy price; point What's next at crate upgrades | Fewer frustrated energy-outs; coin rewards feel real | Low–Medium | 2–3 days | — | Median L24 balance <3,000; more sessions continue past the first energy-out |
-| R6 | Two-card opening | Nine rule cards before the first tap; frozen train card; one part ticks two cards | Keep 2 cards, move 7 to first-use moments; hide the train card in the guide; per-card part allocation | Faster first fun | Low–Medium | 1–2 days | — | First build under 60 s; tutorial funnel drop-off reduced |
+| R6 | Rules at first use | Six rule cards after the first build (nine after Skip); frozen train card; one part ticks two cards | Keep 2 cards, move 7 to first-use moments; hide the train card in the guide; per-card part allocation | Faster first fun | Low–Medium | 1–2 days | — | First build under 60 s; tutorial funnel drop-off reduced |
 | R14 | Story hook earlier | The agent's-report arc starts at L34 (day 26) | Report beats at L5/10/15/20; a visible "report due" goal | A reason to keep going in weeks 1–3 | Low–Medium | 2–3 days (writing) | — | D7/D30 retention; scene skip rate |
 | R9 | Fewer, deeper reward systems | Five goal lists plus wheel, bank and parcels | One Town Board (daily/weekly/festival); the wheel folded into the gift; bank into till; event orders on the order strip | Less noise; each reward matters | Medium | 1 week | Save migration | Today sheet ≤4 rows; menu opens per session down |
 | R7b | Upfront 2-energy crates | Rule change at L31 announced by one line; no-op taps at 1 energy | Workshop warning before purchase; bigger badge; grey out below 2 energy | No "upgrades made it worse" | Low | 0.5 day | — | Zero no-op crate taps in a play test |
-| R12 | Touch targets | 19–42 pt targets; unreadable labels at 320 px | Hit-area padding to 44 pt; label minimum | Fewer mis-taps | Low | 1 day | — | DOM audit: all targets ≥44 pt |
+| R12 | Touch targets | Order part chips 28–36 px (other controls already padded); unreadable labels at 320 px | Hit-area padding to 44 pt; label minimum | Fewer mis-taps | Low | 1 day | — | DOM audit: all targets ≥44 pt |
 
 ### Priority 2: quality and polish
 
@@ -937,6 +938,41 @@ Effort is for one developer who knows the codebase. "Art" means it needs new or 
 The biggest score gains come from progression and pacing (4 → 7), economy (4 → 7), retention (5 → 7), onboarding (6 → 8), polish (6 → 8) and stability (8 → 9).
 
 It does **not** assume new core mechanics. The core gameplay score stays at 7, because the yard action itself would be unchanged. To go beyond about 75, the yard needs variety: special parts, street-themed boards or a second activity.
+
+
+## 17. Changes made after the assessment
+
+The owner reviewed the roadmap and approved the P0 and P1 work. The changes are on the same branch, in two commits after the report. **The scores in section 12 still rate the game as I played it.** I have not re-scored the changed game, because the new pacing has not been played from a fresh save. The estimate of about 72 after P0 and P1 stays an estimate.
+
+### What changed, and how it was checked
+
+Every check below ran in a browser (Playwright, a 390x844 phone viewport) against the changed build. Tests that set up a state, such as level 12 with 0 energy, use the game's own functions for setup only and then press the real buttons.
+
+| # | Change | Checked by | Result |
+|---|---|---|---|
+| R3 | A completed building's arrival scene is saved as pending and plays on the next launch if the app closes during the reveal | `tools/tests/p0-fixes.test.js`: complete a building, reload mid-reveal | Pending scene saved; Gus's scene played after the relaunch sheet closed |
+| R4 | Tidy ignores taps within 0.5 s of a dialog tap; the Tidy button offers **Undo** until the board changes | Same test | A tap straight after a dialog did not tidy; a later tap did; Undo restored the exact board |
+| R5 | Small shortfalls (under level 10, or under an hour of town income) show a note instead of the coin sheet; the free ways now come before the packs | Same test | Small gap: note only. Large gap: sheet with "Free ways to earn coins first" above the packs |
+| R8 | Levels 21+ need about 23% less XP (L30 5,100; L40 8,400; L56 15,345); county orders give 5 XP a part (was 3), builds 8 (was 6); the branch line opens at L21 (was 25) | `tools/tests/p1-fixes.test.js` reads the curve | Values as listed. **Not yet played through**, so the effect on days per level is unmeasured |
+| R7 | At 0–1 energy with enough coins: a "+40 energy · price" footer button and a "Turn coins into energy" item in What's next. The out-of-energy sheet now lists coins first, then the ad, then the welcome offer | p1-fixes test | Footer bought 40 energy for 55 coins without opening a sheet; the sheet order is as described |
+| R7b | The 2-energy tag on crates is bigger, and the workshop's next-upgrade line says "From level 31, takes 2 energy a tap" | Visual check | Shown. **Not done:** greying out 2-energy crates at 1 energy |
+| R6 | The six rule cards after the tutorial are gone for players who finish it. Coins, locked crates, town growth and energy each get their card when they first matter. Players who skip still get the short carousel. During the tutorial the train card reads "First train · Comes after your first build" instead of a frozen 0:00 | p1-fixes (real tutorial taps) and a contextual-card test | Flag set at the first build; "Earn coins" and "Your town grows" appeared at the right moments; train label as described |
+| R6 | A part that two cards both count on now shows a dashed amber chip with a ⇄ badge, and its screen-reader label says another card is counting on it. This covers every card in the strip, trains and requests included | `tools/tests/p1-shared-part.test.js` | One marker, dashed border, label read correctly |
+| R14 | Four early story beats (L6, L12, L18, L24) carry the railway-report thread before L34 | p1-fixes test plays the L6 beat | The L6 scene played through the normal story timer |
+| R12 | Order-card part chips get an invisible hit-area extension | CSS check | Present |
+| R16 (part) | "an oil drum"-style article fix for crate names; "Sell for 1 coin"; clearer Today buttons (Play/Continue/View, Claim/Prizes, Jobs) | p1-fixes test | Labels as described |
+| R1 (part) | Draft App Store and Play listing (`store-assets/store-listing.md`) and a device test checklist (`docs/DEVICE-TEST-CHECKLIST.md`) | Read-through | Offline play and iCloud sync are marked **unverified** in the listing |
+
+All tests reported zero page errors. The P0 test was run again after the P1 changes and still passed.
+
+### Still open
+
+- **R1, needs the owner's accounts:** the real RevenueCat key, AdMob app and rewarded-unit ids, a Sentry DSN, the signing team, and `npm run sync` on a Mac (the iOS web bundle is not in the repository).
+- **R2:** the device checklist has not been run. Purchases, restore, ads, notifications and iCloud remain **[UNTESTED]**.
+- **R9 (fewer reward systems):** only the labels were clarified. The full consolidation is a week-scale redesign and needs the owner's decision first.
+- **R7b:** greying out 2-energy crates at 1 energy.
+- **P2 and P3** (R10, R11, R13, R15, R17, Q16, R18): not started.
+- **A fresh-save playthrough of the changed build** is needed to measure the new pacing.
 
 
 ## Appendix A: evidence and how to reproduce
