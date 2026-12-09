@@ -5,293 +5,373 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Voice Coach</title>
 <meta name="claude:search" content="A professional-grade singing coach that listens through the microphone. A thorough 14-step voice check grades range, pitch accuracy, tone and clarity, strength and dynamics, breath support, agility and registration, listening ear and harmony, classifies your voice type and finds your register breaks. It builds a tailored weekly plan from 20 exercises, tracks every score against your baseline and grades your improvement. Import MusicXML, MIDI or an audio recording and it isolates any line (soprano, alto, tenor, bass or the melody) so you can hear it alone and sing along with note-by-note feedback.">
-<meta name="theme-color" content="#171513">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Voice Coach">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday practice: encouraging, precise, studio-clean
-   IDEA a rehearsal piano: your range, the choir parts and every note you sing sit on the keys
-   PICTURE a live piano roll of your voice over the target notes; your range on a keyboard beside the tenor and bass zones
-   COLOUR white paper and piano-lacquer bands with ivory keys; tenor vermilion, bass cobalt; green and amber mark pitch
-   TYPE Bodoni Moda (concert-programme display) + Inter (interface)
-   LAYOUT one column up to 760px: keyboard band, today's work, scores; tab bar pinned to the bottom */
-:root{--bg:#fff;--ink:#151311;--mut:#5f594f;--line:#e4dfd5;--card:#f6f4ef;--lac:#171513;--ten:#cf3a1a;--bas:#2953c7;--alt:#7643bf;--sop:#946500;--ok:#0e7f40;--warn:#a96500;--btn:#171513;--btnInk:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0d0c;--ink:#f2eee6;--mut:#a7a094;--line:#2e2b27;--card:#1a1816;--lac:#050404;--ten:#ff6b49;--bas:#809eff;--alt:#b48cff;--sop:#ffc23d;--ok:#41d081;--warn:#ffb02e;--btn:#f2eee6;--btnInk:#151311;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0e0d0c;--ink:#f2eee6;--mut:#a7a094;--line:#2e2b27;--card:#1a1816;--lac:#050404;--ten:#ff6b49;--bas:#809eff;--alt:#b48cff;--sop:#ffc23d;--ok:#41d081;--warn:#ffb02e;--btn:#f2eee6;--btnInk:#151311;color-scheme:dark}
+/* VOICE everyday practice: precise, calm, studio-clean
+   IDEA a rehearsal studio: white practice pages, a dark booth for singing, the piano as the measuring stick
+   PICTURE your range on a piano keyboard beside the choir parts; in exercises, a live piano roll of your voice
+   COLOUR pure white and graphite; studio black for the keyboard band and the exercise booth; the four voice parts (soprano amber, alto violet, tenor vermilion, bass cobalt) as the only hues, green and amber for on and off pitch
+   TYPE Inter Tight (display, scores) + Inter (interface)
+   LAYOUT phone: compact header, one column, tab bar at the bottom; laptop: sticky top bar with the tabs, keyboard band across, then two columns (plan beside scores, charts side by side) */
+:root{--bg:#fff;--ink:#0e1116;--mut:#5b6270;--line:#e2e5ea;--card:#f3f4f6;--lac:#0e1116;--ten:#d2391c;--bas:#2a57d6;--alt:#7643bf;--sop:#946500;--ok:#0b7f43;--warn:#a85f00;--btn:#0e1116;--btnInk:#fff;--disp:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0d11;--ink:#eef0f4;--mut:#9ba2ae;--line:#242932;--card:#151920;--lac:#05070a;--ten:#ff6b49;--bas:#809eff;--alt:#b48cff;--sop:#ffc23d;--ok:#41d081;--warn:#ffb02e;--btn:#eef0f4;--btnInk:#0b0d11;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b0d11;--ink:#eef0f4;--mut:#9ba2ae;--line:#242932;--card:#151920;--lac:#05070a;--ten:#ff6b49;--bas:#809eff;--alt:#b48cff;--sop:#ffc23d;--ok:#41d081;--warn:#ffb02e;--btn:#eef0f4;--btnInk:#0b0d11;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
-h1,h2,h3,.disp{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-button,input,textarea{font:inherit;color:inherit}
+body{font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
-.top h1{font-size:clamp(38px,8vw,48px)}
-.lede{margin:8px 0 0;color:var(--mut);max-width:60ch}
-.kband{background:var(--lac);color:#f3efe6;margin-top:18px;padding:18px 0 18px}
-.khead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-.khead h2{font-size:24px;color:#f8f4ea}
-.khead p{margin:0;color:#b9b1a4;font-size:14px}
-.kfig{position:relative;height:182px;margin-top:12px}
-.kfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.kgap{display:grid;gap:4px;margin-top:12px;font-size:15px;color:#e6e0d4}
-.kgap p{margin:0}
-.notice{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
-.notice b{display:block;margin-bottom:2px}
-.notice a{color:inherit;font-weight:600}
-.sec{margin-top:30px}
-.shead{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
-.sec h2{font-size:28px}
-.sec>p{color:var(--mut);margin:6px 0 0}
-.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
-.card{padding:20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.card h2{font-size:28px}
-.card p{margin:8px 0 0;color:var(--mut)}
-.card ol{margin:12px 0 0;padding-left:1.25em;color:var(--mut)}
-.card ol li{margin:2px 0}
-.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.hint{color:var(--mut);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
-.btn[disabled]{opacity:.45;cursor:default}
-.btn:active{transform:translateY(1px)}
-.btn:focus-visible,.icon:focus-visible,.exrow:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.qb:focus-visible{outline:3px solid var(--bas);outline-offset:2px}
+/* ---- app shell ---- */
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{display:inline-flex;align-items:flex-end;justify-content:center;gap:3px;width:34px;height:34px;padding:8px 0;border-radius:10px;background:var(--lac);flex:none}
+.mark i{width:4px;border-radius:2px}
+.mark i:nth-child(1){height:11px;background:#ffc23d}.mark i:nth-child(2){height:17px;background:#b48cff}.mark i:nth-child(3){height:13px;background:#ff6b49}.mark i:nth-child(4){height:8px;background:#809eff}
+.top h1{font-size:21px;letter-spacing:-.02em}
+.intro{display:none}
+body[data-tab=today] .intro{display:block}
+.lede{margin:10px 0 0;color:var(--mut);max-width:62ch;font-size:15px;line-height:1.5}
+#view>.wrap>.lede{margin-top:24px}
 
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-top:1px solid var(--line);padding:4px env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.tabs button{min-height:60px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabs svg{width:56px;height:30px;padding:4px 17px;border-radius:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background .15s}
+.tabs button[aria-current=page]{color:var(--ink)}
+.tabs button[aria-current=page] svg{background:var(--card)}
+.tabs button:hover{color:var(--ink)}
+body.running .tabs{display:none}
+@media (min-width:900px){
+  body{padding-bottom:40px}
+  .top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
+  .hbar{min-height:64px}
+  .tabs{position:static;display:flex;gap:4px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tabs button{flex-direction:row;gap:8px;min-height:40px;padding:0 14px 0 10px;border-radius:10px;font-size:15px}
+  .tabs svg{width:20px;height:20px;padding:0;border-radius:0;background:none!important}
+  .tabs button[aria-current=page]{background:var(--card)}
+  .lede{font-size:16px}
+}
+
+/* ---- keyboard band ---- */
+.kband{background:var(--lac);color:#eef0f4;margin-top:16px;padding:22px 0 20px}
+.khead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.khead h2{font-size:22px;color:#fff}
+.khead p{margin:0;color:#9ba2ae;font-size:14px}
+.kfig{position:relative;height:182px;margin-top:14px}
+.kfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kgap{display:grid;gap:4px 28px;margin-top:14px;font-size:15px;color:#c9ced8;line-height:1.45}
+.kgap p{margin:0}
+@media (min-width:760px){.kband{padding:30px 0 26px}.kfig{height:200px}.kgap{grid-template-columns:repeat(auto-fit,minmax(18em,1fr))}}
+
+/* ---- sections, cards, notices ---- */
+.notice{margin:16px 0 0;padding:13px 16px;border-radius:14px;background:var(--card);font-size:15px;line-height:1.5}
+.notice b{display:block;margin-bottom:2px}
+.notice a{color:inherit;font-weight:600;text-underline-offset:2px}
+.sec{margin-top:36px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.sec h2{font-size:26px}
+.sec>p{color:var(--mut);margin:8px 0 0;max-width:68ch}
+.chip{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--card);color:var(--ink);white-space:nowrap}
+.card{padding:24px 22px;border-radius:18px;background:var(--card)}
+.card h2{font-size:24px}
+.card p{margin:8px 0 0;color:var(--mut);max-width:68ch}
+.card ol{margin:14px 0 0;padding-left:1.3em;color:var(--mut);max-width:68ch}
+.card ol li{margin:4px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.hint{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .15s,border-color .15s,opacity .15s}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{opacity:1;background:var(--card);border-color:var(--card)}
+.btn.sm{min-height:42px;padding:0 15px;font-size:15px;border-radius:10px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.icon:focus-visible,.exrow:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.qb:focus-visible,.hist button:focus-visible{outline:3px solid var(--bas);outline-offset:2px}
+
+/* ---- exercise rows ---- */
 .rows{border-top:1px solid var(--line)}
-.exrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:inherit}
-.exrow .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:20px;border:1.5px solid var(--line);background:var(--bg)}
-.exrow.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.exrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:inherit;transition:background .15s}
+.exrow:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.exrow .num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.02em;background:var(--card);font-variant-numeric:tabular-nums}
+.exrow.done .num{background:var(--ok);color:#fff}
 .exrow b{display:block;font-weight:600;line-height:1.3}
-.exrow small{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:1px}
-.exrow .side{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}
-.exrow .side b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
-.lv{display:inline-flex;gap:3px;margin-top:5px}
-.lv i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.exrow small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:2px}
+.exrow small b{color:var(--ink)}
+.exrow .side{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap;line-height:1.4}
+.exrow .side b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;font-family:var(--disp)}
+.lv{display:inline-flex;gap:3px;margin-top:7px}
+.lv i{width:14px;height:4px;border-radius:2px;background:var(--line)}
 .lv i.on{background:var(--ink)}
 .gtag{font-size:13px;font-weight:600;color:var(--mut)}
+.grp{margin:30px 0 10px;font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+@media (min-width:700px){
+  .exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0}
+  .exgrid .exrow{border:1px solid var(--line);border-radius:16px;padding:14px 16px;height:100%}
+  .exgrid .exrow:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--line));background:none}
+}
+@media (min-width:1100px){.exgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.bars{display:grid;gap:13px}
-.bar{display:grid;grid-template-columns:minmax(0,9.6em) minmax(0,1fr) 2.2em;gap:10px;align-items:center}
-.bar .bl{font-size:15px;line-height:1.25}
-.bar .bl small{display:block;font-size:13px;font-weight:600}
-.bar .tr{position:relative;height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
-.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ink)}
+/* ---- score bars ---- */
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,9.6em) minmax(0,1fr) 2.2em;gap:12px;align-items:center}
+.bar .bl{font-size:15px;line-height:1.25;font-weight:500}
+.bar .bl small{display:block;font-size:13px;font-weight:600;margin-top:1px}
+.bar .tr{position:relative;height:8px;border-radius:4px;background:var(--card)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ink)}
 .bar .tick{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--mut);border-radius:1px}
-.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-family:var(--disp);font-size:17px}
 .bar.lo .fill{background:var(--warn)}.bar.lo small{color:var(--warn)}
 .bar.hi .fill{background:var(--ok)}.bar.hi small{color:var(--ok)}
 .bar.mid small{color:var(--mut)}
-.ovr{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:44px;line-height:1;white-space:nowrap}
-.ovr small{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--mut);margin-left:6px}
-.keynote{font-size:14px;color:var(--mut);margin-top:10px}
+.ovr{font-family:var(--disp);font-weight:800;font-size:48px;line-height:1;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ovr small{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:0;color:var(--mut);margin-left:8px}
+.keynote{font-size:14px;color:var(--mut);margin-top:14px;line-height:1.5}
+.gr{display:inline-grid;place-items:center;min-width:2.6em;height:1.95em;padding:0 .45em;border-radius:8px;font-weight:700;font-size:14px;background:var(--card);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gr.hi{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.gr.lo{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.bar.g{grid-template-columns:minmax(0,9.6em) minmax(0,1fr) 2.2em 2.7em}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-.tabs button{min-height:62px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
-.tabs button[aria-current=page]{color:var(--ink)}
-.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.running .tabs{display:none}
+/* ---- page layouts on wide screens ---- */
+@media (min-width:980px){
+  .tgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  .tgrid>*{grid-column:1/-1}
+  .tgrid>.plan{grid-column:1}
+  .tgrid>.scores{grid-column:2}
+  .tgrid:not(:has(.plan))>.scores{grid-column:1/-1}
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}
+  .pgrid>*{min-width:0}
+  .p-sum,.p-act,.p-empty{grid-column:1/-1}
+  .p-sum{order:0}.p-trend{order:1}.p-range{order:2}.p-skills{order:3}.p-checks{order:4}.p-cal{order:5}.p-recent{order:6}.p-act{order:7}
+  .duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:56px;align-items:start}
+}
 
-#runner{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+/* ---- runner: the dark practice booth ---- */
+#runner{--bg:#0b0d11;--ink:#eef0f4;--mut:#9ba2ae;--line:#262b35;--card:#161a22;--ten:#ff6b49;--bas:#809eff;--alt:#b48cff;--sop:#ffc23d;--ok:#41d081;--warn:#ffb02e;--btn:#eef0f4;--btnInk:#0b0d11;color-scheme:dark;position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #runner[hidden]{display:none}
-.rhead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:10px 12px 2px;max-width:900px;width:100%;margin:0 auto}
-.icon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;color:inherit;padding:0}
+.rhead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:10px 12px 2px;max-width:920px;width:100%;margin:0 auto}
+.icon{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);display:grid;place-items:center;cursor:pointer;color:inherit;padding:0;transition:background .15s}
+.icon:hover{background:color-mix(in srgb,var(--ink) 14%,var(--card))}
 .icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .rtitle{text-align:center}
-.rtitle b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:23px;line-height:1.1}
+.rtitle b{display:block;font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:20px;line-height:1.15}
 .rtitle span{font-size:13px;color:var(--mut);font-weight:600}
-.rinst{margin:6px auto 10px;padding:0 18px;color:var(--mut);font-size:15px;text-align:center;max-width:620px;line-height:1.4}
-.rmain{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 12px;max-width:900px;width:100%;margin:0 auto}
-.rollwrap{position:relative;flex:1;min-height:230px;border-radius:18px;overflow:hidden;background:#12110f;border:1px solid var(--line)}
+.rinst{margin:6px auto 12px;padding:0 18px;color:var(--mut);font-size:15px;text-align:center;max-width:620px;line-height:1.45}
+.rmain{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 12px;max-width:920px;width:100%;margin:0 auto}
+.rollwrap{position:relative;flex:1;min-height:230px;border-radius:18px;overflow:hidden;background:#12161d;border:1px solid var(--line)}
 #roll{position:absolute;inset:0;width:100%;height:100%;display:block}
-.prompt{position:absolute;left:52px;right:10px;top:10px;text-align:center;color:#f8f4ea;font-weight:600;font-size:17px;line-height:1.3;pointer-events:none;text-shadow:0 1px 3px #000}
-.prompt.big{top:50%;transform:translateY(-50%);font-family:"Bodoni Moda",Georgia,serif;font-size:76px;line-height:1}
-.prompt.word{font-family:"Bodoni Moda",Georgia,serif;font-size:40px;line-height:1.1;letter-spacing:.02em}
+.prompt{position:absolute;left:52px;right:10px;top:12px;text-align:center;color:#fff;font-weight:600;font-size:17px;line-height:1.3;pointer-events:none;text-shadow:0 1px 3px #000}
+.prompt.big{top:50%;transform:translateY(-50%);font-family:var(--disp);font-weight:800;letter-spacing:-.04em;font-size:80px;line-height:1}
+.prompt.word{font-family:var(--disp);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.01em}
 .prompt.good{color:#6fe3a0}.prompt.meh{color:#ffc56b}
-.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:12px 4px 2px}
-.rnote{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:46px;line-height:1;min-width:2.5em;font-variant-numeric:tabular-nums}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:14px 4px 2px}
+.rnote{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;font-size:46px;line-height:1;min-width:2.5em;font-variant-numeric:tabular-nums}
 .rnote.ok{color:var(--ok)}.rnote.warn{color:var(--warn)}
-.mt{position:relative;height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
-.mt::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ok)}
-.mt i{position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ink);transition:left .08s linear}
-.ml{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px;gap:8px}
+.mt{position:relative;height:8px;border-radius:4px;background:var(--card)}
+.mt::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ok)}
+.mt i{position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg);transition:left .08s linear}
+.ml{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:8px;gap:8px}
 .ml b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 0 4px;min-height:24px}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px 0 4px;min-height:26px}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .dots i.cur{box-shadow:0 0 0 2px var(--ink) inset;background:none}
 .dots i.g{background:var(--ok)}.dots i.m{background:var(--warn)}.dots i.b{background:var(--mut)}.dots i.s{background:none;box-shadow:0 0 0 1.5px var(--line) inset}
-.rctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 0 14px}
-.rres{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 0 28px}
-.rres .wrap{max-width:680px}
-.resh{display:flex;align-items:center;gap:16px;margin-top:6px}
-.big{font-size:clamp(64px,18vw,88px);line-height:.9}
-.resh b{font-size:19px;display:block}
-.resh p{margin:2px 0 0;color:var(--mut)}
-.flag{margin:14px 0 0;padding:10px 14px;border-radius:12px;font-weight:600;background:var(--card);border:1px solid var(--line)}
-.flag.up{border-color:var(--ok);color:var(--ok)}
-.tl{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px 0 16px}
+.rres{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 0 32px}
+.rres .wrap{max-width:700px}
+.resh{display:flex;align-items:center;gap:18px;margin-top:8px}
+.big{font-family:var(--disp);font-weight:800;letter-spacing:-.045em;font-size:clamp(64px,18vw,96px);line-height:.9;font-variant-numeric:tabular-nums}
+.resh b{font-size:19px;display:block;font-weight:700}
+.resh p{margin:3px 0 0;color:var(--mut)}
+.flag{margin:16px 0 0;padding:12px 16px;border-radius:12px;font-weight:600;background:var(--card);line-height:1.45}
+.flag.up{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
+.tl{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tl li span{font-weight:600}
 .tl li small{grid-column:1;color:var(--mut);font-size:14px}
-.tl li b{grid-row:1/span 2;grid-column:2;align-self:center;font-size:20px;font-variant-numeric:tabular-nums}
-.coach{margin-top:18px;padding:16px 16px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.coach h3{font-size:21px}
+.tl li b{grid-row:1/span 2;grid-column:2;align-self:center;font-size:21px;font-family:var(--disp);font-variant-numeric:tabular-nums}
+.coach{margin-top:20px;padding:18px 18px 8px;border-radius:16px;background:var(--card)}
+.coach h3{font-size:20px}
 .coach p{margin:8px 0 12px}
-.rres h3{font-size:22px;margin-top:22px}
+.rres h3{font-size:21px;margin-top:26px}
 .obs{margin:10px 0 0;padding-left:1.2em}
 .obs li{margin:6px 0}
-.week{margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.week li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.week{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.week li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .week li b{white-space:nowrap}
 
-.quiz{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:16px;color:#f3efe6;overflow:auto;background:#12110f}
-.qintro{margin:auto 0;text-align:center;color:#d9d2c5;font-size:16px;line-height:1.5}
-.qintro b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:30px;color:#f8f4ea;margin-bottom:8px}
+/* ---- quizzes and the song panel (inside the booth) ---- */
+.quiz{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:16px;color:#eef0f4;overflow:auto;background:#12161d}
+.qintro{margin:auto 0;text-align:center;color:#c9ced8;font-size:16px;line-height:1.5}
+.qintro b{display:block;font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:28px;color:#fff;margin-bottom:8px}
 .quiz[hidden]{display:none}
 .qq{margin:0;text-align:center;font-weight:600;font-size:18px}
 .choir{display:grid;gap:6px;flex:1;min-height:120px;align-content:center}
-.lane{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#1f1d1a;border:1.5px solid transparent;font-size:15px}
+.lane{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#1b2029;border:1.5px solid transparent;font-size:15px}
 .lane b{text-align:right;font-variant-numeric:tabular-nums}
 .lane.p0 span{color:#ffc23d}.lane.p1 span{color:#b48cff}.lane.p2 span{color:#ff6b49}.lane.p3 span{color:#809eff}
 .lane.ans{border-color:#41d081}.lane.wrong{border-color:#ffb02e}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.qb{min-height:52px;border-radius:14px;border:1.5px solid #3a3631;background:#1f1d1a;color:#f3efe6;font-weight:700;cursor:pointer}
+.qb{min-height:54px;border-radius:14px;border:1.5px solid #2c3340;background:#1b2029;color:#eef0f4;font-weight:700;cursor:pointer;transition:border-color .15s}
+.qb:hover{border-color:#4a5262}
 .qb.p0{color:#ffc23d}.qb.p1{color:#b48cff}.qb.p2{color:#ff6b49}.qb.p3{color:#809eff}
 .qb[disabled]{opacity:.5}
-.qplay{align-self:center;background:none;color:#f3efe6;border:1.5px solid #3a3631}
+.qplay{align-self:center;background:none;color:#eef0f4;border:1.5px solid #2c3340}
 
-.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;max-width:100%}
-.seg button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:600;cursor:pointer;color:var(--mut)}
-.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+/* ---- controls ---- */
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--card);border-radius:12px;padding:4px;gap:4px;max-width:100%}
+.seg button{min-height:40px;padding:6px 16px;line-height:1.2;border:0;border-radius:9px;background:none;font-weight:600;font-size:15px;cursor:pointer;color:var(--mut);transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}
 .field{margin-top:22px}
-.field>b{display:block;margin-bottom:8px}
-.field>p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.field>b{display:block;margin-bottom:10px;font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:-.01em}
+.field>p{margin:10px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
+.setup>.field{margin-top:14px;padding:20px;border-radius:18px;background:var(--card)}
+.setup>.field .seg{background:var(--bg)}
+.setup>.field .seg button[aria-pressed=true]{background:var(--btn);color:var(--btnInk);box-shadow:none}
+.setup>.field textarea{background:var(--bg)}
 input[type=range]{width:100%;max-width:420px;accent-color:var(--ink);height:44px}
-textarea{width:100%;min-height:96px;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
-
-.rangefig{position:relative;height:280px;margin-top:8px}
-.rangefig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.rangefig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:330px;margin-top:10px}
-.cal i{aspect-ratio:1;border-radius:6px;background:var(--card);border:1px solid var(--line)}
-.cal i.on{background:var(--ink);border-color:var(--ink)}
-.cal i.today{box-shadow:0 0 0 2px var(--bas)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal}
-th{font-size:13px;color:var(--mut);font-weight:600}
-@media (max-width:460px){table{font-size:14px}th,td{padding:8px 4px}th{font-size:12px;white-space:normal}}
-td{font-variant-numeric:tabular-nums}
-.up{color:var(--ok);font-weight:600}.dn{color:var(--warn);font-weight:600}
-.loglist{list-style:none;padding:0;margin:8px 0 0;border-top:1px solid var(--line)}
-.loglist li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.loglist li b{font-variant-numeric:tabular-nums}
-.loglist li span:first-child{color:var(--mut)}
-
-.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
-.sheet[hidden]{display:none}
-.scard{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px))}
-.scard h2{font-size:28px}
-.scard p{margin:10px 0 0}
-.scard .mut{color:var(--mut)}
-@media (min-width:600px){.sheet{align-items:center}.scard{border-radius:22px}}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--btn);color:var(--btnInk);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center}
-.toast[hidden]{display:none}
-.tone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 4px 0}
-.tone div{font-size:13px;color:var(--mut)}
-.tone span{display:flex;justify-content:space-between;gap:4px;font-weight:600;color:var(--ink);white-space:nowrap}
-.tone span em{font-style:normal;font-weight:500;color:var(--mut)}
-.tone i{display:block;position:relative;height:8px;border-radius:4px;background:var(--card);border:1px solid var(--line);margin-top:5px}
-.tone b{position:absolute;left:0;top:-1px;bottom:-1px;width:0;background:var(--ink);border-radius:4px;transition:width .1s linear,left .1s linear}
-.tone i.mk{background:linear-gradient(90deg,#3d4f7a,#c9c0ad 50%,#e0a23a)}
-.tone i.mk b{width:12px;margin-left:-6px;background:var(--ink);border:2px solid var(--bg)}
-.takes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 0 0}
-.tl li .tk{grid-column:1/-1;margin-top:6px}
-.tonebox{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:15px}
-.songset{position:absolute;inset:0;overflow:auto;background:#12110f;color:#f3efe6;padding:14px 16px;display:grid;gap:12px;align-content:start}
-.songset label{display:grid;gap:4px;font-size:14px;font-weight:600;color:#d9d2c5}
-.songset select{font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid #3a3631;background:#1f1d1a;color:#f3efe6;padding:0 10px;width:100%}
-.songset .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.songset .seg{border-color:#3a3631}
-.songset .seg button{color:#b9b1a4}
-.songset .seg button[aria-pressed=true]{background:#f3efe6;color:#151311}
-.songset p{margin:0;font-size:14px;color:#d9d2c5}
-.songset p.warnfit{color:#ffc56b}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-input[type=text],input[type=number]{font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);width:100%}
-details.typed{margin-top:14px}
+textarea{width:100%;min-height:96px;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text],input[type=number]{font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);width:100%;color:var(--ink)}
+textarea:focus,input[type=text]:focus,input[type=number]:focus{outline:none;border-color:var(--bas)}
+details.typed{margin-top:16px}
 details.typed summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .form{display:grid;gap:10px}
 .form .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
-.songrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.songrow small{display:block;color:var(--mut);font-size:14px}
-.songrow .btnrow{margin:0}
-.gr{display:inline-grid;place-items:center;min-width:2.4em;height:2em;padding:0 .45em;border-radius:9px;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:var(--bg);font-variant-numeric:tabular-nums;white-space:nowrap}
-.gr.hi{border-color:var(--ok);color:var(--ok)}.gr.lo{border-color:var(--warn);color:var(--warn)}
-.bar.g{grid-template-columns:minmax(0,9.6em) minmax(0,1fr) 2.2em 2.6em}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:12px}
-.kv div{padding:9px 11px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.3}
-.kv b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
-.vt{margin-top:16px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--ink)}
-.vt b{font-family:"Bodoni Moda",Georgia,serif;font-size:26px;display:block;line-height:1.1}
-.vt p{margin:6px 0 0;color:var(--mut);font-size:15px}
-.grp{margin:26px 0 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.strip{position:relative;height:170px;margin-top:10px;border-radius:14px;background:#12110f;overflow:hidden}
-.strip svg{position:absolute;inset:0;width:100%;height:100%}
-.trendfig{position:relative;height:210px;margin-top:8px}
+
+/* ---- progress ---- */
+.rangefig{position:relative;height:280px;margin-top:10px}
+.rangefig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rangefig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:340px;margin-top:12px}
+.cal i{aspect-ratio:1;border-radius:7px;background:var(--card)}
+.cal i.on{background:var(--ink)}
+.cal i.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--bas)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--mut);font-weight:600}
+@media (max-width:460px){table{font-size:14px}th,td{padding:9px 4px}th{font-size:12px;white-space:normal}}
+td{font-variant-numeric:tabular-nums}
+.up{color:var(--ok);font-weight:600}.dn{color:var(--warn);font-weight:600}
+.loglist{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.loglist li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.loglist li b{font-variant-numeric:tabular-nums;font-family:var(--disp)}
+.loglist li span:first-child{color:var(--mut)}
+.hist{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.hist li{border-bottom:1px solid var(--line)}
+.hist button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;min-height:56px;padding:8px 4px;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font-size:15px;transition:background .15s}
+.hist button:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.hist button>b{font-family:var(--disp);font-size:18px;font-variant-numeric:tabular-nums}
+.hist small{display:block;color:var(--mut);font-size:13px}
+.trendfig{position:relative;height:220px;margin-top:10px}
 .trendfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .trendfig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-.hist{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
-.hist li{border-bottom:1px solid var(--line)}
-.hist button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 2px;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font-size:15px}
-.hist small{display:block;color:var(--mut);font-size:13px}
-.pbar{height:10px;border-radius:5px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin-top:14px}
-.pbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s linear}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:12px}
+.kv div{padding:12px 14px;border-radius:14px;background:var(--card);font-size:13px;color:var(--mut);line-height:1.35}
+.kv b{display:block;font-family:var(--disp);font-size:21px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:12px}
+@media (max-width:520px){.sumgrid .kv{gap:6px}.sumgrid .kv div{padding:10px}.sumgrid .kv b{font-size:18px}}
+
+/* ---- results details ---- */
+.vt{margin-top:18px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--ink)}
+.vt b{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;font-size:26px;display:block;line-height:1.1}
+.vt p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.strip{position:relative;height:170px;margin-top:12px;border-radius:14px;background:#12161d;overflow:hidden}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.pbar{height:8px;border-radius:4px;background:var(--card);overflow:hidden;margin-top:16px}
+.pbar i{display:block;height:100%;width:0;background:var(--ink);border-radius:4px;transition:width .2s linear}
+.tone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:10px 4px 0}
+.tone div{font-size:13px;color:var(--mut)}
+.tone span{display:flex;justify-content:space-between;gap:4px;font-weight:600;color:var(--ink);white-space:nowrap}
+.tone span em{font-style:normal;font-weight:500;color:var(--mut)}
+.tone i{display:block;position:relative;height:6px;border-radius:3px;background:var(--card);margin-top:7px}
+.tone b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);border-radius:3px;transition:width .1s linear,left .1s linear}
+.tone i.mk{background:linear-gradient(90deg,#3d5aa8,#9ba2ae 50%,#e0a23a)}
+.tone i.mk b{width:12px;top:-3px;bottom:-3px;margin-left:-6px;background:var(--ink);border:2px solid var(--bg);border-radius:6px}
+.takes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0 0}
+.tl li .tk{grid-column:1/-1;margin-top:8px}
+.tonebox{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--card);font-size:15px}
+.miss{margin:10px 0 0;padding-left:1.2em}
+.miss li{margin:4px 0}
+
+/* ---- songs ---- */
+.songset{position:absolute;inset:0;overflow:auto;background:#12161d;color:#eef0f4;padding:16px;display:grid;gap:12px;align-content:start}
+.songset label{display:grid;gap:5px;font-size:14px;font-weight:600;color:#c9ced8}
+.songset select{font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid #2c3340;background:#1b2029;color:#eef0f4;padding:0 10px;width:100%}
+.songset .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.songset .seg{background:#1b2029}
+.songset .seg button{color:#9ba2ae}
+.songset .seg button[aria-pressed=true]{background:#eef0f4;color:#0b0d11;box-shadow:none}
+.songset p{margin:0;font-size:14px;color:#c9ced8}
+.songset p.warnfit{color:#ffc56b}
+.songset .rngrow{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;color:#c9ced8}
+.songset input[type=range]{height:32px;accent-color:#eef0f4}
 .pv{display:flex;flex-wrap:wrap;gap:8px}
-.pv .btn{background:#1f1d1a;color:#f3efe6;border-color:#3a3631}
-.pv .btn[aria-pressed=true]{background:#f3efe6;color:#151311}
+.pv .btn{background:#1b2029;color:#eef0f4;border-color:#2c3340}
+.pv .btn[aria-pressed=true]{background:#eef0f4;color:#0b0d11;border-color:#eef0f4}
+.songrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.songrow small{display:block;color:var(--mut);font-size:14px}
+.songrow .btnrow{margin:0}
+
+/* ---- sheets, toasts, note editor ---- */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(6,8,12,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.scard{background:var(--bg);color:var(--ink);width:min(580px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 30px rgba(0,0,0,.18)}
+.scard::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 16px}
+.scard h2{font-size:26px}
+.scard p{margin:10px 0 0}
+.scard .mut{color:var(--mut)}
+@media (min-width:600px){.sheet{align-items:center;padding:24px}.scard{border-radius:22px;padding:26px 26px 24px}.scard::before{display:none}}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--btn);color:var(--btnInk);padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+@media (min-width:900px){.toast{bottom:32px}}
+.toast[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .edroll{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);touch-action:manipulation}
-.edinfo{margin-top:10px;font-size:15px;font-variant-numeric:tabular-nums}
-.edinfo b{color:var(--ten);font-size:18px}
+.edinfo{margin-top:12px;font-size:15px;font-variant-numeric:tabular-nums}
+.edinfo b{color:var(--ten);font-size:18px;font-family:var(--disp)}
 .edgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:8px;margin-top:8px}
 .edgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .edgrid .btn{padding:0 10px}
-.scard p.edh{margin-top:14px;font-weight:700}
+.scard p.edh{margin-top:16px;font-weight:700}
 .scard .edkeys{font-size:13px}
-.edline{display:grid;gap:4px;margin-top:10px;font-size:14px;font-weight:600}
+.edline{display:grid;gap:5px;margin-top:12px;font-size:14px;font-weight:600}
 .edline select{font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
 @media (hover:none){.scard .edkeys{display:none}}
-.songset .rngrow{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;color:#d9d2c5}
-.songset input[type=range]{height:32px;accent-color:#f3efe6}
-.miss{margin:10px 0 0;padding-left:1.2em}
-.miss li{margin:4px 0}
-.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:12px}
-@media (max-width:380px){.bar{grid-template-columns:minmax(0,8.2em) minmax(0,1fr) 2.2em}.bar.g{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 2em 2.5em}.rnote{font-size:40px}}
+
+@media (max-width:460px){.seg button{padding:6px 11px;font-size:14px}}
+@media (min-width:980px){.setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.setup>h2{grid-column:1/-1}.setup>.field{margin-top:0}}
+.sec>p.flag{max-width:none}
+.scard h3{font-size:21px;margin-top:24px}
+.scard .bars{margin-top:16px}
+@media (max-width:380px){.bar{grid-template-columns:minmax(0,8.2em) minmax(0,1fr) 2.2em}.bar.g{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 2em 2.6em}.rnote{font-size:40px}.exrow{gap:12px}}
 @media (min-height:820px){.rollwrap{min-height:320px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <h1>Voice Coach</h1>
-  <p class="lede">A vocal coach in your pocket. It listens, grades your voice against a trained-singer standard, plans your practice, and tracks every gain against your first voice check.</p>
+<header class="top"><div class="wrap hbar">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Voice Coach</h1></div>
+  <nav class="tabs" aria-label="Sections">
+    <button data-act="tab" data-tab="today" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Today</button>
+    <button data-act="tab" data-tab="lib"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg>Exercises</button>
+    <button data-act="tab" data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>Progress</button>
+    <button data-act="tab" data-tab="setup"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>Setup</button>
+  </nav>
 </div></header>
+<div class="wrap intro"><p class="lede">A vocal coach in your pocket. It listens, grades your voice against a trained-singer standard, plans your practice, and tracks every gain against your first voice check.</p></div>
 
 <main id="view"><div class="wrap"><p class="lede">Loading…</p></div></main>
-
-<nav class="tabs" aria-label="Sections">
-  <button data-act="tab" data-tab="today" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Today</button>
-  <button data-act="tab" data-tab="lib"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg>Exercises</button>
-  <button data-act="tab" data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>Progress</button>
-  <button data-act="tab" data-tab="setup"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>Setup</button>
-</nav>
 
 <section id="runner" hidden aria-label="Exercise">
   <div class="rhead">
@@ -2592,7 +2672,7 @@ function reassessDue() { const A = lastA(), P = S.plan; if (!A) return false; re
 function markPractice() { const t = todayStr(); if (!S.days.includes(t)) S.days.push(t); if (S.days.length > 400) S.days.splice(0, S.days.length - 400); }
 
 // ---------- piano roll ----------
-const RC = { sop: '#ffc23d', alt: '#b48cff', bg: '#12110f', lane: 'rgba(255,255,255,0.035)', gridC: 'rgba(255,255,255,0.13)', key: '#efe9dc', keyB: '#2a2723', keyLab: '#5a544b', now: 'rgba(255,255,255,0.28)', trace: 'rgba(248,244,234,0.9)', ok: '#41d081', warn: '#ffb02e', gold: '#e8c37a', ten: '#ff6b49', bas: '#809eff', acc: 'rgba(255,255,255,0.10)' };
+const RC = { sop: '#ffc23d', alt: '#b48cff', bg: '#12161d', lane: 'rgba(255,255,255,0.035)', gridC: 'rgba(255,255,255,0.12)', key: '#e9ecf1', keyB: '#232832', keyLab: '#5b6270', now: 'rgba(255,255,255,0.28)', trace: 'rgba(248,244,234,0.9)', ok: '#41d081', warn: '#ffb02e', gold: '#e8c37a', ten: '#ff6b49', bas: '#809eff', acc: 'rgba(255,255,255,0.10)' };
 const ROLL = { cv: null, g: null, W: 0, H: 0, dpr: 1, vlo: 45, vhi: 64, init: false };
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
 function sizeRoll() {
@@ -2900,12 +2980,12 @@ function stripHtml(r) {
   const W = 640, H = 170, ms = det.map(n => n.m), lo = Math.min(...ms) - 2, hi = Math.max(...ms) + 2, T = Math.max(...det.map(n => n.t + n.d)) || 1;
   const x = t => 8 + t / T * (W - 16), y = m => H - 10 - (m - lo) / Math.max(1, hi - lo) * (H - 20);
   let g = '';
-  for (let m = Math.ceil(lo); m <= hi; m++) if (pc(m) === 0) g += '<line x1="0" x2="' + W + '" y1="' + y(m).toFixed(1) + '" y2="' + y(m).toFixed(1) + '" stroke="rgba(255,255,255,.12)"/><text x="4" y="' + (y(m) - 3).toFixed(1) + '" fill="#8d867b" font-size="11">' + nn(m) + '</text>';
+  for (let m = Math.ceil(lo); m <= hi; m++) if (pc(m) === 0) g += '<line x1="0" x2="' + W + '" y1="' + y(m).toFixed(1) + '" y2="' + y(m).toFixed(1) + '" stroke="rgba(255,255,255,.12)"/><text x="4" y="' + (y(m) - 3).toFixed(1) + '" fill="#9ba2ae" font-size="11">' + nn(m) + '</text>';
   det.forEach(n => {
-    const bad = n.e == null || n.o, off = !bad && Math.abs(n.e) > r.tol, c = bad ? '#8d867b' : off ? (Math.abs(n.e) > r.tol * 2 ? '#ff6b49' : '#ffb02e') : '#41d081';
+    const bad = n.e == null || n.o, off = !bad && Math.abs(n.e) > r.tol, c = bad ? '#6b7280' : off ? (Math.abs(n.e) > r.tol * 2 ? '#ff6b49' : '#ffb02e') : '#41d081';
     const w = Math.max(3, x(n.t + n.d) - x(n.t) - 2);
     g += '<rect x="' + x(n.t).toFixed(1) + '" y="' + (y(n.m) - 4).toFixed(1) + '" width="' + w.toFixed(1) + '" height="8" rx="3" fill="' + c + '" opacity="' + (bad ? 0.5 : 0.9) + '"/>';
-    if (!bad && Math.abs(n.e) > 8) g += '<line x1="' + x(n.t).toFixed(1) + '" x2="' + (x(n.t) + w).toFixed(1) + '" y1="' + y(n.m + n.e / 100).toFixed(1) + '" y2="' + y(n.m + n.e / 100).toFixed(1) + '" stroke="#f8f4ea" stroke-width="2" stroke-linecap="round"/>';
+    if (!bad && Math.abs(n.e) > 8) g += '<line x1="' + x(n.t).toFixed(1) + '" x2="' + (x(n.t) + w).toFixed(1) + '" y1="' + y(n.m + n.e / 100).toFixed(1) + '" y2="' + y(n.m + n.e / 100).toFixed(1) + '" stroke="#f4f6f9" stroke-width="2" stroke-linecap="round"/>';
   });
   const probs = det.filter(n => n.e == null || n.o || Math.abs(n.e) > r.tol);
   let h = '<div class="strip"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Your notes against the target line">' + g + '</svg></div><p class="hint">Bars are the target notes: green on pitch, amber close, red off, grey not heard. The white line shows where you sang when you were off.</p>';
@@ -3119,6 +3199,7 @@ async function micCheck(btn) {
 let TAB = 'today';
 function go(t) { TAB = t; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false')); render(); window.scrollTo(0, 0); }
 function render() {
+  document.body.dataset.tab = TAB;
   if (TAB === 'today') renderToday();
   else if (TAB === 'lib') renderLib();
   else if (TAB === 'prog') renderProg();
@@ -3146,7 +3227,7 @@ function gapText() {
 }
 function renderToday() {
   const A = lastA(), P = S.plan, B = firstA();
-  let h = '<section class="kband" aria-label="Your range on the keyboard"><div class="wrap"><div class="khead"><h2>Your voice on the keys</h2><p>' + (A ? 'Measured ' + fmtDay(A.d) + (S.reach && (S.reach.low < S.range.low || S.reach.high > S.range.high) ? ', plus new notes since' : '') + (A.vtype ? ' · likely ' + esc(A.vtype.name.toLowerCase()) : '') : 'Typical voice shown') + '</p></div><div class="kfig"><svg id="kb" role="img" aria-label="Piano keyboard showing your range against your part’s range"></svg></div><div class="kgap">' + gapText() + '</div></div></section><div class="wrap">' + frameNotice() + backupNotice();
+  let h = '<section class="kband" aria-label="Your range on the keyboard"><div class="wrap"><div class="khead"><h2>Your voice on the keys</h2><p>' + (A ? 'Measured ' + fmtDay(A.d) + (S.reach && (S.reach.low < S.range.low || S.reach.high > S.range.high) ? ', plus new notes since' : '') + (A.vtype ? ' · likely ' + esc(A.vtype.name.toLowerCase()) : '') : 'Typical voice shown') + '</p></div><div class="kfig"><svg id="kb" role="img" aria-label="Piano keyboard showing your range against your part’s range"></svg></div><div class="kgap">' + gapText() + '</div></div></section><div class="wrap tgrid">' + frameNotice() + backupNotice();
   if (S.draft && Date.now() - S.draft.at < 3 * 864e5) h += '<section class="sec"><div class="card"><h2>Finish your voice check</h2><p>You stopped at step ' + (S.draft.step + 1) + ' of ' + AST.length + '. Your answers so far are saved.</p><div class="btnrow"><button class="btn" data-act="resumeAssess">Resume at step ' + (S.draft.step + 1) + '</button><button class="btn ghost" data-act="assess">Start over</button></div></div></section>';
   if (!A) {
     h += '<section class="sec"><div class="card"><h2>Start with a voice check</h2><p>About twelve minutes, fourteen short steps: the same assessment a voice teacher gives in a first lesson. Voice Coach measures your range, register breaks, pitch, tone, strength, breath, agility, listening ear and harmony, grades each one, suggests your voice type, and builds a week of practice around your weakest skills.</p><ol><li>Find a quiet spot; earbuds help but aren’t required.</li><li>Warm up for a minute: hum, lip trill, a few gentle sirens.</li><li>Hold the phone about an arm’s length away and sing at a comfortable volume. You can redo any step, and stop and resume later.</li></ol><div class="btnrow"><button class="btn" data-act="assess">Start voice check</button><button class="btn ghost" data-act="tab" data-tab="lib">Browse exercises</button></div></div></section>';
@@ -3155,10 +3236,10 @@ function renderToday() {
     if (P && P.day < P.days.length) {
       const list = P.days[P.day], done = P.done[P.day] || [], mins = list.filter(id => !done.includes(id)).reduce((s, id) => s + EX[id].mins, 0), all = list.every(id => done.includes(id));
       const role = (id, i) => i === 0 ? 'Warm-up' : i <= 2 ? 'Technique: your priority' : i === 3 ? 'Technique' : 'Musicianship';
-      h += '<section class="sec"><div class="shead"><h2>Today</h2><span class="chip">Week ' + (P.week | 0) + ' · day ' + (P.day + 1) + ' of ' + P.days.length + '</span></div><div class="rows">' + list.map((id, i) => exRow(id, done.includes(id), role(id, i))).join('') + '</div><div class="btnrow">' + (all ? '<button class="btn" data-act="nextDay">Day done. Move to day ' + (P.day + 2 > P.days.length ? 7 : P.day + 2) + '</button><span class="hint">Best saved for tomorrow</span>' : '<button class="btn" data-act="session">' + (done.length ? 'Continue session' : 'Start today’s session') + '</button><span class="hint">About ' + mins + ' minutes</span>') + '</div></section>';
+      h += '<section class="sec plan"><div class="shead"><h2>Today</h2><span class="chip">Week ' + (P.week | 0) + ' · day ' + (P.day + 1) + ' of ' + P.days.length + '</span></div><div class="rows">' + list.map((id, i) => exRow(id, done.includes(id), role(id, i))).join('') + '</div><div class="btnrow">' + (all ? '<button class="btn" data-act="nextDay">Day done. Move to day ' + (P.day + 2 > P.days.length ? 7 : P.day + 2) + '</button><span class="hint">Best saved for tomorrow</span>' : '<button class="btn" data-act="session">' + (done.length ? 'Continue session' : 'Start today’s session') + '</button><span class="hint">About ' + mins + ' minutes</span>') + '</div></section>';
     }
     const est = nowScores(), order = priorities(est), ov = overallOf(est);
-    h += '<section class="sec"><div class="shead"><h2>Your scores</h2><span class="ovr">' + ov + '<small>' + grade(ov) + ' · overall now</small></span></div>';
+    h += '<section class="sec scores"><div class="shead"><h2>Your scores</h2><span class="ovr">' + ov + '<small>' + grade(ov) + ' · overall now</small></span></div>';
     if (B && S.assessments.length > 1 || (B && S.log.length)) { const im = improvement(B.scores, est); if (im) h += '<p class="flag' + (im.d >= 3 ? ' up' : '') + '" style="margin:0 0 14px">Since your baseline (' + fmtDay(B.d) + '): ' + im.label.toLowerCase() + ', overall ' + B.overall + ' → ' + ov + '.</p>'; }
     h += '<div class="bars">' + CATS.map(k => { const t = !isNum(est[k]) ? ['Not measured yet', 'mid'] : order.indexOf(k) < 2 ? ['Work on most', 'lo'] : est[k] >= 80 ? ['Strong', 'hi'] : ['Polish', 'mid']; return '<div class="bar g ' + t[1] + '"><span class="bl">' + CATN[k] + '<small>' + t[0] + '</small></span><span class="tr"><span class="fill" style="width:' + clamp(est[k] || 0, 0, 100) + '%"></span>' + (B && isNum(B.scores[k]) ? '<span class="tick" style="left:' + clamp(B.scores[k], 0, 100) + '%" title="Baseline"></span>' : '') + '</span><span class="v">' + (isNum(est[k]) ? Math.round(est[k]) : '–') + '</span>' + grHtml(est[k]) + '</div>'; }).join('') + '</div><p class="keynote">Bars update as you practise (harder levels count for more); the thin mark is your baseline voice check. Top priority: ' + CATN[order[0]].toLowerCase() + '. ' + catTip(order[0], A) + '</p></section>';
   }
@@ -3181,39 +3262,39 @@ function drawKB() {
   const bar = (lo, hi, yy, fill, txt, ink, inside) => {
     const x0 = cx(lo) - kw * 0.3, x1 = cx(hi) + kw * 0.3, tw = txt.length * 7.3;
     let s = '<rect x="' + x0.toFixed(1) + '" y="' + yy + '" width="' + (x1 - x0).toFixed(1) + '" height="16" rx="8" fill="' + fill + '"/>';
-    if (inside && x1 - x0 > tw + 18) s += '<text x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (yy + 12.5) + '" text-anchor="middle" fill="#151311">' + txt + '</text>';
+    if (inside && x1 - x0 > tw + 18) s += '<text x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (yy + 12.5) + '" text-anchor="middle" fill="#0e1116">' + txt + '</text>';
     else if (x0 > tw + 10) s += '<text x="' + (x0 - 7).toFixed(1) + '" y="' + (yy + 12.5) + '" text-anchor="end" fill="' + ink + '">' + txt + '</text>';
     else if (W - x1 > tw + 10) s += '<text x="' + (x1 + 7).toFixed(1) + '" y="' + (yy + 12.5) + '" fill="' + ink + '">' + txt + '</text>';
-    else s += '<text x="' + (x0 + 9).toFixed(1) + '" y="' + (yy + 12.5) + '" fill="#151311">' + txt + '</text>';
+    else s += '<text x="' + (x0 + 9).toFixed(1) + '" y="' + (yy + 12.5) + '" fill="#0e1116">' + txt + '</text>';
     return s;
   };
   const inkOf = { ten: '#ffb3a1', bas: '#c3d1ff', sop: '#ffe08a', alt: '#d8c2ff' };
   let s = '<g font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">';
   gs.slice(0, 2).forEach((g, i) => { s += bar(g.zone[0], g.zone[1], 4 + i * 23, RC[g.col], g.name + ' ' + nn(g.zone[0]) + '–' + nn(g.zone[1]), inkOf[g.col]); });
-  if (r.fals && r.fals > r.high) s += '<line x1="' + (cx(r.high) + kw * 0.3).toFixed(1) + '" x2="' + cx(r.fals).toFixed(1) + '" y1="58" y2="58" stroke="#f3ede0" stroke-width="2.5" stroke-dasharray="3 4"/><circle cx="' + cx(r.fals).toFixed(1) + '" cy="58" r="4" fill="#f3ede0"/>';
-  s += bar(r.low, r.high, 50, '#f3ede0', (r.measured ? 'You ' : 'Typical ') + nn(r.low) + '–' + nn(r.high), '#f3ede0', true);
-  whites.forEach(m => { const inR = m >= r.low && m <= r.high; s += '<rect x="' + (wx(m) + 0.8).toFixed(1) + '" y="' + keyTop + '" width="' + (kw - 1.6).toFixed(1) + '" height="' + keyH + '" rx="3" fill="' + (inR ? '#f8f4ea' : '#6d675e') + '"/>'; });
-  for (let m = LO; m <= HI; m++) if (isBlack(m)) s += '<rect x="' + (cx(m) - kw * 0.3).toFixed(1) + '" y="' + keyTop + '" width="' + (kw * 0.6).toFixed(1) + '" height="' + (keyH * 0.6).toFixed(1) + '" rx="2" fill="' + (m >= r.low && m <= r.high ? '#151311' : '#2d2a26') + '"/>';
+  if (r.fals && r.fals > r.high) s += '<line x1="' + (cx(r.high) + kw * 0.3).toFixed(1) + '" x2="' + cx(r.fals).toFixed(1) + '" y1="58" y2="58" stroke="#f4f6f9" stroke-width="2.5" stroke-dasharray="3 4"/><circle cx="' + cx(r.fals).toFixed(1) + '" cy="58" r="4" fill="#f4f6f9"/>';
+  s += bar(r.low, r.high, 50, '#f4f6f9', (r.measured ? 'You ' : 'Typical ') + nn(r.low) + '–' + nn(r.high), '#f4f6f9', true);
+  whites.forEach(m => { const inR = m >= r.low && m <= r.high; s += '<rect x="' + (wx(m) + 0.8).toFixed(1) + '" y="' + keyTop + '" width="' + (kw - 1.6).toFixed(1) + '" height="' + keyH + '" rx="3" fill="' + (inR ? '#f4f6f9' : '#3b414c') + '"/>'; });
+  for (let m = LO; m <= HI; m++) if (isBlack(m)) s += '<rect x="' + (cx(m) - kw * 0.3).toFixed(1) + '" y="' + keyTop + '" width="' + (kw * 0.6).toFixed(1) + '" height="' + (keyH * 0.6).toFixed(1) + '" rx="2" fill="' + (m >= r.low && m <= r.high ? '#0e1116' : '#1d2129') + '"/>';
   gs.forEach(g => { s += '<circle cx="' + cx(g.goal).toFixed(1) + '" cy="' + (keyTop + keyH - 11) + '" r="5" fill="' + RC[g.col] + '"/>'; });
-  for (let m = LO; m <= HI; m++) if (pc(m) === 0) s += '<text x="' + cx(m).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="#b9b1a4">' + nn(m) + '</text>';
+  for (let m = LO; m <= HI; m++) if (pc(m) === 0) s += '<text x="' + cx(m).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="#9ba2ae">' + nn(m) + '</text>';
   s += '</g>';
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svg.innerHTML = s;
 }
 function renderLib() {
   let h = '<div class="wrap"><section class="sec"><div class="shead"><h2>Exercises</h2><span class="chip">Tap one to start</span></div><p>Every exercise adapts to your measured range and your part, and has five levels: two runs of 85+ move you up. Ask for any by number: “do 5, then 3”.</p></section>';
-  LIBG.forEach(([g, ids]) => { h += '<p class="grp">' + g + '</p><div class="rows">' + ids.filter(id => EX[id]).map(id => exRow(id, false)).join('') + '</div>'; });
+  LIBG.forEach(([g, ids]) => { h += '<p class="grp">' + g + '</p><div class="rows exgrid">' + ids.filter(id => EX[id]).map(id => exRow(id, false)).join('') + '</div>'; });
   const mySongs = Array.isArray(S.songs) ? S.songs : [];
-  h += '<section class="sec" id="songs"><h2>Your songs</h2><p>Load your music and isolate any line (soprano, alto, tenor, bass or the melody) to hear it on its own and sing along with feedback on every note. Score files (MusicXML or MIDI from MuseScore, Finale, Sibelius or Dorico) give exact parts. Audio recordings (MP3, M4A, WAV) are analysed to pull the lines out by pitch.</p>';
+  h += '<div class="duo"><section class="sec" id="songs"><h2>Your songs</h2><p>Load your music and isolate any line (soprano, alto, tenor, bass or the melody) to hear it on its own and sing along with feedback on every note. Score files (MusicXML or MIDI from MuseScore, Finale, Sibelius or Dorico) give exact parts. Audio recordings (MP3, M4A, WAV) are analysed to pull the lines out by pitch.</p>';
   h += '<div class="rows" style="margin-top:12px">' + [sampleSong(), ...mySongs].map(sg => '<div class="songrow"><span><b>' + esc(sg.name) + '</b><small>' + (sg.audio ? 'Recording · ' : sg.sample ? '' : 'Score · ') + plural(sg.voices.length, 'line') + ': ' + esc(sg.voices.map(v => v.name).join(', ')) + '</small></span><div class="btnrow"><button class="btn sm" data-act="songPractice" data-id="' + esc(sg.id) + '">Hear & sing</button>' + (sg.sample ? '' : '<button class="btn sm ghost" data-act="delSong" data-id="' + esc(sg.id) + '" aria-label="Delete ' + esc(sg.name) + '">Delete</button>') + '</div></div>').join('') + '</div>';
   h += '<div class="btnrow"><label class="btn" for="songFile">Load a score or recording</label><input class="vh" type="file" id="songFile" accept=".mid,.midi,.xml,.musicxml,.mxl,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.webm,.aif,.aiff,audio/*"></div>';
   h += '<details class="typed"><summary>Or type a part</summary><div class="form"><div class="two"><input type="text" id="tyName" placeholder="Song name" aria-label="Song name"><input type="number" id="tyBpm" placeholder="Tempo (bpm)" min="30" max="240" aria-label="Tempo in beats per minute"></div><textarea id="tyNotes" placeholder="G3/2 A3 B3 C4/2 r B3/2 A3/2 G3/4" aria-label="Notes"></textarea><p class="hint">One note per beat unless you add a slash: G3/2 is two beats, A3/0.5 is half a beat. Use # or b for sharps and flats, and r for a rest.</p><div class="btnrow"><button class="btn sm" data-act="saveTyped">Save part</button></div></div></details></section>';
-  h += '<section class="sec"><div class="card"><h2>Free sing</h2><p>A tuner and tone lab: sing anything over an optional drone, see your pitch and tone, record takes and play them back.</p><div class="btnrow"><button class="btn" data-act="free">Open free sing</button></div></div></section></div>';
+  h += '<section class="sec"><div class="card"><h2>Free sing</h2><p>A tuner and tone lab: sing anything over an optional drone, see your pitch and tone, record takes and play them back.</p><div class="btnrow"><button class="btn" data-act="free">Open free sing</button></div></div></section></div></div>';
   $('#view').innerHTML = h;
 }
 function renderProg() {
   const As = S.assessments;
-  let h = '<div class="wrap"><section class="sec"><div class="shead"><h2>Progress</h2>' + (As.length ? '<span class="chip">' + plural(As.length, 'voice check') + '</span>' : '') + '</div>';
+  let h = '<div class="wrap pgrid"><section class="sec p-sum"><div class="shead"><h2>Progress</h2>' + (As.length ? '<span class="chip">' + plural(As.length, 'voice check') + '</span>' : '') + '</div>';
   if (!As.length) {
     h += '<div class="card"><h2>No data yet</h2><p>Your grades, range, progress against your baseline and practice streak appear here after your first voice check.</p><div class="btnrow"><button class="btn" data-act="assess">Start voice check</button></div></div></section></div>';
     $('#view').innerHTML = h; return;
@@ -3221,18 +3302,18 @@ function renderProg() {
   const first = As[0], last = As[As.length - 1], now = nowScores(), ov = overallOf(now), im = improvement(first.scores, now);
   h += '<div class="sumgrid"><div class="kv" style="margin:0;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))"><div>Baseline · ' + fmtDay(first.d) + '<b>' + first.overall + ' · ' + grade(first.overall) + '</b></div><div>Last check · ' + fmtDay(last.d) + '<b>' + last.overall + ' · ' + grade(last.overall) + '</b></div><div>Now (with practice)<b>' + ov + ' · ' + grade(ov) + '</b></div></div></div>';
   if (im) h += '<p class="flag' + (im.d >= 3 ? ' up' : '') + '">' + im.label + (im.g !== '–' ? ': improvement grade ' + im.g : '') + '. ' + (im.ups.length ? 'Biggest gains: ' + im.ups.slice(0, 3).map(k => CATN[k].toLowerCase() + ' +' + Math.round(now[k] - first.scores[k])).join(', ') + '.' : As.length === 1 && !S.log.length ? 'Practise this week, then reassess to measure change.' : 'Keep going: gains usually show after one to three weeks of daily practice.') + '</p>';
-  h += '</section><section class="sec"><h2>Overall over time</h2><div class="trendfig"><svg id="trendChart" role="img" aria-label="Overall score at each voice check"></svg></div></section>';
-  h += '<section class="sec"><h2>Skills against your baseline</h2><div class="scroll"><table><thead><tr><th>Skill</th><th>Base&shy;line</th><th>Last check</th><th>Now</th><th>Change</th><th>Grade</th></tr></thead><tbody>' + CATS.map(k => { const b = first.scores[k], n = now[k], d = isNum(b) && isNum(n) ? Math.round(n - b) : null; return '<tr><td>' + CATN[k] + '</td><td>' + (isNum(b) ? b : '–') + '</td><td>' + (isNum(last.scores[k]) ? last.scores[k] : '–') + '</td><td>' + (isNum(n) ? Math.round(n) : '–') + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '–' : (d > 0 ? '+' : '') + d) + '</td><td>' + grade(n) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="keynote">“Now” blends your last voice check with practice since (harder levels count for more). The voice check is the fair, like-for-like measure: retake it weekly.</p></section>';
-  h += '<section class="sec"><h2>Voice checks</h2><ul class="hist">' + As.map((a, i) => ({ a, i })).reverse().map(({ a, i }) => '<li><button data-act="viewReport" data-i="' + i + '"><span><b>' + fmtDay(a.d) + (i === 0 ? ' · baseline' : '') + '</b><small>' + nn(a.low) + '–' + nn(a.high) + (a.vtype ? ' · ' + esc(a.vtype.name) : '') + '</small></span>' + grHtml(a.overall) + '<b>' + (a.overall == null ? '–' : a.overall) + '</b></button></li>').join('') + '</ul>';
+  h += '</section><section class="sec p-trend"><h2>Overall over time</h2><div class="trendfig"><svg id="trendChart" role="img" aria-label="Overall score at each voice check"></svg></div></section>';
+  h += '<section class="sec p-skills"><h2>Skills against your baseline</h2><div class="scroll"><table><thead><tr><th>Skill</th><th>Base&shy;line</th><th>Last check</th><th>Now</th><th>Change</th><th>Grade</th></tr></thead><tbody>' + CATS.map(k => { const b = first.scores[k], n = now[k], d = isNum(b) && isNum(n) ? Math.round(n - b) : null; return '<tr><td>' + CATN[k] + '</td><td>' + (isNum(b) ? b : '–') + '</td><td>' + (isNum(last.scores[k]) ? last.scores[k] : '–') + '</td><td>' + (isNum(n) ? Math.round(n) : '–') + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '–' : (d > 0 ? '+' : '') + d) + '</td><td>' + grade(n) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="keynote">“Now” blends your last voice check with practice since (harder levels count for more). The voice check is the fair, like-for-like measure: retake it weekly.</p></section>';
+  h += '<section class="sec p-checks"><h2>Voice checks</h2><ul class="hist">' + As.map((a, i) => ({ a, i })).reverse().map(({ a, i }) => '<li><button data-act="viewReport" data-i="' + i + '"><span><b>' + fmtDay(a.d) + (i === 0 ? ' · baseline' : '') + '</b><small>' + nn(a.low) + '–' + nn(a.high) + (a.vtype ? ' · ' + esc(a.vtype.name) : '') + '</small></span>' + grHtml(a.overall) + '<b>' + (a.overall == null ? '–' : a.overall) + '</b></button></li>').join('') + '</ul>';
   const kept = As.filter(a => a.take);
   if (kept.length) h += '<p style="margin-top:14px"><b>Hear your progress</b> · your long tone at each check</p><div class="btnrow" style="margin-top:8px">' + kept.map(a => '<button class="btn sm ghost" data-act="playKept" data-k="' + esc(a.take) + '">' + fmtDay(a.d) + (a === first ? ' (baseline)' : '') + '</button>').join('') + '</div>';
-  h += '</section><section class="sec"><h2>Range over time</h2><div class="rangefig"><svg id="rangeChart" role="img" aria-label="Lowest and highest notes at each voice check"></svg></div></section>';
+  h += '</section><section class="sec p-range"><h2>Range over time</h2><div class="rangefig"><svg id="rangeChart" role="img" aria-label="Lowest and highest notes at each voice check"></svg></div></section>';
   const t = dayNum(todayStr()), set = new Set(S.days.map(dayNum));
   let streak = 0; for (let d = set.has(t) ? t : t - 1; set.has(d); d--) streak++;
-  h += '<section class="sec"><div class="shead"><h2>Last four weeks</h2><span class="chip">' + plural(S.days.filter(d => t - dayNum(d) < 28).length, 'practice day') + (streak > 1 ? ' · ' + streak + '-day streak' : '') + '</span></div><div class="cal">' + Array.from({ length: 28 }, (_, i) => { const d = t - 27 + i; return '<i class="' + (set.has(d) ? 'on' : '') + (d === t ? ' today' : '') + '" title="' + (set.has(d) ? 'practised' : '') + '"></i>'; }).join('') + '</div></section>';
+  h += '<section class="sec p-cal"><div class="shead"><h2>Last four weeks</h2><span class="chip">' + plural(S.days.filter(d => t - dayNum(d) < 28).length, 'practice day') + (streak > 1 ? ' · ' + streak + '-day streak' : '') + '</span></div><div class="cal">' + Array.from({ length: 28 }, (_, i) => { const d = t - 27 + i; return '<i class="' + (set.has(d) ? 'on' : '') + (d === t ? ' today' : '') + '" title="' + (set.has(d) ? 'practised' : '') + '"></i>'; }).join('') + '</div></section>';
   const lg = S.log.slice(-14).reverse();
-  if (lg.length) h += '<section class="sec"><h2>Recent results</h2><ul class="loglist">' + lg.map(e => '<li><span>' + esc(fmtDay(String(e.d))) + '</span><span>' + (e.ex | 0) + '. ' + esc(EX[e.ex] ? EX[e.ex].name : '') + ' · level ' + (e.lvl | 0) + '</span><b>' + Math.round(+e.score || 0) + '</b></li>').join('') + '</ul></section>';
-  h += '<section class="sec"><div class="btnrow"><button class="btn ghost" data-act="assess">Run a voice check now</button></div></section></div>';
+  if (lg.length) h += '<section class="sec p-recent"><h2>Recent results</h2><ul class="loglist">' + lg.map(e => '<li><span>' + esc(fmtDay(String(e.d))) + '</span><span>' + (e.ex | 0) + '. ' + esc(EX[e.ex] ? EX[e.ex].name : '') + ' · level ' + (e.lvl | 0) + '</span><b>' + Math.round(+e.score || 0) + '</b></li>').join('') + '</ul></section>';
+  h += '<section class="sec p-act"><div class="btnrow"><button class="btn ghost" data-act="assess">Run a voice check now</button></div></section></div>';
   $('#view').innerHTML = h;
   drawRangeChart(); drawTrend();
 }
@@ -3288,7 +3369,7 @@ function viewReport(i) {
 }
 function renderSetup() {
   const st = S.settings, seg = (act, cur, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + t + '</button>').join('') + '</div>';
-  let h = '<div class="wrap"><section class="sec"><h2>Setup</h2>';
+  let h = '<div class="wrap"><section class="sec setup"><h2>Setup</h2>';
   h += '<div class="field"><b>Which part are you training for?</b><div style="display:flex;flex-wrap:wrap;gap:8px">' + seg('focus', st.focus, FOCI.slice(0, 3)) + seg('focus', st.focus, FOCI.slice(3)) + '</div><p>Steers range work up or down, which line you sing in the harmony exercises, and the goals on your keyboard. “Tenor & bass” alternates by day.</p></div>';
   h += '<div class="field"><b>How are you listening?</b>' + seg('audio', st.audio, [['phones', 'Earbuds'], ['speaker', 'Phone speaker']]) + '<p>With the speaker, exercises play first and then listen, and backing parts are turned down so the mic hears you, not the phone. Wired earbuds are best for the harmony exercises and singing along with a recording. Bluetooth earbuds such as AirPods switch to a low-quality call mic and add delay, so use the phone speaker instead of them.</p></div>';
   h += '<div class="field"><b>Background noise</b>' + seg('noise', st.noise || 'std', [['std', 'Filter on'], ['car', 'Car or loud place'], ['off', 'Off']]) + '<p>' + (st.noise === 'car' ? 'Strongest setting: your phone’s own call-style noise suppression is switched on as well as the app’s noise filter. It handles engine, road and crowd noise best, but it was built for speech, so long held notes can fade or measure shorter. Use it when the standard filter can’t hear you.' : st.noise === 'off' ? 'No filtering: the app hears exactly what the microphone hears. Best in a quiet room when you want the most faithful tone and loudness readings.' : 'The app learns the steady background (engine rumble, fans, air conditioning, hiss) from the moments you’re not singing and removes it before it listens for your pitch. It pauses learning while you sing, so held notes are safe. Recommended everywhere.') + '</p><p class="mut">In a car, practise only when parked or as a passenger: the exercises need you to watch the screen. Hold the phone closer to your mouth (a forearm’s length), and wired earbuds keep the car speakers out of the microphone. Your recorded takes are saved as heard, without filtering.</p></div>';
