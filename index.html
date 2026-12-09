@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice Coach</title>
+<meta name="claude:search" content="A singing practice app that listens through the microphone and draws your pitch on a scrolling piano roll against the notes you should sing. It scores range, pitch accuracy, steadiness, breath, agility and harmony hearing, then builds a weekly plan of numbered exercises: sirens, scales, long tones, interval and chord-picking drills, and tenor or bass part singing. Similar to a vocal tuner, ear trainer or choir part-learning app.">
+<meta name="theme-color" content="#171513">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voice Coach">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday practice: encouraging, precise, studio-clean
+   IDEA a rehearsal piano: your range, the choir parts and every note you sing sit on the keys
+   PICTURE a live piano roll of your voice over the target notes; your range on a keyboard beside the tenor and bass zones
+   COLOUR white paper and piano-lacquer bands with ivory keys; tenor vermilion, bass cobalt; green and amber mark pitch
+   TYPE Bodoni Moda (concert-programme display) + Inter (interface)
+   LAYOUT one column up to 760px: keyboard band, today's work, scores; tab bar pinned to the bottom */
+:root{--bg:#fff;--ink:#151311;--mut:#5f594f;--line:#e4dfd5;--card:#f6f4ef;--lac:#171513;--ten:#cf3a1a;--bas:#2953c7;--alt:#7643bf;--sop:#946500;--ok:#0e7f40;--warn:#a96500;--btn:#171513;--btnInk:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0d0c;--ink:#f2eee6;--mut:#a7a094;--line:#2e2b27;--card:#1a1816;--lac:#050404;--ten:#ff6b49;--bas:#809eff;--alt:#b48cff;--sop:#ffc23d;--ok:#41d081;--warn:#ffb02e;--btn:#f2eee6;--btnInk:#151311;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e0d0c;--ink:#f2eee6;--mut:#a7a094;--line:#2e2b27;--card:#1a1816;--lac:#050404;--ten:#ff6b49;--bas:#809eff;--alt:#b48cff;--sop:#ffc23d;--ok:#41d081;--warn:#ffb02e;--btn:#f2eee6;--btnInk:#151311;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
+h1,h2,h3,.disp{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.top h1{font-size:clamp(38px,8vw,48px)}
+.lede{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.kband{background:var(--lac);color:#f3efe6;margin-top:18px;padding:18px 0 18px}
+.khead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.khead h2{font-size:24px;color:#f8f4ea}
+.khead p{margin:0;color:#b9b1a4;font-size:14px}
+.kfig{position:relative;height:182px;margin-top:12px}
+.kfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kgap{display:grid;gap:4px;margin-top:12px;font-size:15px;color:#e6e0d4}
+.kgap p{margin:0}
+.notice{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.notice b{display:block;margin-bottom:2px}
+.notice a{color:inherit;font-weight:600}
+.sec{margin-top:30px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
+.sec h2{font-size:28px}
+.sec>p{color:var(--mut);margin:6px 0 0}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.card{padding:20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.card h2{font-size:28px}
+.card p{margin:8px 0 0;color:var(--mut)}
+.card ol{margin:12px 0 0;padding-left:1.25em;color:var(--mut)}
+.card ol li{margin:2px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.hint{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.icon:focus-visible,.exrow:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.qb:focus-visible{outline:3px solid var(--bas);outline-offset:2px}
+
+.rows{border-top:1px solid var(--line)}
+.exrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:inherit}
+.exrow .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:20px;border:1.5px solid var(--line);background:var(--bg)}
+.exrow.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.exrow b{display:block;font-weight:600;line-height:1.3}
+.exrow small{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:1px}
+.exrow .side{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}
+.exrow .side b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lv{display:inline-flex;gap:3px;margin-top:5px}
+.lv i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.lv i.on{background:var(--ink)}
+.gtag{font-size:13px;font-weight:600;color:var(--mut)}
+
+.bars{display:grid;gap:13px}
+.bar{display:grid;grid-template-columns:minmax(0,9.6em) minmax(0,1fr) 2.2em;gap:10px;align-items:center}
+.bar .bl{font-size:15px;line-height:1.25}
+.bar .bl small{display:block;font-size:13px;font-weight:600}
+.bar .tr{position:relative;height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ink)}
+.bar .tick{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--mut);border-radius:1px}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar.lo .fill{background:var(--warn)}.bar.lo small{color:var(--warn)}
+.bar.hi .fill{background:var(--ok)}.bar.hi small{color:var(--ok)}
+.bar.mid small{color:var(--mut)}
+.ovr{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:44px;line-height:1;white-space:nowrap}
+.ovr small{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--mut);margin-left:6px}
+.keynote{font-size:14px;color:var(--mut);margin-top:10px}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.tabs button{min-height:62px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.tabs button[aria-current=page]{color:var(--ink)}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.running .tabs{display:none}
+
+#runner{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#runner[hidden]{display:none}
+.rhead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:10px 12px 2px;max-width:900px;width:100%;margin:0 auto}
+.icon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;color:inherit;padding:0}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.rtitle{text-align:center}
+.rtitle b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:23px;line-height:1.1}
+.rtitle span{font-size:13px;color:var(--mut);font-weight:600}
+.rinst{margin:6px auto 10px;padding:0 18px;color:var(--mut);font-size:15px;text-align:center;max-width:620px;line-height:1.4}
+.rmain{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 12px;max-width:900px;width:100%;margin:0 auto}
+.rollwrap{position:relative;flex:1;min-height:230px;border-radius:18px;overflow:hidden;background:#12110f;border:1px solid var(--line)}
+#roll{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prompt{position:absolute;left:52px;right:10px;top:10px;text-align:center;color:#f8f4ea;font-weight:600;font-size:17px;line-height:1.3;pointer-events:none;text-shadow:0 1px 3px #000}
+.prompt.big{top:50%;transform:translateY(-50%);font-family:"Bodoni Moda",Georgia,serif;font-size:76px;line-height:1}
+.prompt.good{color:#6fe3a0}.prompt.meh{color:#ffc56b}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:12px 4px 2px}
+.rnote{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:46px;line-height:1;min-width:2.5em;font-variant-numeric:tabular-nums}
+.rnote.ok{color:var(--ok)}.rnote.warn{color:var(--warn)}
+.mt{position:relative;height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.mt::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ok)}
+.mt i{position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ink);transition:left .08s linear}
+.ml{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px;gap:8px}
+.ml b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 0 4px;min-height:24px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.cur{box-shadow:0 0 0 2px var(--ink) inset;background:none}
+.dots i.g{background:var(--ok)}.dots i.m{background:var(--warn)}.dots i.b{background:var(--mut)}.dots i.s{background:none;box-shadow:0 0 0 1.5px var(--line) inset}
+.rctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 0 14px}
+.rres{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 0 28px}
+.rres .wrap{max-width:680px}
+.resh{display:flex;align-items:center;gap:16px;margin-top:6px}
+.big{font-size:clamp(64px,18vw,88px);line-height:.9}
+.resh b{font-size:19px;display:block}
+.resh p{margin:2px 0 0;color:var(--mut)}
+.flag{margin:14px 0 0;padding:10px 14px;border-radius:12px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.flag.up{border-color:var(--ok);color:var(--ok)}
+.tl{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl li span{font-weight:600}
+.tl li small{grid-column:1;color:var(--mut);font-size:14px}
+.tl li b{grid-row:1/span 2;grid-column:2;align-self:center;font-size:20px;font-variant-numeric:tabular-nums}
+.coach{margin-top:18px;padding:16px 16px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.coach h3{font-size:21px}
+.coach p{margin:8px 0 12px}
+.rres h3{font-size:22px;margin-top:22px}
+.obs{margin:10px 0 0;padding-left:1.2em}
+.obs li{margin:6px 0}
+.week{margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.week li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.week li b{white-space:nowrap}
+
+.quiz{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:16px;color:#f3efe6;overflow:auto;background:#12110f}
+.qintro{margin:auto 0;text-align:center;color:#d9d2c5;font-size:16px;line-height:1.5}
+.qintro b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:30px;color:#f8f4ea;margin-bottom:8px}
+.quiz[hidden]{display:none}
+.qq{margin:0;text-align:center;font-weight:600;font-size:18px}
+.choir{display:grid;gap:6px;flex:1;min-height:120px;align-content:center}
+.lane{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#1f1d1a;border:1.5px solid transparent;font-size:15px}
+.lane b{text-align:right;font-variant-numeric:tabular-nums}
+.lane.p0 span{color:#ffc23d}.lane.p1 span{color:#b48cff}.lane.p2 span{color:#ff6b49}.lane.p3 span{color:#809eff}
+.lane.ans{border-color:#41d081}.lane.wrong{border-color:#ffb02e}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qb{min-height:52px;border-radius:14px;border:1.5px solid #3a3631;background:#1f1d1a;color:#f3efe6;font-weight:700;cursor:pointer}
+.qb.p0{color:#ffc23d}.qb.p1{color:#b48cff}.qb.p2{color:#ff6b49}.qb.p3{color:#809eff}
+.qb[disabled]{opacity:.5}
+.qplay{align-self:center;background:none;color:#f3efe6;border:1.5px solid #3a3631}
+
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;max-width:100%}
+.seg button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:600;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+.field{margin-top:22px}
+.field>b{display:block;margin-bottom:8px}
+.field>p{margin:8px 0 0;color:var(--mut);font-size:14px}
+input[type=range]{width:100%;max-width:420px;accent-color:var(--ink);height:44px}
+textarea{width:100%;min-height:96px;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+
+.rangefig{position:relative;height:280px;margin-top:8px}
+.rangefig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rangefig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:330px;margin-top:10px}
+.cal i{aspect-ratio:1;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.cal i.on{background:var(--ink);border-color:var(--ink)}
+.cal i.today{box-shadow:0 0 0 2px var(--bas)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td{font-variant-numeric:tabular-nums}
+.up{color:var(--ok);font-weight:600}.dn{color:var(--warn);font-weight:600}
+.loglist{list-style:none;padding:0;margin:8px 0 0;border-top:1px solid var(--line)}
+.loglist li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.loglist li b{font-variant-numeric:tabular-nums}
+.loglist li span:first-child{color:var(--mut)}
+
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.scard{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.scard h2{font-size:28px}
+.scard p{margin:10px 0 0}
+.scard .mut{color:var(--mut)}
+@media (min-width:600px){.sheet{align-items:center}.scard{border-radius:22px}}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--btn);color:var(--btnInk);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+@media (max-width:380px){.bar{grid-template-columns:minmax(0,8.2em) minmax(0,1fr) 2.2em}.rnote{font-size:40px}}
+@media (min-height:820px){.rollwrap{min-height:320px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Voice Coach</h1>
+  <p class="lede">Range, pitch and harmony training for a baritone learning to sing tenor and bass parts. It listens, scores you, and plans your practice.</p>
+</div></header>
+
+<main id="view"><div class="wrap"><p class="lede">Loading…</p></div></main>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-act="tab" data-tab="today" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Today</button>
+  <button data-act="tab" data-tab="lib"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg>Exercises</button>
+  <button data-act="tab" data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>Progress</button>
+  <button data-act="tab" data-tab="setup"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>Setup</button>
+</nav>
+
+<section id="runner" hidden aria-label="Exercise">
+  <div class="rhead">
+    <button class="icon" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="rtitle"><b id="rName"></b><span id="rMeta"></span></div>
+    <button class="icon" data-act="how" aria-label="How to do it"><svg viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4 2.8c-.8.3-1.2 1-1.2 1.8V14"/><path d="M12 18h.01" stroke-width="3"/></svg></button>
+  </div>
+  <p class="rinst" id="rInst"></p>
+  <div class="rmain" id="rMain">
+    <div class="rollwrap" id="rWrap"><canvas id="roll" aria-label="Live pitch display"></canvas><div class="prompt" id="rPrompt"></div><div class="quiz" id="rQuiz" hidden></div></div>
+    <div class="readout" id="rRead">
+      <div class="rnote" id="rNote">–</div>
+      <div><div class="mt"><i id="rNeedle"></i></div><div class="ml"><span>flat</span><b id="rCents"></b><span>sharp</span></div></div>
+    </div>
+    <div class="dots" id="rDots"></div>
+    <div class="rctl" id="rCtl"></div>
+  </div>
+  <div class="rres" id="rRes" hidden></div>
+</section>
+
+<div class="sheet" id="sheet" hidden><div class="scard" id="sheetCard" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+'use strict';
+{
+// <dsp>
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+const median = a => { if (!a.length) return NaN; const b = Float64Array.from(a).sort(); const k = b.length >> 1; return b.length % 2 ? b[k] : (b[k - 1] + b[k]) / 2; };
+const sd = a => { if (a.length < 2) return 0; const m = mean(a); let s = 0; for (const x of a) s += (x - m) * (x - m); return Math.sqrt(s / a.length); };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// YIN pitch detector. Returns frequency and clarity (1 - aperiodicity).
+function yinDetect(buf, sr, minF, maxF, th) {
+  const N = buf.length;
+  const maxTau = Math.min(Math.floor(sr / minF), Math.floor(N / 2));
+  const minTau = Math.max(2, Math.floor(sr / maxF));
+  const W = N - maxTau;
+  let d = yinDetect.d;
+  if (!d || d.length < maxTau + 2) d = yinDetect.d = new Float32Array(maxTau + 2);
+  for (let tau = 1; tau <= maxTau; tau++) {
+    let s = 0;
+    for (let i = 0; i < W; i++) { const x = buf[i] - buf[i + tau]; s += x * x; }
+    d[tau] = s;
+  }
+  d[0] = 1;
+  let run = 0;
+  for (let tau = 1; tau <= maxTau; tau++) { run += d[tau]; d[tau] = run > 0 ? d[tau] * tau / run : 1; }
+  let tau = -1;
+  for (let t = minTau; t <= maxTau; t++) {
+    if (d[t] < th) { while (t + 1 <= maxTau && d[t + 1] < d[t]) t++; tau = t; break; }
+  }
+  if (tau < 0) { let b = Infinity; for (let t = minTau; t <= maxTau; t++) if (d[t] < b) { b = d[t]; tau = t; } }
+  const t2 = tau * 2;
+  if (t2 + 2 <= maxTau) {
+    let m2 = t2, v2 = d[t2];
+    for (let k = t2 - 2; k <= t2 + 2; k++) if (d[k] < v2) { v2 = d[k]; m2 = k; }
+    if (v2 < d[tau] - 0.06) tau = m2;
+  }
+  let bt = tau;
+  if (tau > 1 && tau < maxTau) {
+    const a = d[tau - 1], b = d[tau], c = d[tau + 1], den = a + c - 2 * b;
+    if (den > 0) bt = tau + (a - c) / (2 * den);
+  }
+  return { f: sr / bt, c: clamp(1 - d[tau], 0, 1) };
+}
+
+const noteScore = e => clamp(100 - Math.max(0, Math.abs(e) - 10) * 1.25, 0, 100);
+
+function steadyStats(fs) {
+  const v = fs.filter(f => f.m != null);
+  if (v.length < 8) return { wander: 0, vibRate: 0, vibExt: 0, dbsd: 0, drift: 0, n: v.length };
+  const t = v.map(f => f.t), c = v.map(f => f.m * 100), sm = new Array(c.length);
+  let a = 0, b = 0, s = 0;
+  for (let i = 0; i < c.length; i++) {
+    while (b < c.length && t[b] <= t[i] + 0.1) { s += c[b]; b++; }
+    while (a < b && t[a] < t[i] - 0.1) { s -= c[a]; a++; }
+    sm[i] = s / (b - a);
+  }
+  const res = c.map((x, i) => x - sm[i]);
+  let zc = 0;
+  for (let i = 1; i < res.length; i++) if ((res[i - 1] < 0) !== (res[i] < 0)) zc++;
+  const dur = t[t.length - 1] - t[0];
+  const db = v.map(f => 20 * Math.log10(Math.max(1e-6, f.r)));
+  const tm = mean(t), cm = mean(sm);
+  let num = 0, den = 0;
+  for (let i = 0; i < t.length; i++) { num += (t[i] - tm) * (sm[i] - cm); den += (t[i] - tm) * (t[i] - tm); }
+  return { wander: sd(sm), vibRate: dur > 0 ? zc / 2 / dur : 0, vibExt: sd(res) * Math.SQRT2, dbsd: sd(db), drift: den > 0 ? num / den : 0, n: v.length };
+}
+
+// Notes held steadily for minDur seconds (used to measure range).
+function stableNotes(fs, minDur = 0.35, spread = 0.7, minC = 0.84) {
+  const out = [];
+  for (let i = 0; i < fs.length; i++) {
+    const f0 = fs[i];
+    if (f0.m == null || f0.c < minC) continue;
+    let lo = f0.m, hi = f0.m, j = i, ok = true;
+    const ms = [];
+    while (j < fs.length && fs[j].t - f0.t < minDur) {
+      const f = fs[j];
+      if (f.m == null || f.c < minC || (j > i && f.t - fs[j - 1].t > 0.1)) { ok = false; break; }
+      lo = Math.min(lo, f.m); hi = Math.max(hi, f.m);
+      if (hi - lo > spread) { ok = false; break; }
+      ms.push(f.m); j++;
+    }
+    if (ok && j < fs.length && ms.length >= 5) out.push({ t: f0.t, m: median(ms) });
+  }
+  return out;
+}
+
+// Longest steady sung stretch after t0 (long-tone analysis).
+function sustainStats(fs, t0) {
+  let best = null, cur = null;
+  const close = () => { if (cur && (!best || cur.last - cur.first > best.last - best.first)) best = cur; };
+  for (const f of fs) {
+    if (f.t < t0 - 0.3 || f.m == null) continue;
+    if (cur && f.t - cur.last <= 0.3 && Math.abs(f.m - cur.ref) <= 1.2) {
+      cur.last = f.t; cur.fr.push(f);
+      if (cur.fr.length === 12) cur.ref = median(cur.fr.map(x => x.m));
+    } else { close(); cur = { first: f.t, last: f.t, ref: f.m, fr: [f] }; }
+  }
+  close();
+  if (!best || best.fr.length < 6) return null;
+  const core = best.fr.filter(f => f.t > best.first + 0.35 && f.t < best.last - 0.25);
+  const use = core.length >= 10 ? core : best.fr;
+  const st = steadyStats(use);
+  return Object.assign(st, { dur: best.last - best.first, med: median(use.map(f => f.m)), clar: mean(use.map(f => f.c)), first: best.first, last: best.last });
+}
+
+// One held target note sung between times a and b.
+function heldScore(fs, target, a, b) {
+  const win = fs.filter(f => f.t >= a && f.t <= b);
+  const v = win.filter(f => f.m != null);
+  if (v.length < Math.max(5, win.length * 0.3)) return { miss: true };
+  let si = -1;
+  for (let i = 0; i < v.length && si < 0; i++) {
+    let j = i, ok = true;
+    while (j < v.length && v[j].t - v[i].t < 0.12) { if (Math.abs(v[j].m - target) * 100 > 35) { ok = false; break; } j++; }
+    if (ok && j < v.length) si = i;
+  }
+  const core = si >= 0 ? v.slice(si) : v.slice(Math.floor(v.length * 0.35));
+  const err = median(core.map(f => (f.m - target) * 100));
+  let oct = false;
+  if (Math.abs(err) > 600) { const k = Math.round(err / 1200); if (k !== 0 && Math.abs(err - 1200 * k) <= 100) oct = true; }
+  const st = steadyStats(core);
+  return { miss: false, err, oct, settle: si >= 0 ? v[si].t - v[0].t : null, wander: st.wander, clar: mean(core.map(f => f.c)), sung: median(core.map(f => f.m)) };
+}
+
+// A sequence of target notes; searches the timing offset that fits best.
+function scorePattern(fs, sing, offMin, offMax) {
+  let best = null;
+  for (let off = offMin; off <= offMax + 1e-9; off += 0.03) {
+    let tot = 0;
+    const notes = [];
+    for (const n of sing) {
+      const a = n.t + off + n.d * 0.25, b = n.t + off + n.d * 0.92;
+      let cnt = 0;
+      const ms = [];
+      for (const f of fs) { if (f.t < a) continue; if (f.t > b) break; cnt++; if (f.m != null) ms.push(f.m); }
+      if (!cnt || ms.length < Math.max(2, cnt * 0.4)) { notes.push({ m: n.m, err: null, s: 0 }); continue; }
+      const e = (median(ms) - n.m) * 100;
+      let oct = false;
+      if (Math.abs(e) > 600) { const k = Math.round(e / 1200); if (k !== 0 && Math.abs(e - 1200 * k) <= 100) oct = true; }
+      const s = oct ? 0 : noteScore(e);
+      notes.push({ m: n.m, err: e, oct, s });
+      tot += s;
+    }
+    if (!best || tot > best.tot + 1e-6) best = { tot, notes, off };
+  }
+  return best;
+}
+
+// A gliding target line; share of time spent on it.
+function scoreCurve(fs, curve, Ts, Te, tol) {
+  let best = { sc: 0, off: 0 };
+  for (let off = -0.1; off <= 0.5 + 1e-9; off += 0.05) {
+    let tot = 0, n = 0;
+    for (const f of fs) {
+      const tt = f.t - off;
+      if (tt < Ts + 0.15 || tt > Te) continue;
+      n++;
+      if (f.m == null) continue;
+      const e = Math.abs(f.m - curve(tt)) * 100;
+      tot += e <= tol ? 1 : Math.max(0, 1 - (e - tol) / tol);
+    }
+    const sc = n ? tot / n : 0;
+    if (sc > best.sc) best = { sc, off };
+  }
+  return best;
+}
+// </dsp>
+
+// ---------- music basics ----------
+const $ = (s, el = document) => el.querySelector(s);
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const pc = m => ((Math.round(m) % 12) + 12) % 12;
+const nn = m => NAMES[pc(m)] + (Math.floor(Math.round(m) / 12) - 1);
+const isBlack = m => [1, 3, 6, 8, 10].includes(pc(m));
+const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+const fm = f => 69 + 12 * Math.log2(f / 440);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ri = (a, b) => b < a ? Math.round((a + b) / 2) : a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+const uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dayNum = s => { const p = s.split('-').map(Number); return Math.round(new Date(p[0], p[1] - 1, p[2]).getTime() / 864e5); };
+const fmtDay = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+const cents = e => (e > 0.5 ? '+' : e < -0.5 ? '−' : '±') + Math.abs(Math.round(e)) + '¢';
+const lean = e => e == null ? '' : Math.abs(e) < 8 ? 'centred' : e < 0 ? Math.round(-e) + '¢ flat' : Math.round(e) + '¢ sharp';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+const TOL = [50, 40, 35, 30, 25];
+const CATS = ['range', 'pitch', 'steady', 'breath', 'agility', 'harmony'];
+const CATN = { range: 'Range', pitch: 'Pitch accuracy', steady: 'Steadiness & tone', breath: 'Breath & sustain', agility: 'Agility', harmony: 'Harmony ear' };
+const W8 = { range: 0.18, pitch: 0.22, steady: 0.15, breath: 0.10, agility: 0.15, harmony: 0.20 };
+const ZONE = { tenor: [48, 69], bass: [41, 62] };
+const GOAL = { tenor: 67, bass: 41 };
+const PARTS = ['Soprano', 'Alto', 'Tenor', 'Bass'];
+const APP_URL = '';
+const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+// Four-part progressions in sounding pitch: [soprano, alto, tenor, bass]
+const PROGS = [
+  { name: 'Amen cadence', tonic: 60, minor: false, ch: [[64, 60, 55, 48], [65, 60, 57, 41], [62, 59, 55, 43], [64, 60, 55, 48]] },
+  { name: 'Doo-wop turnaround', tonic: 60, minor: false, ch: [[67, 64, 60, 48], [69, 64, 60, 45], [69, 65, 60, 41], [67, 62, 59, 43], [67, 64, 60, 48]] },
+  { name: 'Pop four-chord', tonic: 60, minor: false, ch: [[64, 60, 55, 48], [62, 59, 55, 43], [60, 57, 52, 45], [60, 57, 53, 41], [60, 55, 52, 48]] },
+  { name: 'Minor cadence', tonic: 57, minor: true, ch: [[64, 60, 57, 45], [65, 62, 57, 50], [64, 59, 56, 52], [64, 60, 57, 45]] },
+  { name: 'Hymn ending', tonic: 60, minor: false, ch: [[67, 64, 60, 48], [69, 65, 60, 48], [67, 64, 60, 48], [65, 62, 59, 43], [64, 60, 60, 48]] },
+  { name: 'Barbershop tag', tonic: 60, minor: false, ch: [[67, 64, 60, 48], [67, 64, 58, 48], [69, 65, 60, 53], [68, 65, 60, 53], [67, 64, 60, 48]] },
+  { name: 'Picardy close', tonic: 60, minor: true, ch: [[63, 60, 55, 48], [65, 60, 56, 53], [62, 59, 55, 43], [64, 60, 55, 48]] },
+  { name: 'Circle of fifths', tonic: 60, minor: false, ch: [[64, 60, 55, 48], [64, 60, 57, 45], [65, 62, 57, 50], [62, 59, 55, 43], [64, 60, 55, 48]] }
+];
+const keyName = (p, tp) => NAMES[pc(p.tonic + tp)] + (p.minor ? ' minor' : ' major');
+
+const IVN = { 1: 'minor 2nd', 2: 'major 2nd', 3: 'minor 3rd', 4: 'major 3rd', 5: 'perfect 4th', 6: 'tritone', 7: 'perfect 5th', 8: 'minor 6th', 9: 'major 6th', 10: 'minor 7th', 11: 'major 7th', 12: 'octave' };
+const IVH = { 2: '“Do-Re-Mi” (Doe, a)', 3: '“Greensleeves” (A-las)', 4: '“When the Saints” (Oh when)', 5: '“Amazing Grace” (A-ma)', 6: '“Maria” (Ma-ri)', 7: '“Twinkle Twinkle” (twin-kle, twin-kle)', 8: '“The Entertainer” (the first leap up)', 9: '“My Bonnie” (My Bon-)', 10: '“Somewhere” (There’s a)', 12: '“Over the Rainbow” (Some-where)', '-3': '“Hey Jude” (Hey Jude)', '-4': '“Swing Low” (Swing low)', '-5': '“Born Free” (Born free)', '-7': '“The Flintstones” (Flint-stones)', '-9': '“Nobody Knows” (No-bo-)' };
+const ivText = s => (IVN[Math.abs(s)] || s + ' half steps') + (s < 0 ? ' DOWN' : ' UP');
+
+// ---------- state ----------
+const KEY = 'voice-coach-v1';
+const fresh = () => ({ v: 1, settings: { focus: 'both', audio: 'speaker', vol: 0.8 }, gate: 0.003, range: null, reach: null, assessments: [], skills: null, levels: {}, streak: {}, best: {}, log: [], plan: null, days: [] });
+let S = fresh();
+function load() { try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && o.v === 1) return Object.assign(fresh(), o); } } catch (e) { } return null; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+const lastA = () => S.assessments[S.assessments.length - 1] || null;
+function curRange() {
+  if (!S.range) return { low: 45, high: 64, fals: null, measured: false };
+  const r = S.reach || S.range;
+  return { low: Math.min(S.range.low, r.low), high: Math.max(S.range.high, r.high), fals: S.range.fals, measured: true };
+}
+function wr() {
+  const r = curRange();
+  let lo = r.low, hi = r.high;
+  if (hi - lo < 10) { const c = Math.round((lo + hi) / 2); lo = c - 5; hi = c + 5; }
+  return { lo, hi, mid: Math.round((lo + hi) / 2), span: hi - lo };
+}
+const dayIdx = () => S.plan ? S.plan.day : S.log.length;
+const partFor = () => S.settings.focus === 'both' ? (dayIdx() % 2 ? 'bass' : 'tenor') : S.settings.focus;
+const goUp = () => S.settings.focus === 'tenor' ? true : S.settings.focus === 'bass' ? false : dayIdx() % 2 === 0;
+const accG = () => S.settings.audio === 'speaker' ? 0.6 : 1;
+
+// ---------- audio ----------
+const AE = {
+  ctx: null, out: null, wave: null, nodes: new Set(), stream: null, src: null, an: null, sink: null, buf: null, half: null,
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      this.ctx = new AC({ latencyHint: 'interactive' });
+      this.out = this.ctx.createGain();
+      this.out.gain.value = S.settings.vol;
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -12; comp.ratio.value = 4;
+      this.out.connect(comp); comp.connect(this.ctx.destination);
+      const amps = [0, 1, 0.62, 0.4, 0.26, 0.17, 0.11, 0.07, 0.045, 0.03, 0.02];
+      this.wave = this.ctx.createPeriodicWave(new Float32Array(amps.length), Float32Array.from(amps));
+      this.ctx.onstatechange = () => { if (this.ctx.state !== 'running' && RUN.going) stopRun('Audio was interrupted. Tap Start to try again.'); };
+      try { if (navigator.audioSession && !this.stream) navigator.audioSession.type = 'playback'; } catch (e) { }
+    }
+    if (this.ctx.state !== 'running') { try { this.ctx.resume(); } catch (e) { } }
+    return true;
+  },
+  vol(v) { if (this.out) this.out.gain.value = v; },
+  note(m, t, d, kind, g) {
+    kind = kind || 'piano'; g = g == null ? 1 : g;
+    const c = this.ctx, f = mf(m), a = c.createGain(), oscs = [];
+    a.connect(this.out);
+    if (kind === 'pad') {
+      const lp = c.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = clamp(f * 7, 900, 3400); lp.Q.value = 0.4;
+      lp.connect(a);
+      for (const [type, det, lev] of [['sawtooth', -6, 0.5], ['sawtooth', 6, 0.5], ['triangle', 0, 0.9]]) {
+        const o = c.createOscillator(), og = c.createGain();
+        o.type = type; o.frequency.value = f; o.detune.value = det; og.gain.value = lev;
+        o.connect(og); og.connect(lp); oscs.push(o);
+      }
+      const pk = 0.15 * g;
+      a.gain.setValueAtTime(0, t);
+      a.gain.linearRampToValueAtTime(pk, t + 0.07);
+      a.gain.setValueAtTime(pk, t + Math.max(0.08, d - 0.08));
+      a.gain.linearRampToValueAtTime(0, t + d + 0.06);
+    } else {
+      const o = c.createOscillator();
+      o.setPeriodicWave(this.wave); o.frequency.value = f; o.connect(a); oscs.push(o);
+      const pk = 0.32 * g * (m < 50 ? 1.3 : 1);
+      a.gain.setValueAtTime(0, t);
+      a.gain.linearRampToValueAtTime(pk, t + 0.008);
+      a.gain.setTargetAtTime(pk * 0.38, t + 0.02, 0.45);
+      a.gain.setTargetAtTime(0, t + d, 0.07);
+    }
+    const rec = { a, oscs };
+    oscs.forEach(o => { o.start(t); o.stop(t + d + 0.6); });
+    oscs[0].onended = () => { this.nodes.delete(rec); try { a.disconnect(); } catch (e) { } };
+    this.nodes.add(rec);
+  },
+  play(n, base, gm) {
+    const ms = Array.isArray(n.m) ? n.m : [n.m];
+    ms.forEach(m => this.note(m, base + n.t, n.d, n.kind || (ms.length > 1 ? 'pad' : 'piano'), (n.g == null ? 1 : n.g) * (gm || 1)));
+  },
+  click(t, hi) {
+    const c = this.ctx, o = c.createOscillator(), a = c.createGain();
+    o.frequency.value = hi ? 1900 : 1400; o.connect(a); a.connect(this.out);
+    a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(0.3, t + 0.004); a.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+    o.start(t); o.stop(t + 0.09);
+    const rec = { a, oscs: [o] };
+    this.nodes.add(rec); o.onended = () => this.nodes.delete(rec);
+  },
+  stopAll() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this.nodes.forEach(r => { try { r.a.gain.cancelScheduledValues(t); r.a.gain.setTargetAtTime(0, t, 0.02); r.oscs.forEach(o => { try { o.stop(t + 0.12); } catch (e) { } }); } catch (e) { } });
+    this.nodes.clear();
+  },
+  async micOn() {
+    if (this.stream && this.stream.getAudioTracks().some(t => t.readyState === 'live')) return;
+    const md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia) { const e = new Error('No microphone access in this view'); e.name = 'NoApi'; throw e; }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { }
+    const st = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const c = this.ctx;
+    this.stream = st;
+    this.src = c.createMediaStreamSource(st);
+    this.an = c.createAnalyser();
+    this.an.fftSize = c.sampleRate > 60000 ? 4096 : 2048;
+    this.an.smoothingTimeConstant = 0;
+    this.src.connect(this.an);
+    this.sink = c.createGain(); this.sink.gain.value = 0;
+    this.an.connect(this.sink); this.sink.connect(c.destination);
+    this.buf = new Float32Array(this.an.fftSize);
+    this.half = new Float32Array(this.an.fftSize >> 1);
+    if (c.state !== 'running') { try { await c.resume(); } catch (e) { } }
+  },
+  micOff() {
+    if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+    this.stream = null;
+    try { if (this.src) this.src.disconnect(); if (this.an) this.an.disconnect(); if (this.sink) this.sink.disconnect(); } catch (e) { }
+    this.src = this.an = this.sink = null;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+  }
+};
+
+// ---------- live pitch tracking ----------
+const DET = { on: false, last: 0, hist: [], frames: [], cur: null };
+let LAT = 0.03;
+const RO = { t: 0, s: '' };
+function loopStart() {
+  if (DET.on) return;
+  DET.on = true; DET.frames = []; DET.hist = [];
+  LAT = (AE.an.fftSize / 2) / AE.ctx.sampleRate + (AE.ctx.baseLatency || 0);
+  requestAnimationFrame(tick);
+}
+function loopStop() { DET.on = false; }
+function tick() {
+  if (!DET.on) return;
+  requestAnimationFrame(tick);
+  const now = AE.ctx.currentTime;
+  if (AE.an && now - DET.last >= 0.016) { DET.last = now; detect(now); }
+  if (!$('#runner').hidden && !$('#rMain').hidden) { drawRoll(now); updReadout(now); }
+}
+function detect(now) {
+  const b = AE.buf;
+  if (AE.an.getFloatTimeDomainData) AE.an.getFloatTimeDomainData(b);
+  else { const u = AE.u8 || (AE.u8 = new Uint8Array(b.length)); AE.an.getByteTimeDomainData(u); for (let i = 0; i < b.length; i++) b[i] = (u[i] - 128) / 128; }
+  let s = 0;
+  for (let i = 0; i < b.length; i++) s += b[i] * b[i];
+  const r = Math.sqrt(s / b.length);
+  let m = null, c = 0;
+  if (r > S.gate) {
+    const h = AE.half;
+    for (let i = 0; i < h.length; i++) h[i] = (b[2 * i] + b[2 * i + 1]) * 0.5;
+    const p = yinDetect(h, AE.ctx.sampleRate / 2, 62, 1050, 0.14);
+    c = p.c;
+    if (c >= 0.78 && p.f >= 62 && p.f <= 1050) m = fm(p.f);
+  }
+  const H = DET.hist;
+  H.push(m); if (H.length > 3) H.shift();
+  let mm = m;
+  if (m != null && H.length === 3 && H[0] != null && H[1] != null) mm = median(H);
+  const fr = { t: now - LAT, m: mm, c, r };
+  DET.frames.push(fr);
+  if (DET.frames.length > 700) DET.frames.splice(0, 200);
+  DET.cur = fr;
+  if (RUN.rec) {
+    RUN.frames.push(fr);
+    if (mm != null) { RUN.vCount++; RUN.vLast = fr.t; }
+  }
+}
+
+// ---------- runner state ----------
+let GEN = 0;
+const RUN = { mode: null, queue: [], qi: 0, ex: null, lvl: 1, trials: [], ti: 0, results: [], going: false, cancel: false, skip: false, restart: false, endEarly: false, rec: false, frames: [], all: [], disp: null, A: null, step: 0, vCount: 0, vLast: 0, quizQ: null, quizRes: null, msg: '' };
+
+function targetAt(t) {
+  const D = RUN.disp;
+  if (!D) return null;
+  if (D.curve) return t >= D.Ts && t <= D.Te ? D.curve(t) : null;
+  for (const n of D.sing) if (t >= n.t && t <= n.t + n.d && !(D.tr.hidden && !D.reveal)) return n.m;
+  return null;
+}
+
+// Plays one trial: cue, count-in, then records the singing.
+async function playTrial(tr) {
+  const gen = GEN;
+  const c = AE.ctx;
+  AE.stopAll();
+  const T0 = c.currentTime + 0.15;
+  (tr.cue || []).forEach(n => AE.play(n, T0));
+  const cueEnd = T0 + (tr.cueDur || 0);
+  const gap = tr.gap == null ? 0.3 : tr.gap;
+  const nC = tr.count ? tr.count.n : 0, beat = tr.count ? tr.count.beat : 0.5;
+  const cStart = cueEnd + gap;
+  for (let k = 0; k < nC; k++) AE.click(cStart + k * beat, k === 0);
+  const Ts = cStart + nC * beat;
+  (tr.accomp || []).forEach(n => AE.play(n, Ts, accG()));
+  const Te = Ts + (tr.singDur || 0);
+  RUN.disp = {
+    tr, T0, Ts, Te, cueEnd, cStart, beat, nC, reveal: false,
+    cue: (tr.cue || []).map(n => Object.assign({}, n, { t: T0 + n.t })),
+    sing: (tr.sing || []).map(n => Object.assign({}, n, { t: Ts + n.t })),
+    acc: (tr.accomp || []).map(n => Object.assign({}, n, { t: Ts + n.t })),
+    curve: tr.curve ? (t => tr.curve(t - Ts)) : null, cLo: tr.cLo, cHi: tr.cHi
+  };
+  RUN.frames = []; RUN.vCount = 0; RUN.vLast = 0; RUN.rec = true;
+  RUN.skip = RUN.restart = RUN.endEarly = false;
+  setCtl('run', tr);
+  let lastTxt = null;
+  await new Promise(res => {
+    const iv = setInterval(() => {
+      const now = c.currentTime;
+      const ph = phaseText(now, RUN.disp);
+      if (ph.t + ph.big !== lastTxt) { lastTxt = ph.t + ph.big; setPrompt(ph.t, ph.big ? 'big' : ''); }
+      let end = RUN.cancel || RUN.skip || RUN.restart || RUN.endEarly || gen !== GEN;
+      if (!end) {
+        if (tr.open) {
+          const since = now - LAT - RUN.vLast;
+          end = now >= Ts + (tr.cap || 12) ||
+            (tr.open === 'sustain' && RUN.vCount > 40 && since > 0.7) ||
+            ((tr.open === 'low' || tr.open === 'high') && RUN.vCount > 90 && since > 1.3) ||
+            (tr.open !== 'quiet' && RUN.vCount < 5 && now > Ts + 9);
+        } else end = now >= Te + 0.45;
+      }
+      if (end) { clearInterval(iv); res(); }
+    }, 40);
+  });
+  RUN.rec = false;
+  if (RUN.restart || RUN.cancel) AE.stopAll();
+  return { frames: RUN.frames.slice(), Ts, Te, T0, disp: RUN.disp, skipped: RUN.skip, restart: RUN.restart, early: RUN.endEarly };
+}
+function phaseText(now, D) {
+  const tr = D.tr;
+  if (now < D.cueEnd) return { t: tr.listen || (tr.cue && tr.cue.length ? 'Listen…' : (tr.prompt || '')), big: false };
+  if (now < D.Ts) {
+    if (D.nC && now >= D.cStart) return { t: String(Math.min(D.nC, Math.floor((now - D.cStart) / D.beat) + 1)), big: true };
+    return { t: tr.gapText || 'Get ready…', big: false };
+  }
+  if (tr.open || now <= D.Te + 0.2) return { t: tr.prompt || 'Sing!', big: false };
+  return { t: '', big: false };
+}
+
+// ---------- trial builders ----------
+function patternTrial(root, pat, nd, L, label, o) {
+  o = o || {};
+  const durs = o.durs || pat.map((_, i) => i === pat.length - 1 ? 2 : 1);
+  const cue = [], sing = [];
+  let t = 0;
+  pat.forEach((x, i) => { const m = root + x, d = nd * durs[i]; cue.push({ m, t, d: d * 0.95, kind: 'piano' }); sing.push({ m, t, d }); t += d; });
+  return { label, cue, cueDur: t + 0.15, gap: 0.2, count: { n: 2, beat: nd * 2 }, sing, singDur: t, tol: TOL[L - 1], prompt: o.prompt || 'Your turn — sing it back', kind: 'pattern' };
+}
+function heldTrial(m, d, prompt, L) {
+  return { label: nn(m), cue: [{ m, t: 0, d: 1.0, kind: 'piano' }], cueDur: 1.1, gap: 0.35, sing: [{ m, t: 0, d }], singDur: d, tol: TOL[(L || 2) - 1], prompt, kind: 'held' };
+}
+function spreadNotes(a, b, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const lo = a + Math.floor((b - a + 1) * i / n), hi = a + Math.floor((b - a + 1) * (i + 1) / n) - 1;
+    out.push(ri(lo, Math.max(lo, hi)));
+  }
+  shuffle(out);
+  for (let i = 1; i < out.length; i++) if (out[i] === out[i - 1]) out[i] += out[i] < b ? 1 : -1;
+  return out;
+}
+const ASKN = { low: 'lowest', mid: 'middle', high: 'highest', b1: 'bottom', b2: 'second-lowest', b3: 'second-highest', b4: 'top', tenor: 'tenor', bass: 'bass' };
+function satbFit(part, lo, hi) {
+  const vi = part === 'bass' ? 3 : 2;
+  for (let k = 0; k < 40; k++) {
+    const p = pick(PROGS), ci = ri(1, p.ch.length - 1), tp = ri(-5, 7);
+    const ch = p.ch[ci].map(x => x + tp);
+    if (ch[vi] >= lo + 1 && ch[vi] <= hi - 1) return { p, ci, tp, ch, prev: p.ch[ci - 1].map(x => x + tp), vi };
+  }
+  const p = PROGS[0], ch = p.ch[0], tp = clamp(Math.round((lo + hi) / 2) - ch[vi], -12, 12);
+  return { p, ci: 0, tp, ch: ch.map(x => x + tp), prev: ch.map(x => x + tp), vi };
+}
+function chordTrials(L, n, asks, lo, hi) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    let notes, target, ask, cue = [], cueDur;
+    if (L <= 2) {
+      const q = Math.random() < 0.6 ? [0, 4, 7] : [0, 3, 7];
+      const inv = ri(0, 2);
+      let ch = q.map((x, k) => x + (k < inv ? 12 : 0)).sort((x, y) => x - y);
+      ch = ch.map(x => x - ch[0]);
+      const base = ri(lo + 1, hi - 1 - ch[2]);
+      notes = ch.map(x => x + base);
+      ask = asks ? asks[i % asks.length] : pick(['low', 'mid', 'mid', 'high']);
+      target = ask === 'low' ? notes[0] : ask === 'mid' ? notes[1] : notes[2];
+      cue.push({ m: notes, t: 0, d: 1.8, kind: 'pad' });
+      cueDur = 2.0;
+      if (L === 1) {
+        notes.forEach((m, k) => cue.push({ m, t: 2.1 + k * 0.55, d: 0.5, kind: 'piano' }));
+        cue.push({ m: notes, t: 3.9, d: 1.4, kind: 'pad' });
+        cueDur = 5.4;
+      }
+    } else if (L === 3) {
+      const shapes = [[0, 4, 7, 12], [0, 3, 8, 12], [0, 5, 9, 12], [0, 3, 7, 12], [0, 4, 9, 12], [0, 5, 8, 12]];
+      const sh = pick(shapes), base = ri(lo, hi - 12);
+      notes = sh.map(x => x + base);
+      ask = pick(['b2', 'b3', 'b2', 'b3', 'b1', 'b4']);
+      target = notes[{ b1: 0, b2: 1, b3: 2, b4: 3 }[ask]];
+      cue.push({ m: notes, t: 0, d: 2.0, kind: 'pad' });
+      cueDur = 2.2;
+    } else {
+      const part = partFor(), fit = satbFit(part, lo, hi);
+      notes = fit.ch; target = fit.ch[fit.vi]; ask = part;
+      if (L === 4) { cue.push({ m: notes, t: 0, d: 2.2, kind: 'pad' }); cueDur = 2.4; }
+      else { cue.push({ m: fit.prev, t: 0, d: 1.4, kind: 'pad' }); cue.push({ m: notes, t: 1.55, d: 1.8, kind: 'pad' }); cueDur = 3.5; }
+    }
+    out.push({ label: ASKN[ask] + ' note of ' + notes.map(nn).join(' '), cue, cueDur, gap: 0.35, sing: [{ m: target, t: 0, d: 2.2 }], singDur: 2.2, hidden: true, tol: TOL[clamp(L, 1, 5) - 1], prompt: L >= 5 ? 'Sing the ' + ASKN[ask].toUpperCase() + ' of the second chord' : 'Sing the ' + ASKN[ask].toUpperCase() + ' note', kind: 'held', ask });
+  }
+  return out;
+}
+function holdTrials(L, n, lo, hi, part) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    let H, O;
+    if (part === 'bass') { H = ri(lo + 1, Math.min(hi - 5, lo + 8)); O = H + pick([4, 7, 9, 12]); }
+    else { H = ri(Math.max(lo + 3, hi - 8), hi - 1); O = H + pick([-5, -4, -3, 3, 4]); }
+    const acc = [];
+    if (L >= 3) pick([[0, 2, 4, 2], [0, -1, -3, -1], [0, 2, 0, -1], [0, 1, 3, 1]]).forEach((s, k) => acc.push({ m: O + s, t: 0.9 + k * 0.9, d: 0.9, kind: 'pad', g: 1 }));
+    else acc.push({ m: O, t: 0.9, d: 3.6, kind: 'pad', g: 1 });
+    if (L === 1) acc.push({ m: H, t: 0, d: 4.5, kind: 'pad', g: 0.45 });
+    if (L === 2) acc.push({ m: H, t: 0, d: 1.0, kind: 'pad', g: 0.5 });
+    out.push({ label: nn(H) + ' against ' + nn(O), cue: [{ m: H, t: 0, d: 1.0, kind: 'piano' }], cueDur: 1.1, gap: 0.2, count: { n: 2, beat: 0.5 }, sing: [{ m: H, t: 0, d: 4.5 }], singDur: 4.5, accomp: acc, other: O, tol: TOL[L - 1], prompt: 'Hold ' + nn(H) + ' — don’t follow the other voice', kind: 'hold' });
+  }
+  return out;
+}
+
+// ---------- scoring ----------
+function scPattern(tr, raw, along) {
+  const ol = along ? (AE.ctx.outputLatency || 0) : 0;
+  const b = scorePattern(raw.frames, raw.disp.sing, along ? -0.05 : -0.15, 0.45 + ol);
+  const sung = b.notes.filter(n => n.err != null && !n.oct);
+  const peak = b.notes.reduce((k, n, i, a) => n.m > a[k].m ? i : k, 0);
+  const asc = sung.filter(n => b.notes.indexOf(n) <= peak), desc = sung.filter(n => b.notes.indexOf(n) > peak);
+  return {
+    score: Math.round(b.tot / Math.max(1, b.notes.length)), label: tr.label, kind: 'pattern',
+    hits: sung.filter(n => Math.abs(n.err) <= tr.tol).length, n: b.notes.length,
+    signed: sung.length ? mean(sung.map(n => n.err)) : null, abs: sung.length ? mean(sung.map(n => Math.abs(n.err))) : null,
+    ascE: asc.length ? mean(asc.map(n => n.err)) : null, descE: desc.length ? mean(desc.map(n => n.err)) : null,
+    topMiss: b.notes.filter(n => n.m === b.notes[peak].m).some(n => n.err == null || n.oct || Math.abs(n.err) > tr.tol),
+    missed: b.notes.filter(n => n.err == null).length, top: b.notes[peak].m, bottom: Math.min(...b.notes.map(n => n.m))
+  };
+}
+function scHeld(tr, raw, from, octCredit) {
+  from = from == null ? 0.05 : from;
+  const n = raw.disp.sing[0];
+  const h = heldScore(raw.frames, n.m, n.t + from, n.t + n.d + 0.3);
+  if (h.miss) return { score: 0, label: tr.label, kind: 'held', miss: true, target: n.m, ask: tr.ask };
+  let s = h.oct ? (octCredit ? 50 : 0) : noteScore(h.err);
+  if (!h.oct && h.settle != null && h.settle > 0.35 && from < 0.5) s -= Math.min(15, (h.settle - 0.35) * 25);
+  return { score: Math.max(0, Math.round(s)), label: tr.label, kind: 'held', target: n.m, err: h.err, oct: h.oct, settle: h.settle, wander: h.wander, clar: h.clar, sung: h.sung, hit: !h.oct && Math.abs(h.err) <= tr.tol, ask: tr.ask, hidden: !!tr.hidden };
+}
+function scHold(tr, raw) {
+  const r = scHeld(tr, raw, 1.0);
+  r.kind = 'hold';
+  if (!r.miss && r.sung != null) { r.pulled = Math.abs(r.sung - tr.other) < Math.abs(r.sung - tr.sing[0].m); if (r.pulled) r.score = Math.min(r.score, 20); }
+  return r;
+}
+function scSustain(tr, raw) {
+  const st = sustainStats(raw.frames, raw.Ts);
+  if (!st || st.dur < 1) return { score: 0, label: tr.label, kind: 'sustain', miss: true };
+  const err = (st.med - tr.sing[0].m) * 100, oct = Math.abs(err) > 600;
+  const wS = clamp(100 - (st.wander - 6) * 4, 0, 100), dS = clamp(st.dur / tr.target * 100, 0, 100), cS = clamp((st.clar - 0.8) / 0.15 * 100, 0, 100), aS = oct ? 50 : noteScore(err);
+  let swell = null;
+  if (tr.swell) {
+    const fr = raw.frames.filter(f => f.m != null && f.t >= st.first && f.t <= st.last), n = fr.length;
+    if (n > 30) {
+      const db = f => 20 * Math.log10(Math.max(1e-6, f.r));
+      const a = mean(fr.slice(0, n >> 2).map(db)), b = mean(fr.slice(Math.floor(n * 0.375), Math.floor(n * 0.625)).map(db)), c = mean(fr.slice(Math.floor(n * 0.75)).map(db));
+      swell = b - Math.max(a, c);
+    }
+  }
+  return { score: Math.round(0.35 * wS + 0.3 * dS + 0.2 * cS + 0.15 * aS), label: tr.label, kind: 'sustain', dur: st.dur, wander: st.wander, clar: st.clar, dbsd: st.dbsd, err, vib: st.vibRate >= 4 && st.vibRate <= 8 && st.vibExt >= 18, vibRate: st.vibRate, target: tr.target, swell };
+}
+
+// ---------- the twelve exercises ----------
+const EX = {};
+const addEx = o => { EX[o.id] = o; };
+addEx({
+  id: 1, name: 'Siren glides', group: 'Warm-up', mins: 2, mic: true, cat: null,
+  short: 'Follow a gliding line to the top of your voice and down to the bottom.',
+  how: 'A line slides across the piano roll. After the two clicks, follow it with a lip trill, “ng” or “oo”, keeping the sound light and connected. Don’t force the ends; let your voice flip into head voice if it wants to.',
+  why: 'Warms up your whole range and smooths the break between chest and head voice, which tenor notes depend on.',
+  build(L) {
+    const { lo, hi, mid } = wr(), ext = [0, 1, 1, 2, 2][L - 1], tol = [150, 120, 100, 85, 70][L - 1];
+    const mk = (a, b, label) => {
+      const seg = [[0, 0.5, a, a], [0.5, 2.7, a, b], [2.7, 3.1, b, b], [3.1, 5.3, b, a], [5.3, 5.8, a, a]];
+      const curve = t => { for (const s of seg) if (t <= s[1]) return t <= s[0] ? s[2] : s[2] + (s[3] - s[2]) * (t - s[0]) / (s[1] - s[0]); return a; };
+      return { label, cue: [{ m: a, t: 0, d: 0.9, kind: 'piano' }], cueDur: 1.0, gap: 0.2, count: { n: 2, beat: 0.5 }, curve, cLo: Math.min(a, b), cHi: Math.max(a, b), sing: [], singDur: 5.8, tol, prompt: 'Follow the line: lip trill, “ng” or “oo”', kind: 'glide' };
+    };
+    return [mk(mid, hi + ext, 'Up and over'), mk(mid, lo - ext, 'Down and back'), mk(lo + 1, Math.min(hi + ext, lo + 22), 'Full siren')];
+  },
+  score(tr, raw) { const r = scoreCurve(raw.frames, raw.disp.curve, raw.Ts, raw.Te, tr.tol); return { score: Math.round(r.sc * 100), label: tr.label, kind: 'glide' }; }
+});
+addEx({
+  id: 2, name: 'Pitch match', group: 'Pitch & tone', mins: 2, mic: true, cat: 'pitch',
+  short: 'Hear a note, sing it back and hold it.',
+  how: 'Listen to the note, then sing it on “ah” and hold it until the bar ends. Start quietly and listen for the moment it locks in. From level 4 a second, different note plays: ignore it and sing the first one.',
+  why: 'Builds the ear-to-voice connection every part depends on, and teaches you what flat and sharp feel like.',
+  build(L) {
+    const { lo, hi } = wr();
+    const a = L <= 2 ? lo + 2 : lo, b = L <= 2 ? hi - 2 : hi;
+    return spreadNotes(a, b, L === 1 ? 6 : 8).map(m => {
+      const tr = heldTrial(m, 2.4, 'Match it: hold “ah”', L);
+      if (L >= 4) { tr.cue.push({ m: m + pick([-7, -5, -4, -3, 3, 4, 5, 7]), t: 1.25, d: 0.6, kind: 'piano', g: 0.8 }); tr.cueDur = 2.0; tr.prompt = 'Sing the FIRST note'; }
+      return tr;
+    });
+  },
+  score: (tr, raw) => scHeld(tr, raw)
+});
+addEx({
+  id: 3, name: 'Five-tone scale', group: 'Agility', mins: 2, mic: true, cat: 'agility',
+  short: '1-2-3-4-5-4-3-2-1, a half step higher (or lower) each round.',
+  how: 'Listen to the pattern, wait for two clicks, then sing it back in tempo on “ah” or “nee”. Each round moves a half step, ending just past the edge of your range. Keep the notes connected and the top one light.',
+  why: 'Agility and accuracy at speed while gently stretching your range.',
+  build(L) {
+    const { lo, hi } = wr(), ext = [0, 1, 1, 2, 2][L - 1], nd = [0.42, 0.36, 0.32, 0.28, 0.25][L - 1], pat = [0, 2, 4, 5, 7, 5, 4, 2, 0];
+    const roots = goUp() ? [5, 4, 3, 2, 1, 0].map(k => Math.max(lo, hi + ext - 7 - k)) : [5, 4, 3, 2, 1, 0].map(k => Math.min(hi - 7, lo - ext + k));
+    return uniq(roots).map(r => patternTrial(r, pat, nd, L, 'Key of ' + nn(r)));
+  },
+  score: (tr, raw) => scPattern(tr, raw)
+});
+addEx({
+  id: 4, name: 'Octave arpeggio', group: 'Range', mins: 2, mic: true, cat: 'agility',
+  short: '1-3-5-8-5-3-1: leaps across your registers.',
+  how: 'Listen, wait for the clicks, then sing the arpeggio on “ah”. Think of the top note as lighter, not higher; don’t reach up with your chin.',
+  why: 'Flexibility across registers, and the leaps tenor and bass lines take.',
+  build(L) {
+    const { lo, hi } = wr(), ext = [0, 1, 1, 2, 2][L - 1], nd = [0.5, 0.44, 0.38, 0.34, 0.3][L - 1], pat = [0, 4, 7, 12, 7, 4, 0];
+    const roots = goUp() ? [4, 3, 2, 1, 0].map(k => Math.max(lo, hi + ext - 12 - k)) : [4, 3, 2, 1, 0].map(k => Math.min(hi - 12, lo - ext + k));
+    return uniq(roots).map(r => patternTrial(r, pat, nd, L, 'Key of ' + nn(r)));
+  },
+  score: (tr, raw) => scPattern(tr, raw)
+});
+addEx({
+  id: 5, name: 'Long tone', group: 'Pitch & tone', mins: 3, mic: true, cat: 'steady',
+  short: 'Hold one note steady for as long as you can.',
+  how: 'Listen, breathe in low (ribs and belly widen), then sing “ah” and hold it steady until you run out of comfortable air. From level 4, swell it: soft, louder, soft, without the pitch moving.',
+  why: 'Breath control, a steady pitch and a clear tone. The score combines steadiness, length, clarity and accuracy.',
+  build(L) {
+    const { lo, span } = wr(), target = [10, 13, 16, 19, 22][L - 1];
+    return [0.3, 0.5, 0.68].map(p => {
+      const m = lo + Math.round(span * p);
+      return { label: nn(m), cue: [{ m, t: 0, d: 1.2, kind: 'piano' }], cueDur: 1.3, gap: 1.4, gapText: 'Breathe in…', open: 'sustain', cap: 40, sing: [{ m, t: 0, d: 40 }], singDur: 40, tol: TOL[L - 1], target, swell: L >= 4, prompt: L >= 4 ? 'Hold it: soft → loud → soft' : 'Hold it steady, as long as you can', kind: 'sustain' };
+    });
+  },
+  score: (tr, raw) => scSustain(tr, raw)
+});
+addEx({
+  id: 6, name: 'Interval ladder', group: 'Harmony & ear', mins: 2, mic: true, cat: 'harmony',
+  short: 'Echo, then build, the intervals harmony is made of.',
+  how: 'Levels 1–2: you hear two notes, then the first again; sing the second. Level 3 up: you hear one note and sing the named interval from it, with a song hint. The target stays hidden until you’ve sung.',
+  why: 'Harmony is intervals. Hearing a 3rd or a 5th from any note is how you find your part.',
+  build(L) {
+    const { lo, hi } = wr();
+    const sets = [[4, 7, 12], [2, 4, 5, 7, 9], [3, 4, 5, 7, 9], [-3, -4, -5, -7, 3, 9], [6, 8, 10, -9, -12, -7]][L - 1];
+    return Array.from({ length: 8 }, () => {
+      const iv = pick(sets), root = ri(Math.max(lo, lo - iv), Math.min(hi, hi - iv)), m = root + iv;
+      const echo = L <= 2;
+      const cue = echo ? [{ m: root, t: 0, d: 0.8 }, { m, t: 0.9, d: 0.8 }, { m: root, t: 1.8, d: 0.8 }] : [{ m: root, t: 0, d: 1.1 }];
+      const hint = IVH[iv] ? ' Think ' + IVH[iv] + '.' : '';
+      return { label: ivText(iv).toLowerCase() + ' from ' + nn(root), cue, cueDur: echo ? 2.7 : 1.2, gap: 0.4, sing: [{ m, t: 0, d: 2.2 }], singDur: 2.2, hidden: true, tol: TOL[L - 1], prompt: echo ? 'Sing the SECOND note' : 'Sing a ' + ivText(iv) + '.' + hint, kind: 'held' };
+    });
+  },
+  score: (tr, raw) => scHeld(tr, raw, 0.05, true)
+});
+addEx({
+  id: 7, name: 'Find the note', group: 'Harmony & ear', mins: 3, mic: true, cat: 'harmony',
+  short: 'A chord plays; sing the note you’re asked for.',
+  how: 'Listen to the chord, then sing the requested note: lowest, middle or highest. Level 3 uses four-note chords; level 4 asks for the tenor or bass of a full choir chord; level 5 plays two chords and asks about the second. Hum through the chord in your head from the bottom up before you sing.',
+  why: 'Pulling one voice out of a chord is the core skill of singing harmony, especially inner parts like tenor.',
+  build(L) { const { lo, hi } = wr(); return chordTrials(L, 8, null, lo, hi); },
+  score: (tr, raw) => scHeld(tr, raw, 0.05, true)
+});
+addEx({
+  id: 8, name: 'Hold your part', group: 'Harmony & ear', mins: 2, mic: true, cat: 'harmony',
+  short: 'Keep your note while another voice sings against you.',
+  how: 'Hear your note, then start it on the clicks. Another voice comes in (from level 3 it moves) and you hold your note without drifting toward it. Earbuds give the most honest score, because the other voice can leak into the microphone.',
+  why: 'Independence: holding a harmony while another line pulls at your ear.',
+  build(L) { const { lo, hi } = wr(); return holdTrials(L, 6, lo, hi, partFor()); },
+  score: (tr, raw) => scHold(tr, raw)
+});
+addEx({
+  id: 9, name: 'Part singing', group: 'Harmony & ear', mins: 3, mic: true, cat: 'harmony',
+  short: 'Sing the tenor or bass line of a four-part progression.',
+  how: 'Your line plays first. After two clicks, sing it while the other parts play. As you level up, your own part gets quieter, then disappears and you carry it alone. Earbuds give the most honest score.',
+  why: 'This is the real skill: taking a part in four-part harmony and holding it.',
+  build(L) {
+    const part = partFor(), { lo, hi } = wr(), vi = part === 'bass' ? 3 : 2;
+    const nd = [1.5, 1.3, 1.15, 1.0, 0.9][L - 1], ext = [0, 0, 1, 1, 2][L - 1], mineG = [1, 0.8, 0.35, 0, 0][L - 1];
+    return shuffle(PROGS.slice()).slice(0, 3).map(p => {
+      const line = p.ch.map(c => c[vi]);
+      let best = null;
+      for (let tp = -6; tp <= 7; tp++) {
+        const mn = Math.min(...line) + tp, mx = Math.max(...line) + tp;
+        if (part === 'tenor' ? (mn < lo || mx > hi + ext) : (mn < lo - ext || mx > hi)) continue;
+        const val = part === 'tenor' ? mx : -mn;
+        if (!best || val > best.val) best = { tp, val };
+      }
+      const tp = best ? best.tp : clamp(Math.round((lo + hi) / 2 - mean(line)), -12, 12);
+      const chords = p.ch.map(c => c.map(x => x + tp));
+      const mine = chords.map(c => c[vi]);
+      const accomp = [];
+      chords.forEach((c, k) => {
+        accomp.push({ m: c.filter((_, j) => j !== vi), t: k * nd, d: nd * 0.97, kind: 'pad', g: 0.9 });
+        if (mineG > 0) accomp.push({ m: mine[k], t: k * nd, d: nd * 0.97, kind: L === 1 ? 'piano' : 'pad', g: mineG });
+        else if (L === 4 && k === 0) accomp.push({ m: mine[0], t: 0, d: nd * 0.97, kind: 'pad', g: 0.6 });
+      });
+      const cue = L <= 3 ? mine.map((m, k) => ({ m, t: k * nd * 0.8, d: nd * 0.75, kind: 'piano' })) : [{ m: mine[0], t: 0, d: 1.2, kind: 'piano' }];
+      return { label: p.name + ', ' + keyName(p, tp), cue, cueDur: L <= 3 ? mine.length * nd * 0.8 + 0.2 : 1.4, gap: 0.3, count: { n: 2, beat: nd }, sing: mine.map((m, k) => ({ m, t: k * nd, d: nd })), singDur: nd * mine.length, accomp, tol: TOL[L - 1], prompt: 'Sing the ' + part.toUpperCase() + ' line', kind: 'pattern', along: true, part };
+    });
+  },
+  score: (tr, raw) => scPattern(tr, raw, true)
+});
+addEx({
+  id: 10, name: 'Which part?', group: 'Harmony & ear', mins: 2, mic: false, quiz: true, cat: 'harmony',
+  short: 'Listening only: name the part that sang, or the voice that moved.',
+  how: 'A four-part chord plays, then a single note from it: tap the part that sang it. From level 3 you hear two chords where one voice moves; tap which one. No microphone needed, so this one works anywhere, including inside Claude.',
+  why: 'Ear training for hearing inner voices, the tenor especially.',
+  build(L) {
+    return Array.from({ length: 10 }, () => {
+      const p = pick(PROGS), tp = ri(-3, 4), c = pick(p.ch).map(x => x + tp);
+      if (L <= 2) { const ans = ri(0, 3); return { kind: 'which', chord: c, ans, probe: c[ans] }; }
+      const v = ri(0, 3), c2 = c.slice();
+      c2[v] += L === 3 ? pick([-2, 2]) : pick([-1, 1]);
+      return { kind: 'moved', chord: c, chord2: c2, ans: v };
+    });
+  }
+});
+addEx({
+  id: 11, name: 'High range builder', group: 'Range', mins: 2, mic: true, cat: null,
+  short: 'Sliding fifths that rise to just past your top note.',
+  how: 'Slide 1-5-1 on “ng” or “oo”, each round a half step higher, finishing a little past your current top note. Keep it light and let it flip into head voice; volume is not the goal up here. Stop if anything strains.',
+  why: 'Extends the top of your voice toward the tenor zone (G4 and up).',
+  build(L) {
+    const { lo, hi } = wr(), ext = [1, 2, 2, 3, 3][L - 1], nd = [0.6, 0.55, 0.5, 0.46, 0.42][L - 1];
+    return uniq([5, 4, 3, 2, 1, 0].map(k => Math.max(lo, hi + ext - 7 - k))).map(r => patternTrial(r, [0, 7, 0], nd, L, nn(r) + '–' + nn(r + 7) + '–' + nn(r), { durs: [1, 1.6, 1.6], prompt: 'Slide up and back: “ng” or “oo”, light' }));
+  },
+  score: (tr, raw) => scPattern(tr, raw)
+});
+addEx({
+  id: 12, name: 'Low range builder', group: 'Range', mins: 2, mic: true, cat: null,
+  short: '5-4-3-2-1 falling to just below your lowest note.',
+  how: 'Sing 5-4-3-2-1 on a relaxed, speech-like “uh”, each round a half step lower, finishing just below your lowest note. Let the volume drop as you go down and keep your jaw loose. Never press down on the low notes.',
+  why: 'Opens the bottom of your voice for bass lines (F2 and below).',
+  build(L) {
+    const { lo, hi } = wr(), ext = [1, 1, 2, 2, 3][L - 1], nd = [0.5, 0.46, 0.42, 0.4, 0.38][L - 1];
+    return uniq([5, 4, 3, 2, 1, 0].map(k => Math.min(hi - 7, lo - ext + k))).map(r => patternTrial(r, [7, 5, 4, 2, 0], nd, L, nn(r + 7) + ' down to ' + nn(r), { prompt: 'Relaxed “uh”, quieter as you go down' }));
+  },
+  score: (tr, raw) => scPattern(tr, raw)
+});
+
+// ---------- voice check (assessment) ----------
+const AST = [
+  { key: 'quiet', name: 'Room check', inst: 'Stay quiet for two seconds while the app listens to the room.' },
+  { key: 'low', name: 'Lowest note', inst: 'Hear a middle note, then slide down on “ah” to your lowest clear note and hold it for a second. It stops by itself, or tap Done.' },
+  { key: 'high', name: 'Highest note, full voice', inst: 'Slide up on “ah” to the highest note you can sing in full voice (not falsetto) and hold it for a second.' },
+  { key: 'fals', name: 'Highest note, head voice', inst: 'Optional: slide up as high as you can in head voice or falsetto and hold the top. Skip it if you like.', optional: true },
+  { key: 'match', name: 'Pitch matching', inst: 'Hear each note, then sing it back on “ah” and hold it.' },
+  { key: 'scale', name: 'Five-tone scale', inst: 'Listen, wait for two clicks, then sing the pattern back in tempo.' },
+  { key: 'sustain', name: 'Long tone', inst: 'Breathe in, then hold the note on “ah” for as long as it stays steady.' },
+  { key: 'chord', name: 'Find the note', inst: 'A chord plays. Sing the note you’re asked for.' },
+  { key: 'hold', name: 'Hold your part', inst: 'Start your note on the clicks and keep it steady when another voice comes in.' }
+];
+function astBuild(key, A) {
+  const lo = A.low == null ? 45 : A.low, hi = A.high == null ? 64 : Math.max(A.high, lo + 10), span = hi - lo;
+  switch (key) {
+    case 'quiet': return [{ label: 'Room', open: 'quiet', cap: 2.2, cueDur: 0, gap: 0.1, prompt: 'Shh… listening to the room' }];
+    case 'low': return [{ label: 'Lowest', open: 'low', cap: 16, cue: [{ m: 52, t: 0, d: 1 }], cueDur: 1.1, gap: 0.3, prompt: 'Slide down, hold your lowest clear note' }];
+    case 'high': return [{ label: 'Highest', open: 'high', cap: 16, cue: [{ m: 55, t: 0, d: 1 }], cueDur: 1.1, gap: 0.3, prompt: 'Slide up, hold your highest full-voice note' }];
+    case 'fals': return [{ label: 'Head voice', open: 'high', cap: 16, cue: [{ m: 60, t: 0, d: 1 }], cueDur: 1.1, gap: 0.3, prompt: 'Head voice: slide up and hold the top' }];
+    case 'match': return spreadNotes(lo + 1, hi - 1, 6).map(m => heldTrial(m, 2.4, 'Match it: hold “ah”', 2));
+    case 'scale': return [lo + 2, lo + 5].map(r => patternTrial(r, [0, 2, 4, 5, 7, 5, 4, 2, 0], 0.34, 2, 'Key of ' + nn(r)));
+    case 'sustain': { const m = lo + Math.round(span * 0.4); return [{ label: nn(m), cue: [{ m, t: 0, d: 1.2, kind: 'piano' }], cueDur: 1.3, gap: 1.5, gapText: 'Breathe in…', open: 'sustain', cap: 45, sing: [{ m, t: 0, d: 45 }], singDur: 45, tol: 40, target: 20, prompt: 'Hold it steady, as long as you can', kind: 'sustain' }]; }
+    case 'chord': return chordTrials(2, 4, ['mid', 'low', 'high', 'mid'], lo, hi);
+    case 'hold': return holdTrials(2, 2, lo, hi, S.settings.focus === 'bass' ? 'bass' : 'tenor');
+  }
+  return [];
+}
+function astScore(key, tr, raw) {
+  if (key === 'quiet') { const rs = raw.frames.map(f => f.r).sort((a, b) => a - b); return { rms: rs.length ? rs[Math.floor(rs.length * 0.9)] : 0.003, label: 'Room' }; }
+  if (key === 'low' || key === 'high' || key === 'fals') return { notes: stableNotes(raw.frames, 0.35, 0.7, 0.8).map(s => s.m), label: tr.label };
+  if (key === 'match') return scHeld(tr, raw);
+  if (key === 'scale') return scPattern(tr, raw);
+  if (key === 'sustain') return scSustain(tr, raw);
+  if (key === 'chord') return scHeld(tr, raw, 0.05, true);
+  if (key === 'hold') return scHold(tr, raw);
+  return {};
+}
+function astSummary(key, rs, A) {
+  const v = rs.filter(r => r && !r.skip);
+  if (key === 'quiet') {
+    const n = v.length ? v[0].rms : 0.003;
+    S.gate = clamp(n * 1.8, 0.002, 0.015); save();
+    return { ok: true, text: n < 0.004 ? 'Nice and quiet.' : n < 0.015 ? 'A little background noise. That’s fine.' : 'It’s noisy here. Scores will be more reliable somewhere quieter.' };
+  }
+  if (key === 'low' || key === 'high' || key === 'fals') {
+    const ns = v.length ? v[0].notes : [];
+    if (!ns.length) return { ok: key === 'fals', text: key === 'fals' ? 'No head-voice note caught; skipped.' : 'I didn’t catch a steady note. Try again a little louder, and hold the last note for a full second.' };
+    const m = Math.round(key === 'low' ? Math.min(...ns) : Math.max(...ns));
+    if (key === 'low') { A.low = m; return { ok: true, text: 'Lowest clear note: <b>' + nn(m) + '</b>.' }; }
+    if (key === 'high') {
+      if (A.low != null && m - A.low < 7) return { ok: false, text: 'I heard ' + nn(m) + ' as your top, which is close to your bottom note. Slide up further and hold the top note for a second.' };
+      A.high = m; return { ok: true, text: 'Highest full-voice note: <b>' + nn(m) + '</b>' + (A.low != null ? ', a range of ' + (m - A.low) + ' half steps.' : '.') };
+    }
+    if (m > (A.high || 0)) { A.fals = m; return { ok: true, text: 'Head-voice top: <b>' + nn(m) + '</b>.' }; }
+    return { ok: true, text: 'Head voice topped out at ' + nn(m) + ', no higher than full voice; noted.' };
+  }
+  if (key === 'match') { A.match = rs; const h = v.filter(r => r.hit).length, e = v.filter(r => !r.miss && !r.oct); return { ok: true, text: h + ' of ' + rs.length + ' within ±40¢' + (e.length ? '; on average ' + Math.round(mean(e.map(r => Math.abs(r.err)))) + '¢ off, ' + lean(mean(e.map(r => r.err))) : '') + '.' }; }
+  if (key === 'scale') { A.scale = rs; const h = v.reduce((s, r) => s + r.hits, 0), n = v.reduce((s, r) => s + r.n, 0); return { ok: true, text: h + ' of ' + n + ' notes on pitch.' }; }
+  if (key === 'sustain') { A.sustain = rs; const r = v[0]; return { ok: true, text: !r || r.miss ? 'No steady note caught.' : 'Held ' + r.dur.toFixed(1) + ' s, wandering ±' + Math.round(r.wander) + '¢.' }; }
+  if (key === 'chord') { A.chord = rs; return { ok: true, text: 'Found ' + v.filter(r => r.hit).length + ' of ' + rs.length + ' notes' + (v.some(r => r.oct) ? ' (some in the wrong octave)' : '') + '.' }; }
+  if (key === 'hold') { A.hold = rs; return { ok: true, text: 'Held ' + v.filter(r => r.hit).length + ' of ' + rs.length + ' against the other voice.' }; }
+  return { ok: true, text: '' };
+}
+function assessResult(A) {
+  const low = A.low, high = A.high, span = high - low, sc = {}, obs = [];
+  sc.range = clamp(Math.round((span - 14) / 12 * 100), 0, 100);
+  const pm = (A.match || []).filter(r => r && !r.skip);
+  const pmE = pm.map(r => r.miss || r.oct ? 100 : Math.abs(r.err));
+  const absMean = pmE.length ? mean(pmE) : 100;
+  const good = pm.filter(r => !r.miss && !r.oct);
+  const signed = good.length ? mean(good.map(r => r.err)) : 0;
+  const settles = good.filter(r => r.settle != null).map(r => r.settle), settle = settles.length ? median(settles) : null;
+  let p = 100 - Math.max(0, absMean - 8) * 1.6;
+  if (settle != null && settle > 0.4) p -= Math.min(15, (settle - 0.4) * 25);
+  sc.pitch = clamp(Math.round(p), 0, 100);
+  const scl = (A.scale || []).filter(r => r && !r.skip);
+  sc.agility = scl.length ? Math.round(mean(scl.map(r => r.score))) : 0;
+  const su = (A.sustain || [])[0] || { miss: true };
+  const wS = su.miss ? 0 : clamp(100 - (su.wander - 6) * 4, 0, 100), cS = su.miss ? 0 : clamp((su.clar - 0.8) / 0.15 * 100, 0, 100), vS = su.miss ? 0 : clamp(100 - (su.dbsd - 1.5) * 20, 0, 100);
+  sc.steady = Math.round(0.5 * wS + 0.3 * cS + 0.2 * vS);
+  sc.breath = su.miss ? 0 : clamp(Math.round((su.dur - 6) / 16 * 100), 0, 100);
+  const hr = [...(A.chord || []), ...(A.hold || [])].filter(r => r && !r.skip);
+  sc.harmony = hr.length ? Math.round(mean(hr.map(r => r.score))) : 0;
+  const overall = Math.round(CATS.reduce((s, k) => s + sc[k] * W8[k], 0));
+  const tg = GOAL.tenor - high, bg = low - GOAL.bass;
+  obs.push({ cat: 'range', text: 'Your clear range is <b>' + nn(low) + '–' + nn(high) + '</b> (' + span + ' half steps)' + (A.fals ? ', with head voice up to ' + nn(A.fals) : '') + '. ' + (tg > 0 ? 'Tenor lines reach G4: ' + plural(tg, 'half step') + ' above your top. ' : 'You already reach tenor’s G4. ') + (bg > 0 ? 'Bass lines reach F2: ' + plural(bg, 'half step') + ' below your bottom.' : 'You already reach bass’s F2.') });
+  if (good.length) {
+    const hiN = good.filter(r => r.target >= (low + high) / 2), loN = good.filter(r => r.target < (low + high) / 2);
+    let t = 'Matching notes you were on average <b>' + Math.round(absMean) + '¢</b> off' + (Math.abs(signed) >= 8 ? ', leaning ' + lean(signed) : '') + '.';
+    if (hiN.length && loN.length) { const a = mean(hiN.map(r => r.err)), b = mean(loN.map(r => r.err)); if (a - b < -15) t += ' Higher notes sagged flatter (' + lean(a) + ') than lower ones.'; else if (a - b > 15) t += ' Higher notes ran sharper (' + lean(a) + ') than lower ones.'; }
+    if (settle != null) t += settle < 0.1 ? ' You landed on pitch almost immediately.' : ' You settled onto pitch in about ' + settle.toFixed(1) + ' s' + (settle > 0.45 ? ', a little slow: aim to start right on the note.' : '.');
+    obs.push({ cat: 'pitch', text: t });
+  } else obs.push({ cat: 'pitch', text: 'I couldn’t hear clear pitch-matching notes; your pitch score is a placeholder until the next check.' });
+  if (!su.miss) obs.push({ cat: 'steady', text: 'Your long tone lasted <b>' + su.dur.toFixed(1) + ' s</b> and wandered ±' + Math.round(su.wander) + '¢. Tone clarity was ' + (su.clar > 0.92 ? 'clear' : su.clar > 0.87 ? 'mostly clear' : 'a little breathy') + (su.vib ? ', with natural vibrato around ' + su.vibRate.toFixed(1) + ' per second' : '') + '.' });
+  if (scl.length) {
+    const h = scl.reduce((s, r) => s + r.hits, 0), n = scl.reduce((s, r) => s + r.n, 0), dE = scl.map(r => r.descE).filter(x => x != null), aE = scl.map(r => r.ascE).filter(x => x != null);
+    obs.push({ cat: 'agility', text: 'On the five-tone scale you hit <b>' + h + ' of ' + n + '</b> notes' + (dE.length && aE.length && mean(dE) - mean(aE) < -12 ? '; the way down drifted flat' : '') + '.' });
+  }
+  if (hr.length) {
+    const ch = (A.chord || []).filter(r => r && !r.skip), mids = ch.filter(r => r.ask === 'mid');
+    obs.push({ cat: 'harmony', text: 'You found <b>' + ch.filter(r => r.hit).length + ' of ' + ch.length + '</b> chord notes' + (mids.length ? ' (middle notes: ' + mids.filter(r => r.hit).length + ' of ' + mids.length + ')' : '') + (ch.some(r => r.oct) ? ', some in the wrong octave' : '') + '.' + ((A.hold || []).length ? ' Against a second voice you held ' + (A.hold || []).filter(r => r && r.hit).length + ' of ' + (A.hold || []).length + '.' : '') });
+  }
+  return { d: todayStr(), low, high, fals: A.fals || null, scores: sc, overall, obs, signed, settle };
+}
+
+// ---------- coaching ----------
+const TIPS = {
+  high: 'Top notes come from lighter weight, not more push. Sirens on “ng” or a lip trill help you cross into head voice; practise tenor-zone notes (D4–G4) at medium-soft volume. Exercises 11 and 1.',
+  low: 'Low notes want a relaxed throat and less air, not pressure. Sing them at speaking volume with a loose jaw, and never press your larynx down. Exercises 12 and 1.',
+  pitch: 'Hear it before you sing it: let the reference ring in your head for a beat, then start the note quietly and listen for it to lock. Exercises 2, then 6.',
+  flat: 'You tend to land flat. That usually means support fading or under-reaching: aim for the top of the note and keep the air moving through the end of it.',
+  sharp: 'You tend to land sharp, often from extra effort. Ease the volume back a little and let the note settle onto the pitch.',
+  settle: 'You take a moment to find the pitch. Hum the note silently before you sing, then start in the centre of it instead of scooping up from below.',
+  steady: 'A wandering long tone usually means uneven airflow. Breathe low, then let the air out at a steady rate, like a slow leak. Exercise 5.',
+  clarity: 'There’s some breathiness in your tone. Start with a gentle “ng” or “mm” to find a clear, buzzy onset, then open to “ah” and keep that buzz.',
+  breath: 'Build sustain with a daily hiss: breathe in for 4, hiss “sss” as long and evenly as you can, and try to beat yesterday’s time. Exercise 5 tracks it.',
+  agility: 'Learn the pattern slower than you need, with clean connected notes, then speed up. Watch the notes on the way down; they tend to sag flat. Exercises 3 and 4.',
+  harmony: 'Inner voices are the hardest to hear. Hum each note of a chord from the bottom up, then choose yours. When you sing a part, cup a hand behind one ear to hear yourself better. Exercises 7, 8 and 9.'
+};
+function catTip(k, res) {
+  if (k === 'range') { const f = S.settings.focus, r = res || curRange(); if (f === 'bass') return TIPS.low; if (f === 'tenor') return TIPS.high; return (GOAL.tenor - r.high) >= (r.low - GOAL.bass) ? TIPS.high : TIPS.low; }
+  if (k === 'pitch') return TIPS.pitch;
+  return TIPS[k] || '';
+}
+function tipsFor(ex, rs) {
+  const v = rs.filter(r => r && !r.skip), out = [];
+  const sv = v.map(r => r.signed != null ? r.signed : (r.err != null && !r.oct && !r.hidden ? r.err : null)).filter(x => x != null);
+  const sm = sv.length ? mean(sv) : 0;
+  if (sm < -12) out.push(TIPS.flat); else if (sm > 12) out.push(TIPS.sharp);
+  if (ex.id === 2) { const st = v.map(r => r.settle).filter(x => x != null); if (st.length && median(st) > 0.45) out.push(TIPS.settle); }
+  if (ex.id === 5) {
+    const w = mean(v.filter(r => !r.miss).map(r => r.wander)), c = mean(v.filter(r => !r.miss).map(r => r.clar)), d = mean(v.filter(r => !r.miss).map(r => r.dur));
+    if (v.some(r => r.vib)) out.push('Nice: there’s natural vibrato in your long tones. Keep it relaxed rather than adding it on purpose.');
+    if (w > 14) out.push(TIPS.steady);
+    if (c < 0.87) out.push(TIPS.clarity);
+    if (v.length && d < v[0].target) out.push(TIPS.breath);
+    if (v.some(r => r.swell != null && r.swell < 3)) out.push('The swell was small. Start softer than feels natural, so there is room to grow in the middle.');
+  }
+  if (ex.id === 6 || ex.id === 7) {
+    if (v.some(r => r.oct)) out.push('Some notes were the right note in the wrong octave. That still means you heard it; now place it where the chord sits.');
+    const mids = v.filter(r => ['mid', 'b2', 'b3', 'tenor'].includes(r.ask));
+    if (mids.length && mids.filter(r => r.hit).length < mids.length / 2) out.push(TIPS.harmony);
+  }
+  if (ex.id === 8 && v.some(r => r.pulled)) out.push('You drifted toward the other voice. Lock your note in before it enters, and feel it in your body rather than chasing what you hear.');
+  if (ex.id === 9 && v.length && mean(v.map(r => r.score)) < 70) out.push(TIPS.harmony);
+  if ([3, 4, 11, 12].includes(ex.id)) {
+    const dE = v.map(r => r.descE).filter(x => x != null), aE = v.map(r => r.ascE).filter(x => x != null);
+    if (dE.length && aE.length && mean(dE) - mean(aE) < -12) out.push('Your notes on the way down sag flat. Think of each lower note as staying “up”, and keep the air moving.');
+    if (ex.id !== 12 && v.length && v[v.length - 1].topMiss) out.push(TIPS.high);
+    if (ex.id === 12 && v.length && v[v.length - 1].missed > 0) out.push(TIPS.low);
+  }
+  if (ex.id === 1) out.push('Sirens are for loosening up: light and easy beats loud and accurate. If the line moves too fast, sing a smaller slide; it widens as you level up.');
+  if (ex.id === 10) { const m = v.filter(r => !r.ok).map(r => r.ans); if (m.filter(x => x === 1 || x === 2).length >= 2) out.push('Inner parts (alto and tenor) were the hardest. That’s normal. Replay each chord and hum it from the bottom note up before answering.'); }
+  if (!out.length) {
+    const s = v.length ? mean(v.map(r => r.score || 0)) : 0;
+    out.push(s >= 85 ? 'Strong work. Two strong runs in a row move this exercise up a level.' : s >= 60 ? 'Solid. Repeat it tomorrow and aim to land each note a touch earlier and cleaner.' : 'Keep at it. Go slower, listen longer before you sing, and use the readout to feel where the note sits.');
+  }
+  return out.slice(0, 2);
+}
+
+// ---------- progress model ----------
+function applyLevel(id, score) {
+  const L = S.levels[id] || 1, st = S.streak[id] || 0;
+  if (score >= 85) { if (st >= 1 && L < 5) { S.levels[id] = L + 1; S.streak[id] = 0; return 1; } S.streak[id] = st + 1; return 0; }
+  S.streak[id] = 0;
+  if (score < 45 && L > 1) { S.levels[id] = L - 1; return -1; }
+  return 0;
+}
+function updateReach(fr) {
+  const sn = stableNotes(fr);
+  if (!sn.length || !S.range) return null;
+  const lo = Math.round(Math.min(...sn.map(s => s.m))), hi = Math.round(Math.max(...sn.map(s => s.m)));
+  S.reach = S.reach || { low: S.range.low, high: S.range.high };
+  const out = {};
+  if (lo < S.reach.low && lo >= S.range.low - 4) { S.reach.low = lo; out.low = lo; }
+  if (hi > S.reach.high && hi <= S.range.high + 4) { S.reach.high = hi; out.high = hi; }
+  return out.low != null || out.high != null ? out : null;
+}
+function rangeScore(r) { return clamp(Math.round((r.high - r.low - 14) / 12 * 100), 0, 100); }
+function adjusted(sc) {
+  const a = Object.assign({}, sc), r = curRange(), f = S.settings.focus;
+  const tg = Math.max(0, GOAL.tenor - r.high), bg = Math.max(0, r.low - GOAL.bass);
+  a.range = Math.min(a.range, 100 - (f === 'tenor' ? tg : f === 'bass' ? bg : Math.max(tg, bg)) * 12);
+  return a;
+}
+function priorities(sc) { const a = adjusted(sc); return CATS.slice().sort((x, y) => a[x] - a[y]); }
+const POOL = () => ({
+  range: S.settings.focus === 'tenor' ? [11, 4, 11] : S.settings.focus === 'bass' ? [12, 3, 12] : [11, 12, 4],
+  pitch: [2, 6], steady: [5, 2], breath: [5], agility: [3, 4], harmony: [7, 9, 8, 6]
+});
+function planDays(sc) {
+  const order = priorities(sc), P = POOL(), harm = [7, 9, 8, 10, 9, 7], days = [];
+  for (let d = 0; d < 6; d++) {
+    const list = [1];
+    const add = id => { if (!list.includes(id) && list.length < 5) list.push(id); };
+    add(P[order[0]][d % P[order[0]].length]);
+    add(P[order[1]][(d + 1) % P[order[1]].length]);
+    add(harm[d]);
+    const pc2 = order[2 + (d % 2)];
+    add(P[pc2][d % P[pc2].length]);
+    if (list.length < 5) add([2, 3, 5, 6][d % 4]);
+    days.push(list);
+  }
+  return days;
+}
+function buildPlan() { const A = lastA(); if (!A) return; S.plan = { made: todayStr(), week: S.assessments.length, days: planDays(S.skills || A.scores), day: 0, done: {} }; }
+function remainingToday() { const P = S.plan; if (!P || P.day >= P.days.length) return []; const done = P.done[P.day] || []; return P.days[P.day].filter(id => !done.includes(id)); }
+function reassessDue() { const A = lastA(), P = S.plan; if (!A) return false; return (P && P.day >= P.days.length) || dayNum(todayStr()) - dayNum(A.d) >= 9; }
+function markPractice() { const t = todayStr(); if (!S.days.includes(t)) S.days.push(t); if (S.days.length > 400) S.days.splice(0, S.days.length - 400); }
+
+// ---------- piano roll ----------
+const RC = { bg: '#12110f', lane: 'rgba(255,255,255,0.035)', gridC: 'rgba(255,255,255,0.13)', key: '#efe9dc', keyB: '#2a2723', keyLab: '#5a544b', now: 'rgba(255,255,255,0.28)', trace: 'rgba(248,244,234,0.9)', ok: '#41d081', warn: '#ffb02e', gold: '#e8c37a', ten: '#ff6b49', bas: '#809eff', acc: 'rgba(255,255,255,0.10)' };
+const ROLL = { cv: null, g: null, W: 0, H: 0, dpr: 1, vlo: 45, vhi: 64, init: false };
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+function sizeRoll() {
+  const cv = $('#roll'), r = cv.getBoundingClientRect();
+  ROLL.cv = cv; ROLL.g = cv.getContext('2d'); ROLL.dpr = Math.min(2, window.devicePixelRatio || 1);
+  ROLL.W = r.width; ROLL.H = r.height;
+  cv.width = Math.max(1, Math.round(r.width * ROLL.dpr)); cv.height = Math.max(1, Math.round(r.height * ROLL.dpr));
+  if (!DET.on && !$('#runner').hidden) drawRoll(AE.ctx ? AE.ctx.currentTime : 0);
+}
+function rrect(g, x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function drawRoll(now) {
+  const g = ROLL.g, W = ROLL.W, H = ROLL.H;
+  if (!g || W < 10 || H < 10) return;
+  g.setTransform(ROLL.dpr, 0, 0, ROLL.dpr, 0, 0);
+  g.fillStyle = RC.bg; g.fillRect(0, 0, W, H);
+  const D = RUN.disp, ms = [];
+  if (D) {
+    D.cue.forEach(n => (Array.isArray(n.m) ? n.m : [n.m]).forEach(x => ms.push(x)));
+    D.sing.forEach(n => { if (!(D.tr.hidden && !D.reveal)) ms.push(n.m); });
+    if (D.cLo != null) ms.push(D.cLo, D.cHi);
+  }
+  const cur = DET.cur && DET.cur.m != null && now - LAT - DET.cur.t < 0.3 ? DET.cur.m : null;
+  let lo, hi;
+  if (ms.length) { lo = Math.min(...ms); hi = Math.max(...ms); }
+  else if (cur != null) { lo = cur - 5; hi = cur + 5; }
+  else { const r = wr(); lo = r.lo; hi = r.hi; }
+  if (cur != null && cur > lo - 10 && cur < hi + 10) { lo = Math.min(lo, cur); hi = Math.max(hi, cur); }
+  const span = Math.max(11, hi - lo + 5), c0 = (lo + hi) / 2, tlo = c0 - span / 2, thi = c0 + span / 2;
+  if (!ROLL.init) { ROLL.vlo = tlo; ROLL.vhi = thi; ROLL.init = true; }
+  ROLL.vlo += (tlo - ROLL.vlo) * 0.12; ROLL.vhi += (thi - ROLL.vhi) * 0.12;
+  const vlo = ROLL.vlo, vhi = ROLL.vhi, rh = H / (vhi - vlo);
+  const y = m => H - (m - vlo + 0.5) * rh + rh / 2;
+  const KW = 42, X0 = KW + 2, PW = W - X0, nowX = X0 + PW * 0.62, SEC = clamp(PW / 75, 3.6, 8);
+  const x = t => nowX + (t - now) / SEC * PW;
+  g.textBaseline = 'middle'; g.font = '700 13px Inter, system-ui, sans-serif';
+  for (let m = Math.floor(vlo) - 1; m <= Math.ceil(vhi) + 1; m++) {
+    const yy = y(m), bl = isBlack(m);
+    if (bl) { g.fillStyle = RC.lane; g.fillRect(X0, yy - rh / 2, PW, rh); }
+    if (pc(m) === 0) { g.fillStyle = RC.gridC; g.fillRect(X0, yy + rh / 2 - 0.5, PW, 1); }
+    g.fillStyle = bl ? RC.keyB : RC.key;
+    g.fillRect(0, yy - rh / 2 + 0.5, bl ? KW * 0.62 : KW, Math.max(1, rh - 1));
+    if (pc(m) === 0 && rh >= 12) { g.fillStyle = RC.keyLab; g.fillText(nn(m), 5, yy); }
+  }
+  if (cur != null) { g.fillStyle = 'rgba(65,208,129,0.55)'; g.fillRect(0, y(Math.round(cur)) - rh / 2 + 0.5, KW, Math.max(1, rh - 1)); }
+  const col = D && D.tr.part === 'bass' ? RC.bas : D && D.tr.part === 'tenor' ? RC.ten : RC.gold;
+  g.save(); g.beginPath(); g.rect(X0, 0, PW, H); g.clip();
+  if (D) {
+    D.acc.forEach(n => (Array.isArray(n.m) ? n.m : [n.m]).forEach(m => { const x0 = x(n.t), w = n.d / SEC * PW; if (x0 > W || x0 + w < X0) return; g.fillStyle = RC.acc; rrect(g, Math.max(X0, x0), y(m) - rh * 0.3, w, rh * 0.6, 4); g.fill(); }));
+    g.lineWidth = 1.6; g.strokeStyle = rgba(col, 0.75);
+    D.cue.forEach(n => (Array.isArray(n.m) ? n.m : [n.m]).forEach(m => { const x0 = x(n.t), w = Math.max(4, n.d / SEC * PW); if (x0 > W || x0 + w < X0) return; rrect(g, x0, y(m) - rh * 0.34, w, rh * 0.68, 6); g.stroke(); }));
+    if (!(D.tr.hidden && !D.reveal)) {
+      D.sing.forEach(n => {
+        const x0 = x(n.t), w = Math.max(4, n.d / SEC * PW);
+        if (x0 > W || x0 + w < X0) return;
+        const act = now >= n.t && now <= n.t + n.d;
+        g.fillStyle = rgba(col, act ? 0.62 : 0.34); rrect(g, x0, y(n.m) - rh * 0.38, w, rh * 0.76, 6); g.fill();
+        if (w > 34 && rh >= 13 && x0 + 4 > X0) { g.fillStyle = '#fff'; g.fillText(nn(n.m), x0 + 6, y(n.m)); }
+      });
+    }
+    if (D.curve) {
+      g.strokeStyle = rgba(col, 0.38); g.lineWidth = Math.max(6, rh * 0.9); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+      let st = false;
+      for (let t = D.Ts; t <= D.Te + 0.001; t += 0.04) { const xx = x(t); if (xx < X0 - 30 || xx > W + 30) { st = false; continue; } const yy = y(D.curve(t)); if (!st) { g.moveTo(xx, yy); st = true; } else g.lineTo(xx, yy); }
+      g.stroke();
+    }
+  }
+  g.fillStyle = RC.now; g.fillRect(nowX, 0, 1.5, H);
+  const tol = D && D.tr.tol ? D.tr.tol : 50, fr = DET.frames;
+  g.lineWidth = 3.4; g.lineCap = 'round';
+  let prev = null;
+  for (let i = 0; i < fr.length; i++) {
+    const f = fr[i], xx = x(f.t);
+    if (xx < X0 || f.m == null) { prev = null; continue; }
+    const yy = y(f.m);
+    if (prev && f.t - prev.t < 0.09) {
+      const tg = targetAt(f.t), e = tg == null ? null : Math.abs(f.m - tg) * 100;
+      g.strokeStyle = e == null ? RC.trace : e <= tol ? RC.ok : e <= tol * 2 ? RC.warn : RC.trace;
+      g.beginPath(); g.moveTo(prev.x, prev.y); g.lineTo(xx, yy); g.stroke();
+    }
+    prev = { t: f.t, x: xx, y: yy };
+  }
+  if (cur != null) {
+    const yy = y(cur);
+    g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.arc(nowX, yy, 12, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(nowX, yy, 6, 0, 7); g.fill();
+  }
+  g.restore();
+}
+function updReadout(now) {
+  if (now - RO.t < 0.07) return;
+  RO.t = now;
+  const f = DET.cur, note = $('#rNote'), cn = $('#rCents'), nd = $('#rNeedle');
+  if (!f || f.m == null || now - LAT - f.t > 0.3) { if (RO.s !== 'none') { note.textContent = '–'; note.className = 'rnote'; cn.textContent = ''; nd.style.left = '50%'; RO.s = 'none'; } return; }
+  RO.s = 'live';
+  const tg = targetAt(f.t);
+  let ref = Math.round(f.m), e = (f.m - ref) * 100, cls = '';
+  if (tg != null && Math.abs(f.m - tg) < 6) { ref = tg; e = (f.m - tg) * 100; const tol = RUN.disp.tr.tol || 50; cls = Math.abs(e) <= tol ? 'ok' : Math.abs(e) <= tol * 2 ? 'warn' : ''; }
+  note.textContent = nn(f.m); note.className = 'rnote ' + cls;
+  cn.textContent = cents(e) + (tg != null && Math.abs(f.m - tg) < 6 ? ' vs ' + nn(ref) : '');
+  nd.style.left = (50 + clamp(e, -50, 50)) + '%';
+}
+
+// ---------- runner UI ----------
+function setPrompt(t, cls) { const p = $('#rPrompt'); p.textContent = t; p.className = 'prompt ' + (cls || ''); }
+function setCtl(state, tr) {
+  const c = $('#rCtl');
+  if (state === 'idle') {
+    const st = RUN.mode === 'assess' ? AST[RUN.step] : null;
+    c.innerHTML = '<button class="btn" data-act="start">' + (RUN.mode === 'free' ? 'Start listening' : RUN.mode === 'assess' && RUN.step === 0 ? 'Begin voice check' : 'Start') + '</button>' + (st && st.optional ? '<button class="btn ghost" data-act="skipStep">Skip this step</button>' : '');
+  } else if (RUN.mode === 'free') c.innerHTML = '<button class="btn" data-act="stop">Stop</button>';
+  else if (tr && (tr.open === 'low' || tr.open === 'high' || tr.open === 'sustain')) c.innerHTML = '<button class="btn" data-act="done">Done</button><button class="btn ghost" data-act="replay">Hear again</button><button class="btn ghost" data-act="stop">Stop</button>';
+  else if (RUN.ex && RUN.ex.quiz) c.innerHTML = '<button class="btn ghost" data-act="stop">Stop</button>';
+  else c.innerHTML = '<button class="btn ghost" data-act="replay">Hear again</button><button class="btn ghost" data-act="skip">Skip</button><button class="btn ghost" data-act="stop">Stop</button>';
+}
+function renderDots() {
+  const n = RUN.trials.length;
+  $('#rDots').innerHTML = Array.from({ length: n }, (_, i) => {
+    const r = RUN.results[i];
+    const cls = r ? (r.skip ? 's' : r.score >= 70 ? 'g' : r.score >= 40 ? 'm' : 'b') : i === RUN.ti && RUN.going ? 'cur' : '';
+    return '<i class="' + cls + '"></i>';
+  }).join('');
+}
+function showMain(main) { $('#rMain').hidden = !main; $('#rRes').hidden = main; $('#rInst').hidden = !main; }
+function openRunner(mode, payload) {
+  Object.assign(RUN, { mode, queue: mode === 'session' ? payload : mode === 'ex' ? [payload] : [], qi: 0, A: mode === 'assess' ? { d: todayStr() } : null, step: 0, all: [], cancel: false, going: false, disp: null, trials: [], results: [] });
+  $('#runner').hidden = false; document.body.classList.add('running');
+  ROLL.init = false;
+  prepCurrent();
+  requestAnimationFrame(sizeRoll);
+}
+function prepCurrent() {
+  GEN++;
+  RUN.results = []; RUN.trials = []; RUN.ti = 0; RUN.disp = null; RUN.going = false; RUN.cancel = false; RUN.all = [];
+  showMain(true);
+  let name, meta, inst;
+  if (RUN.mode === 'assess') { const st = AST[RUN.step]; RUN.ex = { mic: true, id: 'A', name: st.name }; name = st.name; meta = 'Voice check · step ' + (RUN.step + 1) + ' of ' + AST.length; inst = st.inst; }
+  else if (RUN.mode === 'free') { RUN.ex = { mic: true, id: 'F', name: 'Free sing' }; name = 'Free sing'; meta = 'Tuner'; inst = 'Sing anything and watch your pitch on the keys. Green means you’re centred on a note.'; }
+  else { const ex = EX[RUN.queue[RUN.qi]]; RUN.ex = ex; RUN.lvl = S.levels[ex.id] || 1; name = ex.id + '. ' + ex.name; meta = 'Level ' + RUN.lvl + (RUN.mode === 'session' ? ' · ' + (RUN.qi + 1) + ' of ' + RUN.queue.length + ' today' : ''); inst = ex.short + ((ex.id === 8 || ex.id === 9) && S.settings.audio === 'speaker' ? ' Earbuds give the most honest score here.' : ''); }
+  $('#rName').textContent = name; $('#rMeta').textContent = meta; $('#rInst').textContent = inst;
+  $('#rDots').innerHTML = '';
+  const quiz = !!RUN.ex.quiz;
+  $('#rRead').hidden = quiz; $('#roll').hidden = quiz; $('#rQuiz').hidden = !quiz;
+  if (quiz) $('#rQuiz').innerHTML = '<p class="qintro"><b>Ten questions</b>' + (RUN.lvl >= 3 ? 'Two chords play and one voice moves between them. Tap the part that moved.' : 'A four-part chord plays, then one note from it. Tap the part that sang that note.') + ' Replay as often as you like.</p>';
+  setPrompt(quiz || RUN.mode === 'free' ? '' : 'Tap Start when you’re ready', '');
+  setCtl('idle');
+}
+function closeRunner() {
+  GEN++;
+  RUN.cancel = true; RUN.going = false; RUN.rec = false;
+  if (RUN.quizRes) { const f = RUN.quizRes; RUN.quizRes = null; f({ skip: true }); }
+  AE.stopAll(); AE.micOff(); loopStop(); wakeOff();
+  $('#runner').hidden = true; document.body.classList.remove('running');
+  render();
+}
+function stopRun(msg) {
+  RUN.cancel = true;
+  if (RUN.quizRes) { const f = RUN.quizRes; RUN.quizRes = null; f({ skip: true }); }
+  AE.stopAll();
+  if (RUN.mode === 'free') { RUN.going = false; setCtl('idle'); }
+  if (msg) setPrompt(msg, '');
+}
+let WL = null;
+async function wakeOn() { try { if ('wakeLock' in navigator && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } } catch (e) { } }
+function wakeOff() { try { if (WL) WL.release(); } catch (e) { } WL = null; }
+async function ensureMic() {
+  try { await AE.micOn(); loopStart(); return true; }
+  catch (e) { micSheet(e); return false; }
+}
+async function startRun() {
+  if (RUN.going) return;
+  if (!AE.init()) { sheet('<h2>No audio</h2><p>This browser can’t play or analyse audio.</p><div class="btnrow"><button class="btn" data-act="sheetClose">Close</button></div>'); return; }
+  const needMic = RUN.mode === 'assess' || RUN.mode === 'free' || (RUN.ex && RUN.ex.mic);
+  if (needMic && !(await ensureMic())) return;
+  wakeOn();
+  const gen = GEN;
+  RUN.going = true; RUN.cancel = false;
+  if (RUN.mode === 'free') { setCtl('run'); setPrompt('', ''); return; }
+  const key = RUN.mode === 'assess' ? AST[RUN.step].key : null;
+  RUN.trials = key ? astBuild(key, RUN.A) : RUN.ex.build(RUN.lvl);
+  RUN.results = []; RUN.all = [];
+  if (RUN.ex.quiz) { $('#roll').hidden = true; $('#rQuiz').hidden = false; }
+  for (RUN.ti = 0; RUN.ti < RUN.trials.length; RUN.ti++) {
+    if (RUN.cancel || gen !== GEN) break;
+    renderDots();
+    const tr = RUN.trials[RUN.ti];
+    let res;
+    if (RUN.ex.quiz) { setCtl('run'); res = await quizTrial(tr); if (res.skip && RUN.cancel) break; }
+    else {
+      const raw = await playTrial(tr);
+      if (RUN.cancel || gen !== GEN) break;
+      if (raw.restart) { RUN.ti--; continue; }
+      if (!(tr.accomp && tr.accomp.length)) raw.frames.forEach(f => { if (f.t >= raw.Ts - 0.05) RUN.all.push(f); });
+      if (raw.skipped) res = { skip: true, label: tr.label, score: null };
+      else res = key ? astScore(key, tr, raw) : RUN.ex.score(tr, raw, RUN.lvl);
+      if (RUN.disp) RUN.disp.reveal = true;
+      flashResult(tr, res, key);
+    }
+    RUN.results.push(res);
+    renderDots();
+    await sleep(RUN.ex.quiz ? 150 : 900);
+  }
+  if (gen !== GEN) return;
+  RUN.going = false; RUN.rec = false; AE.stopAll();
+  if (RUN.cancel) { RUN.disp = null; setCtl('idle'); renderDots(); return; }
+  if (RUN.mode === 'assess') stepDone(); else exDone();
+}
+function flashResult(tr, r, key) {
+  if (!r || r.skip) { setPrompt('Skipped', ''); return; }
+  if (key === 'quiet') { setPrompt('Got it', 'good'); return; }
+  if (key === 'low' || key === 'high' || key === 'fals') { setPrompt(r.notes.length ? 'Heard ' + nn(key === 'low' ? Math.min(...r.notes) : Math.max(...r.notes)) : 'No steady note heard', r.notes.length ? 'good' : 'meh'); return; }
+  if (r.kind === 'sustain') { setPrompt(r.miss ? 'No steady note heard' : r.dur.toFixed(1) + ' s · ±' + Math.round(r.wander) + '¢', r.miss ? 'meh' : 'good'); return; }
+  if (r.kind === 'pattern') { setPrompt(r.hits + ' of ' + r.n + ' on pitch', r.score >= 70 ? 'good' : 'meh'); return; }
+  if (r.kind === 'glide') { setPrompt(r.score + '% on the line', r.score >= 70 ? 'good' : 'meh'); return; }
+  if (r.miss) { setPrompt('Not heard' + (r.target != null ? ' (it was ' + nn(r.target) + ')' : ''), 'meh'); return; }
+  if (r.oct) { setPrompt('Right note, wrong octave: ' + nn(r.target), 'meh'); return; }
+  if (r.pulled) { setPrompt('Pulled toward the other voice', 'meh'); return; }
+  setPrompt((r.hit ? 'Yes! ' : '') + (tr.hidden ? 'Target ' + nn(r.target) + ', you ' + lean(r.err) : lean(r.err)), r.hit ? 'good' : 'meh');
+}
+function detail(r) {
+  if (!r || r.skip) return 'skipped';
+  if (r.kind === 'quiz') return r.ok ? 'right' : 'it was ' + PARTS[r.ans];
+  if (r.kind === 'glide') return r.score + '% on the line';
+  if (r.kind === 'sustain') return r.miss ? 'no steady note heard' : r.dur.toFixed(1) + ' s · ±' + Math.round(r.wander) + '¢ wander' + (r.vib ? ' · vibrato' : '');
+  if (r.kind === 'pattern') return r.hits + ' of ' + r.n + ' on pitch' + (r.signed != null ? ' · ' + lean(r.signed) : '');
+  if (r.miss) return 'not heard · target ' + nn(r.target);
+  if (r.oct) return 'octave off · target ' + nn(r.target);
+  return (r.hidden || r.kind === 'hold' ? 'target ' + nn(r.target) + ' · ' : '') + lean(r.err) + (r.settle != null && r.kind === 'held' && !r.hidden ? (r.settle < 0.1 ? ' · landed right away' : ' · settled in ' + r.settle.toFixed(1) + ' s') : '') + (r.pulled ? ' · pulled toward the other voice' : '');
+}
+function exDone() {
+  const ex = RUN.ex, L = RUN.lvl, v = RUN.results.filter(r => r && !r.skip && r.score != null);
+  let h = '<div class="wrap">';
+  if (!v.length) {
+    h += '<div class="resh"><div class="big disp">–</div><div><b>' + esc(ex.name) + '</b><p>Nothing scored this time.</p></div></div>';
+  } else {
+    const score = Math.round(mean(v.map(r => r.score)));
+    const ch = applyLevel(ex.id, score);
+    if (S.skills && ex.cat) S.skills[ex.cat] = Math.round(S.skills[ex.cat] * 0.85 + score * 0.15);
+    if (S.skills && ex.id === 5) { const d = mean(v.filter(r => !r.miss).map(r => r.dur || 0)); S.skills.breath = Math.round(S.skills.breath * 0.85 + clamp((d - 6) / 16 * 100, 0, 100) * 0.15); }
+    S.best[ex.id] = Math.max(S.best[ex.id] || 0, score);
+    S.log.push({ d: todayStr(), ex: ex.id, lvl: L, score });
+    if (S.log.length > 400) S.log.splice(0, S.log.length - 400);
+    markPractice();
+    const nr = ex.mic ? updateReach(RUN.all) : null;
+    if (nr && S.skills) S.skills.range = Math.max(S.skills.range, rangeScore(curRange()));
+    const P = S.plan;
+    if (P && P.day < P.days.length && P.days[P.day].includes(ex.id)) P.done[P.day] = uniq([...(P.done[P.day] || []), ex.id]);
+    save();
+    h += '<div class="resh"><div class="big disp">' + score + '</div><div><b>' + ex.id + '. ' + esc(ex.name) + '</b><p>Level ' + L + ' · ' + (score >= 85 ? 'excellent' : score >= 70 ? 'good' : score >= 50 ? 'getting there' : 'keep practising') + '</p></div></div>';
+    if (ch > 0) h += '<p class="flag up">Level up: this exercise is now level ' + S.levels[ex.id] + '.</p>';
+    if (ch < 0) h += '<p class="flag">Stepped back to level ' + S.levels[ex.id] + ' to build consistency.</p>';
+    if (nr) h += '<p class="flag up">New ' + (nr.high != null ? 'top note: ' + nn(nr.high) : 'bottom note: ' + nn(nr.low)) + '!</p>';
+  }
+  h += '<ul class="tl">' + RUN.results.map((r, i) => '<li><span>' + esc((r && r.label) || 'Round ' + (i + 1)) + '</span><small>' + esc(detail(r)) + '</small><b>' + (r && !r.skip && r.score != null ? r.score : '–') + '</b></li>').join('') + '</ul>';
+  h += '<div class="coach"><h3>Coach</h3>' + tipsFor(ex, RUN.results).map(t => '<p>' + t + '</p>').join('') + '</div>';
+  const next = RUN.mode === 'session' && RUN.qi < RUN.queue.length - 1 ? EX[RUN.queue[RUN.qi + 1]] : null;
+  h += '<div class="btnrow">' + (next ? '<button class="btn" data-act="next">Next: ' + next.id + '. ' + esc(next.name) + '</button>' : RUN.mode === 'session' ? '<button class="btn" data-act="finishSession">Finish session</button>' : '<button class="btn" data-act="close">Done</button>') + '<button class="btn ghost" data-act="again">Again</button></div></div>';
+  $('#rRes').innerHTML = h; showMain(false); $('#rRes').scrollTop = 0;
+}
+function finishSession() {
+  const P = S.plan;
+  if (P && P.day < P.days.length) { const done = P.done[P.day] || []; if (P.days[P.day].every(id => done.includes(id))) P.day++; }
+  save(); closeRunner(); toast(S.plan && S.plan.day >= S.plan.days.length ? 'Week complete. Time to reassess!' : 'Session complete. See you tomorrow.');
+}
+function stepDone() {
+  const st = AST[RUN.step], sum = astSummary(st.key, RUN.results, RUN.A), last = RUN.step === AST.length - 1;
+  let h = '<div class="wrap"><div class="resh"><div><b>' + esc(st.name) + '</b><p>Step ' + (RUN.step + 1) + ' of ' + AST.length + '</p></div></div><p class="flag' + (sum.ok ? ' up' : '') + '">' + sum.text + '</p>';
+  const rows = RUN.results.filter(r => r && r.kind);
+  if (rows.length) h += '<ul class="tl">' + rows.map(r => '<li><span>' + esc(r.label || '') + '</span><small>' + esc(detail(r)) + '</small><b>' + (r.score != null ? r.score : '–') + '</b></li>').join('') + '</ul>';
+  h += '<div class="btnrow">' + (sum.ok ? '<button class="btn" data-act="' + (last ? 'finishAssess' : 'nextStep') + '">' + (last ? 'See my results' : 'Next: ' + esc(AST[RUN.step + 1].name)) + '</button>' : '') + '<button class="btn ' + (sum.ok ? 'ghost' : '') + '" data-act="again">Redo this step</button>' + (!sum.ok && st.key !== 'low' && st.key !== 'high' ? '<button class="btn ghost" data-act="nextStep">Skip</button>' : '') + '</div></div>';
+  $('#rRes').innerHTML = h; showMain(false);
+}
+function finishAssess() {
+  const A = RUN.A, prev = lastA();
+  if (A.low == null || A.high == null) { toast('The range steps are needed. Redo them first.'); return; }
+  const res = assessResult(A);
+  S.assessments.push(res);
+  S.range = { low: res.low, high: res.high, fals: res.fals };
+  if (S.reach) { S.reach.low = Math.min(S.reach.low, res.low); S.reach.high = Math.max(S.reach.high, res.high); }
+  S.skills = Object.assign({}, res.scores);
+  buildPlan(); markPractice(); save();
+  $('#rName').textContent = 'Your results'; $('#rMeta').textContent = 'Voice check · ' + fmtDay(res.d);
+  const order = priorities(res.scores), tag = k => order.indexOf(k) < 2 ? ['Work on most', 'lo'] : res.scores[k] >= 80 ? ['Strong', 'hi'] : ['Polish', 'mid'];
+  let h = '<div class="wrap"><div class="resh"><div class="big disp">' + res.overall + '</div><div><b>Voice check complete</b><p>Overall score' + (prev ? ' · was ' + prev.overall + ' on ' + fmtDay(prev.d) : ' · your baseline') + '</p></div></div>';
+  h += '<div class="bars" style="margin-top:18px">' + CATS.map(k => { const t = tag(k), d = prev ? res.scores[k] - prev.scores[k] : null; return '<div class="bar ' + t[1] + '"><span class="bl">' + CATN[k] + '<small>' + t[0] + (d ? ' · ' + (d > 0 ? '+' : '') + d : '') + '</small></span><span class="tr"><span class="fill" style="width:' + res.scores[k] + '%"></span></span><span class="v">' + res.scores[k] + '</span></div>'; }).join('') + '</div>';
+  h += '<h3>What I heard</h3><ul class="obs">' + res.obs.map(o => '<li>' + o.text + '</li>').join('') + '</ul>';
+  h += '<h3>Work on most</h3>' + order.slice(0, 2).map(k => '<p><b>' + CATN[k] + '.</b> ' + catTip(k, res) + '</p>').join('');
+  const pol = order.slice(2).filter(k => res.scores[k] < 80);
+  if (pol.length) h += '<h3>Polish</h3>' + pol.slice(0, 2).map(k => '<p><b>' + CATN[k] + '.</b> ' + catTip(k, res) + '</p>').join('');
+  h += '<h3>Your week</h3><ul class="week">' + S.plan.days.map((d, i) => '<li><b>Day ' + (i + 1) + '</b><span>' + d.map(id => id + '. ' + esc(EX[id].name)).join(' · ') + '</span></li>').join('') + '<li><b>Day 7</b><span>Voice check again, to measure progress and reset the plan</span></li></ul>';
+  h += '<div class="btnrow"><button class="btn" data-act="seePlan">See today’s plan</button></div></div>';
+  $('#rRes').innerHTML = h; showMain(false); $('#rRes').scrollTop = 0;
+}
+
+// ---------- ear quiz (exercise 10) ----------
+function quizTrial(q) {
+  return new Promise(res => { RUN.quizQ = q; RUN.quizRes = res; renderQuiz(q, null); playQuiz(q); });
+}
+function playQuiz(q) {
+  if (!q) return;
+  AE.stopAll();
+  const t = AE.ctx.currentTime + 0.1, d = RUN.lvl >= 5 ? 1.0 : 1.5;
+  AE.play({ m: q.chord, t: 0, d, kind: 'pad', g: 0.9 }, t);
+  if (q.kind === 'which') AE.play({ m: q.probe, t: d + 0.45, d: d * 0.9, kind: 'pad', g: 1.15 }, t);
+  else AE.play({ m: q.chord2, t: d + 0.35, d, kind: 'pad', g: 0.9 }, t);
+}
+function renderQuiz(q, done) {
+  const lane = i => {
+    let v = '?';
+    if (done) v = q.kind === 'which' ? nn(q.chord[i]) : q.chord[i] === q.chord2[i] ? nn(q.chord[i]) : nn(q.chord[i]) + ' → ' + nn(q.chord2[i]);
+    const cls = done ? (i === q.ans ? ' ans' : '') + (i === done.pick && done.pick !== q.ans ? ' wrong' : '') : '';
+    return '<div class="lane p' + i + cls + '"><span>' + PARTS[i] + '</span><b>' + v + '</b></div>';
+  };
+  $('#rQuiz').innerHTML = '<p class="qq">' + (done ? (done.ok ? 'Right: ' : 'It was the ') + PARTS[q.ans].toLowerCase() + (done.ok ? '.' : '.') : q.kind === 'which' ? 'Which part sang the single note?' : 'Which voice moved?') + '</p><div class="choir">' + [0, 1, 2, 3].map(lane).join('') + '</div><div class="qa">' + [0, 1, 2, 3].map(i => '<button class="qb p' + i + '" data-act="ans" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + PARTS[i] + '</button>').join('') + '</div><button class="btn sm qplay" data-act="qplay"' + (done ? ' disabled' : '') + '>Play again</button>';
+}
+function answerQuiz(i) {
+  const q = RUN.quizQ, res = RUN.quizRes;
+  if (!q || !res) return;
+  RUN.quizRes = null;
+  const ok = i === q.ans;
+  renderQuiz(q, { pick: i, ok });
+  setTimeout(() => res({ kind: 'quiz', score: ok ? 100 : 0, ok, ans: q.ans, pick: i, label: q.kind === 'which' ? 'Which part: ' + PARTS[q.ans] : 'Which moved: ' + PARTS[q.ans] }), ok ? 900 : 1700);
+}
+
+// ---------- sheets & toasts ----------
+function sheet(html) { $('#sheetCard').innerHTML = html; $('#sheet').hidden = false; }
+function hideSheet() { $('#sheet').hidden = true; }
+let toastT = 0;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2800); }
+function browserLink() {
+  return APP_URL ? '<a class="btn" href="' + esc(APP_URL) + '" target="_blank" rel="noopener">Open in my browser</a>' : '';
+}
+function micSheet(e) {
+  const name = e && e.name;
+  let h;
+  if (inFrame || name === 'NoApi' || name === 'SecurityError') {
+    h = '<h2>The microphone is off here</h2><p>Inside Claude, pages aren’t allowed to use the microphone, so Voice Coach can’t hear you in this view.</p><p class="mut">Open the same app in Safari or Chrome to sing with live feedback. Your listening exercise, number 10, works right here.</p>' + (APP_URL ? '' : '<p class="mut">Ask Claude for the browser link, or open the voice-coach file in Chrome on a computer.</p>');
+    h += '<div class="btnrow">' + browserLink() + '<button class="btn ' + (APP_URL ? 'ghost' : '') + '" data-act="openEx10">Try exercise 10</button><button class="btn ghost" data-act="sheetClose">Close</button></div>';
+  } else if (name === 'NotAllowedError') {
+    h = '<h2>Microphone blocked</h2><p>Voice Coach needs the microphone to hear you sing. Allow it for this site in your browser settings (in Safari: the “aA” menu → Website Settings → Microphone), then tap Start again.</p><div class="btnrow"><button class="btn" data-act="sheetClose">OK</button></div>';
+  } else if (name === 'NotFoundError') {
+    h = '<h2>No microphone found</h2><p>Connect a microphone or headset, then tap Start again.</p><div class="btnrow"><button class="btn" data-act="sheetClose">OK</button></div>';
+  } else {
+    h = '<h2>Couldn’t start the microphone</h2><p>' + esc((e && e.message) || 'Unknown error') + '</p><div class="btnrow"><button class="btn" data-act="sheetClose">OK</button></div>';
+  }
+  sheet(h);
+}
+function showHow() {
+  let h;
+  if (RUN.mode === 'assess') h = '<h2>Voice check</h2><p>Nine short steps, about eight minutes: room noise, your lowest and highest notes, pitch matching, a scale, a long tone and two harmony tests. Each step shows what it heard, and you can redo any of them.</p><p class="mut">Sing at a comfortable volume, about an arm’s length from the phone, somewhere quiet.</p>';
+  else if (RUN.mode === 'free') h = '<h2>Free sing</h2><p>A tuner on a piano roll. The keyboard on the left lights up the note you’re nearest; the readout shows how many cents (hundredths of a half step) you are flat or sharp.</p>';
+  else { const ex = RUN.ex; h = '<h2>' + ex.id + '. ' + esc(ex.name) + '</h2><p>' + ex.how + '</p><p class="mut"><b>Why:</b> ' + ex.why + '</p><p class="mut">Levels go from 1 to 5. Two runs of 85 or more in a row move you up; a run under 45 moves you down.</p>'; }
+  h += '<p class="mut">Warm up first, sip water, and stop if anything hurts or you get hoarse. Range work should feel light.</p><div class="btnrow"><button class="btn" data-act="sheetClose">Got it</button></div>';
+  sheet(h);
+}
+
+async function micCheck(btn) {
+  if (!AE.init()) return;
+  try { await AE.micOn(); loopStart(); } catch (e) { micSheet(e); return; }
+  btn.disabled = true; btn.textContent = 'Listening…';
+  const t0 = AE.ctx.currentTime + 0.25;
+  AE.note(60, t0, 1.8, 'piano', 1.3);
+  await sleep(2400);
+  const fr = DET.frames.filter(f => f.t >= t0 + 0.3 && f.t <= t0 + 1.7 && f.m != null);
+  AE.stopAll(); AE.micOff(); loopStop();
+  btn.disabled = false; btn.textContent = 'Run mic check';
+  let h;
+  if (fr.length < 10) h = '<h2>Didn’t hear the tone</h2><p>Turn the volume up, take earbuds out so the tone plays from the speaker, and try again somewhere quiet.</p>';
+  else {
+    const e = (median(fr.map(f => f.m)) - 60) * 100;
+    h = Math.abs(e) <= 25 ? '<h2>Mic check passed</h2><p>The app heard the C4 ' + (Math.abs(e) < 3 ? 'dead on' : cents(e) + ' off') + '. Pitch scores in this browser can be trusted.</p>'
+      : '<h2>Mic check failed</h2><p>The app heard the C4 as ' + nn(60 + e / 100) + ' (' + cents(e) + '). This browser is shifting the microphone’s pitch, so scores would be wrong here. Close and reopen the app and try again; if it still fails, use a different browser.</p>';
+  }
+  sheet(h + '<div class="btnrow"><button class="btn" data-act="sheetClose">OK</button></div>');
+}
+
+// ---------- views ----------
+let TAB = 'today';
+function go(t) { TAB = t; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false')); render(); window.scrollTo(0, 0); }
+function render() {
+  if (TAB === 'today') renderToday();
+  else if (TAB === 'lib') renderLib();
+  else if (TAB === 'prog') renderProg();
+  else renderSetup();
+}
+const lvDots = L => '<span class="lv" aria-label="Level ' + L + ' of 5">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= L ? ' class="on"' : '') + '></i>').join('') + '</span>';
+function exRow(id, done) {
+  const ex = EX[id], L = S.levels[id] || 1;
+  return '<button class="exrow' + (done ? ' done' : '') + '" data-act="ex" data-id="' + id + '"><span class="num">' + id + '</span><span><b>' + esc(ex.name) + '</b><small>' + esc(ex.short) + '</small>' + lvDots(L) + '</span><span class="side">' + (done ? 'done' : '~' + ex.mins + ' min') + (S.best[id] != null ? '<br>best <b>' + Math.round(+S.best[id] || 0) + '</b>' : '') + '</span></button>';
+}
+function frameNotice() {
+  if (!inFrame) return '';
+  return '<div class="notice"><b>Inside Claude the microphone is off.</b>Singing exercises need Voice Coach open in your browser' + (APP_URL ? ': <a href="' + esc(APP_URL) + '" target="_blank" rel="noopener">open it here</a>.' : '.') + ' Exercise 10, a listening game, works right here.</div>';
+}
+function gapText() {
+  const r = curRange();
+  if (!r.measured) return '<p>Tenor lines run about C3–A4 and most reach G4. Bass lines run about F2–D4. The ivory keys show a typical baritone until you take the voice check.</p>';
+  const tg = GOAL.tenor - r.high, bg = r.low - GOAL.bass;
+  return '<p>' + (tg > 0 ? 'Tenor: most lines reach G4 (red dot). Your top is ' + nn(r.high) + ', ' + plural(tg, 'half step') + ' to go.' : 'Tenor: you reach ' + nn(r.high) + ', so G4 is covered.') + '</p><p>' + (bg > 0 ? 'Bass: lines reach F2 (blue dot). Your bottom is ' + nn(r.low) + ', ' + plural(bg, 'half step') + ' to go.' : 'Bass: you reach ' + nn(r.low) + ', so F2 is covered.') + '</p>' + (r.fals && r.fals > r.high ? '<p>Dashed line: head voice up to ' + nn(r.fals) + '.</p>' : '');
+}
+function renderToday() {
+  const A = lastA(), P = S.plan;
+  let h = '<section class="kband" aria-label="Your range on the keyboard"><div class="wrap"><div class="khead"><h2>Your voice on the keys</h2><p>' + (A ? 'Measured ' + fmtDay(A.d) + (S.reach && (S.reach.low < S.range.low || S.reach.high > S.range.high) ? ', plus new notes since' : '') : 'Typical baritone shown') + '</p></div><div class="kfig"><svg id="kb" role="img" aria-label="Piano keyboard from E2 to C5 showing your range against the tenor and bass zones"></svg></div><div class="kgap">' + gapText() + '</div></div></section><div class="wrap">' + frameNotice();
+  if (!A) {
+    h += '<section class="sec"><div class="card"><h2>Start with a voice check</h2><p>About eight minutes. Voice Coach measures your range, pitch, steadiness, breath, agility and harmony ear, tells you what to work on first, and builds this week’s plan.</p><ol><li>Find a quiet spot; earbuds help but aren’t required.</li><li>Hold the phone about an arm’s length away.</li><li>Sing at a comfortable volume. You can redo any step.</li></ol><div class="btnrow"><button class="btn" data-act="assess">Start voice check</button><button class="btn ghost" data-act="tab" data-tab="lib">Browse exercises</button></div></div></section>';
+  } else {
+    if (reassessDue()) h += '<section class="sec"><div class="card"><h2>Time to reassess</h2><p>' + (P && P.day >= P.days.length ? 'You finished this week’s ' + P.days.length + ' sessions.' : 'It’s been a while since your last voice check.') + ' Run it again to see what improved and get next week’s plan.</p><div class="btnrow"><button class="btn" data-act="assess">Start voice check</button></div></div></section>';
+    if (P && P.day < P.days.length) {
+      const list = P.days[P.day], done = P.done[P.day] || [], mins = list.filter(id => !done.includes(id)).reduce((s, id) => s + EX[id].mins, 0), all = list.every(id => done.includes(id));
+      h += '<section class="sec"><div class="shead"><h2>Today</h2><span class="chip">Week ' + (P.week | 0) + ' · day ' + (P.day + 1) + ' of ' + P.days.length + '</span></div><div class="rows">' + list.map(id => exRow(id, done.includes(id))).join('') + '</div><div class="btnrow">' + (all ? '<button class="btn" data-act="nextDay">Day done. Move to day ' + (P.day + 2 > P.days.length ? 7 : P.day + 2) + '</button><span class="hint">Best saved for tomorrow</span>' : '<button class="btn" data-act="session">' + (done.length ? 'Continue session' : 'Start today’s session') + '</button><span class="hint">About ' + mins + ' minutes</span>') + '</div></section>';
+    }
+    const est = S.skills || A.scores, order = priorities(est);
+    h += '<section class="sec"><div class="shead"><h2>Your scores</h2><span class="ovr">' + Math.round(CATS.reduce((s, k) => s + est[k] * W8[k], 0)) + '<small>overall now</small></span></div><div class="bars">' + CATS.map(k => { const t = order.indexOf(k) < 2 ? ['Work on most', 'lo'] : est[k] >= 80 ? ['Strong', 'hi'] : ['Polish', 'mid']; return '<div class="bar ' + t[1] + '"><span class="bl">' + CATN[k] + '<small>' + t[0] + '</small></span><span class="tr"><span class="fill" style="width:' + clamp(est[k], 0, 100) + '%"></span><span class="tick" style="left:' + clamp(A.scores[k], 0, 100) + '%" title="At voice check"></span></span><span class="v">' + Math.round(est[k]) + '</span></div>'; }).join('') + '</div><p class="keynote">Bars update as you practise; the thin mark is your voice-check score. Top priority: ' + CATN[order[0]].toLowerCase() + '. ' + catTip(order[0]) + '</p></section>';
+  }
+  h += '</div>';
+  $('#view').innerHTML = h;
+  drawKB();
+}
+function drawKB() {
+  const svg = $('#kb');
+  if (!svg) return;
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const LO = 40, HI = 72, whites = [];
+  for (let m = LO; m <= HI; m++) if (!isBlack(m)) whites.push(m);
+  const kw = W / whites.length, wx = m => whites.indexOf(m) * kw, cx = m => isBlack(m) ? wx(m - 1) + kw : wx(m) + kw / 2;
+  const r = curRange(), keyTop = 78, keyH = H - keyTop - 22;
+  const bar = (lo, hi, yy, fill, txt, ink, inside) => {
+    const x0 = cx(lo) - kw * 0.3, x1 = cx(hi) + kw * 0.3, tw = txt.length * 7.3;
+    let s = '<rect x="' + x0.toFixed(1) + '" y="' + yy + '" width="' + (x1 - x0).toFixed(1) + '" height="16" rx="8" fill="' + fill + '"/>';
+    if (inside && x1 - x0 > tw + 18) s += '<text x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (yy + 12.5) + '" text-anchor="middle" fill="#151311">' + txt + '</text>';
+    else if (x0 > tw + 10) s += '<text x="' + (x0 - 7).toFixed(1) + '" y="' + (yy + 12.5) + '" text-anchor="end" fill="' + ink + '">' + txt + '</text>';
+    else if (W - x1 > tw + 10) s += '<text x="' + (x1 + 7).toFixed(1) + '" y="' + (yy + 12.5) + '" fill="' + ink + '">' + txt + '</text>';
+    else s += '<text x="' + (x0 + 9).toFixed(1) + '" y="' + (yy + 12.5) + '" fill="#151311">' + txt + '</text>';
+    return s;
+  };
+  let s = '<g font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">';
+  s += bar(ZONE.tenor[0], ZONE.tenor[1], 4, RC.ten, 'Tenor C3–A4', '#ffb3a1');
+  s += bar(ZONE.bass[0], ZONE.bass[1], 27, RC.bas, 'Bass F2–D4', '#c3d1ff');
+  if (r.fals && r.fals > r.high) s += '<line x1="' + (cx(r.high) + kw * 0.3).toFixed(1) + '" x2="' + cx(Math.min(HI, r.fals)).toFixed(1) + '" y1="58" y2="58" stroke="#f3ede0" stroke-width="2.5" stroke-dasharray="3 4"/><circle cx="' + cx(Math.min(HI, r.fals)).toFixed(1) + '" cy="58" r="4" fill="#f3ede0"/>';
+  s += bar(r.low, r.high, 50, '#f3ede0', (r.measured ? 'You ' : 'Baritone ') + nn(r.low) + '–' + nn(r.high), '#f3ede0', true);
+  whites.forEach(m => { const inR = m >= r.low && m <= r.high; s += '<rect x="' + (wx(m) + 0.8).toFixed(1) + '" y="' + keyTop + '" width="' + (kw - 1.6).toFixed(1) + '" height="' + keyH + '" rx="3" fill="' + (inR ? '#f8f4ea' : '#6d675e') + '"/>'; });
+  for (let m = LO; m <= HI; m++) if (isBlack(m)) s += '<rect x="' + (cx(m) - kw * 0.3).toFixed(1) + '" y="' + keyTop + '" width="' + (kw * 0.6).toFixed(1) + '" height="' + (keyH * 0.6).toFixed(1) + '" rx="2" fill="' + (m >= r.low && m <= r.high ? '#151311' : '#2d2a26') + '"/>';
+  [[GOAL.tenor, RC.ten], [GOAL.bass, RC.bas]].forEach(([m, c]) => { s += '<circle cx="' + cx(m).toFixed(1) + '" cy="' + (keyTop + keyH - 11) + '" r="5" fill="' + c + '"/>'; });
+  for (let m = LO; m <= HI; m++) if (pc(m) === 0) s += '<text x="' + cx(m).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="#b9b1a4">' + nn(m) + '</text>';
+  s += '</g>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = s;
+}
+function renderLib() {
+  let h = '<div class="wrap"><section class="sec"><div class="shead"><h2>Exercises</h2><span class="chip">Tap one to start</span></div><p>Every exercise adapts to your measured range and has five levels. Ask for any by number: “do 5, then 3”.</p></section><div class="rows" style="margin-top:14px">' + Object.keys(EX).map(id => exRow(+id, false)).join('') + '</div>';
+  h += '<section class="sec"><div class="card"><h2>Free sing</h2><p>A tuner on the piano roll: sing anything and see exactly which note you’re on and how far off.</p><div class="btnrow"><button class="btn" data-act="free">Open the tuner</button></div></div></section></div>';
+  $('#view').innerHTML = h;
+}
+function renderProg() {
+  const As = S.assessments;
+  let h = '<div class="wrap"><section class="sec"><div class="shead"><h2>Progress</h2>' + (As.length ? '<span class="chip">' + plural(As.length, 'voice check') + '</span>' : '') + '</div>';
+  if (!As.length) {
+    h += '<div class="card"><h2>No data yet</h2><p>Your range, scores and practice streak appear here after your first voice check.</p><div class="btnrow"><button class="btn" data-act="assess">Start voice check</button></div></div></section></div>';
+    $('#view').innerHTML = h; return;
+  }
+  h += '</section><section class="sec"><h2>Range over time</h2><div class="rangefig"><svg id="rangeChart" role="img" aria-label="Lowest and highest notes at each voice check"></svg></div></section>';
+  const first = As[0], last = As[As.length - 1], now = S.skills || last.scores;
+  h += '<section class="sec"><h2>Scores</h2><div class="scroll"><table><thead><tr><th>Skill</th><th>First</th><th>Latest</th><th>Now</th><th>Change</th></tr></thead><tbody>' + CATS.map(k => { const d = Math.round(now[k] - first.scores[k]); return '<tr><td>' + CATN[k] + '</td><td>' + Math.round(+first.scores[k] || 0) + '</td><td>' + Math.round(+last.scores[k] || 0) + '</td><td>' + Math.round(now[k]) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d > 0 ? '+' : '') + d + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  const t = dayNum(todayStr()), set = new Set(S.days.map(dayNum));
+  let streak = 0; for (let d = t; set.has(d) || (d === t && !set.has(d) && streak === 0 && set.has(t - 1)); d--) { if (set.has(d)) streak++; else if (d !== t) break; }
+  h += '<section class="sec"><div class="shead"><h2>Last four weeks</h2><span class="chip">' + plural(S.days.filter(d => t - dayNum(d) < 28).length, 'practice day') + (streak > 1 ? ' · ' + streak + '-day streak' : '') + '</span></div><div class="cal">' + Array.from({ length: 28 }, (_, i) => { const d = t - 27 + i; return '<i class="' + (set.has(d) ? 'on' : '') + (d === t ? ' today' : '') + '" title="' + (set.has(d) ? 'practised' : '') + '"></i>'; }).join('') + '</div></section>';
+  const lg = S.log.slice(-14).reverse();
+  if (lg.length) h += '<section class="sec"><h2>Recent results</h2><ul class="loglist">' + lg.map(e => '<li><span>' + esc(fmtDay(String(e.d))) + '</span><span>' + (e.ex | 0) + '. ' + esc(EX[e.ex] ? EX[e.ex].name : '') + ' · level ' + (e.lvl | 0) + '</span><b>' + Math.round(+e.score || 0) + '</b></li>').join('') + '</ul></section>';
+  h += '<section class="sec"><div class="btnrow"><button class="btn ghost" data-act="assess">Run a voice check now</button></div></section></div>';
+  $('#view').innerHTML = h;
+  drawRangeChart();
+}
+function drawRangeChart() {
+  const svg = $('#rangeChart');
+  if (!svg) return;
+  const W = svg.clientWidth, H = svg.clientHeight, As = S.assessments;
+  if (!W || !H) return;
+  const pts = As.map(a => ({ d: a.d, lo: a.low, hi: a.high }));
+  if (S.reach && S.range && (S.reach.low < S.range.low || S.reach.high > S.range.high)) pts.push({ d: todayStr(), lo: Math.min(S.reach.low, S.range.low), hi: Math.max(S.reach.high, S.range.high), now: true });
+  const mlo = Math.min(38, ...pts.map(p => p.lo)) - 1, mhi = Math.max(70, ...pts.map(p => p.hi)) + 1;
+  const L = 44, R = 12, T = 8, B = 26, y = m => T + (mhi - m) / (mhi - mlo) * (H - T - B);
+  const n = pts.length, step = (W - L - R) / Math.max(1, n), x = i => L + step * (i + 0.5);
+  let s = '<g font-family="Inter, system-ui, sans-serif" font-size="13">';
+  for (let m = Math.ceil(mlo); m <= mhi; m++) if (pc(m) === 0) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(m) + '" y2="' + y(m) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (y(m) + 4) + '" text-anchor="end" fill="var(--mut)">' + nn(m) + '</text>';
+  [[GOAL.tenor, 'var(--ten)', 'Tenor G4'], [GOAL.bass, 'var(--bas)', 'Bass F2']].forEach(([m, c, t]) => { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(m) + '" y2="' + y(m) + '" stroke="' + c + '" stroke-width="2" stroke-dasharray="6 5"/><text x="' + (W - R) + '" y="' + (y(m) + (m > 60 ? -7 : 16)) + '" text-anchor="end" fill="' + c + '" font-weight="600">' + t + '</text>'; });
+  const bw = Math.min(34, step * 0.45);
+  pts.forEach((p, i) => {
+    const xx = x(i);
+    s += '<rect x="' + (xx - bw / 2) + '" y="' + y(p.hi) + '" width="' + bw + '" height="' + (y(p.lo) - y(p.hi)) + '" rx="' + Math.min(10, bw / 2) + '" fill="' + (p.now ? 'none' : 'var(--ink)') + '" stroke="var(--ink)" stroke-width="2"' + (p.now ? ' stroke-dasharray="4 4"' : '') + '/>';
+    s += '<text x="' + xx + '" y="' + (y(p.hi) - 7) + '" text-anchor="middle" fill="var(--ink)" font-weight="700">' + nn(p.hi) + '</text><text x="' + xx + '" y="' + (y(p.lo) + 17) + '" text-anchor="middle" fill="var(--ink)" font-weight="700">' + nn(p.lo) + '</text>';
+    if (n <= 8 || i % 2 === 0) s += '<text x="' + xx + '" y="' + (H - 4) + '" text-anchor="middle" fill="var(--mut)">' + (p.now ? 'Now' : fmtDay(p.d)) + '</text>';
+  });
+  s += '</g>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = s;
+}
+function renderSetup() {
+  const st = S.settings, seg = (act, cur, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + t + '</button>').join('') + '</div>';
+  let h = '<div class="wrap"><section class="sec"><h2>Setup</h2>';
+  h += '<div class="field"><b>Which part are you training for?</b>' + seg('focus', st.focus, [['tenor', 'Tenor'], ['both', 'Both'], ['bass', 'Bass']]) + '<p>Steers range work up or down, and which line you sing in the harmony exercises. “Both” alternates by day.</p></div>';
+  h += '<div class="field"><b>How are you listening?</b>' + seg('audio', st.audio, [['phones', 'Earbuds'], ['speaker', 'Phone speaker']]) + '<p>With the speaker, exercises play first and then listen, and backing parts are turned down so the mic hears you, not the phone. Wired earbuds are best for exercises 8 and 9. Bluetooth earbuds such as AirPods switch to a low-quality call mic and add delay, so use the phone speaker instead of them.</p></div>';
+  h += '<div class="field"><b>Mic check</b><p>Plays a C4 through the phone speaker (take earbuds out) and checks that the app hears it in tune. Run it once on each new phone or browser before trusting your scores.</p><div class="btnrow"><button class="btn sm" data-act="micCheck">Run mic check</button></div></div>';
+  h += '<div class="field"><b><label for="vol">Reference volume</label></b><input type="range" id="vol" min="0.2" max="1" step="0.05" value="' + st.vol + '"></div>';
+  h += '<div class="field"><b>Save to your Home Screen</b><p>On iPhone, open Voice Coach in Safari, tap Share, then “Add to Home Screen”. Do it before your first voice check: Home Screen apps keep their own copy of your progress.</p></div>';
+  h += '<div class="field"><b>Backup</b><p>Progress is stored in this browser only. Copy a backup code to move it to another device or browser, and paste it there to restore.</p><div class="btnrow"><button class="btn sm" data-act="copy">Copy backup code</button></div><textarea id="restoreTxt" placeholder="Paste a backup code here" aria-label="Backup code"></textarea><div class="btnrow"><button class="btn sm ghost" data-act="restore">Restore from code</button></div></div>';
+  h += '<div class="field"><b>Start over</b><p>Erase every voice check, score and level.</p><div class="btnrow"><button class="btn sm ghost" data-act="reset" id="resetBtn">Erase all data</button></div></div>';
+  h += '<div class="field"><b>Look after your voice</b><p>Warm up before range work, sip water, and stop for the day if anything hurts or you get hoarse. High and low notes should feel light, never forced.</p></div></section></div>';
+  $('#view').innerHTML = h;
+  $('#vol').addEventListener('input', e => { S.settings.vol = +e.target.value; AE.vol(S.settings.vol); save(); });
+}
+
+// ---------- actions ----------
+let resetArm = 0;
+const ACT = {
+  tab: b => go(b.dataset.tab),
+  assess: () => openRunner('assess'),
+  session: () => { const ids = remainingToday(); if (ids.length) openRunner('session', ids); },
+  ex: b => openRunner('ex', +b.dataset.id),
+  free: () => openRunner('free'),
+  start: () => startRun(),
+  stop: () => stopRun('Stopped'),
+  replay: () => { RUN.restart = true; },
+  skip: () => { RUN.skip = true; },
+  done: () => { RUN.endEarly = true; },
+  close: () => closeRunner(),
+  how: () => showHow(),
+  next: () => { RUN.qi++; prepCurrent(); },
+  again: () => prepCurrent(),
+  finishSession: () => finishSession(),
+  micCheck: b => micCheck(b),
+  nextDay: () => { const P = S.plan; if (P && P.day < P.days.length) { P.day++; save(); } render(); },
+  nextStep: () => { RUN.step++; prepCurrent(); },
+  skipStep: () => { RUN.step++; prepCurrent(); },
+  finishAssess: () => finishAssess(),
+  seePlan: () => { closeRunner(); go('today'); },
+  ans: b => answerQuiz(+b.dataset.i),
+  qplay: () => playQuiz(RUN.quizQ),
+  sheetClose: () => hideSheet(),
+  openEx10: () => { hideSheet(); closeRunner(); openRunner('ex', 10); },
+  focus: b => { S.settings.focus = b.dataset.v; if (S.plan && lastA()) S.plan.days = planDays(S.skills || lastA().scores); save(); render(); },
+  audio: b => { S.settings.audio = b.dataset.v; save(); render(); },
+  copy: () => {
+    const code = JSON.stringify(S);
+    const fallback = () => { const t = $('#restoreTxt'); t.value = code; t.select(); toast('Select all and copy the code shown'); };
+    try { navigator.clipboard.writeText(code).then(() => toast('Backup code copied'), fallback); } catch (e) { fallback(); }
+  },
+  restore: () => {
+    try { const o = JSON.parse($('#restoreTxt').value.trim()); if (!o || o.v !== 1 || !Array.isArray(o.assessments) || !Array.isArray(o.log) || !o.settings) throw new Error('bad'); S = Object.assign(fresh(), o); save(); toast('Progress restored'); go('today'); }
+    catch (e) { toast('That code didn’t work. Paste the whole thing.'); }
+  },
+  reset: b => {
+    if (Date.now() - resetArm > 4000) { resetArm = Date.now(); b.textContent = 'Tap again to erase everything'; return; }
+    S = fresh(); save(); resetArm = 0; toast('All data erased'); go('today');
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const f = ACT[b.dataset.act];
+  if (f) { e.preventDefault(); f(b, e); }
+});
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') hideSheet(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && RUN.going) stopRun('Paused while the app was in the background.'); });
+const ro = new ResizeObserver(() => { if (!$('#runner').hidden) sizeRoll(); drawKB(); drawRangeChart(); });
+ro.observe(document.body);
+ro.observe($('#rWrap'));
+
+function expectNow() {
+  if (!AE.ctx || !RUN.going || !RUN.disp || RUN.ex.quiz) return null;
+  const now = AE.ctx.currentTime, D = RUN.disp, tr = D.tr;
+  if (tr.open) return now < D.Ts ? null : { open: tr.open, key: RUN.mode === 'assess' ? AST[RUN.step].key : null, since: now - D.Ts, m: tr.sing && tr.sing[0] ? tr.sing[0].m : null };
+  if (D.curve) return now < D.Ts || now > D.Te ? null : { m: D.curve(now), glide: true };
+  for (const n of D.sing) if (now >= n.t && now <= n.t + n.d) return { m: n.m, since: now - n.t, d: n.d, along: !!tr.along };
+  return null;
+}
+window.__vc = { get S() { return S; }, RUN, AE, DET, EX, expectNow, quiz: () => RUN.quizQ };
+
+function start(data) {
+  S = load() || (data && data.v === 1 ? Object.assign(fresh(), data) : fresh());
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
+  render();
+}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
