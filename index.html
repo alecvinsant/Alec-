@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Voice Coach</title>
-<meta name="claude:search" content="A singing practice app that listens through the microphone and draws your pitch on a scrolling piano roll against the notes you should sing. It scores range, pitch accuracy, steadiness, breath, agility and harmony hearing, then builds a weekly plan of numbered exercises: sirens, scales, long tones, interval and chord-picking drills, and tenor or bass part singing. Similar to a vocal tuner, ear trainer or choir part-learning app.">
+<meta name="claude:search" content="A singing practice app that listens through the microphone and draws your pitch on a scrolling piano roll against the notes you should sing. It scores range, pitch accuracy, steadiness, breath, agility and harmony hearing, then builds a weekly plan of numbered exercises: sirens, scales, long tones, interval and chord-picking drills, and tenor or bass part singing. It records each take for playback, shows a live tone meter, and imports MusicXML or MIDI songs so you can sing your own part. Similar to a vocal tuner, ear trainer or choir part-learning app.">
 <meta name="theme-color" content="#171513">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -203,6 +203,35 @@ td{font-variant-numeric:tabular-nums}
 @media (min-width:600px){.sheet{align-items:center}.scard{border-radius:22px}}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--btn);color:var(--btnInk);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center}
 .toast[hidden]{display:none}
+.tone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 4px 0}
+.tone div{font-size:13px;color:var(--mut)}
+.tone span{display:flex;justify-content:space-between;gap:4px;font-weight:600;color:var(--ink);white-space:nowrap}
+.tone span em{font-style:normal;font-weight:500;color:var(--mut)}
+.tone i{display:block;position:relative;height:8px;border-radius:4px;background:var(--card);border:1px solid var(--line);margin-top:5px}
+.tone b{position:absolute;left:0;top:-1px;bottom:-1px;width:0;background:var(--ink);border-radius:4px;transition:width .1s linear,left .1s linear}
+.tone i.mk{background:linear-gradient(90deg,#3d4f7a,#c9c0ad 50%,#e0a23a)}
+.tone i.mk b{width:12px;margin-left:-6px;background:var(--ink);border:2px solid var(--bg)}
+.takes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 0 0}
+.tl li .tk{grid-column:1/-1;margin-top:6px}
+.tonebox{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:15px}
+.songset{position:absolute;inset:0;overflow:auto;background:#12110f;color:#f3efe6;padding:14px 16px;display:grid;gap:12px;align-content:start}
+.songset label{display:grid;gap:4px;font-size:14px;font-weight:600;color:#d9d2c5}
+.songset select{font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid #3a3631;background:#1f1d1a;color:#f3efe6;padding:0 10px;width:100%}
+.songset .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.songset .seg{border-color:#3a3631}
+.songset .seg button{color:#b9b1a4}
+.songset .seg button[aria-pressed=true]{background:#f3efe6;color:#151311}
+.songset p{margin:0;font-size:14px;color:#d9d2c5}
+.songset p.warnfit{color:#ffc56b}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=text],input[type=number]{font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+details.typed{margin-top:14px}
+details.typed summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.form{display:grid;gap:10px}
+.form .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.songrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.songrow small{display:block;color:var(--mut);font-size:14px}
+.songrow .btnrow{margin:0}
 @media (max-width:380px){.bar{grid-template-columns:minmax(0,8.2em) minmax(0,1fr) 2.2em}.rnote{font-size:40px}}
 @media (min-height:820px){.rollwrap{min-height:320px}}
 </style>
@@ -230,12 +259,18 @@ td{font-variant-numeric:tabular-nums}
   </div>
   <p class="rinst" id="rInst"></p>
   <div class="rmain" id="rMain">
-    <div class="rollwrap" id="rWrap"><canvas id="roll" aria-label="Live pitch display"></canvas><div class="prompt" id="rPrompt"></div><div class="quiz" id="rQuiz" hidden></div></div>
+    <div class="rollwrap" id="rWrap"><canvas id="roll" aria-label="Live pitch display"></canvas><div class="prompt" id="rPrompt"></div><div class="quiz" id="rQuiz" hidden></div><div class="songset" id="rSong" hidden></div></div>
     <div class="readout" id="rRead">
       <div class="rnote" id="rNote">–</div>
       <div><div class="mt"><i id="rNeedle"></i></div><div class="ml"><span>flat</span><b id="rCents"></b><span>sharp</span></div></div>
     </div>
+    <div class="tone" id="rTone" aria-label="Tone meter">
+      <div><span>Volume <em id="tVolW"></em></span><i><b id="tVol"></b></i></div>
+      <div><span>Tone <em id="tBriW"></em></span><i class="mk"><b id="tBri" style="left:50%"></b></i></div>
+      <div><span>Clarity <em id="tClrW"></em></span><i><b id="tClr"></b></i></div>
+    </div>
     <div class="dots" id="rDots"></div>
+    <div class="takes" id="rTakes"></div>
     <div class="rctl" id="rCtl"></div>
   </div>
   <div class="rres" id="rRes" hidden></div>
@@ -379,7 +414,9 @@ function scorePattern(fs, sing, offMin, offMax) {
       const a = n.t + off + n.d * 0.25, b = n.t + off + n.d * 0.92;
       let cnt = 0;
       const ms = [];
-      for (const f of fs) { if (f.t < a) continue; if (f.t > b) break; cnt++; if (f.m != null) ms.push(f.m); }
+      let lo = 0, hi = fs.length;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (fs[mid].t < a) lo = mid + 1; else hi = mid; }
+      for (let i = lo; i < fs.length && fs[i].t <= b; i++) { cnt++; if (fs[i].m != null) ms.push(fs[i].m); }
       if (!cnt || ms.length < Math.max(2, cnt * 0.4)) { notes.push({ m: n.m, err: null, s: 0 }); continue; }
       const e = (median(ms) - n.m) * 100;
       let oct = false;
@@ -463,7 +500,7 @@ const ivText = s => (IVN[Math.abs(s)] || s + ' half steps') + (s < 0 ? ' DOWN' :
 
 // ---------- state ----------
 const KEY = 'voice-coach-v1';
-const fresh = () => ({ v: 1, settings: { focus: 'both', audio: 'speaker', vol: 0.8 }, gate: 0.003, range: null, reach: null, assessments: [], skills: null, levels: {}, streak: {}, best: {}, log: [], plan: null, days: [] });
+const fresh = () => ({ v: 1, settings: { focus: 'both', audio: 'speaker', vol: 0.8, rec: true }, gate: 0.003, songs: [], songPrefs: null, range: null, reach: null, assessments: [], skills: null, levels: {}, streak: {}, best: {}, log: [], plan: null, days: [] });
 let S = fresh();
 function load() { try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && o.v === 1) return Object.assign(fresh(), o); } } catch (e) { } return null; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
@@ -573,6 +610,7 @@ const AE = {
     this.an.connect(this.sink); this.sink.connect(c.destination);
     this.buf = new Float32Array(this.an.fftSize);
     this.half = new Float32Array(this.an.fftSize >> 1);
+    this.fbuf = new Float32Array(this.an.frequencyBinCount);
     if (c.state !== 'running') { try { await c.resume(); } catch (e) { } }
   },
   micOff() {
@@ -621,7 +659,16 @@ function detect(now) {
   H.push(m); if (H.length > 3) H.shift();
   let mm = m;
   if (m != null && H.length === 3 && H[0] != null && H[1] != null) mm = median(H);
-  const fr = { t: now - LAT, m: mm, c, r };
+  let br = null;
+  if (mm != null && AE.fbuf && AE.an.getFloatFrequencyData) {
+    AE.an.getFloatFrequencyData(AE.fbuf);
+    const F = AE.fbuf, bw = AE.ctx.sampleRate / AE.an.fftSize;
+    let pl = 0, ph = 0;
+    for (let i = Math.round(100 / bw); i < Math.round(1000 / bw); i++) pl += Math.pow(10, F[i] / 10);
+    for (let i = Math.round(2000 / bw), e = Math.min(F.length - 1, Math.round(4000 / bw)); i <= e; i++) ph += Math.pow(10, F[i] / 10);
+    if (pl > 0 && ph > 0) br = 10 * Math.log10(ph / pl);
+  }
+  const fr = { t: now - LAT, m: mm, c, r, b: br };
   DET.frames.push(fr);
   if (DET.frames.length > 700) DET.frames.splice(0, 200);
   DET.cur = fr;
@@ -633,7 +680,7 @@ function detect(now) {
 
 // ---------- runner state ----------
 let GEN = 0;
-const RUN = { mode: null, queue: [], qi: 0, ex: null, lvl: 1, trials: [], ti: 0, results: [], going: false, cancel: false, skip: false, restart: false, endEarly: false, rec: false, frames: [], all: [], disp: null, A: null, step: 0, vCount: 0, vLast: 0, quizQ: null, quizRes: null, msg: '' };
+const RUN = { takes: [], toneFr: [], mode: null, queue: [], qi: 0, ex: null, lvl: 1, trials: [], ti: 0, results: [], going: false, cancel: false, skip: false, restart: false, endEarly: false, rec: false, frames: [], all: [], disp: null, A: null, step: 0, vCount: 0, vLast: 0, quizQ: null, quizRes: null, msg: '' };
 
 function targetAt(t) {
   const D = RUN.disp;
@@ -656,7 +703,11 @@ async function playTrial(tr) {
   const cStart = cueEnd + gap;
   for (let k = 0; k < nC; k++) AE.click(cStart + k * beat, k === 0);
   const Ts = cStart + nC * beat;
-  (tr.accomp || []).forEach(n => AE.play(n, Ts, accG()));
+  const accList = (tr.accomp || []).slice().sort((a, b) => a.t - b.t);
+  let ai = 0;
+  const pump = () => { const lim = c.currentTime + 1.6 - Ts; while (ai < accList.length && accList[ai].t < lim) AE.play(accList[ai++], Ts, accG()); };
+  pump();
+  const recOn = S.settings.rec !== false && recStart();
   const Te = Ts + (tr.singDur || 0);
   RUN.disp = {
     tr, T0, Ts, Te, cueEnd, cStart, beat, nC, reveal: false,
@@ -672,6 +723,7 @@ async function playTrial(tr) {
   await new Promise(res => {
     const iv = setInterval(() => {
       const now = c.currentTime;
+      pump();
       const ph = phaseText(now, RUN.disp);
       if (ph.t + ph.big !== lastTxt) { lastTxt = ph.t + ph.big; setPrompt(ph.t, ph.big ? 'big' : ''); }
       let end = RUN.cancel || RUN.skip || RUN.restart || RUN.endEarly || gen !== GEN;
@@ -689,7 +741,8 @@ async function playTrial(tr) {
   });
   RUN.rec = false;
   if (RUN.restart || RUN.cancel) AE.stopAll();
-  return { frames: RUN.frames.slice(), Ts, Te, T0, disp: RUN.disp, skipped: RUN.skip, restart: RUN.restart, early: RUN.endEarly };
+  const take = recOn ? await recStop() : null;
+  return { frames: RUN.frames.slice(), Ts, Te, T0, disp: RUN.disp, skipped: RUN.skip, restart: RUN.restart, early: RUN.endEarly, take };
 }
 function phaseText(now, D) {
   const tr = D.tr;
@@ -700,6 +753,46 @@ function phaseText(now, D) {
   }
   if (tr.open || now <= D.Te + 0.2) return { t: tr.prompt || 'Sing!', big: false };
   return { t: '', big: false };
+}
+
+// ---------- recording takes ----------
+const REC = { mr: null, chunks: [], free: false, t0: 0 };
+const PLAYER = new Audio();
+function recStart() {
+  if (!window.MediaRecorder || !AE.stream || REC.mr) return false;
+  try {
+    const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+    const type = MediaRecorder.isTypeSupported ? types.find(t => MediaRecorder.isTypeSupported(t)) : '';
+    const mr = new MediaRecorder(AE.stream, type ? { mimeType: type } : undefined);
+    REC.chunks = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) REC.chunks.push(e.data); };
+    mr.start(); REC.mr = mr; REC.t0 = Date.now();
+    return true;
+  } catch (e) { REC.mr = null; return false; }
+}
+function recStop() {
+  return new Promise(res => {
+    const mr = REC.mr;
+    REC.mr = null;
+    if (!mr || mr.state === 'inactive') return res(null);
+    const dur = (Date.now() - REC.t0) / 1000;
+    let done = false;
+    const fin = () => { if (done) return; done = true; const b = new Blob(REC.chunks, { type: mr.mimeType || 'audio/mp4' }); res(b.size > 800 ? { url: URL.createObjectURL(b), dur } : null); };
+    mr.onstop = fin;
+    setTimeout(fin, 1500);
+    try { mr.stop(); } catch (e) { fin(); }
+  });
+}
+function addTake(take, label) { if (!take) return null; RUN.takes.push(Object.assign(take, { label })); return RUN.takes.length - 1; }
+function dropTakes() { PLAYER.pause(); RUN.takes.forEach(t => { try { URL.revokeObjectURL(t.url); } catch (e) { } }); RUN.takes = []; const el = $('#rTakes'); if (el) el.innerHTML = ''; }
+function playTake(i) {
+  const t = RUN.takes[i];
+  if (!t) return;
+  PLAYER.pause(); PLAYER.src = t.url;
+  PLAYER.play().catch(() => toast('Couldn’t play that take'));
+}
+function renderTakes() {
+  $('#rTakes').innerHTML = RUN.mode === 'free' ? RUN.takes.map((t, i) => '<button class="btn sm ghost" data-act="playTake" data-u="' + i + '">Play ' + esc(t.label) + ' · ' + Math.round(t.dur) + ' s</button>').join('') : '';
 }
 
 // ---------- trial builders ----------
@@ -837,7 +930,228 @@ function scSustain(tr, raw) {
   return { score: Math.round(0.35 * wS + 0.3 * dS + 0.2 * cS + 0.15 * aS), label: tr.label, kind: 'sustain', dur: st.dur, wander: st.wander, clar: st.clar, dbsd: st.dbsd, err, vib: st.vibRate >= 4 && st.vibRate <= 8 && st.vibExt >= 18, vibRate: st.vibRate, target: tr.target, swell };
 }
 
-// ---------- the twelve exercises ----------
+
+// ---------- your own songs ----------
+// A song: { id, name, bpm, bpb (quarter-note beats per bar), voices: [{ name, notes: [[midi, startBeat, beats], ...] }] }
+function sampleSong() {
+  const seq = [...PROGS[0].ch, ...PROGS[7].ch, ...PROGS[4].ch];
+  return { id: 'sample', sample: true, name: 'Practice chorale (built in)', bpm: 72, bpb: 4, voices: PARTS.map((n, vi) => ({ name: n, notes: seq.map((c, k) => [c[vi], k * 2, 2]) })) };
+}
+const songs = () => [sampleSong(), ...(Array.isArray(S.songs) ? S.songs : [])];
+const voiceMed = v => median(v.notes.map(n => n[0]));
+const partOfName = n => /ten/i.test(n) && !/bass/i.test(n) ? 'tenor' : /bass|bari/i.test(n) && !/ten/i.test(n) ? 'bass' : null;
+function guessVoice(sg) {
+  const want = partFor(), re = want === 'bass' ? /bass|bari/i : /ten/i, target = want === 'bass' ? 48 : 58;
+  let best = 0, bs = Infinity;
+  sg.voices.forEach((v, i) => { const sc = (re.test(v.name) ? -100 : 0) + Math.abs(voiceMed(v) - target); if (sc < bs) { bs = sc; best = i; } });
+  return best;
+}
+function songPrefs() {
+  const p = S.songPrefs || (S.songPrefs = { song: 'sample', voice: null, sec: 0, mode: 'learn', tempo: 1, tp: 0 });
+  const list = songs(), sg = list.find(x => x.id === p.song) || list[0];
+  if (p.song !== sg.id) { p.song = sg.id; p.voice = null; p.sec = 0; p.tp = 0; }
+  if (p.voice == null || !sg.voices[p.voice]) p.voice = guessVoice(sg);
+  return { p, sg };
+}
+function songSections(sg) {
+  const end = Math.max(...sg.voices.flatMap(v => v.notes.map(n => n[1] + n[2])));
+  const bars = Math.max(1, Math.ceil(end / sg.bpb - 1e-6)), out = [{ name: 'Whole song (' + plural(bars, 'bar') + ')', b0: 0, b1: bars }];
+  if (bars > 4) for (let b = 0; b < bars; b += 4) out.push({ name: 'Bars ' + (b + 1) + '–' + Math.min(bars, b + 4), b0: b, b1: Math.min(bars, b + 4) });
+  return out;
+}
+function songTrial(L) {
+  const { p, sg } = songPrefs(), secs = songSections(sg), sec = secs[p.sec] || secs[0];
+  const s0 = sec.b0 * sg.bpb, s1 = sec.b1 * sg.bpb, spb = 60 / (sg.bpm * (p.tempo || 1)), tp = p.tp | 0;
+  const inSec = n => n[1] >= s0 - 1e-6 && n[1] < s1 - 1e-6;
+  const mine = sg.voices[p.voice].notes.filter(inSec);
+  if (!mine.length) return [];
+  const at = n => (n[1] - s0) * spb;
+  const accomp = [];
+  sg.voices.forEach((v, vi) => { if (vi !== p.voice) v.notes.filter(inSec).forEach(n => accomp.push({ m: n[0] + tp, t: at(n), d: n[2] * spb * 0.96, kind: 'pad', g: 0.7 })); });
+  if (p.mode !== 'solo') mine.forEach(n => accomp.push({ m: n[0] + tp, t: at(n), d: n[2] * spb * 0.96, kind: p.mode === 'learn' ? 'piano' : 'pad', g: p.mode === 'learn' ? 0.9 : 0.35 }));
+  const last = mine[mine.length - 1], vname = sg.voices[p.voice].name;
+  return [{ label: sg.name + ' · ' + sec.name.replace(/ \(.*/, '').toLowerCase(), cue: [{ m: mine[0][0] + tp, t: 0, d: 1.0, kind: 'piano' }], cueDur: 1.1, gap: 0.3, count: { n: clamp(Math.round(sg.bpb), 2, 4), beat: spb },
+    sing: mine.filter(n => n[2] * spb >= 0.15).map(n => ({ m: n[0] + tp, t: at(n), d: n[2] * spb })), singDur: at(last) + last[2] * spb, accomp, tol: TOL[L - 1],
+    prompt: 'Sing your part: ' + vname, kind: 'pattern', along: true, part: partOfName(vname) }];
+}
+function renderSongPanel() {
+  const { p, sg } = songPrefs(), list = songs(), secs = songSections(sg), r = curRange(), tp = p.tp | 0;
+  const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(t) + '</option>';
+  const ms = sg.voices[p.voice].notes.map(n => n[0] + tp), lo = Math.min(...ms), hi = Math.max(...ms);
+  const fit = hi > r.high ? 'Goes ' + plural(hi - r.high, 'half step') + ' above your top note (' + nn(r.high) + '). Try a lower key.' : lo < r.low ? 'Goes ' + plural(r.low - lo, 'half step') + ' below your bottom note (' + nn(r.low) + '). Try a higher key.' : 'Fits your range.';
+  const modes = [['learn', 'Learn'], ['blend', 'Blend'], ['solo', 'Solo']];
+  $('#rSong').innerHTML = '<label>Song<select id="sgSong">' + list.map(x => opt(x.id, x.name, x.id === sg.id)).join('') + '</select></label>'
+    + '<label>Your part<select id="sgVoice">' + sg.voices.map((v, i) => opt(i, v.name + ' (' + nn(Math.min(...v.notes.map(n => n[0]))) + '–' + nn(Math.max(...v.notes.map(n => n[0]))) + ')', i === p.voice)).join('') + '</select></label>'
+    + '<label>Section<select id="sgSec">' + secs.map((x, i) => opt(i, x.name, i === (p.sec | 0))).join('') + '</select></label>'
+    + '<div class="two"><label>Tempo<select id="sgTempo">' + [0.6, 0.75, 0.9, 1, 1.1].map(t => opt(t, Math.round(t * 100) + '% · ' + Math.round(sg.bpm * t) + ' bpm', Math.abs(t - (p.tempo || 1)) < 1e-6)).join('') + '</select></label>'
+    + '<label>Key<select id="sgTp">' + Array.from({ length: 15 }, (_, i) => i - 7).map(t => opt(t, t === 0 ? 'Original key' : (t > 0 ? '+' : '−') + Math.abs(t) + ' half step' + (Math.abs(t) > 1 ? 's' : ''), t === tp)).join('') + '</select></label></div>'
+    + '<div class="seg" role="group" aria-label="Mode">' + modes.map(([v, t]) => '<button data-act="sgMode" data-v="' + v + '" aria-pressed="' + (p.mode === v) + '">' + t + '</button>').join('') + '</div>'
+    + '<p>' + (p.mode === 'learn' ? 'Learn: your line plays on piano with the other parts.' : p.mode === 'blend' ? 'Blend: your line plays softly under the other parts.' : 'Solo: only the other parts play. You carry your line.') + '</p>'
+    + '<p class="' + (fit === 'Fits your range.' ? '' : 'warnfit') + '">Your part, as set: ' + nn(lo) + '–' + nn(hi) + '. ' + fit + '</p>';
+}
+function cleanVoices(voices) {
+  return voices.map(v => ({ name: String(v.name || 'Part').slice(0, 60), notes: v.notes.filter(n => n[0] >= 24 && n[0] <= 96 && n[2] > 0).slice(0, 3000).map(n => [n[0] | 0, Math.round(n[1] * 96) / 96, Math.round(n[2] * 96) / 96]) })).filter(v => v.notes.length >= 2);
+}
+function parseMidi(buf) {
+  const d = new DataView(buf), u8 = new Uint8Array(buf);
+  const str = (o, n) => String.fromCharCode(...u8.subarray(o, o + n));
+  if (buf.byteLength < 14 || str(0, 4) !== 'MThd') throw new Error('That isn’t a MIDI file.');
+  const div = d.getUint16(12);
+  if (div & 0x8000) throw new Error('This MIDI file uses SMPTE timing, which isn’t supported.');
+  let p = 8 + d.getUint32(4), tempo = null, bpb = 4, title = '';
+  const voices = [];
+  let tn = 0;
+  while (p + 8 <= buf.byteLength) {
+    const id = str(p, 4), len = d.getUint32(p + 4);
+    p += 8;
+    const end = Math.min(buf.byteLength, p + len);
+    if (id !== 'MTrk') { p = end; continue; }
+    tn++;
+    let tick = 0, run = 0, name = '';
+    const on = {}, byCh = {};
+    const vlq = () => { let v = 0, b; do { b = u8[p++]; v = (v << 7) | (b & 0x7f); } while (b & 0x80 && p < end); return v; };
+    while (p < end) {
+      tick += vlq();
+      let st = u8[p];
+      if (st & 0x80) p++; else st = run;
+      if (st === 0xFF) {
+        const ty = u8[p++], l = vlq();
+        if (ty === 3 || ty === 4) name = name || new TextDecoder('latin1').decode(u8.subarray(p, p + l));
+        if (ty === 0x51 && tempo == null && l >= 3) tempo = (u8[p] << 16) | (u8[p + 1] << 8) | u8[p + 2];
+        if (ty === 0x58 && l >= 2) bpb = u8[p] * 4 / Math.pow(2, u8[p + 1]);
+        p += l; continue;
+      }
+      if (st === 0xF0 || st === 0xF7) { p += vlq(); continue; }
+      run = st;
+      const type = st & 0xF0, ch = st & 15, a = u8[p++], b = type === 0xC0 || type === 0xD0 ? 0 : u8[p++];
+      if (ch === 9) continue;
+      const k = ch * 128 + a;
+      if (type === 0x90 && b > 0) (on[k] = on[k] || []).push(tick);
+      else if (type === 0x80 || (type === 0x90 && b === 0)) { const s0 = on[k] && on[k].shift(); if (s0 != null) (byCh[ch] = byCh[ch] || []).push([a, s0 / div, (tick - s0) / div]); }
+    }
+    p = end;
+    const chs = Object.keys(byCh);
+    if (tn === 1 && !chs.length) title = name.trim();
+    chs.forEach(ch => voices.push({ name: (name.trim() || 'Track ' + tn) + (chs.length > 1 ? ' (channel ' + (+ch + 1) + ')' : ''), notes: byCh[ch].sort((x, y) => x[1] - y[1]) }));
+  }
+  // a track that holds chords can't be sung as one line: keep its top note at each moment
+  voices.forEach(v => { const keep = []; v.notes.forEach(n => { const q = keep[keep.length - 1]; if (q && Math.abs(q[1] - n[1]) < 0.02) { if (n[0] > q[0]) keep[keep.length - 1] = n; } else keep.push(n); }); v.notes = keep; });
+  return { name: title, bpm: tempo ? Math.round(60e6 / tempo) : 100, bpb: bpb > 0 && bpb <= 12 ? bpb : 4, voices: cleanVoices(voices) };
+}
+function parseMusicXML(text) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length || !doc.getElementsByTagName('part').length) throw new Error('That file isn’t readable MusicXML.');
+  const tx = (el, sel) => { const x = el.querySelector(sel); return x ? x.textContent.trim() : ''; };
+  const names = {};
+  [...doc.getElementsByTagName('score-part')].forEach(sp => { names[sp.getAttribute('id')] = tx(sp, 'part-name') || sp.getAttribute('id'); });
+  const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  let bpm = null, bpb = null;
+  const snd = doc.querySelector('sound[tempo]');
+  if (snd) bpm = parseFloat(snd.getAttribute('tempo'));
+  if (!bpm) { const pm = doc.querySelector('metronome per-minute'); if (pm) bpm = parseFloat(pm.textContent); }
+  const lines = {};
+  [...doc.getElementsByTagName('part')].forEach(part => {
+    const pid = part.getAttribute('id');
+    let divs = 1, t = 0;
+    [...part.getElementsByTagName('measure')].forEach(meas => {
+      [...meas.children].forEach(el => {
+        const tag = el.tagName;
+        if (tag === 'attributes') {
+          const dv = tx(el, 'divisions'); if (dv) divs = parseFloat(dv) || 1;
+          const bt = tx(el, 'time beats'), btp = tx(el, 'time beat-type');
+          if (bt && btp && bpb == null) bpb = parseFloat(bt) * 4 / parseFloat(btp);
+        } else if (tag === 'backup') t -= (parseFloat(tx(el, 'duration')) || 0) / divs;
+        else if (tag === 'forward') t += (parseFloat(tx(el, 'duration')) || 0) / divs;
+        else if (tag === 'note') {
+          if (el.querySelector('grace') || el.querySelector('cue')) return;
+          const chord = !!el.querySelector('chord'), dur = (parseFloat(tx(el, 'duration')) || 0) / divs;
+          if (chord) return;
+          const key = pid + '|' + (tx(el, 'staff') || '1') + '|' + (tx(el, 'voice') || '1');
+          if (!el.querySelector('rest') && el.querySelector('pitch')) {
+            const m = (parseInt(tx(el, 'pitch octave'), 10) + 1) * 12 + STEP[tx(el, 'pitch step')] + Math.round(parseFloat(tx(el, 'pitch alter')) || 0);
+            const L = lines[key] || (lines[key] = { pid, staff: tx(el, 'staff') || '1', notes: [] });
+            const prev = L.notes[L.notes.length - 1];
+            const tieStop = [...el.querySelectorAll('tie')].some(x => x.getAttribute('type') === 'stop');
+            if (tieStop && prev && prev[0] === m && Math.abs(prev[1] + prev[2] - t) < 0.01) prev[2] += dur;
+            else if (!isNaN(m)) L.notes.push([m, t, dur]);
+          }
+          t += dur;
+        }
+      });
+    });
+  });
+  const byPart = {};
+  Object.values(lines).forEach(l => (byPart[l.pid] = byPart[l.pid] || []).push(l));
+  const voices = [];
+  Object.keys(byPart).forEach(pid => {
+    const ls = byPart[pid].filter(l => l.notes.length).sort((a, b) => median(b.notes.map(n => n[0])) - median(a.notes.map(n => n[0])));
+    const satbN = [' (soprano line)', ' (alto line)', ' (tenor line)', ' (bass line)'];
+    ls.forEach((l, i) => voices.push({ name: names[pid] + (ls.length === 4 ? satbN[i] : ls.length === 2 ? (i ? ' (lower)' : ' (upper)') : ls.length > 2 ? ' (line ' + (i + 1) + ')' : ''), notes: l.notes.sort((a, b) => a[1] - b[1]) }));
+  });
+  return { name: tx(doc, 'work-title') || tx(doc, 'movement-title') || '', bpm: bpm && bpm > 20 && bpm < 300 ? Math.round(bpm) : 80, bpb: bpb && bpb > 0 && bpb <= 12 ? bpb : 4, voices: cleanVoices(voices) };
+}
+async function unzipMxl(buf) {
+  const d = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (d.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('That .mxl file couldn’t be opened.');
+  const count = d.getUint16(e + 10, true);
+  let p = d.getUint32(e + 16, true);
+  const files = {};
+  for (let k = 0; k < count && d.getUint32(p, true) === 0x02014b50; k++) {
+    const method = d.getUint16(p + 10, true), csize = d.getUint32(p + 20, true), nl = d.getUint16(p + 28, true), xl = d.getUint16(p + 30, true), cl = d.getUint16(p + 32, true), lo = d.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl));
+    files[name] = { method, start: lo + 30 + d.getUint16(lo + 26, true) + d.getUint16(lo + 28, true), csize };
+    p += 46 + nl + xl + cl;
+  }
+  const read = async f => {
+    const data = u8.subarray(f.start, f.start + f.csize);
+    if (f.method === 0) return new TextDecoder().decode(data);
+    if (f.method !== 8 || typeof DecompressionStream === 'undefined') throw new Error('This browser can’t open compressed .mxl files. Export as uncompressed MusicXML (.musicxml) instead.');
+    return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+  let root = null;
+  if (files['META-INF/container.xml']) { const m = (await read(files['META-INF/container.xml'])).match(/full-path="([^"]+)"/); if (m && files[m[1]]) root = m[1]; }
+  if (!root) root = Object.keys(files).find(n => !n.startsWith('META-INF') && /\.(xml|musicxml)$/i.test(n));
+  if (!root) throw new Error('No score found inside that .mxl file.');
+  return read(files[root]);
+}
+function parseTyped(txt) {
+  const notes = [];
+  let t = 0;
+  for (const tok of txt.split(/[\s,|]+/)) {
+    if (!tok) continue;
+    const m = tok.match(/^([A-Ga-g])([#b]?)(\d)(?:\/(\d*\.?\d+))?$/), r = tok.match(/^[rR](?:\/(\d*\.?\d+))?$/);
+    if (m) { const d = m[4] ? parseFloat(m[4]) : 1; notes.push([(parseInt(m[3], 10) + 1) * 12 + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1].toUpperCase()] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0), t, d]); t += d; }
+    else if (r) t += r[1] ? parseFloat(r[1]) : 1;
+    else throw new Error('I couldn’t read “' + tok + '”. Write notes like G3, F#3 or Bb2, with beats after a slash: G3/2.');
+  }
+  return notes;
+}
+function addSong(sg, fallbackName) {
+  if (!sg.voices.length) throw new Error('No singable parts were found in that file.');
+  sg.id = 's' + Date.now().toString(36);
+  sg.name = String(sg.name || fallbackName || 'My song').slice(0, 80);
+  S.songs = (Array.isArray(S.songs) ? S.songs : []).concat([sg]);
+  S.songPrefs = { song: sg.id, voice: null, sec: 0, mode: 'learn', tempo: 1, tp: 0 };
+  save();
+  toast('Loaded “' + sg.name + '” with ' + plural(sg.voices.length, 'part'));
+}
+function songError(e) { sheet('<h2>Couldn’t load that</h2><p>' + esc((e && e.message) || 'Unknown error') + '</p><p class="mut">MusicXML (.musicxml, .xml or .mxl) and MIDI (.mid) both work. MuseScore, Finale, Sibelius and Dorico can all export them.</p><div class="btnrow"><button class="btn" data-act="sheetClose">OK</button></div>'); }
+async function importSong(file, input) {
+  try {
+    const ext = (file.name.split('.').pop() || '').toLowerCase(), base = file.name.replace(/\.[^.]+$/, '');
+    let sg;
+    if (ext === 'mid' || ext === 'midi') sg = parseMidi(await file.arrayBuffer());
+    else if (ext === 'mxl') sg = parseMusicXML(await unzipMxl(await file.arrayBuffer()));
+    else sg = parseMusicXML(await file.text());
+    addSong(sg, base);
+    render();
+  } catch (e) { songError(e); }
+  if (input) input.value = '';
+}
+
+// ---------- the exercises ----------
 const EX = {};
 const addEx = o => { EX[o.id] = o; };
 addEx({
@@ -1012,6 +1326,15 @@ addEx({
     return uniq([5, 4, 3, 2, 1, 0].map(k => Math.min(hi - 7, lo - ext + k))).map(r => patternTrial(r, [7, 5, 4, 2, 0], nd, L, nn(r + 7) + ' down to ' + nn(r), { prompt: 'Relaxed “uh”, quieter as you go down' }));
   },
   score: (tr, raw) => scPattern(tr, raw)
+});
+
+addEx({
+  id: 13, name: 'Your song', group: 'Harmony & ear', mins: 3, mic: true, cat: 'harmony',
+  short: 'Sing your own part of a song you loaded, with the other parts playing.',
+  how: 'Load a song in the Exercises tab (MusicXML or MIDI from your choir, or type the notes). Pick your part, a section, the tempo and the key, then a mode: Learn plays your line on piano, Blend plays it softly, and Solo leaves it out so you carry it. Earbuds give the most honest score.',
+  why: 'Practice the real music your group sings, one section at a time, until you can hold your part without help.',
+  build: L => songTrial(L),
+  score: (tr, raw) => scPattern(tr, raw, true)
 });
 
 // ---------- voice check (assessment) ----------
@@ -1314,9 +1637,34 @@ function drawRoll(now) {
   }
   g.restore();
 }
+const TONE = { v: -70, b: null, c: 0 };
+const volWord = db => db < -42 ? 'soft' : db > -24 ? 'strong' : 'medium';
+const briWord = b => b == null ? '' : b < -26 ? 'dark' : b > -14 ? 'bright' : 'balanced';
+const clrWord = c => c > 0.92 ? 'clear' : c > 0.86 ? 'mostly clear' : 'breathy';
+function updTone() {
+  const f = DET.cur;
+  const db = f ? 20 * Math.log10(Math.max(1e-6, f.r)) : -80;
+  TONE.v += (db - TONE.v) * (db > TONE.v ? 0.5 : 0.15);
+  const voiced = f && f.m != null;
+  if (voiced) { TONE.c += (f.c - TONE.c) * 0.25; if (f.b != null) TONE.b = TONE.b == null ? f.b : TONE.b + (f.b - TONE.b) * 0.2; }
+  $('#tVol').style.width = clamp((TONE.v + 60) / 50 * 100, 0, 100) + '%';
+  $('#tVolW').textContent = TONE.v > -58 ? volWord(TONE.v) : '';
+  $('#tBri').style.left = (TONE.b == null ? 50 : clamp((TONE.b + 35) / 30 * 100, 3, 97)) + '%';
+  $('#tBriW').textContent = voiced ? briWord(TONE.b) : '';
+  $('#tClr').style.width = (voiced ? clamp((TONE.c - 0.75) / 0.23 * 100, 0, 100) : 0) + '%';
+  $('#tClrW').textContent = voiced ? clrWord(TONE.c) : '';
+}
+function toneSummary(fr) {
+  const v = fr.filter(f => f.m != null);
+  if (v.length < 30) return null;
+  const bs = v.map(f => f.b).filter(x => x != null);
+  return { b: bs.length ? median(bs) : null, db: median(v.map(f => 20 * Math.log10(Math.max(1e-6, f.r)))), c: mean(v.map(f => f.c)) };
+}
+function toneText(t) { return t ? 'Tone: ' + (briWord(t.b) || 'n/a') + ', ' + clrWord(t.c) + ', ' + volWord(t.db) + ' volume.' : ''; }
 function updReadout(now) {
   if (now - RO.t < 0.07) return;
   RO.t = now;
+  updTone();
   const f = DET.cur, note = $('#rNote'), cn = $('#rCents'), nd = $('#rNeedle');
   if (!f || f.m == null || now - LAT - f.t > 0.3) { if (RO.s !== 'none') { note.textContent = '–'; note.className = 'rnote'; cn.textContent = ''; nd.style.left = '50%'; RO.s = 'none'; } return; }
   RO.s = 'live';
@@ -1335,7 +1683,7 @@ function setCtl(state, tr) {
   if (state === 'idle') {
     const st = RUN.mode === 'assess' ? AST[RUN.step] : null;
     c.innerHTML = '<button class="btn" data-act="start">' + (RUN.mode === 'free' ? 'Start listening' : RUN.mode === 'assess' && RUN.step === 0 ? 'Begin voice check' : 'Start') + '</button>' + (st && st.optional ? '<button class="btn ghost" data-act="skipStep">Skip this step</button>' : '');
-  } else if (RUN.mode === 'free') c.innerHTML = '<button class="btn" data-act="stop">Stop</button>';
+  } else if (RUN.mode === 'free') c.innerHTML = '<button class="btn" data-act="recTake">' + (REC.free ? 'Stop recording' : 'Record a take') + '</button><button class="btn ghost" data-act="stop">Stop listening</button>';
   else if (tr && (tr.open === 'low' || tr.open === 'high' || tr.open === 'sustain')) c.innerHTML = '<button class="btn" data-act="done">Done</button><button class="btn ghost" data-act="replay">Hear again</button><button class="btn ghost" data-act="stop">Stop</button>';
   else if (RUN.ex && RUN.ex.quiz) c.innerHTML = '<button class="btn ghost" data-act="stop">Stop</button>';
   else c.innerHTML = '<button class="btn ghost" data-act="replay">Hear again</button><button class="btn ghost" data-act="skip">Skip</button><button class="btn ghost" data-act="stop">Stop</button>';
@@ -1362,18 +1710,22 @@ function prepCurrent() {
   showMain(true);
   let name, meta, inst;
   if (RUN.mode === 'assess') { const st = AST[RUN.step]; RUN.ex = { mic: true, id: 'A', name: st.name }; name = st.name; meta = 'Voice check · step ' + (RUN.step + 1) + ' of ' + AST.length; inst = st.inst; }
-  else if (RUN.mode === 'free') { RUN.ex = { mic: true, id: 'F', name: 'Free sing' }; name = 'Free sing'; meta = 'Tuner'; inst = 'Sing anything and watch your pitch on the keys. Green means you’re centred on a note.'; }
+  else if (RUN.mode === 'free') { RUN.ex = { mic: true, id: 'F', name: 'Free sing' }; name = 'Free sing'; meta = 'Tuner & tone lab'; inst = 'Sing anything and watch your pitch and tone. Record a take, then play it back to hear yourself.'; }
   else { const ex = EX[RUN.queue[RUN.qi]]; RUN.ex = ex; RUN.lvl = S.levels[ex.id] || 1; name = ex.id + '. ' + ex.name; meta = 'Level ' + RUN.lvl + (RUN.mode === 'session' ? ' · ' + (RUN.qi + 1) + ' of ' + RUN.queue.length + ' today' : ''); inst = ex.short + ((ex.id === 8 || ex.id === 9) && S.settings.audio === 'speaker' ? ' Earbuds give the most honest score here.' : ''); }
   $('#rName').textContent = name; $('#rMeta').textContent = meta; $('#rInst').textContent = inst;
   $('#rDots').innerHTML = '';
-  const quiz = !!RUN.ex.quiz;
-  $('#rRead').hidden = quiz; $('#roll').hidden = quiz; $('#rQuiz').hidden = !quiz;
+  dropTakes();
+  const quiz = !!RUN.ex.quiz, song = RUN.ex.id === 13;
+  $('#rRead').hidden = quiz; $('#rTone').hidden = quiz; $('#roll').hidden = quiz || song; $('#rQuiz').hidden = !quiz; $('#rSong').hidden = !song;
+  if (song) renderSongPanel();
   if (quiz) $('#rQuiz').innerHTML = '<p class="qintro"><b>Ten questions</b>' + (RUN.lvl >= 3 ? 'Two chords play and one voice moves between them. Tap the part that moved.' : 'A four-part chord plays, then one note from it. Tap the part that sang that note.') + ' Replay as often as you like.</p>';
   setPrompt(quiz || RUN.mode === 'free' ? '' : 'Tap Start when you’re ready', '');
   setCtl('idle');
 }
 function closeRunner() {
   GEN++;
+  if (REC.mr) { try { REC.mr.stop(); } catch (e) { } REC.mr = null; }
+  REC.free = false; dropTakes();
   RUN.cancel = true; RUN.going = false; RUN.rec = false;
   if (RUN.quizRes) { const f = RUN.quizRes; RUN.quizRes = null; f({ skip: true }); }
   AE.stopAll(); AE.micOff(); loopStop(); wakeOff();
@@ -1382,10 +1734,16 @@ function closeRunner() {
 }
 function stopRun(msg) {
   RUN.cancel = true;
+  if (REC.free) toggleFreeRec();
   if (RUN.quizRes) { const f = RUN.quizRes; RUN.quizRes = null; f({ skip: true }); }
   AE.stopAll();
   if (RUN.mode === 'free') { RUN.going = false; setCtl('idle'); }
   if (msg) setPrompt(msg, '');
+}
+async function toggleFreeRec() {
+  if (REC.free) { REC.free = false; const t = await recStop(); if (addTake(t, 'take ' + (RUN.takes.length + 1)) == null) toast('Nothing recorded'); renderTakes(); if (RUN.going) setCtl('run'); setPrompt('', ''); return; }
+  if (!recStart()) { toast('Recording isn’t supported in this browser'); return; }
+  REC.free = true; setCtl('run'); setPrompt('Recording…', '');
 }
 let WL = null;
 async function wakeOn() { try { if ('wakeLock' in navigator && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } } catch (e) { } }
@@ -1405,8 +1763,10 @@ async function startRun() {
   if (RUN.mode === 'free') { setCtl('run'); setPrompt('', ''); return; }
   const key = RUN.mode === 'assess' ? AST[RUN.step].key : null;
   RUN.trials = key ? astBuild(key, RUN.A) : RUN.ex.build(RUN.lvl);
-  RUN.results = []; RUN.all = [];
+  RUN.results = []; RUN.all = []; RUN.toneFr = [];
   if (RUN.ex.quiz) { $('#roll').hidden = true; $('#rQuiz').hidden = false; }
+  if (RUN.ex.id === 13) { $('#rSong').hidden = true; $('#roll').hidden = false; sizeRoll(); }
+  if (!RUN.trials.length) { RUN.going = false; toast('Nothing to sing in that section. Pick another part or section.'); if (RUN.ex.id === 13) { $('#rSong').hidden = false; $('#roll').hidden = true; } setCtl('idle'); return; }
   for (RUN.ti = 0; RUN.ti < RUN.trials.length; RUN.ti++) {
     if (RUN.cancel || gen !== GEN) break;
     renderDots();
@@ -1417,10 +1777,12 @@ async function startRun() {
       const raw = await playTrial(tr);
       if (RUN.cancel || gen !== GEN) break;
       if (raw.restart) { RUN.ti--; continue; }
-      if (!(tr.accomp && tr.accomp.length)) raw.frames.forEach(f => { if (f.t >= raw.Ts - 0.05) RUN.all.push(f); });
+      raw.frames.forEach(f => { if (f.t >= raw.Ts - 0.05) { RUN.toneFr.push(f); if (!(tr.accomp && tr.accomp.length)) RUN.all.push(f); } });
+      if (raw.restart && raw.take) { try { URL.revokeObjectURL(raw.take.url); } catch (e) { } }
       if (raw.skipped) res = { skip: true, label: tr.label, score: null };
       else res = key ? astScore(key, tr, raw) : RUN.ex.score(tr, raw, RUN.lvl);
       if (RUN.disp) RUN.disp.reveal = true;
+      if (res && raw.take) res.take = addTake(raw.take, tr.label || 'Round ' + (RUN.ti + 1));
       flashResult(tr, res, key);
     }
     RUN.results.push(res);
@@ -1454,6 +1816,9 @@ function detail(r) {
   if (r.oct) return 'octave off · target ' + nn(r.target);
   return (r.hidden || r.kind === 'hold' ? 'target ' + nn(r.target) + ' · ' : '') + lean(r.err) + (r.settle != null && r.kind === 'held' && !r.hidden ? (r.settle < 0.1 ? ' · landed right away' : ' · settled in ' + r.settle.toFixed(1) + ' s') : '') + (r.pulled ? ' · pulled toward the other voice' : '');
 }
+function rowHtml(r, i) {
+  return '<li><span>' + esc((r && r.label) || 'Round ' + (i + 1)) + '</span><small>' + esc(detail(r)) + '</small><b>' + (r && !r.skip && r.score != null ? r.score : '–') + '</b>' + (r && r.take != null ? '<span class="tk"><button class="btn sm ghost" data-act="playTake" data-u="' + r.take + '">Play your take</button></span>' : '') + '</li>';
+}
 function exDone() {
   const ex = RUN.ex, L = RUN.lvl, v = RUN.results.filter(r => r && !r.skip && r.score != null);
   let h = '<div class="wrap">';
@@ -1465,7 +1830,8 @@ function exDone() {
     if (S.skills && ex.cat) S.skills[ex.cat] = Math.round(S.skills[ex.cat] * 0.85 + score * 0.15);
     if (S.skills && ex.id === 5) { const d = mean(v.filter(r => !r.miss).map(r => r.dur || 0)); S.skills.breath = Math.round(S.skills.breath * 0.85 + clamp((d - 6) / 16 * 100, 0, 100) * 0.15); }
     S.best[ex.id] = Math.max(S.best[ex.id] || 0, score);
-    S.log.push({ d: todayStr(), ex: ex.id, lvl: L, score });
+    const tsum = ex.mic ? toneSummary(RUN.toneFr) : null;
+    S.log.push(Object.assign({ d: todayStr(), ex: ex.id, lvl: L, score }, tsum ? { tb: tsum.b == null ? null : Math.round(tsum.b), tc: Math.round(tsum.c * 100) } : {}));
     if (S.log.length > 400) S.log.splice(0, S.log.length - 400);
     markPractice();
     const nr = ex.mic ? updateReach(RUN.all) : null;
@@ -1478,7 +1844,9 @@ function exDone() {
     if (ch < 0) h += '<p class="flag">Stepped back to level ' + S.levels[ex.id] + ' to build consistency.</p>';
     if (nr) h += '<p class="flag up">New ' + (nr.high != null ? 'top note: ' + nn(nr.high) : 'bottom note: ' + nn(nr.low)) + '!</p>';
   }
-  h += '<ul class="tl">' + RUN.results.map((r, i) => '<li><span>' + esc((r && r.label) || 'Round ' + (i + 1)) + '</span><small>' + esc(detail(r)) + '</small><b>' + (r && !r.skip && r.score != null ? r.score : '–') + '</b></li>').join('') + '</ul>';
+  h += '<ul class="tl">' + RUN.results.map((r, i) => rowHtml(r, i)).join('') + '</ul>';
+  const ts = ex.mic ? toneSummary(RUN.toneFr) : null;
+  if (ts) h += '<p class="tonebox"><b>' + toneText(ts) + '</b> Play a take to hear it. Brightness depends on the vowel, so compare runs on the same vowel.</p>';
   h += '<div class="coach"><h3>Coach</h3>' + tipsFor(ex, RUN.results).map(t => '<p>' + t + '</p>').join('') + '</div>';
   const next = RUN.mode === 'session' && RUN.qi < RUN.queue.length - 1 ? EX[RUN.queue[RUN.qi + 1]] : null;
   h += '<div class="btnrow">' + (next ? '<button class="btn" data-act="next">Next: ' + next.id + '. ' + esc(next.name) + '</button>' : RUN.mode === 'session' ? '<button class="btn" data-act="finishSession">Finish session</button>' : '<button class="btn" data-act="close">Done</button>') + '<button class="btn ghost" data-act="again">Again</button></div></div>';
@@ -1493,7 +1861,8 @@ function stepDone() {
   const st = AST[RUN.step], sum = astSummary(st.key, RUN.results, RUN.A), last = RUN.step === AST.length - 1;
   let h = '<div class="wrap"><div class="resh"><div><b>' + esc(st.name) + '</b><p>Step ' + (RUN.step + 1) + ' of ' + AST.length + '</p></div></div><p class="flag' + (sum.ok ? ' up' : '') + '">' + sum.text + '</p>';
   const rows = RUN.results.filter(r => r && r.kind);
-  if (rows.length) h += '<ul class="tl">' + rows.map(r => '<li><span>' + esc(r.label || '') + '</span><small>' + esc(detail(r)) + '</small><b>' + (r.score != null ? r.score : '–') + '</b></li>').join('') + '</ul>';
+  if (rows.length) h += '<ul class="tl">' + rows.map((r, i) => rowHtml(r, i)).join('') + '</ul>';
+  else if (RUN.results.some(r => r && r.take != null)) h += '<div class="btnrow">' + RUN.results.filter(r => r && r.take != null).map(r => '<button class="btn sm ghost" data-act="playTake" data-u="' + r.take + '">Play your take</button>').join('') + '</div>';
   h += '<div class="btnrow">' + (sum.ok ? '<button class="btn" data-act="' + (last ? 'finishAssess' : 'nextStep') + '">' + (last ? 'See my results' : 'Next: ' + esc(AST[RUN.step + 1].name)) + '</button>' : '') + '<button class="btn ' + (sum.ok ? 'ghost' : '') + '" data-act="again">Redo this step</button>' + (!sum.ok && st.key !== 'low' && st.key !== 'high' ? '<button class="btn ghost" data-act="nextStep">Skip</button>' : '') + '</div></div>';
   $('#rRes').innerHTML = h; showMain(false);
 }
@@ -1676,7 +2045,12 @@ function drawKB() {
 }
 function renderLib() {
   let h = '<div class="wrap"><section class="sec"><div class="shead"><h2>Exercises</h2><span class="chip">Tap one to start</span></div><p>Every exercise adapts to your measured range and has five levels. Ask for any by number: “do 5, then 3”.</p></section><div class="rows" style="margin-top:14px">' + Object.keys(EX).map(id => exRow(+id, false)).join('') + '</div>';
-  h += '<section class="sec"><div class="card"><h2>Free sing</h2><p>A tuner on the piano roll: sing anything and see exactly which note you’re on and how far off.</p><div class="btnrow"><button class="btn" data-act="free">Open the tuner</button></div></div></section></div>';
+  const mySongs = Array.isArray(S.songs) ? S.songs : [];
+  h += '<section class="sec" id="songs"><h2>Your songs</h2><p>Load your group’s music and sing your part with the others in exercise 13. MusicXML (.musicxml, .xml, .mxl) and MIDI (.mid) work; MuseScore, Finale, Sibelius and Dorico can all export them.</p>';
+  h += '<div class="rows" style="margin-top:12px">' + [sampleSong(), ...mySongs].map(sg => '<div class="songrow"><span><b>' + esc(sg.name) + '</b><small>' + plural(sg.voices.length, 'part') + ': ' + esc(sg.voices.map(v => v.name).join(', ')) + '</small></span><div class="btnrow"><button class="btn sm" data-act="songPractice" data-id="' + esc(sg.id) + '">Sing</button>' + (sg.sample ? '' : '<button class="btn sm ghost" data-act="delSong" data-id="' + esc(sg.id) + '" aria-label="Delete ' + esc(sg.name) + '">Delete</button>') + '</div></div>').join('') + '</div>';
+  h += '<div class="btnrow"><label class="btn" for="songFile">Load a song file</label><input class="vh" type="file" id="songFile" accept=".mid,.midi,.xml,.musicxml,.mxl"></div>';
+  h += '<details class="typed"><summary>Or type a part</summary><div class="form"><div class="two"><input type="text" id="tyName" placeholder="Song name" aria-label="Song name"><input type="number" id="tyBpm" placeholder="Tempo (bpm)" min="30" max="240" aria-label="Tempo in beats per minute"></div><textarea id="tyNotes" placeholder="G3/2 A3 B3 C4/2 r B3/2 A3/2 G3/4" aria-label="Notes"></textarea><p class="hint">One note per beat unless you add a slash: G3/2 is two beats, A3/0.5 is half a beat. Use # or b for sharps and flats, and r for a rest.</p><div class="btnrow"><button class="btn sm" data-act="saveTyped">Save part</button></div></div></details></section>';
+  h += '<section class="sec"><div class="card"><h2>Free sing</h2><p>A tuner and tone lab: sing anything, see your pitch and tone, record takes and play them back.</p><div class="btnrow"><button class="btn" data-act="free">Open free sing</button></div></div></section></div>';
   $('#view').innerHTML = h;
 }
 function renderProg() {
@@ -1728,6 +2102,7 @@ function renderSetup() {
   h += '<div class="field"><b>Which part are you training for?</b>' + seg('focus', st.focus, [['tenor', 'Tenor'], ['both', 'Both'], ['bass', 'Bass']]) + '<p>Steers range work up or down, and which line you sing in the harmony exercises. “Both” alternates by day.</p></div>';
   h += '<div class="field"><b>How are you listening?</b>' + seg('audio', st.audio, [['phones', 'Earbuds'], ['speaker', 'Phone speaker']]) + '<p>With the speaker, exercises play first and then listen, and backing parts are turned down so the mic hears you, not the phone. Wired earbuds are best for exercises 8 and 9. Bluetooth earbuds such as AirPods switch to a low-quality call mic and add delay, so use the phone speaker instead of them.</p></div>';
   h += '<div class="field"><b>Mic check</b><p>Plays a C4 through the phone speaker (take earbuds out) and checks that the app hears it in tune. Run it once on each new phone or browser before trusting your scores.</p><div class="btnrow"><button class="btn sm" data-act="micCheck">Run mic check</button></div></div>';
+  h += '<div class="field"><b>Record my takes</b>' + seg('rec', st.rec === false ? 'off' : 'on', [['on', 'On'], ['off', 'Off']]) + '<p>Each round is recorded so you can play it back from the results. Takes stay on this device and are cleared when you leave the exercise.</p></div>';
   h += '<div class="field"><b><label for="vol">Reference volume</label></b><input type="range" id="vol" min="0.2" max="1" step="0.05" value="' + st.vol + '"></div>';
   h += '<div class="field"><b>Save to your Home Screen</b><p>On iPhone, open Voice Coach in Safari, tap Share, then “Add to Home Screen”. Do it before your first voice check: Home Screen apps keep their own copy of your progress.</p></div>';
   h += '<div class="field"><b>Backup</b><p>Progress is stored in this browser only. Copy a backup code to move it to another device or browser, and paste it there to restore.</p><div class="btnrow"><button class="btn sm" data-act="copy">Copy backup code</button></div><textarea id="restoreTxt" placeholder="Paste a backup code here" aria-label="Backup code"></textarea><div class="btnrow"><button class="btn sm ghost" data-act="restore">Restore from code</button></div></div>';
@@ -1756,6 +2131,21 @@ const ACT = {
   again: () => prepCurrent(),
   finishSession: () => finishSession(),
   micCheck: b => micCheck(b),
+  playTake: b => playTake(+b.dataset.u),
+  recTake: () => toggleFreeRec(),
+  rec: b => { S.settings.rec = b.dataset.v === 'on'; save(); render(); },
+  sgMode: b => { const { p } = songPrefs(); p.mode = b.dataset.v; save(); renderSongPanel(); },
+  songPractice: b => { const { p } = songPrefs(); if (p.song !== b.dataset.id) { p.song = b.dataset.id; p.voice = null; p.sec = 0; p.tp = 0; } save(); openRunner('ex', 13); },
+  delSong: b => { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap to confirm'; return; } S.songs = (S.songs || []).filter(x => x.id !== b.dataset.id); if (S.songPrefs && S.songPrefs.song === b.dataset.id) S.songPrefs = null; save(); render(); },
+  saveTyped: () => {
+    try {
+      const notes = parseTyped($('#tyNotes').value);
+      if (notes.length < 2) throw new Error('Type at least two notes.');
+      const bpm = clamp(parseFloat($('#tyBpm').value) || 80, 30, 240);
+      addSong({ name: $('#tyName').value.trim() || 'My part', bpm, bpb: 4, voices: [{ name: 'My part', notes }] });
+      render();
+    } catch (e) { songError(e); }
+  },
   nextDay: () => { const P = S.plan; if (P && P.day < P.days.length) { P.day++; save(); } render(); },
   nextStep: () => { RUN.step++; prepCurrent(); },
   skipStep: () => { RUN.step++; prepCurrent(); },
@@ -1788,6 +2178,18 @@ document.addEventListener('click', e => {
   if (f) { e.preventDefault(); f(b, e); }
 });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') hideSheet(); });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'songFile' && t.files && t.files[0]) { importSong(t.files[0], t); return; }
+  if (!/^sg/.test(t.id)) return;
+  const { p } = songPrefs();
+  if (t.id === 'sgSong') { p.song = t.value; p.voice = null; p.sec = 0; p.tp = 0; }
+  else if (t.id === 'sgVoice') p.voice = +t.value;
+  else if (t.id === 'sgSec') p.sec = +t.value;
+  else if (t.id === 'sgTempo') p.tempo = +t.value;
+  else if (t.id === 'sgTp') p.tp = +t.value;
+  save(); renderSongPanel();
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden && RUN.going) stopRun('Paused while the app was in the background.'); });
 const ro = new ResizeObserver(() => { if (!$('#runner').hidden) sizeRoll(); drawKB(); drawRangeChart(); });
 ro.observe(document.body);
