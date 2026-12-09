@@ -730,7 +730,7 @@ const ivText = s => (IVN[Math.abs(s)] || s + ' half steps') + (s < 0 ? ' DOWN' :
 
 // ---------- state ----------
 const KEY = 'voice-coach-v1', VER = 2;
-const fresh = () => ({ v: VER, savedAt: 0, settings: { focus: 'both', audio: 'speaker', vol: 0.8, rec: true, keep: true }, gate: 0.003, songs: [], songPrefs: null, range: null, reach: null, assessments: [], skills: null, levels: {}, streak: {}, best: {}, log: [], plan: null, days: [], backupAt: 0, draft: null, persisted: false });
+const fresh = () => ({ v: VER, savedAt: 0, settings: { focus: 'both', audio: 'speaker', vol: 0.8, rec: true, keep: true }, gate: 0.001, gv: 2, songs: [], songPrefs: null, range: null, reach: null, assessments: [], skills: null, levels: {}, streak: {}, best: {}, log: [], plan: null, days: [], backupAt: 0, draft: null, persisted: false });
 let S = fresh();
 // ---- validation: anything loaded (from storage or a pasted backup) is checked field by field ----
 const isNum = x => typeof x === 'number' && isFinite(x);
@@ -756,7 +756,7 @@ function sanitize(o) {
     focus: PINFO[st.focus] || st.focus === 'both' ? st.focus : 'both', audio: st.audio === 'phones' ? 'phones' : 'speaker',
     vol: nOr(st.vol, 0.8, 0.2, 1), rec: st.rec !== false, keep: st.keep !== false
   };
-  d.savedAt = nOr(o.savedAt, 0, 0, 9e15); d.backupAt = nOr(o.backupAt, 0, 0, 9e15); d.gate = nOr(o.gate, 0.003, 0.001, 0.02); d.persisted = !!o.persisted;
+  d.savedAt = nOr(o.savedAt, 0, 0, 9e15); d.backupAt = nOr(o.backupAt, 0, 0, 9e15); d.gate = o.gv === 2 ? nOr(o.gate, 0.001, 0.0004, 0.006) : 0.001; d.gv = 2; // thresholds saved before the room-check fix were often far too high d.persisted = !!o.persisted;
   const rng = r => r && isNum(r.low) && isNum(r.high) ? { low: clamp(Math.round(r.low), 24, 96), high: clamp(Math.round(r.high), 24, 96), fals: isNum(r.fals) ? clamp(Math.round(r.fals), 24, 100) : null } : null;
   d.range = rng(o.range); d.reach = rng(o.reach);
   d.assessments = (Array.isArray(o.assessments) ? o.assessments : []).filter(a => a && isDay(a.d) && isNum(a.low) && isNum(a.high)).map(a => Object.assign({}, a, {
@@ -2200,8 +2200,8 @@ function astBuild(key, A) {
   return [];
 }
 function astScore(key, tr, raw) {
-  if (key === 'quiet') { const rs = raw.frames.map(f => f.r).sort((a, b) => a - b); return { rms: rs.length ? rs[Math.floor(rs.length * 0.9)] : 0.003, label: 'Room' }; }
-  if (key === 'speak') { const v = raw.frames.filter(f => f.m != null && f.c >= 0.8).map(f => f.m); return { speak: v.length >= 20 ? median(v) : null, n: v.length, label: 'Speaking' }; }
+  if (key === 'quiet') { const rs = raw.frames.map(f => f.r).sort((a, b) => a - b); return { rms: rs.length ? rs[Math.floor(rs.length * 0.25)] : 0.001, label: 'Room' }; }
+  if (key === 'speak') { const v = raw.frames.filter(f => f.m != null).map(f => f.m), rs = raw.frames.map(f => f.r).sort((a, b) => a - b); return { speak: v.length >= 15 ? median(v) : null, n: v.length, loud: rs.length ? rs[Math.floor(rs.length * 0.9)] : 0, label: 'Speaking' }; }
   if (key === 'low' || key === 'high' || key === 'fals') return { notes: stableNotes(raw.frames, 0.35, 0.7, 0.8).map(s => s.m), label: tr.label };
   if (key === 'glide') return scGlide(tr, raw);
   if (key === 'match') return scHeld(tr, raw);
@@ -2215,15 +2215,21 @@ function astScore(key, tr, raw) {
 function astSummary(key, rs, A) {
   const v = rs.filter(r => r && !r.skip);
   if (key === 'quiet') {
-    const n = v.length ? v[0].rms : 0.003;
+    const n = v.length ? v[0].rms : 0.001;
     if (!(n > 1e-5)) { AE.micOff(); loopStop(); return { ok: false, text: 'I heard no sound at all from the microphone, not even background noise, so it isn’t working right now. Close any app or tab that might be using it, then tap Redo this step. If it stays silent, reload the page (your progress is saved).' }; }
-    S.gate = clamp(n * 1.8, 0.002, 0.015); save();
+    // The listening threshold sits just above the room's steady noise. It is capped low because a
+    // phone microphone with its processing off picks up a normal speaking voice quite faintly.
+    S.gate = clamp(n * 3, 0.0004, 0.006); save();
     A.noise = n;
-    return { ok: true, text: n < 0.004 ? 'Nice and quiet.' : n < 0.015 ? 'A little background noise. That’s fine.' : 'It’s noisy here. Scores will be more reliable somewhere quieter.' };
+    return { ok: true, text: n < 0.002 ? 'Nice and quiet.' : n < 0.008 ? 'A little background noise. That’s fine.' : 'It’s noisy here. Scores will be more reliable somewhere quieter.' };
   }
   if (key === 'speak') {
     const r = v[0];
-    if (!r || r.speak == null) { A.speak = null; return { ok: true, text: 'I didn’t catch enough of your speaking voice; this step is optional, so it’s skipped.' }; }
+    if (!r || r.speak == null) {
+      A.speak = null;
+      const quiet = !r || r.loud < S.gate * 2;
+      return { ok: false, text: quiet ? 'Your voice came through too faintly to measure. Hold the phone about a forearm’s length away with the microphone (bottom edge) towards you, speak at a clear, everyday volume, and tap Redo this step. This step is optional, so you can also skip it.' : 'I heard you, but couldn’t pick out a steady speaking pitch, often because of background noise or speaking very quickly. Count a little slower, drawing out each number (“o-o-ne, two-o-o”), then tap Redo this step. You can also skip it.' };
+    }
     A.speak = r.speak;
     return { ok: true, text: 'Your speaking pitch centres around <b>' + nn(r.speak) + '</b> (' + Math.round(mf(r.speak)) + ' Hz).' };
   }
