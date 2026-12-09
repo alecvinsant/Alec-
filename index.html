@@ -258,6 +258,17 @@ details.typed summary{cursor:pointer;font-weight:600;min-height:44px;display:fle
 .pv{display:flex;flex-wrap:wrap;gap:8px}
 .pv .btn{background:#1f1d1a;color:#f3efe6;border-color:#3a3631}
 .pv .btn[aria-pressed=true]{background:#f3efe6;color:#151311}
+.edroll{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);touch-action:manipulation}
+.edinfo{margin-top:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.edinfo b{color:var(--ten);font-size:18px}
+.edgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:8px;margin-top:8px}
+.edgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.edgrid .btn{padding:0 10px}
+.scard p.edh{margin-top:14px;font-weight:700}
+.scard .edkeys{font-size:13px}
+.edline{display:grid;gap:4px;margin-top:10px;font-size:14px;font-weight:600}
+.edline select{font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+@media (hover:none){.scard .edkeys{display:none}}
 .songset .rngrow{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;color:#d9d2c5}
 .songset input[type=range]{height:32px;accent-color:#f3efe6}
 .miss{margin:10px 0 0;padding-left:1.2em}
@@ -765,7 +776,7 @@ function sanitize(o) {
     if (days.length) d.plan = { made: isDay(P.made) ? P.made : todayStr(), week: nOr(P.week, 1, 1, 999) | 0, days, day: clamp(P.day | 0, 0, days.length), done };
   }
   d.songs = (Array.isArray(o.songs) ? o.songs : []).filter(sg => sg && typeof sg.id === 'string' && Array.isArray(sg.voices)).slice(0, 60).map(sg => {
-    const voices = cleanVoices(sg.voices.filter(v => v && Array.isArray(v.notes)).map(v => ({ name: v.name, notes: v.notes.filter(n => Array.isArray(n) && n.length >= 3 && n.every(isNum)) })));
+    const voices = cleanVoices(sg.voices.filter(v => v && Array.isArray(v.notes)).map(v => ({ name: v.name, notes: v.notes, orig: v.orig })));
     return { id: sg.id.slice(0, 40), name: String(sg.name || 'Song').slice(0, 80), bpm: nOr(sg.bpm, 80, 20, 300), bpb: nOr(sg.bpb, 4, 1, 12), audio: !!sg.audio, dur: nOr(sg.dur, 0, 0, 3600), tune: nOr(sg.tune, 0, -1, 1), voices };
   }).filter(sg => sg.voices.length);
   const sp = o.songPrefs;
@@ -1456,19 +1467,143 @@ function renderSongPanel() {
   const modes = [['learn', 'Learn'], ['blend', 'Blend'], ['solo', 'Solo']];
   const seg = (act, cur, opts, lab) => '<div class="seg" role="group" aria-label="' + lab + '">' + opts.map(([v, t]) => '<button data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + t + '</button>').join('') + '</div>';
   let h = '<label>Song<select id="sgSong">' + list.map(x => opt(x.id, x.name, x.id === sg.id)).join('') + '</select></label>'
-    + '<label>Your part (the line to isolate)<select id="sgVoice">' + sg.voices.map((v, i) => opt(i, v.name + ' (' + nn(Math.min(...v.notes.map(n => n[0]))) + '–' + nn(Math.max(...v.notes.map(n => n[0]))) + ')', i === p.voice)).join('') + '</select></label>'
+    + '<label>Your part (the line to isolate)<select id="sgVoice">' + sg.voices.map((v, i) => opt(i, v.name + (edited(v) ? ' · edited' : '') + ' (' + nn(Math.min(...v.notes.map(n => n[0]))) + '–' + nn(Math.max(...v.notes.map(n => n[0]))) + ')', i === p.voice)).join('') + '</select></label>'
     + '<label>Section<select id="sgSec">' + secs.map((x, i) => opt(i, x.name, i === (p.sec | 0))).join('') + '</select></label>';
   if (sg.audio) h += '<div>' + seg('sgBack', p.backing, [['synth', 'Synth parts'], ['orig', 'Original recording']], 'Backing') + '</div>';
   h += '<div class="two"><label>Tempo<select id="sgTempo"' + (orig ? ' disabled' : '') + '>' + [0.5, 0.6, 0.75, 0.9, 1, 1.1].map(t => opt(t, Math.round(t * 100) + '%' + (sg.audio ? '' : ' · ' + Math.round(sg.bpm * t) + ' bpm'), Math.abs(t - (orig ? 1 : p.tempo || 1)) < 1e-6)).join('') + '</select></label>'
     + '<label>Key<select id="sgTp"' + (orig ? ' disabled' : '') + '>' + Array.from({ length: 15 }, (_, i) => i - 7).map(t => opt(t, t === 0 ? 'Original key' : (t > 0 ? '+' : '−') + Math.abs(t) + ' half step' + (Math.abs(t) > 1 ? 's' : ''), t === tp)).join('') + '</select></label></div>';
   h += '<p><b>Listen first</b></p><div class="pv">'
     + [['mine', 'My line alone'], ['others', 'Others, without me'], ['all', 'All parts']].concat(sg.audio ? [['orig', 'Original'], ['focus', 'Original, my line focused']] : []).map(([k, t]) => '<button class="btn sm" data-act="pv" data-k="' + k + '" aria-pressed="' + (PV.k === k) + '">' + t + '</button>').join('') + '</div>';
+  if (!sg.sample) h += '<div class="pv"><button class="btn sm" data-act="edOpen">' + (edited(sg.voices[p.voice]) ? 'Fix notes (edited)' : 'Hear a wrong note? Fix it') + '</button></div>';
   h += '<p><b>Then sing along</b></p>' + seg('sgMode', p.mode, modes, 'Mode')
     + '<p>' + (p.mode === 'learn' ? 'Learn: your line plays on piano' + (orig ? ' over the recording.' : ' with the other parts.') : p.mode === 'blend' ? 'Blend: your line plays softly' + (orig ? ' over the recording.' : ' under the other parts.') : 'Solo: ' + (orig ? 'only the recording plays' : 'only the other parts play') + '. You carry your line.') + '</p>'
     + (orig ? '<p class="warnfit">The recording already contains the part you’re singing. Use earbuds or headphones so the microphone hears only you, or your score will be inflated.</p>' : '')
     + (sg.audio ? '<p>Lines were pulled out of the recording by pitch analysis. Clean a cappella, choir and piano recordings give the most accurate lines; busy band mixes are rougher.</p>' : '')
     + '<p class="' + (fit === 'Fits your range.' ? '' : 'warnfit') + '">Your part, as set: ' + nn(lo) + '–' + nn(hi) + '. ' + fit + '</p>';
   $('#rSong').innerHTML = h;
+}
+// ---- fix a misheard note in a line ----
+// Lines pulled from a recording can miss or mishear notes. This editor lets the singer check any note
+// against the original by ear and correct it. The first edit keeps a copy of the line as found.
+const ED = { open: false, id: null, vi: 0, i: 0, undo: [], arm: false };
+const edSong = () => (Array.isArray(S.songs) ? S.songs : []).find(x => x.id === ED.id) || null;
+const edited = v => !!v.orig && JSON.stringify(v.orig) !== JSON.stringify(v.notes);
+const edMin = sg => sg.audio ? 0.12 : 0.25;
+const q96 = x => Math.round(x * 96) / 96;
+function openEditor() {
+  previewStop();
+  const { p, sg } = songPrefs();
+  if (sg.sample) return;
+  const P = songPlan(1), ns = sg.voices[p.voice].notes;
+  Object.assign(ED, { open: true, id: sg.id, vi: p.voice, i: Math.max(0, ns.indexOf(P.mine[0])), undo: [], arm: false });
+  renderEditor();
+}
+function edWhen(sg, t) {
+  if (sg.audio) return Math.floor(t / 60) + ':' + (t % 60).toFixed(1).padStart(4, '0');
+  const b = Math.floor(t / sg.bpb + 1e-6);
+  return 'bar ' + (b + 1) + ', beat ' + (Math.round((t - b * sg.bpb) * 4) / 4 + 1);
+}
+const edLen = (sg, d) => sg.audio ? d.toFixed(2) + ' s' : plural(Math.round(d * 4) / 4, 'beat');
+function edRoll(sg) {
+  const v = sg.voices[ED.vi], n = v.notes[ED.i], span = sg.audio ? 8 : sg.bpb * 2;
+  const w0 = Math.max(0, n[1] + n[2] / 2 - span / 2), w1 = w0 + span, inW = x => x[1] < w1 && x[1] + x[2] > w0;
+  const vis = v.notes.map((x, i) => [x, i]).filter(([x]) => inW(x));
+  let lo = Math.min(...vis.map(([x]) => x[0])) - 2, hi = Math.max(...vis.map(([x]) => x[0])) + 2;
+  if (hi - lo < 12) { const c = (hi + lo) / 2; lo = Math.round(c - 6); hi = lo + 12; }
+  const W = 600, H = 230, L = 44, R = 8, T = 6, B = 24, rh = (H - T - B) / (hi - lo + 1);
+  const x = t => L + (clamp(t, w0, w1) - w0) / span * (W - L - R), y = m => T + (hi - m) * rh;
+  let s = '<svg class="edroll" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Notes around the selected note"><g font-family="Inter, system-ui, sans-serif" font-size="17">';
+  for (let m = lo; m <= hi; m++) {
+    if ([1, 3, 6, 8, 10].includes(pc(m))) s += '<rect x="' + L + '" y="' + y(m) + '" width="' + (W - L - R) + '" height="' + rh + '" fill="var(--card)"/>';
+    if (pc(m) === 0 || m === n[0]) s += '<text x="' + (L - 6) + '" y="' + (y(m) + rh / 2 + 6) + '" text-anchor="end" fill="' + (m === n[0] ? 'var(--ten)' : 'var(--mut)') + '"' + (m === n[0] ? ' font-weight="700"' : '') + '>' + nn(m) + '</text>';
+  }
+  sg.voices.forEach((o, oi) => { if (oi !== ED.vi) o.notes.forEach(z => { if (inW(z) && z[0] >= lo && z[0] <= hi) s += '<rect x="' + x(z[1]) + '" y="' + (y(z[0]) + rh * 0.3) + '" width="' + Math.max(2, x(z[1] + z[2]) - x(z[1]) - 1) + '" height="' + rh * 0.4 + '" rx="2" fill="var(--line)"/>'; }); });
+  vis.forEach(([z, i]) => {
+    const sel = i === ED.i, x0 = x(z[1]), w = Math.max(4, x(z[1] + z[2]) - x0 - 2);
+    s += '<g data-act="edSel" data-i="' + i + '" style="cursor:pointer"><rect x="' + x0 + '" y="' + (y(z[0]) - 12) + '" width="' + w + '" height="' + (rh + 24) + '" fill="transparent"/><rect x="' + x0 + '" y="' + (y(z[0]) + 1) + '" width="' + w + '" height="' + Math.max(4, rh - 2) + '" rx="3" fill="' + (sel ? 'var(--ten)' : 'var(--ink)') + '"' + (sel ? ' stroke="var(--ink)" stroke-width="2"' : '') + '/></g>';
+  });
+  s += '<text x="' + L + '" y="' + (H - 4) + '" fill="var(--mut)">' + edWhen(sg, w0) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" fill="var(--mut)">' + edWhen(sg, w1) + '</text>';
+  return s + '</g></svg>';
+}
+function renderEditor() {
+  const sg = edSong();
+  if (!sg || !ED.open) return;
+  if (!sg.voices[ED.vi]) ED.vi = 0;
+  const v = sg.voices[ED.vi], ns = v.notes;
+  ED.i = clamp(ED.i, 0, ns.length - 1);
+  const n = ns[ED.i], spb = 60 / sg.bpm;
+  const card = $('#sheetCard'), f = document.activeElement, fk = f && card.contains(f) && f.dataset ? (f.dataset.act || '') + '|' + (f.dataset.op || f.dataset.k || f.dataset.d || '') : null, st = card.scrollTop;
+  const b = (act, label, extra, cls) => '<button class="btn sm ' + (cls || 'ghost') + '" data-act="' + act + '"' + (extra || '') + '>' + label + '</button>';
+  const changed = edited(v);
+  let h = '<h2>Fix notes</h2><p class="mut">' + esc(sg.name) + '</p>';
+  if (sg.voices.length > 1) h += '<label class="edline">Line<select id="edVoice">' + sg.voices.map((o, i) => '<option value="' + i + '"' + (i === ED.vi ? ' selected' : '') + '>' + esc(o.name) + (edited(o) ? ' · edited' : '') + '</option>').join('') + '</select></label>';
+  h += '<p>Tap a note, listen to it ' + (sg.audio ? 'next to the recording' : 'with the other parts') + ', then move it until it matches. Changes save as you go.</p>';
+  h += edRoll(sg);
+  h += '<div class="edinfo" aria-live="polite"><b>' + nn(n[0]) + '</b> · note ' + (ED.i + 1) + ' of ' + ns.length + ' · ' + (sg.audio ? 'at ' : '') + edWhen(sg, n[1]) + ' · ' + edLen(sg, n[2] * (sg.audio ? spb : 1)) + '</div>';
+  h += '<div class="edgrid two">' + b('edGo', '◀ Previous', ' data-d="-1"' + (ED.i ? '' : ' disabled')) + b('edGo', 'Next ▶', ' data-d="1"' + (ED.i < ns.length - 1 ? '' : ' disabled')) + '</div>';
+  h += '<p class="edh">Listen</p><div class="edgrid">' + b('edPlay', 'Note', ' data-k="note"') + (sg.audio ? b('edPlay', 'Recording here', ' data-k="rec"') + b('edPlay', 'Both together', ' data-k="both"') : b('edPlay', 'With other parts', ' data-k="ctx"')) + b('edPlay', 'Line from here', ' data-k="run"') + '</div>';
+  h += '<p class="edh">Change</p><div class="edgrid">' + b('edOp', '▲ Half step', ' data-op="up"') + b('edOp', '▼ Half step', ' data-op="dn"') + b('edOp', 'Octave up', ' data-op="oup"') + b('edOp', 'Octave down', ' data-op="odn"')
+    + b('edOp', 'Split in two', ' data-op="split"') + b('edOp', 'Join with next', ' data-op="join"' + (ED.i < ns.length - 1 ? '' : ' disabled')) + b('edOp', 'Add note after', ' data-op="add"') + b('edOp', 'Delete', ' data-op="del"' + (ns.length > 2 ? '' : ' disabled')) + '</div>';
+  h += '<p class="mut edkeys">Keyboard: ← → pick a note, ↑ ↓ half step (with Shift, octave), Space to hear it, Delete to remove.</p>';
+  h += '<div class="btnrow">' + b('edUndo', 'Undo', ED.undo.length ? '' : ' disabled') + (v.orig ? b('edRestore', ED.arm ? 'Tap to confirm' : 'Restore line as found', changed ? '' : ' disabled') : '') + b('edDone', 'Done', '', ' ') + '</div>';
+  sheet(h);
+  card.scrollTop = st;
+  if (fk) { const [a, k] = fk.split('|'); const el = [...card.querySelectorAll('[data-act="' + a + '"]')].find(e => (e.dataset.op || e.dataset.k || e.dataset.d || '') === k); if (el && !el.disabled) el.focus(); }
+}
+async function edPlay(k) {
+  const sg = edSong();
+  if (!sg || !AE.init()) return;
+  AE.stopAll();
+  const v = sg.voices[ED.vi], ns = v.notes, n = ns[ED.i], spb = 60 / sg.bpm, T0 = AE.ctx.currentTime + 0.08, nd = Math.min(2.5, Math.max(0.3, n[2] * spb));
+  if (k === 'note') { AE.play({ m: n[0], t: 0, d: nd, kind: 'piano', g: 1 }, T0); return; }
+  if (k === 'run' || k === 'ctx') {
+    const a = k === 'run' ? n[1] : (ns[ED.i - 1] || n)[1], e = k === 'run' ? (ns[Math.min(ns.length - 1, ED.i + 7)][1] + 1e-6) : (ns[ED.i + 1] || n)[1] + (ns[ED.i + 1] || n)[2];
+    ns.filter(z => z[1] >= a - 1e-6 && z[1] <= e).forEach(z => AE.play({ m: z[0], t: (z[1] - a) * spb, d: z[2] * spb * 0.96, kind: 'piano', g: 1 }, T0));
+    if (k === 'ctx') sg.voices.forEach((o, oi) => { if (oi !== ED.vi) o.notes.filter(z => z[1] < e && z[1] + z[2] > a).forEach(z => { const t = Math.max(0, z[1] - a); AE.play({ m: z[0], t: t * spb, d: (Math.min(e, z[1] + z[2]) - a - t) * spb * 0.96, kind: 'pad', g: 0.6 }, T0); }); });
+    return;
+  }
+  const buf = await songAudio(sg);
+  if (!buf) { toast('The original recording isn’t stored on this device.'); return; }
+  const pad = 0.4, off = Math.max(0, n[1] * spb - pad), dur = n[1] * spb - off + nd + pad;
+  AE.buffer(buf, T0, off, dur, k === 'both' ? 0.8 : 1, [mf(n[0] - 5), Math.min(8000, mf(n[0] + 5) * 2.2)]);
+  if (k === 'both') AE.play({ m: n[0], t: n[1] * spb - off, d: nd, kind: 'piano', g: 0.55 }, T0);
+}
+function edEdit(op) {
+  const sg = edSong();
+  if (!sg) return;
+  const v = sg.voices[ED.vi], ns = v.notes, i = ED.i, n = ns[i], before = ns.map(z => z.slice()), mn = edMin(sg);
+  const sh = { up: 1, dn: -1, oup: 12, odn: -12 }[op];
+  if (sh) {
+    const m = n[0] + sh;
+    if (m < 24 || m > 96) { toast('That’s beyond the range of a voice.'); return; }
+    ns[i] = [m, n[1], n[2]];
+  } else if (op === 'del') {
+    if (ns.length <= 2) { toast('A line needs at least two notes.'); return; }
+    ns.splice(i, 1); ED.i = Math.min(i, ns.length - 1);
+  } else if (op === 'split') {
+    const hlf = q96(n[2] / 2);
+    if (hlf < mn) { toast('That note is too short to split.'); return; }
+    ns.splice(i, 1, [n[0], n[1], hlf], [n[0], q96(n[1] + hlf), q96(n[2] - hlf)]);
+  } else if (op === 'join') {
+    const nx = ns[i + 1];
+    if (!nx) return;
+    ns.splice(i, 2, [n[0], n[1], q96(nx[1] + nx[2] - n[1])]);
+  } else if (op === 'add') {
+    const nx = ns[i + 1], end = n[1] + n[2], room = nx ? nx[1] - end : Math.max(n[2], mn);
+    if (room < mn - 1e-6) { toast('No gap after this note. Split it to make room.'); return; }
+    ns.splice(i + 1, 0, [n[0], q96(end), q96(Math.min(room, Math.max(n[2], mn)))]); ED.i = i + 1;
+  } else return;
+  if (!v.orig) v.orig = before;
+  ED.undo.push({ vi: ED.vi, i, notes: before });
+  if (ED.undo.length > 200) ED.undo.shift();
+  ED.arm = false;
+  save(); renderEditor(); edPlay('note');
+}
+function edClose() {
+  if (!ED.open) return;
+  ED.open = false; ED.arm = false;
+  if (AE.ctx) AE.stopAll();
+  if (!$('#runner').hidden && !$('#rSong').hidden) renderSongPanel();
 }
 // A staff or track that holds chords (a piano reduction, a hymn written two parts per staff) is split
 // into separate singable lines, top to bottom.
@@ -1502,8 +1637,9 @@ function pushLines(voices, name, notes) {
     voices.push({ name, notes: keep });
   } else sp.forEach((l, i) => voices.push({ name: name + (RANKN[sp.length] ? RANKN[sp.length][i] : ' (line ' + (i + 1) + ')'), notes: l }));
 }
+const cleanNotes = ns => (Array.isArray(ns) ? ns : []).filter(n => Array.isArray(n) && n.length >= 3 && n.every(isNum) && n[0] >= 24 && n[0] <= 96 && n[2] > 0 && n[1] >= 0).slice(0, 3000).map(n => [n[0] | 0, Math.round(n[1] * 96) / 96, Math.round(n[2] * 96) / 96]).sort((a, b) => a[1] - b[1]);
 function cleanVoices(voices) {
-  return voices.map(v => ({ name: String(v.name || 'Part').slice(0, 60), notes: v.notes.filter(n => n[0] >= 24 && n[0] <= 96 && n[2] > 0).slice(0, 3000).map(n => [n[0] | 0, Math.round(n[1] * 96) / 96, Math.round(n[2] * 96) / 96]) })).filter(v => v.notes.length >= 2);
+  return voices.map(v => { const o = { name: String(v.name || 'Part').slice(0, 60), notes: cleanNotes(v.notes) }; if (v.orig) { const g = cleanNotes(v.orig); if (g.length >= 2) o.orig = g; } return o; }).filter(v => v.notes.length >= 2);
 }
 function parseMidi(buf) {
   const d = new DataView(buf), u8 = new Uint8Array(buf);
@@ -1691,7 +1827,7 @@ async function importAudio(file, base) {
   addSong(sg, base);
   sheet('<h2>Lines found</h2><p>I found ' + plural(voices.length, 'line') + ' in “' + esc(sg.name) + '”' + (Math.abs(sg.tune) >= 0.1 ? ', tuned ' + cents(sg.tune * 100) + ' from standard pitch (allowed for)' : '') + ':</p><ul class="obs">' + voices.map(v => '<li><b>' + esc(v.name) + '</b> · ' + rng(v.notes) + ' · ' + plural(v.notes.length, 'note') + '</li>').join('') + '</ul>'
     + (dec.cut ? '<p class="mut">Only the first 10 minutes were analysed.</p>' : '') + (stored ? '' : '<p class="mut">This browser wouldn’t store the original audio, so you can sing with synth parts only.</p>')
-    + '<p class="mut">Open it in exercise 13: pick a line, hear it on its own, then sing along. Lines come from pitch analysis, so check them by ear against the original.</p><div class="btnrow"><button class="btn" data-act="songPractice" data-id="' + esc(sg.id) + '">Hear and sing a line</button><button class="btn ghost" data-act="sheetClose">Later</button></div>');
+    + '<p class="mut">Open it in exercise 13: pick a line, hear it on its own, then sing along. Lines come from pitch analysis, so check them by ear against the original; if a note sounds wrong, tap “Fix it” on the song screen to correct it.</p><div class="btnrow"><button class="btn" data-act="songPractice" data-id="' + esc(sg.id) + '">Hear and sing a line</button><button class="btn ghost" data-act="sheetClose">Later</button></div>');
 }
 async function importSong(file, input) {
   try {
@@ -2819,8 +2955,8 @@ function answerQuiz(i) {
 }
 
 // ---------- sheets & toasts ----------
-function sheet(html) { $('#sheetCard').innerHTML = html; $('#sheet').hidden = false; }
-function hideSheet() { $('#sheet').hidden = true; }
+function sheet(html) { if (ED.open && !/edroll/.test(html)) edClose(); $('#sheetCard').innerHTML = html; $('#sheet').hidden = false; }
+function hideSheet() { $('#sheet').hidden = true; edClose(); }
 let toastT = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2800); }
 function browserLink() {
@@ -3125,6 +3261,14 @@ const ACT = {
   ans: b => answerQuiz(+b.dataset.i),
   qplay: () => playQuiz(RUN.quizQ),
   sheetClose: () => hideSheet(),
+  edOpen: () => openEditor(),
+  edSel: b => { ED.i = +b.dataset.i; ED.arm = false; renderEditor(); edPlay('note'); },
+  edGo: b => { ED.i += +b.dataset.d; ED.arm = false; renderEditor(); edPlay('note'); },
+  edPlay: b => edPlay(b.dataset.k),
+  edOp: b => edEdit(b.dataset.op),
+  edUndo: () => { const sg = edSong(), u = ED.undo.pop(); if (!sg || !u || !sg.voices[u.vi]) return; sg.voices[u.vi].notes = u.notes; ED.vi = u.vi; ED.i = u.i; ED.arm = false; save(); renderEditor(); },
+  edRestore: () => { const sg = edSong(), v = sg && sg.voices[ED.vi]; if (!v || !v.orig) return; if (!ED.arm) { ED.arm = true; renderEditor(); return; } ED.undo.push({ vi: ED.vi, i: ED.i, notes: v.notes.map(z => z.slice()) }); v.notes = v.orig.map(z => z.slice()); ED.arm = false; save(); renderEditor(); toast('Line restored as found'); },
+  edDone: () => hideSheet(),
   openEx10: () => { hideSheet(); closeRunner(); openRunner('ex', 10); },
   focus: b => { S.settings.focus = b.dataset.v; if (S.plan && lastA()) S.plan.days = planDays(nowScores()); save(); render(); },
   audio: b => { S.settings.audio = b.dataset.v; save(); render(); },
@@ -3159,12 +3303,26 @@ document.addEventListener('click', e => {
   if (f) { e.preventDefault(); f(b, e); }
 });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') hideSheet(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) hideSheet(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#sheet').hidden) { hideSheet(); return; }
+  if (!ED.open || $('#sheet').hidden || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k = e.key, ns = (edSong() || { voices: [] }).voices[ED.vi];
+  if (!ns) return;
+  let f = null;
+  if ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'z') f = () => ACT.edUndo();
+  else if (e.ctrlKey || e.metaKey) return;
+  else if (k === 'ArrowLeft' || k === 'ArrowRight') f = () => { const j = clamp(ED.i + (k === 'ArrowLeft' ? -1 : 1), 0, ns.notes.length - 1); if (j !== ED.i) { ED.i = j; renderEditor(); edPlay('note'); } };
+  else if (k === 'ArrowUp' || k === 'ArrowDown') f = () => edEdit((e.shiftKey ? 'o' : '') + (k === 'ArrowUp' ? 'up' : 'dn'));
+  else if (k === 'Delete' || k === 'Backspace') f = () => edEdit('del');
+  else if (k === ' ' && !(e.target.tagName === 'BUTTON')) f = () => edPlay('note');
+  if (f) { e.preventDefault(); f(); }
+});
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'songFile' && t.files && t.files[0]) { importSong(t.files[0], t); return; }
   if (t.id === 'restoreFile' && t.files && t.files[0]) { t.files[0].text().then(restoreFrom).catch(() => toast('That file isn’t a Voice Coach backup.')); t.value = ''; return; }
   if (t.id === 'drone') { if (t.value) droneOn(+t.value); else droneOff(); return; }
+  if (t.id === 'edVoice') { ED.vi = +t.value; ED.i = 0; ED.arm = false; renderEditor(); return; }
   if (!/^sg/.test(t.id)) return;
   previewStop();
   const { p } = songPrefs();
