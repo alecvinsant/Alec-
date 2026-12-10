@@ -588,7 +588,7 @@ Scored against commercial mobile games in the same category (Travel Town, Merge 
 | Artistic direction | 4 | **8** | A cohesive storybook-Americana railway town with on-theme typography. A clear identity. [OBS] |
 | Animation quality | 3 | **5** | The reveal is well staged. Elsewhere it is static: the town has no walking people, the yard no idle motion, and combo floaters stack. [OBS] |
 | UI/UX design | 5 | **7** | Order cards, the 8-step ladder, Clear N and What's next are excellent. Feature sprawl, a 13-row flat menu, the gift button reopening sub-pages, and the Next/Tidy overlap. [OBS] |
-| Mobile usability | 4 | **6** | Portrait, one screen, yard in thumb reach. Targets 19–42 pt (<44) [MEASURED]; unreadable labels at 320 px. |
+| Mobile usability | 4 | **6** | Portrait, one screen, yard in thumb reach. Most tap areas are padded to 43–48 px; only order-card part chips were 28–36 px [MEASURED; corrected]. Town labels are hard to read at 320 px. |
 | Music and sound design | 3 | **5** | All effects wired to events; two synthesized music cues; quiet master (−24.5 LUFS) [MEASURED]. I did not *listen*, so this score rests on measurement and source and carries less weight in my judgment. |
 | Atmosphere and immersion | 3 | **6** | Writing and art create warmth. The static town, no ambience and two music loops limit immersion. [OBS + MEASURED] |
 | Originality | 4 | **6** | The genre is well worn. The railway-as-mechanics, the weekly town crossword and the agent's-report frame are distinctive. [OBS] |
