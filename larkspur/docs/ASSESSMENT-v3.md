@@ -402,7 +402,7 @@ Times are simulated play time from a fresh save, for run A (fresh save, 4 sessio
 
 **Weaknesses (observed).**
 - **The first build stage changes almost nothing visually.** Stage 1 of every building is a scaffold flash on a grey ruin. Half of all builds therefore have weak visual feedback.
-- **The town view is under-composed.** In the full-screen view the buildings sit at the bottom and roughly 45% of the screen is empty sky; there is no foreground (fences, trees, carts, lamp posts), no parallax and, in my sessions, no visible walking townsfolk even though the panel says they stroll between buildings.
+- **The town view is under-composed.** In the full-screen view the buildings sit at the bottom and roughly 45% of the screen is empty sky; there is no foreground (fences, trees, carts, lamp posts), no parallax and, in my sessions, no visible walking townsfolk even though the panel says they stroll between buildings. *(Corrected in section 18: walkers existed but were sparse, at most 4.)*
 - **Upgrades are hard to see.** Flower beds (320 coins) add a thin strip of tiny flowers at the base. A purchase the player paid for should be visible from across the street.
 - **Some buildings are interchangeable** (library, infirmary, depot, creamery, chandlery are all two-storey houses with a gable) and scale is inconsistent (the steamboat landing is tiny next to the hotel).
 - **The yard board** is a plain brown grid with a few planks in the corners. It is where 90% of play time is spent and is the least characterful screen.
@@ -753,7 +753,7 @@ Each recommendation is tied to something I saw. IDs (R1…) are used in the road
 
 ### R10. Bring the town to life
 
-- **Problem:** in the town view about 45% of the screen is empty sky; there is no foreground and no walking townsfolk, and upgrades are barely visible [OBS].
+- **Problem:** in the town view about 45% of the screen is empty sky; there is no foreground, walking townsfolk are sparse, and upgrades are barely visible [OBS]. *(Section 18 corrects the first version of this, which said there were no walkers.)*
 - **Solution:**
   - A foreground prop layer (fences, carts, lamp posts, trees) with gentle parallax on pan.
   - Townsfolk sprites walking between their buildings.
@@ -993,6 +993,66 @@ All tests reported zero page errors. The P0 test was run again after the P1 chan
 - **R9 (fewer reward systems):** only the labels were clarified. The full consolidation is a week-scale redesign and needs the owner's decision first.
 - **P2 and P3** (R10, R11, R13, R15, R17, Q16, R18): not started.
 - **A fresh-save playthrough of the changed build** is needed to measure the new pacing.
+
+
+## 18. Second round: pacing, new yard actions and town life
+
+The owner asked for fixes to three weaknesses from the verdict: pacing after level 20, a core action that never changes, and a town that feels static. This section records what changed, how it was checked, and two places where my earlier findings were wrong. **The scores in section 12 still rate the game as I played it.** Nothing in this section has been played from a fresh save to level 56, so the pacing figures below are estimates from the run A data, not measurements.
+
+### Corrections to my earlier findings
+
+- **Walking townsfolk already existed.** Sections 5–7, 12 and R10 say the town had no walking townsfolk. That is wrong. The game had walkers: named townsfolk who are back in town, at most 4 at a time (1 at night), only on a street with at least 2 restored buildings, a new one every 4.5–10 seconds, hidden under reduced motion. They were sparse enough that I saw none in my hand sessions, and 1 in the level 57 town view. The fair finding is "few walkers", not "none".
+- **The sky was not empty.** It already had 3 drifting clouds, 3 birds by day, stars and a moon at night, seasonal snow, leaves or fireflies, and a passing train. "About 45% of the screen is sky" stands, but "empty sky" overstated it.
+- **The playthrough program never bought building upgrades or decorations.** The level 57 save has none of either. My late-game town screenshots therefore show buildings with no upgrades, which made "upgrades are barely visible" look worse than a real player's town would. The finding still holds for tiers 1 and 3 (flower beds and the plaque are small); tiers 2, 4 and 5 (lamp, vehicle, string lights) were already easy to see.
+- **No ambient sound** and **two music tracks** were correct.
+
+### 1. Pacing after level 20
+
+| Change | Detail |
+|---|---|
+| Flatter XP curve | The XP multiplier stays at 1.8 to level 30, then eases down to 1.4 by level 57. The build I played used up to 2.6, and the P1 change in section 17 capped it at 2.0. XP needed: L30 4,590 (played build 6,630), L40 6,930 (10,920), L50 9,375 (16,250), L56 10,820 (about 20,000). |
+| Free decoration every level from 21 | Each level-up from 21 puts one free decoration on a finished street. It rotates streets, prefers decorations the player does not own yet, and adds the usual +5% street income. The level-up card says "The town put up a park bench on Front Street." With 7 spots on each of 6 streets, this runs to level 62. |
+| Something to do at 22 | The Workbench (below) unlocks at level 22, in the middle of the gap that had no buildings. |
+
+**Estimate, not measured.** From level 20 to level 56, the played build needed 363,965 XP. The new curve needs 229,365 XP, which is 37% less. In run A that stretch took 101 days, about 3,600 XP a day. At the same rate, and before counting the Workbench, it would take about 64 days. If Workbench jobs add 300–600 XP a day, it comes to roughly 55–60 days. **Level 56 would arrive at about two months of daily play instead of three and a half, with late levels about 2 days each (range 1.5–3) instead of 3–5.** This is still a long game, which is normal for the genre. A replay with the playthrough program on the new build would turn this into a measurement.
+
+### 2. New things to do in the yard
+
+| Mechanic | Unlock | How it plays |
+|---|---|---|
+| **The Workbench** | Level 22 (Bold contracts moved from 22 to 36) | Gus posts a job for two parts from different lines, such as a level 3 hammer and a level 3 chair for a "Workbench kit". Dragging one part onto the other **assembles** them into a new item; the merge rules cannot do that. The Workbench card then turns into **Deliver**: 8 XP for each part level and coins to match, doubled if either part was golden. The next job comes 8 minutes later, and the part levels rise with the player's level (3–7). An assembly whose job is gone comes apart again with a second tap. There are 36 named assemblies, one for each pair of lines. |
+| **Steam** | Level 41 | Coal turns up from county orders (a 30% chance), route legs, Express meets and Workbench jobs, with 2 lumps at the unlock. Two lumps merge into a briquette and two briquettes into coke. Dragging coal onto a crate **stokes** it: its next 3, 7 or 15 taps each make a part one level higher, at no extra energy. A ♨ badge on the crate counts down the taps. |
+
+Both have a guide card the first time they appear, rows in Earn and grow, a "What's next" item when an assembly is ready to make, highlighted drop targets while dragging, and screen-reader labels. Saved games with a broken Workbench job are cleaned up on load.
+
+These change the action itself. You now choose which crate to stoke and when, and you keep two different lines' parts at a set level for the bench instead of merging everything up. Other systems, like the wheel, tasks and festivals, are still reward wrappers. R9 (fewer reward systems) is still open.
+
+### 3. Town life
+
+| Area | Change |
+|---|---|
+| Walkers | Up to 6 walkers by day (was 4) and 2 at night (was 1), from the first restored building on a street (was 2). A new walker comes every 2.5–6.5 seconds, and the first within about 2 seconds of opening the town. **Six visitors** in new colours walk in from the edges alongside the named townsfolk. Tapping one gets a line ("We came on the morning train."); visitors give no coins, so they cannot be farmed. Still off under reduced motion. |
+| Sky | 5 clouds at different sizes (was 3) and 7 birds, including a small flock (was 3). A small blue-and-cream hot-air balloon drifts across in daylight once 8 buildings are restored. It is styled apart from the fair's tethered balloons. |
+| Upgrades you can see | Tier 1 flower beds are bigger, with four blooms each. Tier 2 and up adds chimney smoke, except on buildings that would have no chimney, such as the Ferris wheel, carousel, towers, docks and pavilions. Tier 3 adds a pennant waving on the roof in the street's colour, and a bigger plaque. Smoke and the pennant stop under reduced motion. |
+| Music | The music bus went from 0.55 to 0.8. **Two new tunes**, both 32 bars and synthesized like the others: a **morning song** (F major, flute over harp) that plays at dawn and after every second play of the town theme by day, and a **fairground march** (C major, steam organ over oom-pah) on Fairground Row by day. That makes four tracks. Offline renders put all four at similar loudness (RMS 0.017–0.024). |
+| Ambient sound | Under the music: birdsong by day, crickets at night, and a far-off two-note whistle every 2.5–5 minutes. It follows the music switch and starts only once a building is restored. |
+
+### How it was checked
+
+| Test | What it does | Result |
+|---|---|---|
+| `tools/tests/p2-mechanics.test.js` | XP curve values; at level 22 a job appears and its guide is queued; no card at level 21; real mouse drag assembles the parts; Deliver pays and starts the cooldown ("Next job in about 8 min"); a level 38 job uses higher parts; the orphan comes apart on a second tap; at level 41, two lumps merge by drag, and dragging the briquette onto a crate stokes it with a "♨ 7" badge; 7 stoked taps averaged level 2.1 against 1.05 for 40 plain taps; level-ups at 30 and 35 place decorations on two different streets and the card says so | All as described, zero page errors |
+| `tools/tests/p2-town-life.test.js` (level 57 save from the playthrough) | Walkers over 12 seconds in the town view; greeting a visitor; a street with a single restored building; upgrade art per tier; balloon by day and not at night; song choice for night, dawn, Fairground Row and the day rotation; every event of all four tunes scheduled; ambient sounds by day, by night and the whistle; reduced motion | Up to 4 walkers at once, 3 townsfolk and 2 visitors seen; walkers with one building; the flag and smoke where expected (no smoke on the carousel or Ferris wheel); choices eve / morn / fair / day / morn / day; zero page errors; no walkers under reduced motion |
+| P0 and P1 tests rerun | — | All pass with zero page errors. The first rerun caught an error of my own: with walkers allowed from one building, a townsperson had nowhere to walk to. Fixed by sending them to the street's edge, plus a guard in the walker code. |
+
+Screenshots of the town on a phone and a tablet viewport were checked by eye for placement of the smoke, pennants and balloon.
+
+### Still open after this round
+
+- The pacing is **estimated**. A replay from a fresh save on this build is the measurement.
+- The Workbench and steam reward values are first guesses (Workbench XP is about 1% of a late level per job). They need tuning from play data.
+- The town has no foreground props or parallax yet (the rest of R10).
+- The new tunes and sounds were checked by render and by numbers, not by ear on a phone speaker.
 
 
 ## Appendix A: evidence and how to reproduce

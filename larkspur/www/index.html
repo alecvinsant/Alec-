@@ -592,7 +592,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @keyframes wkHop{30%{transform:translateY(-5px)}60%{transform:translateY(0)}80%{transform:translateY(-1.5px)}}
 @keyframes wkBub{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(-3px)}}
 #amb .bird{animation:birdGo linear infinite}#amb .bird path{transform-box:fill-box;transform-origin:50% 100%;animation:birdFlap .42s ease-in-out infinite alternate}
-@keyframes birdGo{from{transform:translateX(-40px)}to{transform:translateX(860px)}}@keyframes birdFlap{to{transform:scaleY(.3)}}
+#amb .bal{animation:balGo 150s linear infinite;animation-delay:-40s}#amb .bal>g>*{transform-box:fill-box}@keyframes balGo{from{transform:translateX(-40px)}to{transform:translateX(860px)}}#amb .bal>g{animation:balBob 7s ease-in-out infinite alternate}@keyframes balBob{to{translate:0 -6px}}.smk circle{fill:#eef0f2;opacity:0;animation:smk 4.2s ease-out infinite}@keyframes smk{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.75}100%{opacity:0;transform:translate(7px,-22px) scale(1.7)}}.smk circle{transform-box:fill-box;transform-origin:50% 50%}.rflag .pn{transform-box:fill-box;transform-origin:0 50%;animation:pnWave 1.6s ease-in-out infinite alternate}@keyframes pnWave{to{transform:scaleX(.82) skewY(4deg)}}@media (prefers-reduced-motion:reduce){#amb .bal,#amb .bal>g,.smk circle,.rflag .pn{animation:none}.smk{display:none}}@keyframes birdGo{from{transform:translateX(-40px)}to{transform:translateX(860px)}}@keyframes birdFlap{to{transform:scaleY(.3)}}
 @media (prefers-reduced-motion:reduce){#amb .bird{display:none}}
 .tapb .bimg{animation:tapB .38s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes tapB{35%{transform:scale(1.05,.93)}70%{transform:scale(.98,1.03)}}
 #amb .cl{animation:cloud linear infinite}
@@ -788,7 +788,7 @@ body.played .cell.gen .pi{margin-bottom:0}
 #reveal .rv-art.street{aspect-ratio:auto;width:min(360px,92vw);height:auto}.rv-art.street .rv-street{display:block;position:relative;aspect-ratio:800/190;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.35);border:3px solid #fff7dc}
 .rv-street>div{position:absolute;inset:0}.rv-street svg{width:100%;height:100%;display:block}#reveal.go .rv-street .bf{animation:rvbf 1.4s 1.1s ease-in-out forwards}@keyframes rvbf{to{opacity:0}}
 .fresh .scaf{animation:scaf 1.3s ease-in forwards;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes twg{to{opacity:.6}}.cell.short .pi{filter:grayscale(.85);opacity:.55}.cell .tc2{position:absolute;left:2px;top:1px;font-size:11px;font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:#22313a;color:#ffe39a;pointer-events:none}.cwrow{display:flex;justify-content:center;gap:2px;margin:2px 0 8px}.cwrow img{width:36px;height:45px;object-fit:contain}.cwgrid{display:grid;gap:2px;max-width:340px;margin:0 auto}.cwc,.cwx{aspect-ratio:1;min-width:0}.cwc{position:relative;border:1.5px solid #8a7a5a;border-radius:4px;background:#fffdf6;font:700 clamp(12px,4vw,18px)/1 inherit;color:#22313a;padding:0;cursor:pointer}.cwc sup{position:absolute;left:2px;top:1px;font-size:8px;font-weight:600;opacity:.7}.cwc.on{background:#fbecc4}.cwc.cur{background:#f2c14e;border-color:#8a5a00}.cwc.ok{background:#dcefd6;color:#2f7d4f}.cwclue{margin:8px 2px;min-height:2.6em}.cwkeys div{display:flex;justify-content:center;gap:3px;margin:3px 0}.cwkeys button{flex:1;max-width:34px;min-height:44px;border:1px solid #c7b693;border-radius:6px;background:#fffaf0;font:600 15px inherit;color:#22313a;padding:0;cursor:pointer}.cwlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.cwlist p{margin:3px 0;cursor:pointer}.cwlist p.on{font-weight:700}.cwlist p.ok{text-decoration:line-through;opacity:.6}.twbed{font-size:26px;width:44px;text-align:center}.twrace{position:relative;height:34px;margin:6px 4px;border-radius:17px;background:linear-gradient(#bfe3ef,#7fc0d6);font-size:22px}.twrace span{position:absolute;top:3px;transition:left .5s}.twrace i{position:absolute;right:6px;top:3px;font-style:normal}.twglow{animation:twg 2.4s ease-in-out infinite alternate}
+@keyframes twg{to{opacity:.6}}.asm{position:relative;display:inline-block;width:88%;height:88%;pointer-events:none}.asm img{position:absolute;width:64%;height:64%;object-fit:contain}.asm img:first-child{left:0;top:0}.asm img:nth-child(2){right:0;bottom:0}.asm i{position:absolute;right:-3px;top:-3px;font-style:normal;font-size:11px;background:#22313a;color:#ffe39a;border-radius:8px;padding:1px 3px;line-height:1}.coal{display:inline-block;width:78%;height:78%;pointer-events:none}.coal svg{width:100%;height:100%}.cell .stm{position:absolute;left:2px;bottom:1px;font-size:11px;font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:#7a3b16;color:#ffe2b8;pointer-events:none}.gs.gwb{display:flex;align-items:center;justify-content:center;gap:8px}.gwb>img{width:56px;height:56px;object-fit:contain}.gwb>b{font-size:24px;color:#22313a}.gwb .asm{width:66px;height:66px}.gwb .coal{width:56px;height:56px}.gwb .stm{font-size:16px;font-weight:700;padding:4px 8px;border-radius:8px;background:#7a3b16;color:#ffe2b8}.needs.wbn .need+.need{margin-left:2px}.cell.short .pi{filter:grayscale(.85);opacity:.55}.cell .tc2{position:absolute;left:2px;top:1px;font-size:11px;font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:#22313a;color:#ffe39a;pointer-events:none}.cwrow{display:flex;justify-content:center;gap:2px;margin:2px 0 8px}.cwrow img{width:36px;height:45px;object-fit:contain}.cwgrid{display:grid;gap:2px;max-width:340px;margin:0 auto}.cwc,.cwx{aspect-ratio:1;min-width:0}.cwc{position:relative;border:1.5px solid #8a7a5a;border-radius:4px;background:#fffdf6;font:700 clamp(12px,4vw,18px)/1 inherit;color:#22313a;padding:0;cursor:pointer}.cwc sup{position:absolute;left:2px;top:1px;font-size:8px;font-weight:600;opacity:.7}.cwc.on{background:#fbecc4}.cwc.cur{background:#f2c14e;border-color:#8a5a00}.cwc.ok{background:#dcefd6;color:#2f7d4f}.cwclue{margin:8px 2px;min-height:2.6em}.cwkeys div{display:flex;justify-content:center;gap:3px;margin:3px 0}.cwkeys button{flex:1;max-width:34px;min-height:44px;border:1px solid #c7b693;border-radius:6px;background:#fffaf0;font:600 15px inherit;color:#22313a;padding:0;cursor:pointer}.cwlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.cwlist p{margin:3px 0;cursor:pointer}.cwlist p.on{font-weight:700}.cwlist p.ok{text-decoration:line-through;opacity:.6}.twbed{font-size:26px;width:44px;text-align:center}.twrace{position:relative;height:34px;margin:6px 4px;border-radius:17px;background:linear-gradient(#bfe3ef,#7fc0d6);font-size:22px}.twrace span{position:absolute;top:3px;transition:left .5s}.twrace i{position:absolute;right:6px;top:3px;font-style:normal}.twglow{animation:twg 2.4s ease-in-out infinite alternate}
 @keyframes scaf{0%,45%{opacity:1;transform:none}100%{opacity:0;transform:translateY(18px) scaleY(.8)}}
 .dust circle{fill:#efe3c8;stroke:#d8c7a2;stroke-width:1.2;opacity:0;animation:dust 1.2s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes dust{0%{opacity:.95;transform:translate(0,0) scale(.35)}100%{opacity:0;transform:translate(var(--dx),-16px) scale(1.7)}}
 #reveal .rv-art.car img{display:none}.rv-art .rv-car{display:none}.rv-art.car .rv-car{display:grid;place-items:center;gap:14px;height:100%}.rv-art.car{aspect-ratio:auto;width:min(340px,86vw)}
@@ -1088,10 +1088,10 @@ BLD.push(
 const LINES=['tool','wood','seed','lamp','cloth','bake','farm','river','post'];
 /* XP needed to go from level l to l+1. Levels 1 and 2 stay quick; from level 3 each level asks 80% more than the old curve,
    and from level 21 a little more each level, up to 160% more from level 30. */
-const xpMul=l=>l<=2?1:l<=20?1.8:Math.min(2.0,1.8+(l-20)*.04); /* gentle after 20 so a late level takes one or two days of play, not four */ /* after level 20 the curve keeps climbing, to 2.6 times the old curve from level 30 */
+const xpMul=l=>l<=2?1:l<=30?1.8:Math.max(1.4,1.8-(l-30)*.015); /* flat to level 30, then easing off: the need still rises with level, but a late level stays one to two days of play, not three to five */
 const need=l=>Math.round((25*l+2*l*l)*xpMul(l)/5)*5;
-const UNLOCK={3:'tasks',4:'spruce',5:'wheel',6:'workshop',7:'rush',8:'festival',9:'seasons',10:'bank',11:'events',12:'shift',13:'contracts',14:'salvage',15:'story',16:'storms',17:'notice',18:'master',19:'weekly',20:'fires',21:'warehouse',22:'boldc',23:'bigmkt',24:'decor',25:'xp0',26:'chapters',
- 27:'polish',28:'xp1',29:'task4',30:'county',31:'xp2',32:'crate8',33:'shed24',34:'xp3',35:'museum',37:'xp4',38:'gilding',39:'twocon',40:'xp5',42:'grandfest',43:'xp6',44:'luck5',45:'charter',46:'xp7',48:'tillplus',50:'mayor'};
+const UNLOCK={3:'tasks',4:'spruce',5:'wheel',6:'workshop',7:'rush',8:'festival',9:'seasons',10:'bank',11:'events',12:'shift',13:'contracts',14:'salvage',15:'story',16:'storms',17:'notice',18:'master',19:'weekly',20:'fires',21:'warehouse',22:'bench',23:'bigmkt',24:'decor',25:'xp0',26:'chapters',
+ 27:'polish',28:'xp1',29:'task4',30:'county',31:'xp2',32:'crate8',33:'shed24',34:'xp3',35:'museum',36:'boldc',37:'xp4',38:'gilding',39:'twocon',40:'xp5',41:'steam',42:'grandfest',43:'xp6',44:'luck5',45:'charter',46:'xp7',48:'tillplus',50:'mayor'};
  /* one feature per level at most, so each one gets a moment of its own. xp0 to xp7: the cars of the Evening Express (CARS).
     Some features open when they first matter instead of at a level: see CTX. */ /* xp0 to xp7: the cars of the Evening Express (CARS) */
 const ulk=l=>[].concat(UNLOCK[l]||[]); /* the features a level opens */
@@ -1202,8 +1202,8 @@ const openWho=i=>{const w=OPEN_WHO[i];return w&&back(w)?w:'hattie'};
 function bizNext(){if(!G||G.lvl<OPEN_LV||G.tut<9)return -1;for(let i=0;i<BLD.length;i++)if(G.done[i]===2&&!isOpen(i)&&!(G.dmg&&G.dmg[i]))return i;return -1}
 const WEEK={merge:{t:n=>'Make '+fmtN(n)+' merges'},train:{t:n=>'Load '+n+' freight trains'},req:{t:n=>'Fill '+n+' requests'},parcel:{t:n=>'Open '+n+' parcels'},till:{t:n=>'Collect from the till '+n+' times'},rush:{t:n=>'Fill '+n+' rush orders in time'},ticket:{t:n=>'Earn '+fmtN(n)+' festival tickets'},mkt:{t:n=>"Buy "+n+" things at Rosa's market"},lucky:{t:n=>'Make '+n+' lucky merges'}};
 const RUSH_LV=ulvl('rush'),RUSH_MS=180000,RUSH_P=.3; /* rush orders: from level 6, 3 minutes, 3 in 10 requests */
-const UNAME={chapters:'street chapters',museum:'the town museum',routes:'Express routes',vehicles:'vehicles',lights:'string lights',rods:'lightning rods',notice:'the town notice',seasons:'seasonal events',wheel:'the lucky wheel',events:'town events',contracts:'contracts',storms:'storms',boldc:'bold contracts',fires:'fires',crate8:'crate level 8',shed24:'a bigger shed',express:'express freight',gilding:'golden buildings',twocon:'a second contract',grandfest:'the grand festival',luck5:'luckier merges',charter:'county charters',tillplus:'a richer till',mayor:'mayor of Larkspur',tasks:'daily tasks',spruce:'building upgrades',workshop:'the workshop',rush:'rush orders',festival:'the weekly festival',bank:'the town bank',salvage:'salvage crates',shift:"Gus's night shift",longtrain:'longer trains',gold:'golden parts',warehouse:'the warehouse',task4:'a fourth daily task',story:'townsfolk stories',master:'the master workshop',weekly:'weekly challenges',bigmkt:'a bigger market',polish:'golden polish',decor:'street decorations',county:'county orders',xp0:'the Evening Express',xp1:'the express tender',xp2:'the express mail car',xp3:'the express baggage car',xp4:'the express dining car',xp5:'the express sleeping car',xp6:'the express parlor car',xp7:'the express observation car'};
-const UNDESC={chapters:'Once a street is finished, one of its townsfolk has a bigger plan for it: six chapters that change the streets for good, each with a lasting perk.',museum:'Donate a level 8 part of each line to open its exhibit. Each one adds 3% to all XP. Once the Evening Express is finished, it also takes level 8 parts to the weekly county exhibition.',routes:'A new route every week, with three legs, prizes and a postcard for the album.',vehicles:'Each building can get its own vehicle, parked out front.',lights:'Twinkling string lights for fully upgraded buildings.',rods:'Lightning rods keep buildings safe, and a caught bolt charges the building: 50% more till for a day.',notice:'One special rule each week, like twice the lucky merges or richer freight trains.',seasons:'A fair each season, with stall orders, ribbons and eight prizes.',wheel:'A free spin every day for coins, energy, parts or a helper.',events:'Surprises while you play: gold rushes, peddlers, lucky hours and crows.',contracts:'Pay a deposit, deliver in time, earn a big reward. Miss it and lose the deposit.',storms:'Batten down in time and the storm leaves salvage parts behind. Leave the yard open and parts may blow away.',boldc:'One harder job on the board with a much bigger reward.',fires:'Put out fires fast for a reward from the Fire Hall crew, before they burn parts and spread.',
+const UNAME={bench:'the Workbench',steam:'steam',chapters:'street chapters',museum:'the town museum',routes:'Express routes',vehicles:'vehicles',lights:'string lights',rods:'lightning rods',notice:'the town notice',seasons:'seasonal events',wheel:'the lucky wheel',events:'town events',contracts:'contracts',storms:'storms',boldc:'bold contracts',fires:'fires',crate8:'crate level 8',shed24:'a bigger shed',express:'express freight',gilding:'golden buildings',twocon:'a second contract',grandfest:'the grand festival',luck5:'luckier merges',charter:'county charters',tillplus:'a richer till',mayor:'mayor of Larkspur',tasks:'daily tasks',spruce:'building upgrades',workshop:'the workshop',rush:'rush orders',festival:'the weekly festival',bank:'the town bank',salvage:'salvage crates',shift:"Gus's night shift",longtrain:'longer trains',gold:'golden parts',warehouse:'the warehouse',task4:'a fourth daily task',story:'townsfolk stories',master:'the master workshop',weekly:'weekly challenges',bigmkt:'a bigger market',polish:'golden polish',decor:'street decorations',county:'county orders',xp0:'the Evening Express',xp1:'the express tender',xp2:'the express mail car',xp3:'the express baggage car',xp4:'the express dining car',xp5:'the express sleeping car',xp6:'the express parlor car',xp7:'the express observation car'};
+const UNDESC={bench:'Gus posts a job for two parts from different lines. Drag one onto the other to assemble them, then deliver the assembly for big XP.',steam:'Coal turns up from Workbench jobs, county orders, routes and the Evening Express. Merge two of a kind for stronger fuel, then drag it onto a crate: its next taps make parts one level higher.',chapters:'Once a street is finished, one of its townsfolk has a bigger plan for it: six chapters that change the streets for good, each with a lasting perk.',museum:'Donate a level 8 part of each line to open its exhibit. Each one adds 3% to all XP. Once the Evening Express is finished, it also takes level 8 parts to the weekly county exhibition.',routes:'A new route every week, with three legs, prizes and a postcard for the album.',vehicles:'Each building can get its own vehicle, parked out front.',lights:'Twinkling string lights for fully upgraded buildings.',rods:'Lightning rods keep buildings safe, and a caught bolt charges the building: 50% more till for a day.',notice:'One special rule each week, like twice the lucky merges or richer freight trains.',seasons:'A fair each season, with stall orders, ribbons and eight prizes.',wheel:'A free spin every day for coins, energy, parts or a helper.',events:'Surprises while you play: gold rushes, peddlers, lucky hours and crows.',contracts:'Pay a deposit, deliver in time, earn a big reward. Miss it and lose the deposit.',storms:'Batten down in time and the storm leaves salvage parts behind. Leave the yard open and parts may blow away.',boldc:'One harder job on the board with a much bigger reward.',fires:'Put out fires fast for a reward from the Fire Hall crew, before they burn parts and spread.',
 crate8:'One more crate level: more level 4 parts and free taps.',shed24:'The shed can grow to 24 slots.',express:'Some trains want four parts and pay double plus a parcel.',gilding:'Gild a fully upgraded building so it earns 50% more.',twocon:'Run two contracts at once.',grandfest:'Three extra festival prizes after the tenth.',luck5:'Lucky merges happen about 5 times in 100.',charter:'County orders pay 30% more and bring more energy.',tillplus:'The town till earns 10% more.',mayor:"A mayor's chest at every level after 50.",tasks:'Three small goals a day and a chest for finishing them.',spruce:'Spend coins on a restored building so it earns more.',workshop:'Upgrade crates for better parts and free taps.',rush:'Timed requests that pay double plus a bonus part.',festival:'A new festival every week with ten prizes.',bank:'The till holds more and earns faster.',salvage:"Three random parts for coins at Rosa's market, with the odds shown.",shift:'Gus fills a bin with parts while you are away.',longtrain:'Some trains want three parts and pay 50% more.',gold:'About 1 in 100 parts comes out golden and pays triple.',warehouse:'The shed can grow to 20 slots.',task4:'Four tasks a day and a bigger chest.',story:'A three-part story for each person, with a reward only they can give.',master:'Two more crate levels, with level 4 parts and more free taps.',weekly:'Five big goals each week and a large chest.',bigmkt:'A fourth shelf item and two special orders a day.',polish:"Turn any part golden at Rosa's market.",decor:'Decorate finished streets so they earn more.',county:'Big orders from neighboring towns once your work orders run out.',xp0:'Build Larkspur its own train once the town is restored. The locomotive comes first: freight trains pay 25% more.',xp1:'The town till earns 10% more.',xp2:'Townsfolk requests pay 25% more.',xp3:'Four more slots in the shed.',xp4:'County orders pay 20% more.',xp5:'Your energy tank holds 10 more.',xp6:'Lucky merges come more often.',xp7:'The finished express runs every evening, with a reward that grows with the till.'};
 const ACH=[
  {k:'merge',n:'Merge master',d:n=>'Make '+n+' merges',t:[50,250,1000,5000,20000]},
@@ -1319,7 +1319,7 @@ function audio(){
   try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null;return null}
   const master=AC.createGain(),lim=AC.createDynamicsCompressor();master.gain.value=2.4;lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=8;lim.attack.value=.003;lim.release.value=.2;master.connect(lim);lim.connect(AC.destination);
   sfxBus=AC.createGain();sfxBus.connect(master);
-  musBus=AC.createGain();musBus.gain.value=.55;musBus.connect(master);
+  musBus=AC.createGain();musBus.gain.value=.8;musBus.connect(master);
   /* a small warm room: a generated reverb tail shared by effects and music */
   try{const len=Math.floor(AC.sampleRate*1.4),ir=AC.createBuffer(2,len,AC.sampleRate);
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let k=0;k<len;k++){lp=lp*.55+(Math.random()*2-1)*.45;d[k]=lp*Math.pow(1-k/len,3.2)}}
@@ -1447,23 +1447,75 @@ function playEve(e,t,spb,p){ /* p as in playNote: as written, with a harp harmon
   else if(e.k==='h')harp(f,t,.7,.024);
   else pad(f,t,d,.012);
 }
-const SONGS={day:{s:SONG,spb:SPB,play:playNote},eve:{s:EVE,spb:60/72,play:playEve}};
-const wantSong=()=>{const ph=dayPhase(new Date());return ph==='dusk'||ph==='night'?'eve':'day'}; /* the music follows the town's sky */
+/* The morning song: 32 bars in F major, a soft flute over a harp that picks out the chords. Form A A B A. Plays at dawn, and between plays of the town theme by day. */
+const MORN=(()=>{
+  const A=[[72,1],[69,1],[65,1],[69,1],[70,1.5],[69,.5],[67,2],[74,1],[72,1],[70,1],[69,1],[67,3],[0,1],[69,1],[72,1],[77,1],[76,.5],[74,.5],[72,1.5],[70,.5],[69,2],[67,1],[69,1],[70,1],[67,1],[65,3],[0,1]];
+  const B=[[74,1.5],[76,.5],[77,2],[76,1],[74,1],[72,2],[70,1.5],[72,.5],[74,2],[72,1],[70,1],[69,2],[67,1],[70,1],[74,1],[72,1],[69,1.5],[70,.5],[72,2],[74,1],[72,1],[70,1],[67,1],[72,3],[0,1]];
+  const CA=[[53,[57,60]],[55,[58,62]],[46,[62,65]],[48,[60,64]],[53,[57,60]],[50,[57,62]],[48,[58,64]],[53,[57,60]]];
+  const CB=[[50,[57,62]],[48,[60,64]],[46,[62,65]],[53,[57,60]],[43,[58,62]],[53,[57,60]],[48,[58,64]],[48,[55,64]]];
+  const ev=[];let b=0;
+  const sec=(mel,ch)=>{let t=b;mel.forEach(n=>{if(n[0])ev.push({b:t,m:n[0],d:n[1],k:'m',h:harm(n[0],ch[Math.floor((t-b)/4)])});t+=n[1]});
+    ch.forEach((c,n)=>{const st=b+n*4;ev.push({b:st,m:c[0],d:3.5,k:'b'});[[1,0],[1.5,1],[2,2],[3,1],[3.5,0]].forEach(([o,j])=>ev.push({b:st+o,m:j===2?c[1][0]+12:c[1][j],d:.8,k:'h'}))});b+=32};
+  sec(A,CA);sec(A,CA);sec(B,CB);sec(A,CA);ev.sort((x,y)=>x.b-y.b);return{ev,len:b};
+})();
+/* The fairground march: 32 bars in C major, a steam-organ tune over oom-pah, for Fairground Row by day. Form A A B A. */
+const FAIR=(()=>{
+  const A=[[67,.5],[72,.5],[76,.5],[79,.5],[76,1],[72,1],[74,.5],[77,.5],[81,1],[79,1],[77,1],[76,.5],[77,.5],[79,1],[84,1],[79,1],[77,1],[76,1],[74,2],[69,.5],[72,.5],[77,.5],[81,.5],[79,1],[77,1],[76,.5],[77,.5],[79,1],[76,1],[72,1],[74,1],[79,1],[77,.5],[76,.5],[74,1],[72,2],[67,1],[0,1]];
+  const B=[[81,1.5],[79,.5],[77,1],[76,1],[74,1],[76,1],[77,2],[79,1.5],[77,.5],[76,1],[74,1],[72,1],[74,1],[76,2],[77,1],[81,1],[84,1],[81,1],[79,1],[76,1],[72,2],[74,.5],[76,.5],[77,1],[71,1],[74,1],[79,3],[0,1]];
+  const CA=[[48,[64,67]],[43,[59,65]],[48,[64,67]],[43,[59,65]],[41,[60,65]],[48,[64,67]],[43,[59,65]],[48,[64,67]]];
+  const CB=[[41,[60,65]],[50,[62,65]],[48,[64,67]],[45,[60,64]],[41,[60,65]],[48,[64,67]],[43,[59,65]],[43,[59,62]]];
+  const ev=[];let b=0;
+  const sec=(mel,ch)=>{let t=b;mel.forEach(n=>{if(n[0])ev.push({b:t,m:n[0],d:n[1],k:'m',h:harm(n[0],ch[Math.floor((t-b)/4)])});t+=n[1]});
+    ch.forEach((c,n)=>{const st=b+n*4;ev.push({b:st,m:c[0],d:.9,k:'b'});ev.push({b:st+2,m:c[0]-5,d:.9,k:'b'});[1,3].forEach(o=>c[1].forEach(m=>ev.push({b:st+o,m,d:.45,k:'c'})))});b+=32};
+  sec(A,CA);sec(A,CA);sec(B,CB);sec(A,CA);ev.sort((x,y)=>x.b-y.b);return{ev,len:b};
+})();
+function playMorn(e,t,spb,p){ /* as written, with a bell harmony, then the flute an octave up over the harp */
+  const f=mf(e.m),d=e.d*spb,v=(p||0)%3;
+  if(e.k==='m'){const ff=v===2?f*2:f;voice(musBus,ff,t,Math.max(.45,d*1.1),{vol:v===2?.06:.1,attack:.05});voice(musBus,ff*1.003,t+.01,Math.max(.4,d),{vol:.03,attack:.08,type:'triangle'});
+    if(v===1&&e.h)bell(mf(e.h),t,Math.max(.4,d),.022,musBus)}
+  else if(e.k==='b'){voice(musBus,f,t,d,{type:'triangle',vol:.075,attack:.02});voice(musBus,f*2,t,d*.5,{vol:.02,attack:.02})}
+  else harp(f,t,.8,.026);
+}
+function playFair(e,t,spb,p){ /* steam organ: reedy tune, then with a glockenspiel harmony, then a music-box chorus */
+  const f=mf(e.m),d=e.d*spb,v=(p||0)%3;
+  if(e.k==='m'){
+    if(v===2)mbox(f*2,t,Math.max(.5,d*1.3),.05);
+    voice(musBus,f,t,Math.max(.25,d*.95),{type:'square',vol:.022});voice(musBus,f,t,Math.max(.3,d),{type:'triangle',vol:.085});voice(musBus,f*2,t,.12,{vol:.02});
+    if(v===1&&e.h)bell(mf(e.h)+0,t,Math.max(.25,d*.8),.03,musBus)}
+  else if(e.k==='b'){voice(musBus,f,t,d*1.2,{type:'triangle',vol:.1});noise(t,.03,5200,.008,'highpass',musBus)}
+  else voice(musBus,f,t,d*1.1,{type:'square',vol:.012});
+}
+const SONGS={day:{s:SONG,spb:SPB,play:playNote},eve:{s:EVE,spb:60/72,play:playEve},morn:{s:MORN,spb:60/92,play:playMorn},fair:{s:FAIR,spb:60/126,play:playFair}};
+/* the music follows the town's sky and street: the waltz at dusk and night, the morning song at dawn, the fairground march on Fairground Row,
+   and by day the town theme, with the morning song after every second play so the day does not loop one tune */
+const wantSong=(plays)=>{const ph=dayPhase(new Date());if(ph==='dusk'||ph==='night')return'eve';if(ph==='dawn')return'morn';
+  if(view===1&&G&&streetOpen(1))return'fair';if(curSong==='day'&&plays>=2)return'morn';if(curSong==='morn'&&plays>=1)return'day';return curSong==='morn'?'morn':'day'};
 function musicTick(){
   if(!musOn||!AC)return;const now=AC.currentTime;
   for(let guard=0;guard<200;guard++){
     let S=SONGS[curSong],n=S.s.ev.length;
-    if(musIdx>0&&musIdx%n===0){const w=wantSong();if(w!==curSong){musT0+=Math.floor(musIdx/n)*S.s.len*S.spb+1.2;curSong=w;musIdx=0;S=SONGS[curSong];n=S.s.ev.length}}
+    if(musIdx>0&&musIdx%n===0){const w=wantSong(Math.floor(musIdx/n));if(w!==curSong){musT0+=Math.floor(musIdx/n)*S.s.len*S.spb+1.2;curSong=w;musIdx=0;S=SONGS[curSong];n=S.s.ev.length}}
     const e=S.s.ev[musIdx%n],p=Math.floor(musIdx/n),tt=musT0+(p*S.s.len+e.b)*S.spb;if(tt>now+.6)break;if(tt>=now-.05)S.play(e,tt,S.spb,p);musIdx++;
   }
 }
 function startMusic(){
   if(musOn||!G||G.music===false||!audio())return;wake();
-  const w=wantSong(),S=SONGS[curSong],n=S.s.ev.length,next=musT0+(Math.floor(musIdx/n)*S.s.len+S.s.ev[musIdx%n].b)*S.spb;musOn=true;
-  if(!musT0||w!==curSong||next<AC.currentTime-1){curSong=w;musT0=AC.currentTime+.2;musIdx=0}
+  const w=wantSong(0),S=SONGS[curSong],n=S.s.ev.length,next=musT0+(Math.floor(musIdx/n)*S.s.len+S.s.ev[musIdx%n].b)*S.spb;musOn=true;
+  if(!musT0||(w!==curSong&&!(w==='day'&&curSong==='morn'))||next<AC.currentTime-1){curSong=w;musT0=AC.currentTime+.2;musIdx=0}
   musTimer=setInterval(musicTick,120);musicTick();
 }
 function stopMusic(){musOn=false;clearInterval(musTimer)}
+/* the town's own sounds under the music: birdsong by day, crickets at night, now and then a far-off whistle. They follow the music switch. */
+let ambSndT=0,whistleT=Date.now()+90000;
+function ambSound(){
+  if(!musOn||!AC||document.hidden||!G||G.music===false||!G.done.some(d=>d===2))return;const now=Date.now();if(now<ambSndT)return;
+  const t=AC.currentTime+.05,ph=dayPhase(new Date()),r=Math.random;
+  if(now>whistleT&&ph!=='night'){whistleT=now+rnd(150000,300000);ambSndT=now+5000;[0,.55].forEach((o,n)=>{voice(musBus,n?622:587,t+o,n?1.1:.45,{type:'triangle',vol:.018,attack:.08});voice(musBus,n?740:698,t+o,n?1.1:.45,{type:'triangle',vol:.012,attack:.08})});return}
+  if(ph==='night'){ambSndT=now+rnd(3500,8000);const k=3+Math.floor(r()*3);for(let j=0;j<k;j++)for(let q=0;q<3;q++)voice(musBus,4300+r()*300,t+j*.22+q*.035,.022,{vol:.006,attack:.002});return}
+  ambSndT=now+rnd(5000,12000);const base=2200+r()*1400,k=2+Math.floor(r()*3);
+  for(let j=0;j<k;j++){const tt=t+j*(.11+r()*.06);voice(musBus,base,tt,.09,{vol:.009,to:base*(1.25+r()*.3),attack:.004})}
+  if(r()<.35)for(let j=0;j<2;j++)voice(musBus,base*.75,t+.6+j*.16,.12,{vol:.007,to:base*.6,attack:.004})
+}
 window.addEventListener('pointerdown',()=>startMusic());window.addEventListener('pointerup',()=>startMusic()); /* a touch only unlocks sound once the finger lifts */
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){stopMusic();try{AC.suspend()}catch(e){}}else{wake();startMusic()}});
 
@@ -1477,7 +1529,7 @@ function fresh(){
 function norm(s){
   if(!(s&&Array.isArray(s.board)&&s.board.length===N&&Array.isArray(s.done)))return null;
   while(s.done.length<BLD.length)s.done.push(0);
-  s.pending=s.pending||[];if(s.train===undefined)s.train=null;s.nextTrain=s.nextTrain||Date.now()+20000;s.muted=!!s.muted;
+  s.pending=s.pending||[];if(s.wb&&!(s.wb.done||(Array.isArray(s.wb.a)&&Array.isArray(s.wb.b)&&s.wb.n)))delete s.wb;if(s.train===undefined)s.train=null;s.nextTrain=s.nextTrain||Date.now()+20000;s.muted=!!s.muted;
   if(s.tut===undefined)s.tut=s.done.some(d=>d>0)?9:0;if(s.tut>=3&&s.tut<9)s.tut=9;if(s.guided===undefined)s.guided=s.tut>=9?1:0;
   if(s.req===undefined)s.req=null;if(s.music===undefined)s.music=true;s.owned=s.owned||{};s.adDay=s.adDay||{d:'',n:0};if(!s.told)s.told=toldByNow(s);
   s.shed=Array.isArray(s.shed)?s.shed:[];s.shedCap=Math.max(s.shedCap||6,s.shed.filter(it=>!(it&&(it.g||it.bin))).length); /* never hide anything in the shed */s.paid=s.paid||{};s.gift=s.gift||{next:0,last:''};
@@ -1662,7 +1714,7 @@ function findReq(req,used){
     out.push(f);if(f>=0)used.add(f)}
   return out;
 }
-function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs){fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});twWants().forEach(o=>w.add(o.c+o.l))}if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x&&!x.wait)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
+function wanted(noExh){const w=new Set();if(!noExh){const e=exhNow();if(e)e.cls.forEach((c,k)=>{if(!e.got[k])w.add(c+8)})}activeOrders().forEach(i=>BLD[i].st[G.done[i]].forEach(r=>w.add(r[0]+r[1])));if(G.train)G.train.req.forEach(r=>w.add(r[0]+r[1]));if(G.req)w.add(G.req.c+G.req.l);(G.county||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));((G.con&&G.con.active)||[]).forEach(o=>o.req.forEach(r=>w.add(r[0]+r[1])));if(G.wb&&G.wb.a&&!G.wb.done&&wbItemIdx()<0)[G.wb.a,G.wb.b].forEach(r=>w.add(r[0]+r[1]));Object.keys(G.dmg||{}).forEach(k=>G.dmg[k].req.forEach(r=>w.add(r[0]+r[1])));const fs=fairOn();if(fs){fs.stall.forEach(o=>{if(!o.done)w.add(o.c+o.l)});twWants().forEach(o=>w.add(o.c+o.l))}if(!G.fund){ /* a project in the savings jar already has its parts */{const x=expCur();if(x&&x.open)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=routeCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=civicCur();if(x)x.req.forEach(r=>w.add(r[0]+r[1]))}{const x=chapCur();if(x&&!x.wait)x.req.forEach(r=>w.add(r[0]+r[1]))}}return w}
 function emptyNear(idx){
   const x0=idx%COLS,y0=Math.floor(idx/COLS);let best=[],bd=1e9;
   for(let i=0;i<N;i++){if(G.board[i])continue;const d=Math.abs(i%COLS-x0)+Math.abs(Math.floor(i/COLS)-y0);if(d<bd){bd=d;best=[i]}else if(d===bd)best.push(i)}
@@ -1704,7 +1756,7 @@ function spawn(idx){
   let to=emptyNear(idx);if(to<0&&autoRack(idx))to=emptyNear(idx);if(to<0){note=yardFullNote();sfx('no');render();guideOnce('yard');return}
   let g=G.board[idx].g,cs=CRATE[crateLv(g)],q=cs.q||0,r=Math.random(),l=r<q?4:r<q+cs.t?3:(r<cs.b?2:1),free=cs.f>0&&Math.random()<cs.f,gd=G.lvl>=GOLD_LV&&Math.random()<GOLD_P*(evOn('gold')?6:1)*(ruleOn('gold')?2:1);
   if(gd&&evOn('gold'))l=Math.max(l,q>0?4:cs.t>0?3:2); /* a gold rush gives golden parts at the crate's best level, so they help instead of cluttering the yard */
-  if(!free){G.energy-=tc;if(tc>1&&!G.heavyTold){G.heavyTold=1;setTimeout(()=>sayLine(back('gus')?'gus':'hattie','Big crates, big parts, big appetite. Those level 5 crates take 2 energy a tap now. The small ones still take 1.','happy'),400)}if(G.energy<1&&pourRes())rise('+'+lastPour+' backup energy',$('#refill'))}const gr=G.grease>0,lv=gr?Math.min(8,l+1):l;if(gr)G.grease--;G.board[to]=gd?{c:g,l:lv,gold:1}:{c:g,l:lv};note=rackMsg;rackMsg='';lastGen=idx;markSeen(g,lv);if(gd){goldFound(g,lv);faceFx(back('gus')?'gus':'hattie','surprised','A golden one!',document.querySelector('.cell[data-i="'+to+'"]'))}if(gr&&!G.grease)note=(note?note+' ':'')+'Your crate grease has run out.';if(G.tut===0)G.tut=1;taskEvent('spawn');sfx('spawn',0,(to%COLS)/(COLS-1)*1.2-.6);persist();render(-1,to);
+  if(!free){G.energy-=tc;if(tc>1&&!G.heavyTold){G.heavyTold=1;setTimeout(()=>sayLine(back('gus')?'gus':'hattie','Big crates, big parts, big appetite. Those level 5 crates take 2 energy a tap now. The small ones still take 1.','happy'),400)}if(G.energy<1&&pourRes())rise('+'+lastPour+' backup energy',$('#refill'))}const gr=G.grease>0,crt=G.board[idx],sb=!!(crt&&crt.st>0),lv=Math.min(8,l+(gr?1:0)+(sb?1:0));if(gr)G.grease--;let stOut=0;if(sb){crt.st--;if(!crt.st){delete crt.st;stOut=1}}G.board[to]=gd?{c:g,l:lv,gold:1}:{c:g,l:lv};note=rackMsg;rackMsg='';if(stOut)note='The steam in the '+CH[g].genName.toLowerCase()+' is spent.';lastGen=idx;markSeen(g,lv);if(gd){goldFound(g,lv);faceFx(back('gus')?'gus':'hattie','surprised','A golden one!',document.querySelector('.cell[data-i="'+to+'"]'))}if(gr&&!G.grease)note=(note?note+' ':'')+'Your crate grease has run out.';if(G.tut===0)G.tut=1;taskEvent('spawn');sfx('spawn',0,(to%COLS)/(COLS-1)*1.2-.6);persist();render(-1,to);
   if(free)rise('Free tap',document.querySelector('.cell[data-i="'+to+'"]'));
 }
 const combo={n:0,t:0}; /* the merge combo: not saved, it only lasts a few seconds */
@@ -1714,18 +1766,83 @@ function guardMerge(a){if(!G||G.tut<9)return false;const k=a.c+a.l,w=wanted();if
   if(G.board.filter(x=>x&&x.c===a.c&&x.l===a.l&&!x.bin).length>2)return false;
   const now=Date.now();if(mGuard&&mGuard.k===k&&now-mGuard.t<8000){mGuard=null;return false}
   mGuard={k,t:now};guideOnce('exact');note='A card needs '+aName(CH[a.c].names[a.l-1])+'. Merging this pair uses them up. Merge again to do it anyway.';sfx('no');buzz('light');return true}
+/* ---------- the Workbench (level 22) and steam (level 41): two hands-on yard actions for the middle and late game ---------- */
+/* Workbench: Gus posts a job for two parts from different lines. Drag one onto the other to assemble them, then deliver the assembly. */
+const WB_NAMES={'tool|wood':'Workbench kit','seed|tool':'Garden tool set','lamp|tool':'Signal lamp','cloth|tool':'Sewing machine','bake|tool':'Oven fittings','farm|tool':'Plough blade','river|tool':'Boat engine','post|tool':'Mail scale',
+ 'seed|wood':'Planter box','lamp|wood':'Lamp post','cloth|wood':'Deck chair','bake|wood':'Bread cart','farm|wood':'Farm cart','river|wood':'Rowing skiff','post|wood':'Post box',
+ 'lamp|seed':'Greenhouse lamp','cloth|seed':'Garden parasol','bake|seed':'Picnic basket','farm|seed':'Seed drill','river|seed':'Water garden','post|seed':'Seed catalogue',
+ 'cloth|lamp':'Paper lantern','bake|lamp':'Bakery sign','farm|lamp':'Barn lantern','lamp|river':'Harbour light','lamp|post':'Telegraph set',
+ 'bake|cloth':'Tablecloth set','cloth|farm':'Hay cart cover','cloth|river':'Sail','cloth|post':'Mail bag',
+ 'bake|farm':'Dairy hamper','bake|river':'Galley stove','bake|post':'Recipe book','farm|river':'Fishing cart','farm|post':'Seed order','post|river':'Ferry timetable'};
+const BENCH_LV=ulvl('bench'),STEAM_LV=ulvl('steam'),WB_GAP=8*60000;
+const wbName=(a,b)=>WB_NAMES[[a,b].sort().join('|')]||(CH[a].label+' and '+CH[b].label.toLowerCase()+' kit');
+const wbOn=()=>!!G&&G.tut>=9&&G.lvl>=BENCH_LV;
+const wbKey=j=>j.a[0]+j.a[1]+'+'+j.b[0]+j.b[1];
+function wbMake(){const ch=chainsIn(G).filter(c=>!evLine(c));if(ch.length<2)return null;
+  const first=!(G.wbN>0),pick=ch.slice().sort(()=>Math.random()-.5),lo=first?3:Math.max(3,Math.min(6,3+Math.floor((G.lvl-BENCH_LV)/8)));
+  const la=first?3:lo+(Math.random()<.5?1:0),lb=first?3:lo+(Math.random()<.5?1:0);
+  return{a:[pick[0],la],b:[pick[1],lb],n:wbName(pick[0],pick[1])}}
+/* the current job, or null while Gus draws up the next one */
+function wbJob(){if(!wbOn())return null;const w=G.wb;
+  if(w&&w.a&&!w.done)return w;
+  if(w&&w.done&&Date.now()<(w.at||0))return null;
+  const j=wbMake();if(!j)return null;G.wb=j;persist();if(G.gctx||G.lvl>=BENCH_LV)guideOnce('bench');return j}
+const wbFits=(x,y)=>{const j=G&&G.wb;if(!j||j.done||!x||!y||!x.c||!y.c)return false;const m=(p,q)=>p.c===q[0]&&p.l===q[1];return(m(x,j.a)&&m(y,j.b))||(m(x,j.b)&&m(y,j.a))};
+const wbItemIdx=()=>{const j=G.wb;if(!j||j.done)return-1;const k=wbKey(j);return G.board.findIndex(it=>it&&it.a===k)};
+const wbXP=j=>8*(j.a[1]+j.b[1]),wbPay=j=>lvC(30*(j.a[1]+j.b[1]));
+function wbAssemble(from,to){const a=G.board[from],b=G.board[to],j=G.wb;
+  G.board[to]={a:wbKey(j),n:j.n};if(a.gold||b.gold)G.board[to].gold=1;G.board[from]=null;
+  sfx('upgrade');buzz('medium');bump('asm');setTimeout(()=>burst(to,6),30);
+  return j.n+' assembled. Deliver it from the Workbench card.'}
+function wbTap(idx){const it=G.board[idx],j=G.wb,live=j&&!j.done&&wbKey(j)===it.a;lastAct=G.act=Date.now();sel=-1;
+  if(live){note=it.n+': ready. Tap Deliver on the Workbench card.';bumpOrder('.order.wb');render();return}
+  /* an assembly whose job is over comes apart again with a second tap */
+  if(wbTap.k===idx&&Date.now()-wbTap.t<3000){const m=it.a.match(/^([a-z]+)(\d)\+([a-z]+)(\d)$/),sp=G.board.indexOf(null);
+    if(m&&sp>=0){G.board[idx]={c:m[1],l:+m[2]};G.board[sp]={c:m[3],l:+m[4]};note='Taken apart into '+aName(CH[m[1]].names[m[2]-1])+' and '+aName(CH[m[3]].names[m[4]-1])+'.';sfx('move');persist();render();return}
+    note='There is no room to take it apart. Clear a space first.';sfx('no');render();return}
+  wbTap.k=idx;wbTap.t=Date.now();note=it.n+': no job wants it now. Tap again to take it apart.';render()}
+function deliverWb(btn){const j=G.wb,i=wbItemIdx();if(!j||i<0)return;
+  const it=G.board[i],card=btn&&btn.closest('.order'),cR=card&&card.getBoundingClientRect(),flyIt=grabCells([i]),gold=it.gold?2:1,xp=wbXP(j),pay=wbPay(j)*gold;
+  G.board[i]=null;G.coins+=pay;G.wbN=(G.wbN||0)+1;G.wb={done:1,at:Date.now()+WB_GAP};sel=-1;lastGen=-1;lastAct=G.act=Date.now();
+  let coal='';if(G.lvl>=STEAM_LV){G.pending.push({coal:1});coal=' Gus threw in a lump of coal.'}
+  note='Workbench job done: the '+j.n.toLowerCase()+'. +'+fmtN(pay)+' coins and +'+xp+' XP.'+(gold>1?' Golden, so double pay.':'')+coal+' The next job comes in a few minutes.';
+  taskEvent('deliver');festTickets(4,btn);sfx('deliver');buzz('success');payFly(pay,cR,430);placePending();addXP(xp);persist();render();flyImgs(flyIt,cR)}
+function wbCard(os,used){const j=wbJob();if(!wbOn())return;const el=document.createElement('div');el.className='order wb';
+  if(!j){const w=G.wb,m=Math.max(1,Math.ceil((((w&&w.at)||0)-Date.now())/60000));el.innerHTML='<div><b>Workbench</b><small>Next job in about '+m+' min</small></div><div class="needs crews">Gus is drawing it up</div>';os.appendChild(el);return}
+  const req=[j.a,j.b],ii=wbItemIdx(),found=ii>=0?[ii,ii]:findReq(req,used),both=found.every(f=>f>=0);
+  el.innerHTML='<div><b>Workbench</b><small>'+j.n+'</small></div>'+needHtml(req,found).replace('<div class="needs','<div class="needs wbn');
+  const btn=document.createElement('button');btn.className='btn';
+  if(ii>=0){btn.innerHTML='Deliver +'+wbXP(j)+' XP';btn.setAttribute('aria-label','Deliver the '+j.n+' for '+wbXP(j)+' XP and '+wbPay(j)+' coins');el.classList.add('ready');btn.onclick=()=>deliverWb(btn)}
+  else if(both){btn.className='btn alt';btn.textContent='Assemble';btn.setAttribute('aria-label','How to assemble the '+j.n);
+    btn.onclick=()=>{const p=found.map(f=>document.querySelector('.cell[data-i="'+f+'"]'));note='Drag the '+CH[j.a[0]].names[j.a[1]-1].toLowerCase()+' onto the '+CH[j.b[0]].names[j.b[1]-1].toLowerCase()+' to assemble the '+j.n.toLowerCase()+'.';sfx('open');render();p.forEach(c=>c&&reAnim(c,'bump'))}}
+  else{btn.innerHTML='Deliver +'+wbXP(j)+' XP';btn.disabled=true;btn.setAttribute('aria-label','The '+j.n+' needs '+partList(req)+', assembled')}
+  el.appendChild(btn);os.appendChild(el)}
+
+/* Steam: coal turns up from level 41. Merge two of a kind to make stronger fuel, then drag it onto a crate:
+   its next taps each make a part one level higher, at no extra energy. */
+const COAL=[{n:'Lump of coal',t:3},{n:'Coal briquette',t:7},{n:'Coke',t:15}];
+const COAL_SVG=n=>'<svg viewBox="0 0 48 48" aria-hidden="true">'+(n>=3?'<circle cx="24" cy="27" r="17" fill="#ff9a3c" opacity=".35"/>':'')
+ +[[24,30,11],[14,33,7],[34,33,7],[19,22,6],[30,22,6]].slice(0,n===1?1:n===2?3:5).map(([x,y,r],k)=>'<path d="M'+(x-r)+' '+y+'l'+(r*.4)+' '+(-r*.9)+'l'+(r*1.1)+' '+(-r*.3)+'l'+(r*.6)+' '+(r*.8)+'l'+(-r*.3)+' '+(r*.9)+'l'+(-r*1.2)+' '+(r*.2)+'z" fill="'+(n>=3?'#3a2a26':'#2b3136')+'" stroke="'+(n>=3?'#ff8a2a':'#11171b')+'" stroke-width="1.6" stroke-linejoin="round"/>').join('')+'</svg>';
+function coalTap(idx){const it=G.board[idx],c=COAL[it.coal-1];sel=-1;lastAct=G.act=Date.now();
+  note=c.n+': drag it onto a crate, and that crate\'s next '+c.t+' taps make parts one level higher.'+(it.coal<3?' Two of them merge into '+aName(COAL[it.coal].n)+' ('+COAL[it.coal].t+' taps).':'');sfx('open');render()}
+function stoke(from,to){const a=G.board[from],b=G.board[to],c=COAL[a.coal-1];b.st=(b.st||0)+c.t;G.board[from]=null;sfx('upgrade');buzz('medium');bump('stoke');setTimeout(()=>burst(to,5),30);
+  return 'The '+CH[b.g].genName.toLowerCase()+' is stoked: its next '+b.st+' taps make parts one level higher.'}
+function coalGift(n,why){if(!G||G.lvl<STEAM_LV)return'';G.pending.push({coal:n});placePending();guideOnce('steam');return why}
 function act(from,to){
   if(from===to)return;const a=G.board[from],b=G.board[to];if(!a)return;
-  if(a.deb||(b&&b.deb)){sel=-1;note='Storm debris stays put. Tap it to clear it for 1 energy.';sfx('no');render();return}let pop=-1,nl=0,luck='',fl=0,cb=0;const wc=G.charm>0;lastAct=G.act=Date.now();
+  if(a.deb||(b&&b.deb)){sel=-1;note='Storm debris stays put. Tap it to clear it for 1 energy.';sfx('no');render();return}let pop=-1,nl=0,luck='',fl=0,cb=0,xn='';const wc=G.charm>0;lastAct=G.act=Date.now();
   if(!b){G.board[to]=a;G.board[from]=null;sfx('move')}
   else if(a.e&&b.e){G.board[to]={e:a.e+b.e};G.board[from]=null;fl=a.e+b.e;sfx('move')}
+  else if(a.coal&&b.coal&&a.coal===b.coal&&a.coal<3){G.board[to]={coal:a.coal+1};G.board[from]=null;sfx('merge',a.coal+2);buzz('light');xn=COAL[a.coal].n+' made: it stokes a crate for '+COAL[a.coal].t+' taps.'}
+  else if(a.coal&&b.g&&!evLine(b.g)){xn=stoke(from,to)}
+  else if(a.c&&b.c&&a.c!==b.c&&wbFits(a,b)){xn=wbAssemble(from,to)}
   else if(a.c&&b.c&&a.c===b.c&&a.l===b.l&&a.l<8&&guardMerge(a)){sel=-1;render();return}
   else if(a.c&&b.c&&a.c===b.c&&a.l===b.l&&a.l<8){nl=a.l+1;if(wc)G.charm--;if(G.tut>=9&&Math.random()<(luckBase()+(storyAt('otis')>=3?.01:0))*(wc||evOn('luck')?3:1)*(ruleOn('lucky')?2:1)){luck=nl<8&&Math.random()<.5?'jump':'twin'; /* a jump never skips past a part an open card wants: give a spare of it instead */
     if(luck==='jump'){const w=wanted();if(w.has(a.c+nl)&&!w.has(a.c+(nl+1)))luck='twin'}}if(luck==='jump')nl++;
     G.board[to]={c:a.c,l:nl};if(a.gold||b.gold)G.board[to].gold=1;G.board[from]=luck==='twin'?{c:a.c,l:nl}:null;pop=to;sfx(luck?'lucky':'merge',a.l,(to%COLS)/(COLS-1)*1.2-.6);buzz(luck?'medium':'light');if(G.tut===1)G.tut=2;
     if(G.tut>=9){const now=Date.now();combo.n=now-combo.t<=COMBO_MS?combo.n+1:1;combo.t=now;cb=comboPay(combo.n);if(cb)G.coins+=cb;if(combo.n>(G.stats.combo||0)){G.stats.combo=combo.n;achNote('combo')}}}
   else{G.board[to]=a;G.board[from]=b;sfx('move')}
-  sel=-1;note='';lastGen=-1;if(fl)note='Flasks combined: '+fl+' energy inside.';
+  sel=-1;note='';lastGen=-1;if(fl)note='Flasks combined: '+fl+' energy inside.';if(xn)note=xn;
   if(pop>=0){if(luck)note=luck==='jump'?'Lucky merge! It skipped a level and made '+aName(CH[a.c].names[nl-1])+'.':'Lucky merge! A spare '+CH[a.c].names[nl-1].toLowerCase()+' turned up too.';
     const ln=note;markSeen(a.c,nl);if(ln&&note!==ln)note=ln+' '+note;maybeParcel(pop,nl);addXP(luck==='jump'?nl-1:luck?2*a.l:a.l);taskEvent('merge');taskEvent('high',1,nl);festTickets(luck?2:1);bump('merge');if(luck){bump('lucky');weekEvent('lucky')}if(G.board[to]&&G.board[to].gold)goldFound(a.c,nl,1);if(wc&&!G.charm)note=(note?note+' ':'')+'Your lucky charm has worn off.'}
   placePending();persist();render(pop,luck==='twin'?from:undefined);
@@ -1762,12 +1879,14 @@ function tap(idx,kb){
   if(it&&it.bin){sel=-1;takeBin(idx);return}
   if(it&&it.p){openParcel(idx);return}
   if(it&&it.e){useFlask(idx);return}
+  if(it&&it.a){wbTap(idx);return}
+  if(it&&it.coal){coalTap(idx);return}
   if(it&&it.g){sel=-1;spawn(idx);return}
   lastGen=-1;sel=(it&&sel!==idx)?idx:-1;if(sel>=0)note='';lastAct=G.act=Date.now();render();
 }
 
 /* ---------- album, shed, daily gift, parcels ---------- */
-const nameOf=it=>it.deb?'Storm debris':it.bin?"Gus's bin":it.p?'Parcel with '+parcelText(it)+' inside':it.e?'Energy flask':(it.gold?'Golden ':'')+(it.g?CH[it.g].genName:CH[it.c].names[it.l-1]);
+const nameOf=it=>it.deb?'Storm debris':it.a?(it.gold?'Golden ':'')+it.n+' (assembled)':it.coal?COAL[it.coal-1].n:it.bin?"Gus's bin":it.p?'Parcel with '+parcelText(it)+' inside':it.e?'Energy flask':(it.gold?'Golden ':'')+(it.g?CH[it.g].genName:CH[it.c].names[it.l-1]);
 function markSeen(c,l){
   if(G.seen[c+l])return;G.seen[c+l]=1;
   G.coins+=l;note='New for the album: '+CH[c].names[l-1]+'. +'+l+' coin'+(l>1?'s':'')+'.';
@@ -2161,6 +2280,7 @@ function nextList(){
     add(1,'ui-star','Deliver: '+(sm&&b&&b.textContent.length<14?sm.textContent:b?b.textContent:'an order'),'Every part for this card is in your yard. Tap its button.',()=>{closeAll();bumpOrder()})}}
   {const e=G.ev;if(e&&e.k==='storm'&&!e.safe&&!e.done)add(1,'ui-energy','Batten down: a storm is coming','Protect your small parts before it hits.',()=>{closeAll();evOpenTill=Date.now()+8000;evBar();reAnim($('#evbar'),'bump')})}
   ((G.con&&G.con.active)||[]).forEach(o=>{if(o.until-Date.now()<3*3600000)add(0,'ui-coin','Finish your contract by '+conDue(o),'It needs '+partList(o.req)+'.',()=>{closeAll();bumpOrder('.order.con');hintPair()})});
+  {const j=G.wb;if(j&&j.a&&!j.done&&wbItemIdx()<0&&findReq([j.a,j.b]).every(f=>f>=0))add(1,'tool-6','Assemble the '+j.n.toLowerCase(),'Drag the '+CH[j.a[0]].names[j.a[1]-1].toLowerCase()+' onto the '+CH[j.b[0]].names[j.b[1]-1].toLowerCase()+', then deliver it from the Workbench card.',()=>{closeAll();bumpOrder('.order.wb')})}
   if(giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady())add(1,'ui-gift',"Collect today's rewards",giftInfo().ready?'Your daily gift is waiting.':claimable()||weekClaimable()?'A finished task is waiting to be collected.':wheelReady()?'Your free spin of the lucky wheel is ready.':'A seasonal prize is ready.',()=>{closeAll();openGift()});
   {const tc=Math.floor(G.till||0),cap=townRate()*tillHours();if(tc>=TILL_MIN&&(tc>=cap*.6||tc>=200))add(1,'ui-coin','Collect '+fmtN(tc)+' coins from the town till','The till stops filling when it is full.',()=>{closeAll();collectTill()})}
   {const f=festNow();if(f&&festReady(f))add(1,'ui-star','Claim a festival prize','You have enough tickets for the next prize.',()=>{closeAll();openFest()})}
@@ -2251,20 +2371,29 @@ let lvPend=null;
 function mxp(L){let x=0;for(let k=2;k<=L;k++)x+=Math.pow(2,L-k)*(k-1);return x}
 function estXP(s){let x=0;BLD.forEach((b,i)=>{for(let k=0;k<s.done[i];k++)b.st[k].forEach(r=>{x+=3*r[1]+mxp(r[1])})});return x}
 function levelFromXP(x){let l=1;while(x>=need(l)){x-=need(l);l++}return[l,x]}
+/* from level 21 each level puts up one free decoration on a finished street, so every level visibly changes the town */
+const GIFT_LV=21;
+function civicGift(){if(!G||G.lvl<GIFT_LV)return null;if(!G.decor)G.decor={};
+  const own=new Set();Object.values(G.decor).forEach(a=>(a||[]).forEach(d=>d&&own.add(d)));
+  for(let t=0;t<NS;t++){const k=((G.giftSt||0)+t)%NS;if(!streetDone(k))continue;const a=G.decor[k]||(G.decor[k]=Array(DECO_SLOTS).fill(null));const j=a.findIndex(x=>!x);if(j<0)continue;
+    const onSt=new Set(a.filter(Boolean)),pick=DECOR.filter(D=>!D.ex&&!onSt.has(D.k)).sort((x,y)=>(own.has(x.k)?1:0)-(own.has(y.k)?1:0)||x.p-y.p)[0];if(!pick)continue;
+    a[j]=pick.k;G.giftSt=k+1;return{n:pick.n,st:STREETS[k].n,k}}
+  return null}
 function addXP(n){
   if(!n||!G)return;const em0=maxE();{const m=(storyAt('abel')>=3?1.1:1)*(G.museum?musMul():1)*(chapHas(4)?1.05:1);if(m>1){const x=n*m+(G.xpf||0);n=Math.floor(x);G.xpf=x-n;if(!n)return}}G.xp+=n;let up=null;
   while(G.xp>=need(G.lvl)){G.xp-=need(G.lvl);G.lvl++;
     if(!up)up={coins:0,parcels:0,unlocks:[]};
     up.coins+=10*G.lvl;up.zap=(up.zap||0)+lvGift(G.lvl);if(G.lvl%5===0)up.parcels++;
     if(G.lvl>MAYOR_LV){up.coins+=300;up.parcels++;up.chest=(up.chest||0)+1}
-    track('level');if([5,10,20,30,40,50].includes(G.lvl))funnel('L'+G.lvl);ulk(G.lvl).forEach(k=>{up.unlocks.push(k);if(k==='festival')G.festIntro=1;if(k==='shift')startShift();if(k==='mayor')play('mayor')});if(expOn())for(let c=1;c<CARS.length;c++)if(carLv(c)===G.lvl&&carLv(c)<CARS[c].lv&&!up.unlocks.includes('xp'+c))up.unlocks.push('xp'+c)}
+    {const dg=civicGift();if(dg)(up.deco=up.deco||[]).push(dg)}
+    track('level');if([5,10,20,30,40,50].includes(G.lvl))funnel('L'+G.lvl);ulk(G.lvl).forEach(k=>{up.unlocks.push(k);if(k==='festival')G.festIntro=1;if(k==='shift')startShift();if(k==='mayor')play('mayor');if(k==='steam')G.pending.push({coal:1},{coal:1})});if(expOn())for(let c=1;c<CARS.length;c++)if(carLv(c)===G.lvl&&carLv(c)<CARS[c].lv&&!up.unlocks.includes('xp'+c))up.unlocks.push('xp'+c)}
   if(!up)return;
   up.emax=maxE()>em0?maxE():0;
   {const b=note;up.flask=addEnergy(up.zap);up.spill=flaskSpill;note=b}G.coins+=up.coins;
   for(let k=0;k<up.parcels;k++)G.pending.push(newParcel());
   for(let k=0;k<(up.chest||0);k++){const ch=chainsIn(G);if(ch.length)G.pending.push({c:ch[Math.floor(Math.random()*ch.length)],l:5})}placePending();
   up.to=G.lvl;
-  if(lvPend){lvPend.chest=(lvPend.chest||0)+(up.chest||0);lvPend.coins+=up.coins;lvPend.zap=(lvPend.zap||0)+up.zap;lvPend.flask=(lvPend.flask||0)+(up.flask||0);lvPend.spill=(lvPend.spill||0)+(up.spill||0);lvPend.parcels+=up.parcels;lvPend.emax=up.emax||lvPend.emax;lvPend.unlocks=lvPend.unlocks.concat(up.unlocks);lvPend.to=up.to}else lvPend=up;
+  if(lvPend){lvPend.deco=(lvPend.deco||[]).concat(up.deco||[]);lvPend.chest=(lvPend.chest||0)+(up.chest||0);lvPend.coins+=up.coins;lvPend.zap=(lvPend.zap||0)+up.zap;lvPend.flask=(lvPend.flask||0)+(up.flask||0);lvPend.spill=(lvPend.spill||0)+(up.spill||0);lvPend.parcels+=up.parcels;lvPend.emax=up.emax||lvPend.emax;lvPend.unlocks=lvPend.unlocks.concat(up.unlocks);lvPend.to=up.to}else lvPend=up;
   setTimeout(showLevel,450);
 }
 const SVGI={rosette:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 28l-6 17 7-4 4 7 4-14zM32 28l6 17-7-4-4 7-4-14z" fill="#c2574f" stroke="#7a2a24" stroke-width="1.8" stroke-linejoin="round"/>'+[...Array(12)].map((_,k)=>{const a=k*Math.PI/6;return'<circle cx="'+(24+13*Math.cos(a)).toFixed(1)+'" cy="'+(20+13*Math.sin(a)).toFixed(1)+'" r="5.2" fill="#f2c14e" stroke="#8a5a00" stroke-width="1.4"/>'}).join('')+'<circle cx="24" cy="20" r="11" fill="#1f7a80" stroke="#fff8e6" stroke-width="2.2"/><path d="M24 13.5l2 4.2 4.6.5-3.4 3.1.9 4.5-4.1-2.3-4.1 2.3.9-4.5-3.4-3.1 4.6-.5z" fill="#fff8e6"/></svg>',wheel:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff4d6" stroke="#8a5a00" stroke-width="2.5"/>'+[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4,b=a+Math.PI/4;return'<path d="M24 24L'+(24+19*Math.cos(a)).toFixed(1)+' '+(24+19*Math.sin(a)).toFixed(1)+'A19 19 0 0 1 '+(24+19*Math.cos(b)).toFixed(1)+' '+(24+19*Math.sin(b)).toFixed(1)+'Z" fill="'+['#e2574c','#f2c14e','#1f7a80','#f7f3e8'][k%4]+'"/>'}).join('')+'<circle cx="24" cy="24" r="4.5" fill="#8a5a00"/><path d="M24 1l4 7h-8z" fill="#22313a"/></svg>',
@@ -2273,17 +2402,18 @@ const SVGI={rosette:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 28
  rod:'<svg viewBox="-14 -28 28 30" aria-hidden="true"><path d="M0 2V-18" stroke="#9a5b2c" stroke-width="2.2"/><path d="M0 -18V-26" stroke="#c98a4a" stroke-width="1.6" stroke-linecap="round"/><circle cx="0" cy="-17" r="3.3" fill="#d6914f" stroke="#7a4520" stroke-width=".8"/><path d="M6 -26L10.5 -18H7L10.5 -11" fill="none" stroke="#f2c14e" stroke-width="1.9" stroke-linejoin="round"/></svg>',
  storm:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 30a9 9 0 0 1-1-18 12 12 0 0 1 23 2 8 8 0 0 1 0 16z" fill="#8fa3ad" stroke="#3d4f58" stroke-width="2.2" stroke-linejoin="round"/><path d="M26 27l-6 10h6l-3 9 9-13h-6l3-6z" fill="#f2c14e" stroke="#8a5a00" stroke-width="1.6" stroke-linejoin="round"/></svg>',
  fire:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c2 8 11 12 11 24a11 11 0 0 1-22 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6-1-12 1-18z" fill="#e8663d" stroke="#8f2f17" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 22c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 1 2 2 3 3 3-1-3 0-6 0-9z" fill="#ffd36a"/></svg>'};
-const UICON={museum:'deco-statue',routes:'ui-train',vehicles:'car',lights:'lights',rods:'rod',notice:'deco-notice-board',seasons:'rosette',tasks:'ui-gift',spruce:'lamp-4',wheel:'wheel',workshop:'gen-tool',rush:'face-pearl-surprised',festival:'deco-flagpole',salvage:'face-rosa',bank:'ui-coin',events:'deco-notice-board',shift:'face-gus',longtrain:'ui-train',contracts:'post-2',gold:'ui-star',warehouse:'ui-shed',task4:'ui-gift',story:'face-abel',storms:'storm',master:'gen-wood',boldc:'post-2',weekly:'ui-album',fires:'fire',bigmkt:'face-rosa-happy',decor:'deco-planter',polish:'ui-star',county:'ui-train',
+const UICON={bench:'tool-6',steam:'ui-train',museum:'deco-statue',routes:'ui-train',vehicles:'car',lights:'lights',rods:'rod',notice:'deco-notice-board',seasons:'rosette',tasks:'ui-gift',spruce:'lamp-4',wheel:'wheel',workshop:'gen-tool',rush:'face-pearl-surprised',festival:'deco-flagpole',salvage:'face-rosa',bank:'ui-coin',events:'deco-notice-board',shift:'face-gus',longtrain:'ui-train',contracts:'post-2',gold:'ui-star',warehouse:'ui-shed',task4:'ui-gift',story:'face-abel',storms:'storm',master:'gen-wood',boldc:'post-2',weekly:'ui-album',fires:'fire',bigmkt:'face-rosa-happy',decor:'deco-planter',polish:'ui-star',county:'ui-train',
  crate8:'gen-seed',shed24:'ui-shed',express:'ui-train',gilding:'deco-statue',twocon:'post-2',grandfest:'deco-fountain',luck5:'ui-star',charter:'ui-parcel',tillplus:'ui-coin',mayor:'face-cornelius-happy',xp0:'ui-train',xp1:'ui-train',xp2:'ui-train',xp3:'ui-train',xp4:'ui-train',xp5:'ui-train',xp6:'ui-train',xp7:'ui-train'};
 const uicon=k=>{const v=UICON[k]||'ui-star';return SVGI[v]||'<img src="art/'+v+'.png" alt="">'};
 const firstDone=()=>G.done.findIndex(d=>d===2);
-const SHOW={museum:()=>openMuseum(),routes:()=>openRoutes(),vehicles:()=>{const i=firstDone();if(i>=0)openBuilding(i)},lights:()=>{const i=firstDone();if(i>=0)openBuilding(i)},rods:()=>{const i=firstDone();if(i>=0)openBuilding(i)},notice:()=>openGift(),seasons:()=>openFair(),tasks:()=>openGift(),task4:()=>openGift(),weekly:()=>openGift(),wheel:()=>openGift(),spruce:()=>{const i=firstDone();if(i>=0)openBuilding(i)},gilding:()=>{const i=firstDone();if(i>=0)openBuilding(i)},
+const SHOW={bench:()=>{render();bumpOrder('.order.wb')},steam:()=>{const i=G.board.findIndex(it=>it&&it.coal);if(i>=0)pointAt(document.querySelector('.cell[data-i="'+i+'"]'),'Coal')},museum:()=>openMuseum(),routes:()=>openRoutes(),vehicles:()=>{const i=firstDone();if(i>=0)openBuilding(i)},lights:()=>{const i=firstDone();if(i>=0)openBuilding(i)},rods:()=>{const i=firstDone();if(i>=0)openBuilding(i)},notice:()=>openGift(),seasons:()=>openFair(),tasks:()=>openGift(),task4:()=>openGift(),weekly:()=>openGift(),wheel:()=>openGift(),spruce:()=>{const i=firstDone();if(i>=0)openBuilding(i)},gilding:()=>{const i=firstDone();if(i>=0)openBuilding(i)},
  workshop:()=>openWorkshop(),master:()=>openWorkshop(),crate8:()=>openWorkshop(),festival:()=>openFest(),grandfest:()=>openFest(),salvage:()=>{if(mktOpen())openMarket()},bigmkt:()=>{if(mktOpen())openMarket()},polish:()=>{if(mktOpen())openMarket()},
  bank:()=>openTill(),tillplus:()=>openTill(),warehouse:()=>openShed(),shed24:()=>openShed(),decor:()=>openDecor(view),
  contracts:()=>{if(typeof openContracts==='function')openContracts()},boldc:()=>{if(typeof openContracts==='function')openContracts()},twocon:()=>{if(typeof openContracts==='function')openContracts()},
  shift:()=>{const i=G.board.findIndex(it=>it&&it.bin);if(i>=0)pointAt(document.querySelector('.cell[data-i="'+i+'"]'),"Gus's bin")},county:()=>pointAt($('#orders'),'County orders'),xp0:()=>openExpress(),xp1:()=>openExpress(),xp2:()=>openExpress(),xp3:()=>openExpress(),xp4:()=>openExpress(),xp5:()=>openExpress(),xp6:()=>openExpress(),xp7:()=>openExpress()};
+const decoLine=u=>(u.deco||[]).map(d=>' The town put up '+aName(d.n).replace(/^An? /,m=>m.toLowerCase())+' on '+d.st+'.').join('');
 function lvBanner(u){let b=$('#lvbanner');if(!b){b=document.createElement('button');b.id='lvbanner';b.onclick=()=>{b.hidden=true;openProgress()};document.body.appendChild(b)}
-  b.innerHTML='<img src="art/ui-star.png" alt=""><span><b>Level '+u.to+'</b><small>+'+u.zap+' energy · +'+fmtN(u.coins)+' coins'+(u.parcels?' · '+(u.parcels>1?u.parcels+' parcels':'a parcel'):'')+(u.chest?' · a level 5 part':'')+'</small></span>';
+  b.innerHTML='<img src="art/ui-star.png" alt=""><span><b>Level '+u.to+'</b><small>+'+u.zap+' energy · +'+fmtN(u.coins)+' coins'+(u.parcels?' · '+(u.parcels>1?u.parcels+' parcels':'a parcel'):'')+(u.chest?' · a level 5 part':'')+(u.deco&&u.deco.length?' · '+(u.deco.length>1?u.deco.length+' new decorations':'a new '+u.deco[0].n.toLowerCase()):'')+'</small></span>';
   b.setAttribute('aria-label','Level '+u.to+'. Tap to see what each level unlocks');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');sfx('level');buzz('light');
   clearTimeout(lbT);lbT=setTimeout(()=>{b.hidden=true},4200)}
 function luCards(keys){const el=$('#luU');el.hidden=!keys.length;
@@ -2313,7 +2443,11 @@ const GUIDE=[
  {k:'yard',t:'Yard full?',p:'Drag a part onto the shed button to keep it for later, or tap it and press Sell. Tidy lines parts up so pairs sit together.',
   h:()=>'<div class="gs gx gy"><span><img src="art/ui-shed.png" alt=""><b>Shed</b></span><span><img src="art/ui-coin.png" alt=""><b>Sell</b></span><span><i class="gtidy"><img src="art/tool-1.png" alt=""><img src="art/tool-1.png" alt=""><img src="art/tool-2.png" alt=""><img src="art/wood-1.png" alt=""><img src="art/wood-1.png" alt=""><img src="art/wood-2.png" alt=""></i><b>Tidy</b></span></div>'},
  {k:'grow',t:'Your town grows',p:'Your level star shows what each level unlocks. The gift button holds daily rewards. How to play is always in the menu.',
-  h:()=>'<div class="gs gx gy"><span><img src="art/ui-star.png" alt=""><b>Level</b></span><span><img src="art/ui-gift.png" alt=""><b>Daily</b></span><span><img src="art/ui-menu.png" alt=""><b>Menu</b></span></div>'}];
+  h:()=>'<div class="gs gx gy"><span><img src="art/ui-star.png" alt=""><b>Level</b></span><span><img src="art/ui-gift.png" alt=""><b>Daily</b></span><span><img src="art/ui-menu.png" alt=""><b>Menu</b></span></div>'}
+ ,{k:'bench',t:'The Workbench',p:'From level 22, Gus posts a job for two parts from different lines. Drag one onto the other to assemble them, then tap Deliver on the Workbench card. A new job follows a few minutes later.',
+  h:()=>'<div class="gs gwb"><img src="art/tool-3.png" alt=""><b>+</b><img src="art/wood-3.png" alt=""><b>=</b><span class="asm"><img src="art/tool-3.png" alt=""><img src="art/wood-3.png" alt=""><i>⚙</i></span></div>'}
+ ,{k:'steam',t:'Steam',p:'From level 41, coal turns up. Drag two of a kind together for stronger fuel, then drag it onto a crate: that crate\'s next taps make parts one level higher, at no extra energy.',
+  h:()=>'<div class="gs gwb"><span class="coal">'+COAL_SVG(1)+'</span><b>→</b><img src="art/gen-tool.png" alt=""><b>=</b><span class="stm">♨ 3</span></div>'}];
 let gIdx=0,gThen=null,gOnly=false,gEnd=GUIDE.length-1;
 function guideOnce(k){if(!G||G.tut<9||(G.gtip&&G.gtip[k]))return;const i=GUIDE.findIndex(g=>g.k===k);if(i<0)return;G.gtip=G.gtip||{};G.gtip[k]=1;persist();
   const go=()=>{if(uiBusy()||drag){setTimeout(go,1500);return}gOnly=true;openGuide(null,i)};setTimeout(go,600)}
@@ -2352,7 +2486,7 @@ function showLevel(){
   if(uiBusy())return;
   lvPend=null;luShown=Date.now();
   $('#luN').textContent=u.to;$('#luT').textContent=u.news?'New in Larkspur':'Level '+u.to+'!';$('#luGo').textContent=u.news?'Got it':'Collect';
-  $('#luP').textContent=u.news?u.news:'+'+u.zap+' energy and +'+u.coins+' coins'+(u.parcels?', plus '+(u.parcels>1?u.parcels+' parcels':'a parcel'):'')+'.'+(u.chest?' Your mayor\'s chest added a level 5 part.':'')+(u.emax?' Your energy tank now holds '+u.emax+'.':'')+(u.flask?' '+u.flask+' went to backup energy.':'')+(u.spill?' Backup was full, so '+u.spill+' was lost.':'');
+  $('#luP').textContent=u.news?u.news:'+'+u.zap+' energy and +'+u.coins+' coins'+(u.parcels?', plus '+(u.parcels>1?u.parcels+' parcels':'a parcel'):'')+'.'+(u.chest?' Your mayor\'s chest added a level 5 part.':'')+decoLine(u)+(u.emax?' Your energy tank now holds '+u.emax+'.':'')+(u.flask?' '+u.flask+' went to backup energy.':'')+(u.spill?' Backup was full, so '+u.spill+' was lost.':'');
   luCards(u.unlocks);
   {const nx=nextUnlock(u.to);$('#luNext').textContent=u.news?'Tap your level star any time to see what every level unlocks.':nx?'Next unlock: '+ulk(nx).filter(k=>!staleUnlock(k)).map(k=>UNAME[k]).join(' and ')+' at level '+nx+'.':'Every unlock is open. Each new level brings a mayor\'s chest.'}
   $('#lvlup').hidden=false;$('#luGo').focus();sfx('level');buzz('success');
@@ -2496,6 +2630,7 @@ function shortParts(){
   if(G.train){const f=findReq(G.train.req,used);G.train.req.forEach((r,k)=>{if(f[k]<0)out.push({c:r[0],l:r[1],why:'the freight train'})})}
   if(G.req){const f=findReq([[G.req.c,G.req.l]],used);if(f[0]<0)out.push({c:G.req.c,l:G.req.l,why:FOLK[G.req.who].n.split(' ')[0]})}
   (G.county||[]).forEach(o=>{const f=findReq(o.req,used);o.req.forEach((r,k)=>{if(f[k]<0)out.push({c:r[0],l:r[1],why:o.t})})});
+  if(G.wb&&G.wb.a&&!G.wb.done&&wbItemIdx()<0){const q=[G.wb.a,G.wb.b],f=findReq(q,used);q.forEach((r,k)=>{if(f[k]<0)out.push({c:r[0],l:r[1],why:'the Workbench'})})}
   return out;
 }
 const restockCost=()=>lvC(50*Math.pow(2,market().rs));
@@ -2574,12 +2709,19 @@ function restock(){const c=restockCost();if(G.coins<c)return;const m=market();G.
 /* ---------- spruce-ups: restored buildings earn more ---------- */
 function starPath(cx,cy,R,r){let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r:R;d+=(k?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'}
 function openSign(i){if(!isOpen(i))return '';const x=(i%8)*100+50-30;return '<g class="osign"><path d="M'+(x+4)+' 140v-6M'+(x+22)+' 140v-6" stroke="#4d3a22" stroke-width="1.2"/><rect x="'+x+'" y="140" width="26" height="11" rx="2" fill="#fff7dc" stroke="#b5532f" stroke-width="1.4"/><text x="'+(x+13)+'" y="148.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#b5532f" font-family="Bitter,serif">OPEN</text></g>'}
+/* chimney smoke for a building that is busy (street lamp and up), and a pennant on the roof for one with its heritage plaque */
+const NO_SMOKE=/Tower|Bandstand|Carousel|Wheel|Windmill|Gate|Greenhouse|Bee Yard|Lighthouse|Dock|Landing|Observatory|Pavilion|Beacon|Rental/;
+function roofPt(i){const r=ROOF[i]||[0,64],x=(i%8)*100+50+r[0];return[x,Math.max(46,r[1])]}
+function smokeSvg(i){const[x,y]=roofPt(i),sx=x+(hasRod(i)?-12:-9);let h='<g class="smk" aria-hidden="true">';[0,1,2].forEach(k=>{h+='<circle cx="'+sx+'" cy="'+(y+2)+'" r="'+(3.2+k*.6)+'" style="animation-delay:-'+(k*1.4)+'s"/>'});return h+'</g>'}
+function roofFlag(i){const[x,y]=roofPt(i),fx=x+(hasRod(i)?11:4),c=['#c0392b','#2f6b5a','#c9a227','#33467a','#8a4f86','#3e7d8c'][Math.floor(i/8)%6];
+  return '<g class="rflag" aria-hidden="true"><path d="M'+fx+' '+(y+4)+'V'+(y-17)+'" stroke="#3b3f45" stroke-width="1.4" stroke-linecap="round"/><path class="pn" d="M'+(fx+.6)+' '+(y-17)+'l13 3.6-13 3.6z" fill="'+c+'" stroke="#22313a" stroke-width=".6"/></g>'}
 function spruceArt(i){
   const t=sprLv(i);if(G.done[i]!==2)return '';if(!t)return (hasRod(i)?rodSvg(i):'')+openSign(i);const x=(i%8)*100+50;let h=openSign(i);
   if(hasRod(i))h+=rodSvg(i);
   if(t>=2)h+='<g class="spr"><circle cx="'+(x+49)+'" cy="117" r="11" fill="#ffd76a" opacity=".35"/><path d="M'+(x+49)+' 168V121" stroke="#2f3a40" stroke-width="2.4"/><rect x="'+(x+45)+'" y="111" width="8" height="10" rx="2" fill="#ffe8a3" stroke="#2f3a40" stroke-width="1.6"/><path d="M'+(x+43.5)+' 111h11" stroke="#2f3a40" stroke-width="2.2" stroke-linecap="round"/></g>';
-  h+='<g class="spr">'+[-1,1].map(sd=>{const bx=x+sd*31;return '<rect x="'+(bx-13)+'" y="159" width="26" height="9" rx="4.5" fill="#5f8a4a" stroke="#41663a" stroke-width="1"/>'+[-8,0,8].map((d,k)=>'<circle cx="'+(bx+d)+'" cy="'+(159+k%2)+'" r="3.6" fill="'+['#e2574c','#f2c14e','#f7f3e8'][(k+(sd>0?1:0))%3]+'" stroke="#9b3d2f" stroke-width=".6"/>').join('')}).join('')+'</g>';
-  if(t>=3)h+='<g class="spr"><circle cx="'+(x+29)+'" cy="137" r="8" fill="#d9a21b" stroke="#fff4c2" stroke-width="1.8"/><path d="'+starPath(x+29,137.6,5,2.1)+'" fill="#fff4c2"/></g>';
+  h+='<g class="spr">'+[-1,1].map(sd=>{const bx=x+sd*31;return '<rect x="'+(bx-15)+'" y="157" width="30" height="11" rx="5" fill="#5f8a4a" stroke="#41663a" stroke-width="1"/>'+[-10,-3.5,3.5,10].map((d,k)=>'<circle cx="'+(bx+d)+'" cy="'+(156+k%2*1.5)+'" r="4.2" fill="'+['#e2574c','#f2c14e','#f7f3e8'][(k+(sd>0?1:0))%3]+'" stroke="#9b3d2f" stroke-width=".6"/>').join('')}).join('')+'</g>';
+  if(t>=3)h+='<g class="spr"><circle cx="'+(x+29)+'" cy="137" r="9.5" fill="#d9a21b" stroke="#fff4c2" stroke-width="2"/><path d="'+starPath(x+29,137.6,6,2.5)+'" fill="#fff4c2"/></g>'+roofFlag(i);
+  if(t>=2&&!(G.dmg&&G.dmg[i])&&!NO_SMOKE.test(BLD[i].n))h+=smokeSvg(i);
   if(t>=5)h+=lightsSvg(x);
   if(t>=4)h+=vehSvg(i,x,170,freshVeh===i?'vnew':'');
   return h;
@@ -2732,8 +2874,8 @@ function countyFill(){if(!G.county)G.county=[];const want=Math.max(0,2-activeOrd
 function deliverCounty(k,btn){
   const o=G.county&&G.county[k];if(!o)return;const found=findReq(o.req);if(found.some(f=>f<0))return;
   const flyIt=grabCells(found),card=btn&&btn.closest('.order'),cR=card&&card.getBoundingClientRect(),gb=goldBonus(found,4);
-  found.forEach(f=>G.board[f]=null);G.coins+=o.pay+gb;const lf=addEnergy(o.zap);G.county.splice(k,1);sel=-1;lastGen=-1;lastAct=G.act=Date.now();
-  note='County order for '+o.t+' delivered. +'+(o.pay+gb)+' coins and +'+o.zap+' energy.'+(gb?' That includes a golden bonus of '+gb+'.':'')+flaskNote(lf);
+  found.forEach(f=>G.board[f]=null);G.coins+=o.pay+gb;const lf=addEnergy(o.zap);G.county.splice(k,1);const cg=Math.random()<.3?coalGift(1,' A lump of coal came back with the empties.'):'';sel=-1;lastGen=-1;lastAct=G.act=Date.now();
+  note='County order for '+o.t+' delivered. +'+(o.pay+gb)+' coins and +'+o.zap+' energy.'+(gb?' That includes a golden bonus of '+gb+'.':'')+flaskNote(lf)+cg;
   addXP(o.req.reduce((a,r)=>a+5*r[1],0));taskEvent('deliver');festTickets(10,btn);buzz('success');
   payFly(o.pay+gb,cR,430);iconFly('art/ui-energy.png',cR,$('#refill'),4,430);rise('+'+(o.pay+gb)+' coins',btn);sfx('deliver');placePending();persist();render();flyImgs(flyIt,cR);
 }
@@ -2788,7 +2930,7 @@ function buildExp(btn,paid){
 }
 function meetExpress(btn){
   if(!expRunReady())return;const e=expSt(),p=expRunPay(),card=btn&&btn.closest('.order'),cR=card&&card.getBoundingClientRect();
-  e.run=dayStr(new Date());e.runs=(e.runs||0)+1;sel=-1;lastAct=G.act=Date.now();note='';grantPrize(p);const ex=note;
+  e.run=dayStr(new Date());e.runs=(e.runs||0)+1;coalGift(1,'');sel=-1;lastAct=G.act=Date.now();note='';grantPrize(p);const ex=note;
   note='The Evening Express pulled in on time. Its passengers spent '+fmtN(p.coins)+' coins in town, and you get 40 energy and a parcel.'+(ex?' '+ex:'');
   festTickets(20,btn);sfx('deliver');buzz('success');payFly(p.coins,cR,430);persist();render();if(view===0)ambTrain();
 }
@@ -2875,7 +3017,7 @@ function runLeg(btn,paid){
   if(!paid){found=findReq(x.req);if(found.some(f=>f<0))return;
     if(G.coins<x.cost){fundStart('route',x.cost,found,btn,LEG_N[x.leg]+' to '+x.dest.n);return}}
   btn=btn||$('#fund');const card=btn&&(btn.closest('.order')||btn),cR=card&&card.getBoundingClientRect(),flyIt=grabCells(found);gb=paid?0:goldBonus(found,2);
-  if(!paid){found.forEach(f=>G.board[f]=null);G.coins+=gb-x.cost}const r=routeSt();r.leg++;sel=-1;lastGen=-1;lastAct=G.act=Date.now();
+  if(!paid){found.forEach(f=>G.board[f]=null);G.coins+=gb-x.cost}const r=routeSt();r.leg++;coalGift(2,'');sel=-1;lastGen=-1;lastAct=G.act=Date.now();
   let xp=x.req.reduce((a,q)=>a+8*q[1],0);note='The Evening Express: '+LEG_N[x.leg].toLowerCase()+' to '+x.dest.n+', for '+fmtN(x.cost)+' coins.';
   if(r.leg>=3){r.done=1;r.runs=(r.runs||0)+1;xp+=400;const k=x.n%ROUTES.length,fresh=!G.cards.includes(k);if(fresh)G.cards.push(k);
     note='';const p=routePrize(x.n);grantPrize(p);const ex=note;
@@ -3485,6 +3627,12 @@ const WALK={hattie:{c:'#33467a',s:'#f1c9a5',h:'cap',hc:'#2f3f6e',hr:'#a3a8ad',l:
  abel:{c:'#7a5236',s:'#f1c9a5',h:'straw',hc:'#ead39f',bd:'#6b4a2e',hr:'#cfcfcf',l:'#5a4030'},otis:{c:'#b5402e',s:'#8a5a3c',h:'top',hc:'#d23b2e',bd:'#f2c14e',hr:'#2b1d17',l:'#2f3a3a'},
  tomas:{c:'#c0392b',s:'#f1c9a5',h:'straw',hc:'#ead39f',bd:'#c0392b',hr:'#ececec',l:'#6b4a2e'},ida:{c:'#2f4f6b',s:'#f1c9a5',h:'cap',hc:'#2c3e66',hr:'#b9bec4',l:'#2a3a4f'},
  cornelius:{c:'#2c3550',s:'#f1c9a5',h:'top',hc:'#22262e',bd:'#e0b23a',hr:'#cfcfcf',l:'#22262e',sh:'#e0b23a'}};
+/* passers-by: visitors who come once the town is lively again; they walk and wave but have no story */
+const PASSERS={px1:{c:'#6a8f4e',s:'#f1c9a5',h:'straw',hc:'#ead39f',bd:'#6a8f4e',hr:'#7a4a2a',l:'#3d4a5a',ap:'#f4f1ea'},px2:{c:'#8a4f86',s:'#c98d63',h:'scarf',hc:'#e9b44c',hr:'#2b1d17',l:'#4a3a52'},
+ px3:{c:'#d08a2e',s:'#f0c49c',h:'cap',hc:'#2f6b5a',hr:'#3b2a22',l:'#2f3a4a'},px4:{c:'#3e7d8c',s:'#8a5a3c',h:'flat',hc:'#5a4636',hr:'#2b1d17',l:'#2a2f38'},
+ px5:{c:'#c65b6e',s:'#f1c9a5',h:'straw',hc:'#f4e3b5',bd:'#c65b6e',hr:'#d8b25a',l:'#5a6a8a'},px6:{c:'#5b6b8c',s:'#7a4a2e',h:'top',hc:'#2a2e36',bd:'#c0392b',hr:'#2b1d17',l:'#22262e'}};
+Object.assign(WALK,PASSERS);
+const PASS_LINE=["Lovely town. We came on the morning train.","Is that the old depot? It looks brand new.","My grandmother grew up on this street.","We might stay the week.","Which way to the fair?","Smells like Pearl's pies from here.","Good day to you!","First time in Larkspur. Won't be the last."];
 const HELLO={hattie:["The 5:15 is late again. Some things never change.","Lights in the windows. I'd almost forgotten.","You're doing right by this town."],
  gus:["Hm. Good work.","Engine's purring. Thought you'd want to know.","Don't let the hammer rust."],
  rosa:["Fresh stock tomorrow, I promise.","Everyone's talking about you, you know. Good things.","Mind the step. I keep meaning to fix it."],
@@ -3516,6 +3664,7 @@ const DOG_SVG=(()=>{const o='stroke="#22313a" stroke-width=".7"',lg=x=>'<rect cl
    +'<ellipse cx="8.6" cy="-9" rx="1.6" ry="1.2" fill="#e8c27e" stroke="#22313a" stroke-width=".5"/><circle cx="9.9" cy="-9.3" r=".6" fill="#22313a"/><circle cx="6.8" cy="-10.4" r=".5" fill="#22313a"/>'})();
 let lifeT=0,dogT=Date.now()+15000,bubT=Date.now()+8000;
 function addWalker(id,x0,x1,speed,dog){
+  if(!isFinite(x0)||!isFinite(x1)||Math.abs(x1-x0)<20)return null;
   const g=$('#walk'),dir=x1>x0?1:-1,dist=Math.abs(x1-x0),el=svgEl('g',{class:'wk'+(dog?' dog':'')});el.dataset.who=id;el.dataset.v=view;
   el.innerHTML='<rect x="-9" y="-31" width="18" height="33" fill="transparent"/><g class="wf"><g class="wb"><g transform="scale('+(dog?dir*1.3+' 1.3':dir+' 1')+')">'+(dog?DOG_SVG:figSvg(WALK[id]))+'</g></g></g>';
   g.appendChild(el);const y=dog?175:173;
@@ -3527,13 +3676,17 @@ function townLife(){
   const g=$('#walk');if(!g||RM||document.hidden||!G)return;
   g.querySelectorAll('.wk').forEach(w=>{if(+w.dataset.v!==view)w.remove()});
   const now=Date.now(),night=ambPhase==='night',done=[];for(let i=view*8;i<view*8+8;i++)if(G.done[i]===2)done.push(i);
-  const people=[...g.querySelectorAll('.wk:not(.dog)')],cap=done.length<2?0:night?1:Math.min(4,Math.floor(done.length/2)+(tvOpen?1:0));
-  if(people.length<cap&&now>lifeT){lifeT=now+rnd(4500,10000);
-    const here=Object.keys(FOLK).filter(id=>back(id)&&!g.querySelector('[data-who="'+id+'"]'));
-    if(here.length){const w=here.flatMap(id=>Math.floor(FOLK[id].at/8)===view?[id,id,id]:[id]),id=w[Math.floor(Math.random()*w.length)],home=FOLK[id].at;
+  const people=[...g.querySelectorAll('.wk:not(.dog)')],cap=!done.length?0:night?2:Math.min(6,Math.ceil(done.length/2)+1+(tvOpen?1:0));
+  if(people.length<cap&&now>lifeT){lifeT=now+rnd(people.length?2500:900,people.length?6500:2000);
+    const here=Object.keys(FOLK).filter(id=>back(id)&&!g.querySelector('[data-who="'+id+'"]')),px=Object.keys(PASSERS).filter(id=>!g.querySelector('[data-who="'+id+'"]'));
+    /* a passer-by about a third of the time, and always when no townsfolk are free to walk; they stroll in from the edge of the street */
+    if(px.length&&(!here.length||Math.random()<.35)){const id=px[Math.floor(Math.random()*px.length)],r=Math.random()<.5,mid=done[Math.floor(Math.random()*done.length)]%8*100+50;
+      if(Math.random()<.5)addWalker(id,r?-20:820,r?820:-20,rnd(12,17));else addWalker(id,r?-20:820,mid+rnd(-20,20),rnd(12,16))}
+    else if(here.length){const w=here.flatMap(id=>Math.floor(FOLK[id].at/8)===view?[id,id,id]:[id]),id=w[Math.floor(Math.random()*w.length)],home=FOLK[id].at;
       let a=done[Math.floor(Math.random()*done.length)];if(done.includes(home)&&Math.random()<.5)a=home;
       const far=done.filter(i=>Math.abs(i-a)>=2),pool=far.length?far:done.filter(i=>i!==a),b=pool[Math.floor(Math.random()*pool.length)],x=i=>(i%8)*100+50+rnd(-8,8);
-      if(Math.random()<.5)addWalker(id,x(a),x(b),14);else addWalker(id,x(b),x(a),14)}}
+      /* with one restored building on the street they walk between it and the street's edge */
+      const xa=x(a),xb=b===undefined?(xa<400?820:-20):x(b);if(Math.random()<.5)addWalker(id,xa,xb,14);else addWalker(id,xb,xa,14)}}
   if(!night&&done.length&&now>dogT&&!g.querySelector('.dog')){dogT=now+rnd(45000,90000);const r=Math.random()<.5;addWalker('biscuit',r?-20:820,r?820:-20,34,1)}
   if(now>bubT&&people.length){bubT=now+rnd(8000,15000);const w=people[Math.floor(Math.random()*people.length)];if(!w.classList.contains('stop'))bubble(w,['♥','♪','☀','✿','☺'][Math.floor(Math.random()*5)])}
 }
@@ -3544,6 +3697,7 @@ function hello(w){
   const id=w.dataset.who,a=w._a;lastAct=G.act=Date.now();
   if(a&&a.playState==='running'){a.pause();w.classList.add('stop');setTimeout(()=>{if(w.isConnected){w.classList.remove('stop');a.play()}},2300)}
   w.classList.remove('hop');w.getBoundingClientRect();w.classList.add('hop');setTimeout(()=>w.classList.remove('hop'),500);
+  if(PASSERS[id]){sfx('talk');bubble(w,'☺');note='A visitor: "'+PASS_LINE[Math.floor(Math.random()*PASS_LINE.length)]+'"';render();return}
   const d=dayStr(new Date());if(!G.hello||G.hello.d!==d)G.hello={d,g:{}};const first=!G.hello.g[id],r=w.getBoundingClientRect();
   if(id==='biscuit'){sfx('pop');faceFx('biscuit','',first?'Woof! Woof!':'Woof!',r);
     if(first){G.hello.g.biscuit=1;const c=15;G.coins+=c;payFly(c,r,350);note='Biscuit dug up '+c+' coins by the depot. Good dog.';persist();render()}return}
@@ -3705,6 +3859,8 @@ function openEarn(){
   h+=row('lamp-4','Building upgrades','Tap a restored building to add flower beds, a lamp, a plaque, its own vehicle and string lights. Each one shows in town and makes it earn more.',at(SPRUCE_LV,go('bld')),L<SPRUCE_LV);
   h+=row('gen-tool','Crate upgrades','In the workshop, upgrade a crate so it makes better parts and free taps.',at(ulvl('workshop'),go('ws')),L<ulvl('workshop'));
   h+=row('ui-shed','The shed','Drag a part onto the shed button to keep it for later. Buy more slots inside.',go('shed'));
+  h+=row('tool-6','The Workbench','Gus posts a job for two parts from different lines. Drag one onto the other to assemble it, then deliver it for big XP.',at(BENCH_LV,''),L<BENCH_LV);
+  h+=row('ui-train','Steam','Merge coal for stronger fuel and drag it onto a crate: its next taps make parts one level higher.',at(STEAM_LV,''),L<STEAM_LV);
   h+=row('ui-coin','Town bank','Make the till hold more and earn faster.',at(BANK_LV,go('till','Bank')),L<BANK_LV);
   h+=row('deco-planter','Decorations','Benches, fountains and more on a finished street make it earn 5% more each.',at(DECOR_LV,go('decor')),L<DECOR_LV);
   h+=row('ui-train','The Evening Express','Build Larkspur its own train, car by car. Each car makes the town better for good, and the finished express pays coins every evening.',go('express'),!expOn());
@@ -3890,12 +4046,14 @@ const TRAIN_SVG='<rect x="-152" y="168" width="44" height="14" rx="2" fill="#9c5
  +[0,.37,.74].map(dl=>'<circle class="puff" cx="3" cy="151" r="4" fill="#f4f1ea" style="animation-delay:'+dl+'s"/>').join('');
 function ambDraw(force){
   const svg=$('#amb');if(!svg)return;const d=new Date(),ph=dayPhase(d),se=seasonOf(d);
-  if(!force&&ph===ambPhase&&se===ambSeason)return;ambPhase=ph;ambSeason=se;const night=ph==='night';
+  const bal=!!(G&&G.done.filter(d=>d===2).length>=8);if(!force&&ph===ambPhase&&se===ambSeason&&bal===ambDraw.bal)return;ambDraw.bal=bal;ambPhase=ph;ambSeason=se;const night=ph==='night';
   let h='<defs><linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b78b3"/><stop offset=".6" stop-color="#eaa684"/><stop offset="1" stop-color="#f6cf9c"/></linearGradient>'
    +'<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2b0d8"/><stop offset=".6" stop-color="#f7cdb8"/><stop offset="1" stop-color="#fde6c2"/></linearGradient>'
    +'<radialGradient id="gGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><g id="ambBack">';
-  [[16,120,0,.85],[30,165,-60,.7],[9,140,-110,.8]].forEach(([y,dur,dl,op],k)=>{h+='<g class="cl" style="animation-duration:'+dur+'s;animation-delay:'+dl+'s"><g transform="translate(0 '+y+')" opacity="'+(night?op*.35:op)+'">'+cloudShape(k)+'</g></g>'});
-  if(ph==='day'||ph==='dawn')[[22,24,-4],[34,31,-17],[15,38,-26]].forEach(([y,dur,dl])=>{h+='<g class="bird" style="animation-duration:'+dur+'s;animation-delay:'+dl+'s"><g transform="translate(0 '+y+')"><path d="M0 0q2.4-2.6 4.8 0q2.4-2.6 4.8 0" fill="none" stroke="#3b4a52" stroke-width="1.1" stroke-linecap="round"/></g></g>'});
+  [[16,120,0,.85,1],[30,165,-60,.7,1],[9,140,-110,.8,1],[44,210,-30,.55,.7],[22,190,-150,.6,.8]].forEach(([y,dur,dl,op,sc],k)=>{h+='<g class="cl" style="animation-duration:'+dur+'s;animation-delay:'+dl+'s"><g transform="translate(0 '+y+') scale('+sc+')" opacity="'+(night?op*.35:op)+'">'+cloudShape(k%3)+'</g></g>'});
+  /* a hot-air balloon drifts over once a street is lively again: slow, high, and only in daylight */
+  if(ph!=='night'&&bal)h+='<g class="bal"><g transform="translate(0 '+(ph==='day'?20:26)+') scale(.6)">'+BALLOON+'</g></g>';
+  if(ph==='day'||ph==='dawn')[[22,24,-4],[34,31,-17],[15,38,-26],[27,27,-9],[30,27,-9.6],[24,27,-10.3],[48,44,-30]].forEach(([y,dur,dl])=>{h+='<g class="bird" style="animation-duration:'+dur+'s;animation-delay:'+dl+'s"><g transform="translate(0 '+y+')"><path d="M0 0q2.4-2.6 4.8 0q2.4-2.6 4.8 0" fill="none" stroke="#3b4a52" stroke-width="1.1" stroke-linecap="round"/></g></g>'});
   h+='</g><g id="ambRe"></g><g id="ambT"></g>';
   if(ph!=='day')h+='<rect class="tint" width="800" height="190" fill="'+(night?'#4a5f9c':ph==='dusk'?'url(#gDusk)':'url(#gDawn)')+'" opacity="'+(night?.62:.6)+'"/>';
   if(night){h+='<circle cx="738" cy="28" r="26" fill="url(#gGlow)" opacity=".45"/><circle cx="738" cy="28" r="10" fill="#fdf6d8"/>';
@@ -3906,6 +4064,9 @@ function ambDraw(force){
   else if(night)for(let k=0;k<8;k++)h+='<circle class="ffly" cx="'+rnd(20,780).toFixed(0)+'" cy="'+rnd(110,170).toFixed(0)+'" r="1.6" fill="#fff3a6" style="--sx:'+rnd(-14,14).toFixed(0)+'px;animation-delay:-'+rnd(0,4).toFixed(1)+'s"/>';
   svg.innerHTML=h+'</g>';ambLights();{const tt=$('#townTop');if(tt)tt.classList.toggle('nt',night)}
 }
+const BALLOON=(()=>{const o='stroke="#22313a" stroke-width=".9" stroke-linejoin="round"';
+  return '<path d="M0 -14c-9 0-14 7-14 13 0 8 8 13 11 19h6c3-6 11-11 11-19 0-6-5-13-14-13z" fill="#3e6fa8" '+o+'/><path d="M0 -14c-4 0-6 7-6 13 0 8 3 13 4 19h4c1-6 4-11 4-19 0-6-2-13-6-13z" fill="#f4ecd8" '+o+'/>'
+   +'<path d="M-14 0h28" stroke="#22313a" stroke-width=".6"/><path d="M-3 18l-1.5 6M3 18l1.5 6" stroke="#22313a" stroke-width=".7"/><rect x="-5" y="24" width="10" height="6" rx="1.2" fill="#9a6a3a" '+o+'/>'})();
 function ambLights(){
   const g=document.getElementById('ambL');if(!g||!G)return;if(ambPhase==='day'||ambPhase==='dawn'){setH(g,'');return}
   const night=ambPhase==='night';let h='';
@@ -4064,10 +4225,10 @@ function drawTown(){
 }
 
 /* ---------- rendering ---------- */
-function icon(it){return it.deb?'🪵':it.bin?'🧺':it.p?'📦':it.e?'⚡':it.g?CH[it.g].gen:CH[it.c].icons[it.l-1]}
+function icon(it){return it.deb?'🪵':it.a?'🛠️':it.coal?'⚫':it.bin?'🧺':it.p?'📦':it.e?'⚡':it.g?CH[it.g].gen:CH[it.c].icons[it.l-1]}
 function ptag(it){if(it.k==='coins')return'<span class="ptag"><img src="art/ui-coin.png" alt="">'+it.n+'</span>';if(it.k==='energy')return'<span class="ptag en"><img src="art/ui-energy.png" alt="">'+it.n+'</span>';
   if(it.k==='part'&&CH[it.c])return'<span class="ptag pt"><img src="art/'+it.c+'-'+it.l+'.png" alt=""><b>'+it.l+'</b></span>';return''}
-function pic(it){if(it.deb)return'<i class="debi">'+DEB_SVG+'</i>';if(it.p)return'<img class="ui" src="art/ui-parcel.png" alt="" draggable="false">'+ptag(it);if(it.e)return'<img class="ui fl" src="art/ui-energy.png" alt="" draggable="false">';if(it.bin)return'<img class="ui binf" src="art/face-gus.png" alt="" draggable="false">';return'<img class="pi" src="art/'+(it.g?'gen-'+it.g:it.c+'-'+it.l)+'.png" alt="" draggable="false" data-e="'+icon(it)+'" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">'+(it.g&&tapCost(it.g)>1?'<b class="tc2" aria-label="2 energy a tap">2⚡</b>':'')}
+function pic(it){if(it.deb)return'<i class="debi">'+DEB_SVG+'</i>';if(it.a){const m=it.a.match(/^([a-z]+)(\d)\+([a-z]+)(\d)$/);return m?'<span class="asm"><img src="art/'+m[1]+'-'+m[2]+'.png" alt="" draggable="false"><img src="art/'+m[3]+'-'+m[4]+'.png" alt="" draggable="false"><i>⚙</i></span>':''}if(it.coal)return'<span class="coal">'+COAL_SVG(it.coal)+'</span>';if(it.p)return'<img class="ui" src="art/ui-parcel.png" alt="" draggable="false">'+ptag(it);if(it.e)return'<img class="ui fl" src="art/ui-energy.png" alt="" draggable="false">';if(it.bin)return'<img class="ui binf" src="art/face-gus.png" alt="" draggable="false">';return'<img class="pi" src="art/'+(it.g?'gen-'+it.g:it.c+'-'+it.l)+'.png" alt="" draggable="false" data-e="'+icon(it)+'" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">'+(it.g&&tapCost(it.g)>1?'<b class="tc2" aria-label="2 energy a tap">2⚡</b>':'')+(it.g&&it.st>0?'<b class="stm">♨ '+it.st+'</b>':'')}
 const CODE=['water-tower','depot','general-store','lunch-counter','schoolhouse','hotel','clock-tower','grand-station','bandstand','bakery','carousel','fire-hall','ferris-wheel','picture-house','windmill','fair-gate','farmhouse','barn','cider-press','greenhouse','bee-yard','creamery','market-hall','harvest-hall','boathouse','fish-market','chandlery','ice-house','customs-house','lighthouse','ferry-dock','steamboat-landing','post-office','library','bank','newspaper-office','infirmary','opera-house','observatory','town-hall'];
 BR_SRC.forEach(j=>VEH.push(VEH[j])); /* Silver Lake has its own art; its vehicles still come from the Larkspur building named in BR_SRC */
 CODE.push('silver-lake-halt','boat-rental','lakeside-inn','bait-and-tackle','bathhouse','lake-pavilion','reading-room','lake-beacon');ROOF.push([-0.4, 86.5],[-0.4, 84.7],[23.4, 86.5],[0.5, 73.2],[-0.4, 94.8],[1.4, 59.2],[-0.4, 62.4],[-0.2, 59.2]);
@@ -4139,7 +4300,7 @@ function render(pop,drop){
       if(it.deb)c.classList.add('debris');else if(it.p)c.classList.add('parcel');else if(it.e)c.classList.add('flask');else if(it.bin){c.classList.add('bin');if(G.shift&&G.shift.n>=SHIFT_CAP)c.classList.add('full')}else c.classList.add(it.g?'gen':'item','c-'+(it.g||it.c));if(it.gold)c.classList.add('gold');if(it.crow)c.classList.add('crow');if(it.fire)c.classList.add('fire');if(it.c&&it.l>=6&&!it.gold)c.classList.add(it.l>=8?'l8':'l6');if(it.g&&G.energy>=1&&G.energy<tapCost(it.g))c.classList.add('short');else if(it.g&&G.energy>=1){c.classList.add('ready');c.style.setProperty('--d',(i%7*.45).toFixed(2)+'s')}
       if(it.c&&w.has(it.c+it.l))c.classList.add('want');const rk=stormRisk(it);if(rk)c.classList.add('risk');
       c.innerHTML=pic(it)+(it.c?'<span class="lv">'+it.l+'</span>':'')+(it.e?'<span class="lv fq">'+it.e+'</span>':'')+(it.bin?'<span class="lv bn">'+((G.shift&&G.shift.n)||0)+'</span>':'')+(it.crow?'<i class="crowi">'+CROW_SVG+'</i>':'')+(it.fire?'<i class="firei">'+SVGI.fire+'</i>':'')+(rk?'<i class="windi"></i>':'');
-      c.setAttribute('aria-label',nameOf(it)+(it.c?', level '+it.l:'')+(it.e?', '+it.e+' energy':'')+(it.deb?'. Tap to clear it for 1 energy':'')+(rk?'. The storm could blow it away':'')+(it.g&&tapCost(it.g)>1?(G.energy===1?'. Takes 2 energy a tap; you have 1':'. Takes 2 energy a tap'):'')+(it.crow?'. A crow is on it: tap to shoo':'')+(it.fire?'. On fire: tap to put it out':''));
+      c.setAttribute('aria-label',nameOf(it)+(it.c?', level '+it.l:'')+(it.e?', '+it.e+' energy':'')+(it.deb?'. Tap to clear it for 1 energy':'')+(rk?'. The storm could blow it away':'')+(it.g&&it.st>0?'. Stoked: the next '+it.st+' taps make parts one level higher':'')+(it.a?'. Ready for the Workbench':'')+(it.coal?'. Drag it onto a crate to stoke it':'')+(it.g&&tapCost(it.g)>1?(G.energy===1?'. Takes 2 energy a tap; you have 1':'. Takes 2 energy a tap'):'')+(it.crow?'. A crow is on it: tap to shoo':'')+(it.fire?'. On fire: tap to put it out':''));
     }else c.setAttribute('aria-label','Empty yard space');
     if(i===sel)c.classList.add('sel');
     if(i===pop)c.classList.add('pop');
@@ -4199,6 +4360,7 @@ function render(pop,drop){
       btn.onclick=()=>{sel=-1;note=b.n+' needs parts from the '+CH[c].genName.toLowerCase()+'. '+chainNote(c)+' Tap a building in town to see what it needs.';sfx('no');render()}}}
     el.appendChild(btn);os.appendChild(el);
   });
+  wbCard(os,used);
   Object.keys(G.dmg||{}).forEach(key=>{const bi=+key,d=G.dmg[bi],found=findReq(d.req,used),el=document.createElement('div');el.className='order rep';
     el.innerHTML='<div><b>Repair</b><small>'+BLD[bi].n+'</small></div>'+needHtml(d.req,found);
     const btn=document.createElement('button');btn.className='btn';btn.innerHTML='Fix<img src="art/ui-coin.png" alt="">'+d.cost;btn.setAttribute('aria-label','Repair the '+BLD[bi].n+' for '+d.cost+' coins');btn.disabled=found.some(f=>f<0);if(G.coins<d.cost)btn.classList.add('poor');else if(!btn.disabled)el.classList.add('ready');btn.onclick=()=>repair(bi,btn);el.appendChild(btn);os.appendChild(el)});
@@ -4274,7 +4436,7 @@ window.addEventListener('pointermove',e=>{
   if(!drag.moved&&it&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10){
     drag.moved=true;ghost.innerHTML=pic(it);{const gs=$('#board').clientWidth/COLS;ghost.style.width=ghost.style.height=gs+'px';ghost.style.fontSize=gs*.56+'px'}ghost.style.display='block';
     if(!it.p)$('#shedBtn').classList.add('dropzone');
-    document.querySelectorAll('.cell').forEach(c=>{const j=+c.dataset.i,o=G.board[j];if(j===drag.from)c.classList.add('lift');else if(it.c&&o&&o.c===it.c&&o.l===it.l&&it.l<8)c.classList.add('match')});
+    document.querySelectorAll('.cell').forEach(c=>{const j=+c.dataset.i,o=G.board[j];if(j===drag.from)c.classList.add('lift');else if((it.c&&o&&o.c===it.c&&o.l===it.l&&it.l<8)||wbFits(it,o)||(it.coal&&o&&((o.g&&!evLine(o.g))||(o.coal===it.coal&&it.coal<3))))c.classList.add('match')});
   }
   if(drag.moved){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}
 });
@@ -4408,7 +4570,7 @@ $('#newNo').onclick=()=>{$('#confirm').hidden=true};$('#newYes').onclick=()=>{$(
 $('#saveBtn').onclick=()=>{persist();pushCloud(true);if(!CLOUD){const el=$('#saveTxt');el.textContent='Saved on this device just now'}};
 window.addEventListener('resize',fit);if(window.ResizeObserver){fitRO=new ResizeObserver(()=>fit());['.bar','.lvrow','#orders','.foot','#yard'].forEach(q=>{const e=$(q);if(e)fitRO.observe(e)})}
 setInterval(()=>{
-  ambDraw();townLife();if(civicHas(6)&&view===1&&!uiBusy()&&new Date().getDay()===6&&dayPhase(new Date())==='night'&&Math.random()<.06)fireworks(3);if(coinBusy&&Date.now()-coinT>3000){coinBusy=0;coinShown=null;showCoins(G.coins)}
+  ambDraw();townLife();ambSound();if(civicHas(6)&&view===1&&!uiBusy()&&new Date().getDay()===6&&dayPhase(new Date())==='night'&&Math.random()<.06)fireworks(3);if(coinBusy&&Date.now()-coinT>3000){coinBusy=0;coinShown=null;showCoins(G.coins)}
   if(!drag&&shiftTick())render();
   const before=G.energy;tickEnergy();
   if(G.energy!==before){setH('#energy',eTxt());$('#refill').dataset.off=G.coins<ePrice()||G.energy>=maxE()}
