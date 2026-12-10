@@ -1081,6 +1081,91 @@ Screenshots of the town on a phone and a tablet viewport were checked by eye for
 - The new tunes and sounds were checked by render and by numbers, not by ear on a phone speaker.
 
 
+## 19. Third round: economy, clutter, Town Board, polish and content
+
+The owner asked for work on the remaining weaknesses: the lopsided economy, late-game clutter and the three rough edges; the biggest gains (one Town Board for the reward systems, less clutter, late pacing); the polish list; and the post-launch content list. This section records what changed, how it was checked and what is still open. **The scores in section 12 still rate the game as I played it.** None of this round was measured with the playthrough program or with people; every check below is a scripted browser test or an offline measurement.
+
+### Corrections to my earlier findings
+
+- **A crate rack already existed.** R15 asks for one. The game already racks idle crates by itself (when the yard has fewer than 3 free cells and no card wants a crate's line) and has a "Clear clutter" button once five or more spare parts pile up.
+- **Level 8 parts already had places to go:** the museum takes one of each line and the Express siding takes level 7 and 8 parts. What was missing was somewhere for the *extra* level 8 parts, which is what the top shelf below adds.
+- **Postcards for routes existed** as plain coloured cards in the album. This round gives each one a scene.
+- **The loudness figure of −24.5 LUFS in sections 5–7 came from a different method** (a recording of the device output). This round measured both builds the same way: 60 seconds rendered offline through the game's own audio chain, then measured with ffmpeg's EBU R128 filter (`tools/measure-loudness.js`). On that method the build I played measures −18.5 LUFS by day with effects. The two numbers should not be compared with each other.
+
+### 1. Economy
+
+| Change | Before | After |
+|---|---|---|
+| Coins into energy | Each buy in a day cost **double** the last: 130, 250, 500 … 32,150 | Each buy costs **half again** the last: 130, 190, 280, 420, 640, 950, 1,450, 2,150. Resets daily as before. Texts updated in four places. |
+| Express route prices | A base cost times a multiplier that rose with level and with each route run. At the level 57 save: 26,800 / 50,250 / 80,400 coins for the three legs | **24, 40 and 64 hours of town income** for the three legs, with floors of 8,000 / 15,000 / 24,000. At the level 57 save (431 coins an hour): 10,500 / 17,000 / 27,500. Prices now rise only as fast as income. |
+
+Why: in runs C and D, 382 of 404 and 219 of 237 sessions ended on energy, and late coins swung between a few hundred and 42,000–63,000. Doubling made the third or fourth buy pointless, so coins piled up; route legs outran income. The coins-into-energy button was already moved to the energy footer and to "What's next" in section 17 (R7). **Not yet measured:** whether this evens out session endings needs a new run of the program.
+
+### 2. Late-game clutter (R15)
+
+| Change | Detail |
+|---|---|
+| **Top shelf** in the shed | When the yard has fewer than 4 free cells, level 8 parts that no card wants go up on a free shelf in the shed, one count per line. Golden parts and parts on fire stay put. When a card or the museum asks for one, it comes back down by itself. The shed sheet lists the shelf with a "Take out" button per line. Donating to the museum can take from the shelf. Not counted against shed space. |
+| **Free debris** | Clearing storm debris no longer costs energy. |
+| **One combo counter** | A single "Combo ×5" counter sits on the top edge of the yard, clear of the order cards, and pulses on each merge, in place of a stack of rising "Combo" labels. It fades after a pause; under reduced motion it does not pulse. |
+
+### 3. The three rough edges
+
+Rechecked on this build with `tools/tests/p0-fixes.test.js`; all pass. An arrival scene that was showing when the app closed is saved and plays after reload. A tap on the yard just after closing a dialog no longer tidies it (Tidy works again a moment later, and Undo restores the board). The coin-shop sheet opens with "Free ways to earn coins first" ahead of the paid packs.
+
+### 4. The Town Board (R9)
+
+The gift button now opens **one Town Board** that lists every goal system: daily gift, daily tasks, weekly challenges, lucky wheel, weekly festival, seasonal fair, contracts, daily and weekly crosswords, county towns, achievements, town till and bank, and parcels. **Anything ready to collect comes first under "Ready now"**, marked with a gold edge, and the red dot on the button follows the board. Each row says where that system stands in one line and has one button to its page. Every page opened from the board, and every page in the "today" family, gets a "‹ Town Board" button back. Old wording ("under the gift button") now says "on the Town Board". "What's next" sends "Collect today's rewards" to the board.
+
+**What this is not.** It does not merge the systems underneath: the wheel, tasks, festivals and contracts still have their own rules and rewards, and saves are unchanged. It gives one place to look and cuts the number of HUD entry points, which is the part of R9 that can ship without a redesign. Cutting systems (for example folding the wheel into the daily gift) is still the owner's call.
+
+### 5. Late-game pacing
+
+- **Something visible every day or two after level 30:** each level from 21 already puts a free decoration on a street (section 18), and run D measured 1.7–1.8 days a level from 30 to 56. This round adds the half-built look below for every build, county towns that restore every few deliveries, and the County Line map.
+- **Route prices** now track income (section 1 above).
+
+### 6. Polish
+
+| Item | Change | Check |
+|---|---|---|
+| **First stage of every building** | At stage 1 of 2, the building's lower part shows **restored in colour** under the scaffolding, with a line of bunting across it, instead of the ruin with thin scaffold lines. | Screenshot of the street; test counts the half-restored layer. |
+| **Foreground scenery** | Grass tufts, flowers and fence posts in the gaps between buildings, in front of the townsfolk. They change with the season (snowy in winter, russet in autumn, flowers in spring and summer) and differ per street. | Screenshot; test counts the layer. |
+| **Older phones** | **Light graphics.** A short frame check 4 seconds after start and again after a minute: if the median frame is over 22 ms or a fifth of frames are over 34 ms, the soft shadows on yard parts and buildings are turned off and at most 3 townsfolk walk (6 normally). The setting is remembered and is in the menu as "Light graphics" for players to switch. Phones reporting 2 or fewer CPU cores start in it. | Headless Chromium at a 4× CPU slowdown, level 57 save, both builds: median frame 16.7 ms and 95th percentile 16.7–16.8 ms on both, no frames over 50 ms; a full redraw took 3–16 ms (new) and 11–15 ms (old). **Headless rendering does not capture GPU paint cost,** which is where the shadows matter, so this needs checking on a real older phone. |
+| **Louder audio** | Master gain 2.4 → 2.75, limiter threshold −10 → −11 dB, music bus 0.95 with per-song trims (evening and fair songs at 0.8). | Same method on both builds, music and effects, 60 s: **day −15.8, evening −15.6, morning −15.1, fair −17.0 LUFS**, true peaks −1.6 to −1.9 dBFS. The build I played: −18.5 (day) and −18.4 (evening). Music alone by day: −17.5 (was −22.6). Town ambience was added in round 2. |
+| **Storms and fires on time** | When storms (level 16) or fires (level 20) unlock, the first one is queued and starts after **one minute of active play**, with the usual warning first. Fires make sure a small part exists to catch. After that the normal random gaps apply. | `tools/tests/p3-events.test.js`: the storm started after 70 s of play and the fire after 65 s. In my playthrough no fire had happened by level 57. |
+
+### 7. Content
+
+| Item | What it is |
+|---|---|
+| **Daily mini crossword** | Five short town words (six letters or fewer) on a grid of at most 7 by 7, new each day from a date seed, from level 8. It has its own streak ("4 days in a row") and a prize for finishing (40 coins and 10 energy, scaled by level). It shares the weekly crossword's screen, keyboard and hints, and the weekly puzzle and its state are untouched. On the Town Board. |
+| **County towns that restore** | Each of the eight county towns counts deliveries. At 2, 5, 9, 14 and 20 deliveries one of its five buildings is restored in its picture (coloured, roofed, windows lit, scaffolding on the next one, bunting when complete), with a prize at each stage. A "County towns" page shows all eight; delivery notes say "Millbrook has 3 of 5 buildings restored." |
+| **Postcard scenes** | Each of the 12 route towns has its own drawn scene (copper hill with a mine head, bramble creek, Silver Lake with a sailboat, Cedar Falls, pine woods, a river bend, maples and a crossing gate, sunflowers, a harbour lighthouse, Lantern Bay at dusk, a mountain pass with an eagle, a prairie farm). Collected postcards show the scene; the routes page shows "Next stop" with the destination's scene. |
+| **Endgame: the County Line** | A county map with Larkspur in the middle. Each fully restored county town gets its railway link drawn in. Linking all eight (160 deliveries) restores Larkspur County, with a one-off grand prize (scaled: 1,500 coins, 80 energy, a golden level 7 part). Levels after 50 already give a chest each. With county orders at a few a day, this is weeks to months of late goals. |
+
+### How it was checked
+
+| Test | Result |
+|---|---|
+| `tools/tests/p3-economy-clutter.test.js` (level 57 save) | Energy prices 130 → 2,150 over eight buys; route legs 10,500 / 17,000 / 27,500 at 431 coins an hour, the same for later runs; debris cleared at 0 energy; five quick merges by real drag leave **one** counter reading "Combo ×5" and no rising labels; with a tight yard, three level 8 tools went on the shelf and the golden part stayed; when a card wanted one, one came down; the shed showed "Take out an engine, 2 on the shelf" and the button worked. No page errors. |
+| `tools/tests/p3-town-board.test.js` | Board lists 10 rows with the 3 ready ones first; the dot shows; each row's button opens its page (contracts, progress, till, today, festival, crossword), each with a way back; the till page's back button returns to the board; stage 1 layer and foreground present; light graphics toggles on and off and removes the part shadows. No page errors. |
+| `tools/tests/p3-daily-crossword.test.js` | 14 days of puzzles all have 5 words of 6 letters or fewer on a grid of at most 7 by 7; opened from the board; typed every word with the keyboard; solved, streak 1, prize paid; the weekly state unchanged; the next day gives a fresh puzzle and keeps the streak; a damaged save is cleaned. No page errors. |
+| `tools/tests/p3-content.test.js` | A county delivery through `deliverCounty` moves Millbrook to stage 1 with its prize; delivering every town to stage 5 fires the finale exactly once; the page shows 8 towns and 8 drawn links; the board row reads "Larkspur County is whole again"; 12 distinct postcard scenes, shown only once collected; a damaged county save is cleaned. No page errors. |
+| `tools/tests/p3-events.test.js` | Above. |
+| All earlier tests (P0, P1 ×3, P2 ×2) | All pass with no page errors. |
+
+Screenshots: `docs/evidence/v3/round3/`.
+
+### Still open after this round
+
+- **Nothing in this round was measured with the playthrough program or with players.** The economy change in particular needs a run to show whether sessions still end almost only on energy.
+- **Light graphics needs a real older phone.** The headless test shows no frame problem on either build, so the trigger thresholds are untested on hardware.
+- **The Town Board is one screen over unchanged systems.** Fewer systems would need a design decision and save migration.
+- **New reward values are first guesses:** county stages, the grand prize, the daily mini prize, route hours. They need tuning from play data.
+- **Art:** the county towns and postcards are simple vector drawings in the game's palette, not painted art like the buildings. They are placeholders an artist could replace one for one.
+- The loudness was measured offline, not by ear on a phone speaker.
+
+
 ## Appendix A: evidence and how to reproduce
 
 All under `docs/evidence/v3/`:
