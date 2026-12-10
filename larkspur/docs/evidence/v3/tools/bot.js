@@ -269,7 +269,10 @@ async function step() {
     spare.forEach(c => { const k = c.line + c.lv; (groups[k] = groups[k] || []).push(c); });
     const pair = Object.values(groups).filter(g => g.length >= 2 && g[0].lv < 8).sort((a, b) => a[0].lv - b[0].lv)[0];
     if (pair) { await drag(pair[1], pair[0]); st.merges++; return 'merge-spare'; }
-    const lowest = spare.sort((a, b) => a.lv - b.lv)[0];
+    /* top-level parts pile up late; a player clears spare copies (keeping one per line) before selling fresh low parts */
+    const by8 = {}; spare.filter(c => c.lv === 8).forEach(c => (by8[c.line] = by8[c.line] || []).push(c));
+    const extra8 = Object.values(by8).filter(g => g.length >= 2).map(g => g[1])[0];
+    const lowest = extra8 || spare.sort((a, b) => a.lv - b.lv)[0];
     if (lowest) {
       await click(lowest); await sleep(250);
       const s2 = await page.evaluate(READ);
