@@ -997,7 +997,7 @@ All tests reported zero page errors. The P0 test was run again after the P1 chan
 
 ## 18. Second round: pacing, new yard actions and town life
 
-The owner asked for fixes to three weaknesses from the verdict: pacing after level 20, a core action that never changes, and a town that feels static. This section records what changed, how it was checked, and two places where my earlier findings were wrong. **The scores in section 12 still rate the game as I played it.** Nothing in this section has been played from a fresh save to level 56, so the pacing figures below are estimates from the run A data, not measurements.
+The owner asked for fixes to three weaknesses from the verdict: pacing after level 20, a core action that never changes, and a town that feels static. This section records what changed, how it was checked, and two places where my earlier findings were wrong. **The scores in section 12 still rate the game as I played it.** The pacing was first estimated, then measured: the same playthrough program played both builds from a fresh save to level 57 (runs C and D, below).
 
 ### Corrections to my earlier findings
 
@@ -1014,7 +1014,33 @@ The owner asked for fixes to three weaknesses from the verdict: pacing after lev
 | Free decoration every level from 21 | Each level-up from 21 puts one free decoration on a finished street. It rotates streets, prefers decorations the player does not own yet, and adds the usual +5% street income. The level-up card says "The town put up a park bench on Front Street." With 7 spots on each of 6 streets, this runs to level 62. |
 | Something to do at 22 | The Workbench (below) unlocks at level 22, in the middle of the gap that had no buildings. |
 
-**Estimate, not measured.** From level 20 to level 56, the played build needed 363,965 XP. The new curve needs 229,365 XP, which is 37% less. In run A that stretch took 101 days, about 3,600 XP a day. At the same rate, and before counting the Workbench, it would take about 64 days. If Workbench jobs add 300–600 XP a day, it comes to roughly 55–60 days. **Level 56 would arrive at about two months of daily play instead of three and a half, with late levels about 2 days each (range 1.5–3) instead of 3–5.** This is still a long game, which is normal for the genre. A replay with the playthrough program on the new build would turn this into a measurement.
+**First estimate, before the replay.** From level 20 to level 56, the played build needed 363,965 XP. The new curve needs 229,365 XP, which is 37% less. In run A that stretch took 101 days, about 3,600 XP a day. At the same rate, and before counting the Workbench, it would take about 64 days. If Workbench jobs add 300–600 XP a day, it comes to roughly 55–60 days. **Level 56 would arrive at about two months of daily play instead of three and a half, with late levels about 2 days each (range 1.5–3) instead of 3–5.** This is still a long game, which is normal for the genre. A replay with the playthrough program on the new build would turn this into a measurement.
+
+**Measured: runs C and D.** The owner approved a replay. The same program played two fresh saves side by side, using only screen input, four sessions a day, no ads and no purchases. Run C played the build I assessed and run D played the changed build. The program is the run A program with its four fixes from section 1 built in from the start. It also has two additions that only act on the new build: it assembles and delivers Workbench jobs, and it merges coal and stokes crates. Logs, the program and screenshots are in `docs/evidence/v3/paired-runs/`.
+
+| Level | Run C, original build (day) | Run D, changed build (day) |
+|---|---|---|
+| 10 | 1 | 1 |
+| 20 | 6 | 5 |
+| 22 | 7 | 7 |
+| 25 | 9 | 8 |
+| 30 | 14 | 12 |
+| 35 | 29 | 19 |
+| 40 | 47 | 29 |
+| 45 | 63 | 40 |
+| 50 | 79 | 47 |
+| 53 | 86 | 52 |
+| **56** | **98** | **58** |
+| 57 | 102 | 60 |
+
+- **Level 56 came 40 days sooner (41%): day 58 instead of day 98.** Run A, on the original build with the earlier version of the program, reached it on day 107. Run C on the same build took day 98, so the program's fixes account for about 9 days. The comparison above uses the same program on both builds.
+- **Days per level:** from level 30 to 56 it averaged 1.7–1.8 days in run D and 3.2–3.3 in run C. The longest single level in run D took 3 days (level 42); in run C, several late levels took 4.
+- **Levels 20–30** took a similar time in both runs (0.7 against 0.8 days a level). The difference in that stretch is that run D had the Workbench to do from level 22, not that it went faster.
+- **Effort per day was the same.** Both runs played 233 sessions by day 58. Run D bought more energy with coins (305 against 254 buys by day 58). To level 57, run D took 237 sessions and run C 405.
+- **The new actions were used throughout run D:** 331 Workbench assemblies and 329 deliveries (about 6 a day), 47 coal merges and 277 stoked crates.
+- **Zero game errors** in either run. The only logged errors are the program's own, when a 2-hour segment stopped, or when the container restarted once during run C. Both runs resumed from their saves.
+- **What this does not separate:** run D's build also has the P1 pacing changes from section 17 (more XP for county orders and builds, the branch line at level 21). The 41% is the combined effect of P1 and this round. The XP curve is the largest single part, since it cuts the XP needed from level 20 to 56 by 37%.
+- **Two months is still a long game.** About 1.8 days a level late on is in line with the genre, but it is not short. If the owner wants it faster, the next lever is the 1.4 floor on the multiplier.
 
 ### 2. New things to do in the yard
 
@@ -1049,7 +1075,7 @@ Screenshots of the town on a phone and a tablet viewport were checked by eye for
 
 ### Still open after this round
 
-- The pacing is **estimated**. A replay from a fresh save on this build is the measurement.
+- The pacing is measured with the program, not with people. Real players play less evenly; the device checklist and a small beta would show how the change feels.
 - The Workbench and steam reward values are first guesses (Workbench XP is about 1% of a late level per job). They need tuning from play data.
 - The town has no foreground props or parallax yet (the rest of R10).
 - The new tunes and sounds were checked by render and by numbers, not by ear on a phone speaker.
