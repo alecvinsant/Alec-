@@ -578,7 +578,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @keyframes bump{40%{transform:scale(1.13)}}
 /* ---- v15: the living street ---- */
 .tw{position:relative;width:max-content}
-#amb,#townTop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#amb,#townTop,#townBk,#townFg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.tw{isolation:isolate}#townBk{z-index:-1}#townBk,#townFg{will-change:transform}
 #boltTop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 #townTop .tillc,#townTop [data-b],#townTop .wk{pointer-events:auto;cursor:pointer}
 #townTop .wk .lg{transform-box:fill-box;transform-origin:50% 0;animation:wkLeg .5s ease-in-out infinite alternate}#townTop .wk .lg.b{animation-delay:-.5s}
@@ -664,6 +664,11 @@ body.played .cell.gen .pi{margin-bottom:0}
 .tw.sl{animation:sll .38s cubic-bezier(.2,.9,.3,1)}
 @keyframes slr{from{transform:translateX(40px);opacity:.25}}
 @keyframes sll{from{transform:translateX(-40px);opacity:.25}}
+/* R10: in the slide between streets the backdrop lags and the foreground leads, so the layers part like real depth */
+.tw.sr #townBk{animation:pbr .38s cubic-bezier(.2,.9,.3,1)}.tw.sl #townBk{animation:pbl .38s cubic-bezier(.2,.9,.3,1)}
+.tw.sr #townFg{animation:pfr .38s cubic-bezier(.2,.9,.3,1)}.tw.sl #townFg{animation:pfl .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes pbr{from{transform:translateX(-26px)}}@keyframes pbl{from{transform:translateX(26px)}}@keyframes pfr{from{transform:translateX(20px)}}@keyframes pfl{from{transform:translateX(-20px)}}
+.dshd{fill:rgba(40,30,20,.18)}
 .fw{transform-box:fill-box;transform-origin:center;animation:fw 1.2s ease-out both}
 @keyframes fw{0%{transform:scale(.05);opacity:1}65%{opacity:1}100%{transform:scale(1);opacity:0}}
 .banner{position:absolute;left:50%;top:34px;z-index:6;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;background:linear-gradient(#2a8b90,#1f7a80);color:#fff;border:2px solid #f2c14e;border-radius:12px;box-shadow:0 4px 0 #155a5f,0 8px 16px rgba(0,0,0,.25);transform:translateX(-50%);animation:bnin .5s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none;max-width:88%}
@@ -679,7 +684,7 @@ body.played .cell.gen .pi{margin-bottom:0}
 .lvstar{isolation:isolate}
 .lvstar::before{content:'';position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:repeating-conic-gradient(rgba(242,193,78,.42) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 28%,transparent 68%);mask:radial-gradient(circle,#000 28%,transparent 68%);animation:spin 16s linear infinite;z-index:-1;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.cell.gen.ready .pi,.cell.hint,.cell.item.l8::before,.order.ready .btn,.tw.sr,.tw.sl,.lvstar::before,.banner,#title .tlogo,#title .tgo,#title .ttrain,#title .tcl,#title .tbirds{animation:none!important}.banner.out{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cell.gen.ready .pi,.cell.hint,.cell.item.l8::before,.order.ready .btn,.tw.sr,.tw.sl,.tw.sr #townBk,.tw.sl #townBk,.tw.sr #townFg,.tw.sl #townFg,.lvstar::before,.banner,#title .tlogo,#title .tgo,#title .ttrain,#title .tcl,#title .tbirds{animation:none!important}.banner.out{opacity:0}}
 
 /* v20 art */
 #board{background:#c9a274 url(art/yard-bg.jpg) center/cover}
@@ -877,7 +882,7 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
     <button class="pill tk" id="conBtn" hidden aria-label="Contracts"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2.5" fill="#fff8e6" stroke="#8a5a00" stroke-width="1.6"/><rect x="8" y="2" width="8" height="4.5" rx="1.5" fill="#d9a21b" stroke="#8a5a00" stroke-width="1.4"/><path d="M8 11h8M8 14.5h8M8 18h5" stroke="#8a5a00" stroke-width="1.5" stroke-linecap="round"/></svg><b id="conN"></b></button>
   </div>
   <section class="townbox">
-    <div class="town" id="townScroll"><div class="tw"><svg id="town" viewBox="0 0 800 190" role="img" aria-label="The town street"></svg><svg id="amb" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="townTop" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"><g id="walk"></g><g id="fg"></g><g id="ttb"></g></svg><svg id="boltTop" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"><g id="boltG"></g></svg></div></div>
+    <div class="town" id="townScroll"><div class="tw"><svg id="townBk" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="town" viewBox="0 0 800 190" role="img" aria-label="The town street"></svg><svg id="amb" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="townTop" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"><g id="walk"></g><g id="ttb"></g></svg><svg id="townFg" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"><g id="fg"></g></svg><svg id="boltTop" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true"><g id="boltG"></g></svg></div></div>
     <div class="tabs"><button id="stPrev" aria-label="Previous street">‹</button><span id="stName"></span><button id="stNext" aria-label="Next street">›</button></div>
     <button class="chip" id="prog"></button>
     <div id="stormfx" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i></div>
@@ -961,8 +966,8 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
   <h3 class="sec">Where parts come from</h3><p class="hintline">Each crate makes one line of parts. You start with two; finishing certain buildings brings the rest. A lock on a part means its crate has not arrived yet: tap the part to see which building brings it.</p><div class="prods" id="crateList"></div>
   <h3 class="sec">Every day</h3>
   <div class="how">
-    <span class="pic"><img class="pi" src="art/ui-gift.png" alt=""></span><p><b>Town Board</b>Gifts, tasks, prizes and the till in one place. A gift every day, better each day in a row. From level <span data-lv="tasks">3</span>, daily tasks with a chest. All under the gift button.</p>
-    <span class="pic"><img class="pi" src="art/ui-gift.png" alt=""> <img class="pi" src="art/deco-notice-board.png" alt=""></span><p><b>Lucky wheel and town notice</b>From level <span data-lv="wheel">4</span>, one free spin a day. From level <span data-lv="notice">8</span>, a special rule each week, like twice the lucky merges.</p>
+    <span class="pic"><img class="pi" src="art/ui-gift.png" alt=""></span><p><b>Town Board</b>Gifts, tasks, prizes and the till in one place. A gift every day, better each day in a row. From level <span data-lv="tasks">3</span>, daily tasks with a chest. Tasks, weekly challenges and the festival share one page, This week. All under the gift button.</p>
+    <span class="pic"><img class="pi" src="art/ui-gift.png" alt=""> <img class="pi" src="art/deco-notice-board.png" alt=""></span><p><b>Lucky wheel and town notice</b>From level <span data-lv="wheel">4</span>, day 7 of the daily gift brings a spin of the lucky wheel. From level <span data-lv="notice">8</span>, a special rule each week, like twice the lucky merges.</p>
     <span class="pic"><svg viewBox="0 0 24 16" class="pi" aria-hidden="true"><path d="M2 2h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z" fill="#f2c14e" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 3.5v9" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="1.6 1.4"/></svg> <img class="pi" src="art/face-rosa-happy.png" alt=""></span><p><b>Festivals</b>From level <span data-lv="festival">7</span>, a weekly festival: everything you do earns tickets toward ten prizes. From level <span data-lv="seasons">5</span>, a fair each season with its own stall and prizes.</p>
     <span class="pic"><img class="pi" src="art/face-rosa.png" alt=""> <img class="pi" src="art/face-biscuit.png" alt=""></span><p><b>Around town</b>Tap townsfolk walking the street to say hello: each has a small gift once a day. Each request you fill adds a heart, and hearts bring gifts.</p>
   </div>
@@ -971,7 +976,7 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
     <span class="pic"><img class="pi" src="art/lamp-4.png" alt=""></span><p><b>Building upgrades</b>From level <span data-lv="spruce">4</span>, tap a restored building to add flower beds, a lamp and more. Each one earns more for the till.</p>
     <span class="pic"><img class="pi" src="art/gen-tool.png" alt=""></span><p><b>Workshop</b>From level <span data-lv="workshop">5</span>, tap a crate and press Upgrade for better parts and free taps.</p>
     <span class="pic"><img class="pi" src="art/face-rosa.png" alt=""></span><p><b>Rosa's market</b>Once the General Store is restored, tap it to buy parts and supplies with coins.</p>
-    <span class="pic"><img class="pi" src="art/ui-coin.png" alt=""> <img class="pi" src="art/deco-planter.png" alt=""></span><p><b>Bank and decorations</b>From level <span data-lv="bank">9</span>, tap the till counter to grow the town bank. From level <span data-lv="decor">24</span>, decorate finished streets.</p>
+    <span class="pic"><img class="pi" src="art/ui-coin.png" alt=""> <img class="pi" src="art/deco-planter.png" alt=""></span><p><b>Till upgrades and decorations</b>From level <span data-lv="bank">9</span>, tap the till counter to upgrade the till. From level <span data-lv="decor">24</span>, decorate finished streets.</p>
     <span class="pic"><img class="pi" src="art/ui-train.png" alt=""></span><p><b>The Evening Express</b>Once every building is restored, build Larkspur its own train: eight cars, three stages each, on the work-order cards. Each finished car makes the town better for good, and the finished express pays a visit every evening.</p>
     <span class="pic"><img class="pi" src="art/ui-gift.png" alt=""></span><p><b>Rewards grow with you</b>From level 9, the daily gift, festival and seasonal prizes and the coin packs give more at every level.</p>
   </div>
@@ -1213,9 +1218,9 @@ const openWho=i=>{const w=OPEN_WHO[i];return w&&back(w)?w:'hattie'};
 function bizNext(){if(!G||G.lvl<OPEN_LV||G.tut<9)return -1;for(let i=0;i<BLD.length;i++)if(G.done[i]===2&&!isOpen(i)&&!(G.dmg&&G.dmg[i]))return i;return -1}
 const WEEK={merge:{t:n=>'Make '+fmtN(n)+' merges'},train:{t:n=>'Load '+n+' freight trains'},req:{t:n=>'Fill '+n+' requests'},parcel:{t:n=>'Open '+n+' parcels'},till:{t:n=>'Collect from the till '+n+' times'},rush:{t:n=>'Fill '+n+' rush orders in time'},ticket:{t:n=>'Earn '+fmtN(n)+' festival tickets'},mkt:{t:n=>"Buy "+n+" things at Rosa's market"},lucky:{t:n=>'Make '+n+' lucky merges'}};
 const RUSH_LV=ulvl('rush'),RUSH_MS=180000,RUSH_P=.3; /* rush orders: from level 6, 3 minutes, 3 in 10 requests */
-const UNAME={bench:'the Workbench',steam:'steam',chapters:'street chapters',museum:'the town museum',routes:'Express routes',vehicles:'vehicles',lights:'string lights',rods:'lightning rods',notice:'the town notice',seasons:'seasonal events',wheel:'the lucky wheel',events:'town events',contracts:'contracts',storms:'storms',boldc:'bold contracts',fires:'fires',crate8:'crate level 8',shed24:'a bigger shed',express:'express freight',gilding:'golden buildings',twocon:'a second contract',grandfest:'the grand festival',luck5:'luckier merges',charter:'county charters',tillplus:'a richer till',mayor:'mayor of Larkspur',tasks:'daily tasks',spruce:'building upgrades',workshop:'the workshop',rush:'rush orders',festival:'the weekly festival',bank:'the town bank',salvage:'salvage crates',shift:"Gus's night shift",longtrain:'longer trains',gold:'golden parts',warehouse:'the warehouse',task4:'a fourth daily task',story:'townsfolk stories',master:'the master workshop',weekly:'weekly challenges',bigmkt:'a bigger market',polish:'golden polish',decor:'street decorations',county:'county orders',xp0:'the Evening Express',xp1:'the express tender',xp2:'the express mail car',xp3:'the express baggage car',xp4:'the express dining car',xp5:'the express sleeping car',xp6:'the express parlor car',xp7:'the express observation car'};
-const UNDESC={bench:'Gus posts a job for two parts from different lines. Drag one onto the other to assemble them, then deliver the assembly for big XP.',steam:'Coal turns up from Workbench jobs, county orders, routes and the Evening Express. Merge two of a kind for stronger fuel, then drag it onto a crate: its next taps make parts one level higher.',chapters:'Once a street is finished, one of its townsfolk has a bigger plan for it: six chapters that change the streets for good, each with a lasting perk.',museum:'Donate a level 8 part of each line to open its exhibit. Each one adds 3% to all XP. Once the Evening Express is finished, it also takes level 8 parts to the weekly county exhibition.',routes:'A new route every week, with three legs, prizes and a postcard for the album.',vehicles:'Each building can get its own vehicle, parked out front.',lights:'Twinkling string lights for fully upgraded buildings.',rods:'Lightning rods keep buildings safe, and a caught bolt charges the building: 50% more till for a day.',notice:'One special rule each week, like twice the lucky merges or richer freight trains.',seasons:'A fair each season, with stall orders, ribbons and eight prizes.',wheel:'A free spin every day for coins, energy, parts or a helper.',events:'Surprises while you play: gold rushes, peddlers, lucky hours and crows.',contracts:'Pay a deposit, deliver in time, earn a big reward. Miss it and lose the deposit.',storms:'Batten down in time and the storm leaves salvage parts behind. Leave the yard open and parts may blow away.',boldc:'One harder job on the board with a much bigger reward.',fires:'Put out fires fast for a reward from the Fire Hall crew, before they burn parts and spread.',
-crate8:'One more crate level: more level 4 parts and free taps.',shed24:'The shed can grow to 24 slots.',express:'Some trains want four parts and pay double plus a parcel.',gilding:'Gild a fully upgraded building so it earns 50% more.',twocon:'Run two contracts at once.',grandfest:'Three extra festival prizes after the tenth.',luck5:'Lucky merges happen about 5 times in 100.',charter:'County orders pay 30% more and bring more energy.',tillplus:'The town till earns 10% more.',mayor:"A mayor's chest at every level after 50.",tasks:'Three small goals a day and a chest for finishing them.',spruce:'Spend coins on a restored building so it earns more.',workshop:'Upgrade crates for better parts and free taps.',rush:'Timed requests that pay double plus a bonus part.',festival:'A new festival every week with ten prizes.',bank:'The till holds more and earns faster.',salvage:"Three random parts for coins at Rosa's market, with the odds shown.",shift:'Gus fills a bin with parts while you are away.',longtrain:'Some trains want three parts and pay 50% more.',gold:'About 1 in 100 parts comes out golden and pays triple.',warehouse:'The shed can grow to 20 slots.',task4:'Four tasks a day and a bigger chest.',story:'A three-part story for each person, with a reward only they can give.',master:'Two more crate levels, with level 4 parts and more free taps.',weekly:'Five big goals each week and a large chest.',bigmkt:'A fourth shelf item and two special orders a day.',polish:"Turn any part golden at Rosa's market.",decor:'Decorate finished streets so they earn more.',county:'Big orders from neighboring towns once your work orders run out.',xp0:'Build Larkspur its own train once the town is restored. The locomotive comes first: freight trains pay 25% more.',xp1:'The town till earns 10% more.',xp2:'Townsfolk requests pay 25% more.',xp3:'Four more slots in the shed.',xp4:'County orders pay 20% more.',xp5:'Your energy tank holds 10 more.',xp6:'Lucky merges come more often.',xp7:'The finished express runs every evening, with a reward that grows with the till.'};
+const UNAME={bench:'the Workbench',steam:'steam',chapters:'street chapters',museum:'the town museum',routes:'Express routes',vehicles:'vehicles',lights:'string lights',rods:'lightning rods',notice:'the town notice',seasons:'seasonal events',wheel:'the lucky wheel',events:'town events',contracts:'contracts',storms:'storms',boldc:'bold contracts',fires:'fires',crate8:'crate level 8',shed24:'a bigger shed',express:'express freight',gilding:'golden buildings',twocon:'a second contract',grandfest:'the grand festival',luck5:'luckier merges',charter:'county charters',tillplus:'a richer till',mayor:'mayor of Larkspur',tasks:'daily tasks',spruce:'building upgrades',workshop:'the workshop',rush:'rush orders',festival:'the weekly festival',bank:'till upgrades',salvage:'salvage crates',shift:"Gus's night shift",longtrain:'longer trains',gold:'golden parts',warehouse:'the warehouse',task4:'a fourth daily task',story:'townsfolk stories',master:'the master workshop',weekly:'weekly challenges',bigmkt:'a bigger market',polish:'golden polish',decor:'street decorations',county:'county orders',xp0:'the Evening Express',xp1:'the express tender',xp2:'the express mail car',xp3:'the express baggage car',xp4:'the express dining car',xp5:'the express sleeping car',xp6:'the express parlor car',xp7:'the express observation car'};
+const UNDESC={bench:'Gus posts a job for two parts from different lines. Drag one onto the other to assemble them, then deliver the assembly for big XP.',steam:'Coal turns up from Workbench jobs, county orders, routes and the Evening Express. Merge two of a kind for stronger fuel, then drag it onto a crate: its next taps make parts one level higher.',chapters:'Once a street is finished, one of its townsfolk has a bigger plan for it: six chapters that change the streets for good, each with a lasting perk.',museum:'Donate a level 8 part of each line to open its exhibit. Each one adds 3% to all XP. Once the Evening Express is finished, it also takes level 8 parts to the weekly county exhibition.',routes:'A new route every week, with three legs, prizes and a postcard for the album.',vehicles:'Each building can get its own vehicle, parked out front.',lights:'Twinkling string lights for fully upgraded buildings.',rods:'Lightning rods keep buildings safe, and a caught bolt charges the building: 50% more till for a day.',notice:'One special rule each week, like twice the lucky merges or richer freight trains.',seasons:'A fair each season, with stall orders, ribbons and eight prizes.',wheel:'Day 7 of the daily gift brings a spin of the lucky wheel: coins, energy, parts or a helper.',events:'Surprises while you play: gold rushes, peddlers, lucky hours and crows.',contracts:'Pay a deposit, deliver in time, earn a big reward. Miss it and lose the deposit.',storms:'Batten down in time and the storm leaves salvage parts behind. Leave the yard open and parts may blow away.',boldc:'One harder job on the board with a much bigger reward.',fires:'Put out fires fast for a reward from the Fire Hall crew, before they burn parts and spread.',
+crate8:'One more crate level: more level 4 parts and free taps.',shed24:'The shed can grow to 24 slots.',express:'Some trains want four parts and pay double plus a parcel.',gilding:'Gild a fully upgraded building so it earns 50% more.',twocon:'Run two contracts at once.',grandfest:'Three extra festival prizes after the tenth.',luck5:'Lucky merges happen about 5 times in 100.',charter:'County orders pay 30% more and bring more energy.',tillplus:'The town till earns 10% more.',mayor:"A mayor's chest at every level after 50.",tasks:'Three small goals a day and a chest for finishing them.',spruce:'Spend coins on a restored building so it earns more.',workshop:'Upgrade crates for better parts and free taps.',rush:'Timed requests that pay double plus a bonus part.',festival:'A new festival every week with ten prizes.',bank:'Upgrade the till so it holds more and earns faster.',salvage:"Three random parts for coins at Rosa's market, with the odds shown.",shift:'Gus fills a bin with parts while you are away.',longtrain:'Some trains want three parts and pay 50% more.',gold:'About 1 in 100 parts comes out golden and pays triple.',warehouse:'The shed can grow to 20 slots.',task4:'Four tasks a day and a bigger chest.',story:'A three-part story for each person, with a reward only they can give.',master:'Two more crate levels, with level 4 parts and more free taps.',weekly:'Five big goals each week and a large chest.',bigmkt:'A fourth shelf item and two special orders a day.',polish:"Turn any part golden at Rosa's market.",decor:'Decorate finished streets so they earn more.',county:'Big orders from neighboring towns once your work orders run out.',xp0:'Build Larkspur its own train once the town is restored. The locomotive comes first: freight trains pay 25% more.',xp1:'The town till earns 10% more.',xp2:'Townsfolk requests pay 25% more.',xp3:'Four more slots in the shed.',xp4:'County orders pay 20% more.',xp5:'Your energy tank holds 10 more.',xp6:'Lucky merges come more often.',xp7:'The finished express runs every evening, with a reward that grows with the till.'};
 const ACH=[
  {k:'merge',n:'Merge master',d:n=>'Make '+n+' merges',t:[50,250,1000,5000,20000]},
  {k:'bld',n:'Restorer',d:n=>'Restore '+n+' buildings',t:[5,10,20,30,40]},
@@ -1520,16 +1525,49 @@ function startMusic(){
   musTrim(curSong);musTimer=setInterval(musicTick,120);musicTick();
 }
 function stopMusic(){musOn=false;clearInterval(musTimer)}
-/* the town's own sounds under the music: birdsong by day, crickets at night, now and then a far-off whistle. They follow the music switch. */
-let ambSndT=0,whistleT=Date.now()+90000;
+/* the town's own sounds under the music, one set per street (R13). They follow the music switch and the street on screen:
+   Front Street has birds and the station bell, Fairground Row a crowd and the high striker, Orchard Lane bees and a cowbell,
+   Harbor Row gulls, lapping water, rigging and a foghorn at night, Summit Road pigeons, hooves and the town clock, Silver Lake
+   water, oars and a loon. Crickets at night on the dry streets, and now and then a far-off whistle anywhere but the lake. */
+let ambSndT=0,ambView=-1,whistleT=Date.now()+90000;
+function swell(t,d,f1,f2,vol,type,q){ /* a slow breath of filtered noise, for water and crowds */
+  const src=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();src.buffer=noiseBuf;src.loop=true;fl.type=type||'lowpass';fl.Q.value=q||.7;
+  fl.frequency.setValueAtTime(f1,t);fl.frequency.linearRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+d*.4);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  src.connect(fl);fl.connect(g);g.connect(musBus);src.start(t,Math.random()*.4);src.stop(t+d+.05)}
+const AMB_ST={
+  birds:(t,r)=>{const base=2200+r()*1400,k=2+Math.floor(r()*3);for(let j=0;j<k;j++){const tt=t+j*(.11+r()*.06);voice(musBus,base,tt,.09,{vol:.009,to:base*(1.25+r()*.3),attack:.004})}
+    if(r()<.35)for(let j=0;j<2;j++)voice(musBus,base*.75,t+.6+j*.16,.12,{vol:.007,to:base*.6,attack:.004});return rnd(5000,12000)},
+  crickets:(t,r)=>{const k=3+Math.floor(r()*3);for(let j=0;j<k;j++)for(let q=0;q<3;q++)voice(musBus,4300+r()*300,t+j*.22+q*.035,.022,{vol:.006,attack:.002});return rnd(3500,8000)},
+  water:(t,r,v)=>{const n=2+Math.floor(r()*2);for(let j=0;j<n;j++)swell(t+j*(1.1+r()*.6),1.6+r()*.8,520+r()*200,260,(v||.014)*(.7+r()*.3));return rnd(2600,4200)},
+  0:(t,r,ph)=>{if(ph==='night')return AMB_ST.crickets(t,r);if(r()<.18){bell(1318,t,.5,.006,musBus);bell(1318,t+.32,.6,.006,musBus);return rnd(7000,12000)}return AMB_ST.birds(t,r)},
+  1:(t,r,ph)=>{if(ph==='night')return AMB_ST.crickets(t,r);const x=r();swell(t,2.6+r(),700,980,.007,'bandpass',.8); /* the crowd */
+    if(x<.3){voice(musBus,180,t+.4,.08,{type:'triangle',vol:.014,to:90});bell(1568,t+.5,.9,.008,musBus)} /* the high striker */
+    else if(x<.55)[784,988,1175].forEach((f,j)=>voice(musBus,f,t+.3+j*.14,.16,{type:'square',vol:.0035})); /* a calliope toot */
+    return rnd(3200,6000)},
+  2:(t,r,ph)=>{if(ph==='night')return AMB_ST.crickets(t,r);const x=r();
+    if(x<.4){const f=200+r()*40,d=1.4+r();voice(musBus,f,t,d,{type:'sawtooth',vol:.0022,to:f*(1.04+r()*.06),attack:.25});voice(musBus,f*1.5,t+.1,d*.8,{type:'triangle',vol:.0016,to:f*1.6,attack:.3});return rnd(3000,6000)} /* bees */
+    if(x<.6){bell(520+r()*40,t,.35,.009,musBus);bell(560,t+.42,.3,.007,musBus);return rnd(6000,10000)} /* a cowbell across the orchard */
+    return AMB_ST.birds(t,r)},
+  3:(t,r,ph)=>{const x=r();if(ph==='night'||ph==='dusk'){if(x<.2){voice(musBus,98,t,2.4,{type:'sawtooth',vol:.0045,attack:.35});voice(musBus,98,t,2.4,{type:'triangle',vol:.012,attack:.35});return rnd(9000,15000)} /* the foghorn */
+      return AMB_ST.water(t,r)}
+    if(x<.45){const k=2+Math.floor(r()*3);for(let j=0;j<k;j++){const f=1500+r()*300;voice(musBus,f,t+j*.34,.3,{type:'triangle',vol:.0075,to:f*.62,attack:.03})}AMB_ST.water(t+.5,r,.01);return rnd(4000,8000)} /* gulls */
+    if(x<.6){bell(880+r()*60,t,.6,.006,musBus);return rnd(4000,7000)} /* a halyard on a mast */
+    return AMB_ST.water(t,r)},
+  4:(t,r,ph)=>{if(ph==='night')return AMB_ST.crickets(t,r);const x=r();
+    if(x<.12){[659,523,587,392].forEach((f,j)=>bell(f,t+j*.7,1.4,.007,musBus));return rnd(12000,20000)} /* the town clock */
+    if(x<.45){for(let j=0;j<2;j++)voice(musBus,410+r()*30,t+j*.42,.32,{vol:.009,to:360,attack:.08});return rnd(4000,8000)} /* pigeons */
+    if(x<.65){for(let j=0;j<6;j++)noise(t+j*.21+(j%2)*.04,.05,1900,.008,'bandpass',musBus,3);return rnd(5000,9000)} /* hooves on the road */
+    return AMB_ST.birds(t,r)},
+  5:(t,r,ph)=>{const x=r();if((ph==='dusk'||ph==='night'||ph==='dawn')&&x<.3){voice(musBus,620,t,1.3,{type:'triangle',vol:.007,to:910,attack:.3});voice(musBus,910,t+1.25,1.6,{type:'triangle',vol:.006,to:760,attack:.1});return rnd(9000,16000)} /* a loon */
+    if(ph==='night')return x<.6?AMB_ST.crickets(t,r):AMB_ST.water(t,r,.01);
+    if(x<.3){[0,1.1].forEach(o=>noise(t+o,.3,1100,.01,'bandpass',musBus,1.4));AMB_ST.water(t+.2,r,.009);return rnd(5000,9000)} /* oars */
+    return x<.55?AMB_ST.birds(t,r):AMB_ST.water(t,r,.011)}};
+const ambStreet=()=>{const k=typeof view==='number'?view:0;return AMB_ST[k]?k:0};
 function ambSound(){
   if(!musOn||!AC||document.hidden||!G||G.music===false||!G.done.some(d=>d===2))return;const now=Date.now();if(now<ambSndT)return;
-  const t=AC.currentTime+.05,ph=dayPhase(new Date()),r=Math.random;
-  if(now>whistleT&&ph!=='night'){whistleT=now+rnd(150000,300000);ambSndT=now+5000;[0,.55].forEach((o,n)=>{voice(musBus,n?622:587,t+o,n?1.1:.45,{type:'triangle',vol:.018,attack:.08});voice(musBus,n?740:698,t+o,n?1.1:.45,{type:'triangle',vol:.012,attack:.08})});return}
-  if(ph==='night'){ambSndT=now+rnd(3500,8000);const k=3+Math.floor(r()*3);for(let j=0;j<k;j++)for(let q=0;q<3;q++)voice(musBus,4300+r()*300,t+j*.22+q*.035,.022,{vol:.006,attack:.002});return}
-  ambSndT=now+rnd(5000,12000);const base=2200+r()*1400,k=2+Math.floor(r()*3);
-  for(let j=0;j<k;j++){const tt=t+j*(.11+r()*.06);voice(musBus,base,tt,.09,{vol:.009,to:base*(1.25+r()*.3),attack:.004})}
-  if(r()<.35)for(let j=0;j<2;j++)voice(musBus,base*.75,t+.6+j*.16,.12,{vol:.007,to:base*.6,attack:.004})
+  const t=AC.currentTime+.05,ph=dayPhase(new Date()),r=Math.random,k=ambStreet();
+  if(now>whistleT&&ph!=='night'&&k!==5){whistleT=now+rnd(150000,300000);ambSndT=now+5000;[0,.55].forEach((o,n)=>{voice(musBus,n?622:587,t+o,n?1.1:.45,{type:'triangle',vol:.018,attack:.08});voice(musBus,n?740:698,t+o,n?1.1:.45,{type:'triangle',vol:.012,attack:.08})});return}
+  ambSndT=now+AMB_ST[k](t,r,ph);
 }
 window.addEventListener('pointerdown',()=>startMusic());window.addEventListener('pointerup',()=>startMusic()); /* a touch only unlocks sound once the finger lifts */
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){stopMusic();try{AC.suspend()}catch(e){}}else{wake();startMusic()}});
@@ -1565,7 +1603,7 @@ function norm(s){
    const fl=it=>it&&typeof it==='object'&&it.e;[s.board,s.shed||[]].forEach(a=>a.forEach((it,i)=>{if(fl(it)){r+=it.e;a[i]=null}}));
    s.pending=s.pending.filter(it=>{if(fl(it)){r+=it.e;return false}return true});s.res=Math.min(mx,r)}
   s.board.forEach((it,i)=>{if(it&&it.p&&!it.k)s.board[i]=newParcel(s)});s.pending.forEach((it,i)=>{if(it&&it.p&&!it.k)s.pending[i]=newParcel(s)});
-  if(!s.gild||typeof s.gild!=='object')s.gild={};if(s.wheel===undefined)s.wheel=null;if(s.con===undefined)s.con=null;if(s.ev===undefined)s.ev=null;if(!s.dmg||typeof s.dmg!=='object')s.dmg={};
+  if(!s.gild||typeof s.gild!=='object')s.gild={};if(s.wheel===undefined)s.wheel=null;if(s.wheel&&typeof s.wheel==='object'&&s.wheel.spin===undefined)s.wheel.spin=s.wheel.d!==dayStr(new Date())&&(s.lvl||1)>=WHEEL_LV?1:0;if(s.wheel&&typeof s.wheel==='object')s.wheel.spin=s.wheel.spin>0?1:0;if(s.con===undefined)s.con=null;if(s.ev===undefined)s.ev=null;if(!s.dmg||typeof s.dmg!=='object')s.dmg={};
   if(!s.decor||typeof s.decor!=='object')s.decor={};if(!s.exp||typeof s.exp!=='object')s.exp={c:0,s:0,run:'',runs:0};if(!s.hello)s.hello={d:'',g:{}};
   if(!s.tid)s.tid=newTid();if(s.act==null)s.act=s.ts||0;if(!Array.isArray(s.cloudSkip))s.cloudSkip=[];
   if(s.grid!==7){const nb=Array(N).fill(null);s.board.forEach((it,i)=>{if(it)nb[(i%6)*7+Math.floor(i/6)]=it});s.board=nb;s.grid=7}
@@ -1909,7 +1947,7 @@ function markSeen(c,l){
   achNote('album');
 }
 /* sheet families (R7): one colour and icon per kind of sheet, so they stop looking alike */
-const SFAM=[['today',/^(Town Board|County towns|Daily crossword|Today|Weekly festival|Weekly crossword|Seasonal events|Contracts)$/,'ui-gift'],['town',/^(Town till|Town museum|The Evening Express|Express routes|Decorate |Your progress)/,'ui-train'],
+const SFAM=[['today',/^(Town Board|County towns|Daily crossword|Today|This week|Weekly festival|Weekly crossword|Seasonal events|Contracts)$/,'ui-gift'],['town',/^(Town till|Town museum|The Evening Express|Express routes|Decorate |Your progress)/,'ui-train'],
  ['yard',/^(Workshop|Storage shed|The peddler|Collection album)/,'ui-shed'],['shop',/^(Shop|Out of energy|Earn and grow)/,'ui-coin']];
 const SKIND={board:'today',gift:'today',fest:'today',fair:'today',con:'today',bld:'town',till:'town',museum:'town',express:'town',routes:'town',decor:'town',prog:'town',workshop:'yard',shed:'yard',ped:'yard',album:'yard',market:'yard',shop:'shop',zap:'shop',earn:'shop'};
 function famOf(t){const r=SFAM.find(f=>f[1].test(t));if(r)return r;if(FAIRS.some(F=>F.n===t))return SFAM[0];if(BLD.some(b=>b.n===t))return['town',0,'ui-star'];const k=SKIND[sheetKind];return k?SFAM.find(f=>f[0]===k):['help',0,'ui-help']} /* the title first; the kind for titles that change (the weekly festival) */
@@ -2055,19 +2093,27 @@ function scaled(p){if(!p)return p;const q=Object.assign({},p),L=rwLv();
   if(q.coins)q.coins=rwRound(q.coins*rwMul(L)*payMul());if(q.zap)q.zap=rwRound(q.zap*rwZap());
   if(q.part)q.part=Math.max(q.part,Math.min(7,q.part+(L>=35?2:L>=20?1:0)));return q}
 const packCoins=b=>rwRound(b*rwMul(rwLv())),packZap=b=>rwRound(b*rwZap());
-const GIFTS=[{coins:20},{zap:20},{coins:40},{part:3},{coins:60,zap:20},{part:4},{coins:150,part:5}];
+/* R9: the free daily spin is folded into day 7, so days 1 to 6 carry part of what the spin used to give */
+const GIFTS=[{coins:30},{zap:25},{coins:50},{part:3,zap:10},{coins:80,zap:20},{part:4,coins:40},{coins:150,part:5}];
+/* R7.3: coin prizes are measured in energy. eUnit is what 40 energy costs at today's first buy; a coin prize is never worth
+   less than its floor in energy, and prize text says what it is worth, so coins visibly mean more play */
+const eUnit=()=>lvC(50*(G&&G.story&&G.story.pearl>=3?.75:1));
+const eWorth=c=>{const n=Math.round(c/eUnit()*40/5)*5;return n>=5?n:0};
+const eFloor=(c,e)=>Math.max(c||0,rwRound(e/40*eUnit()));
+const worthTxt=c=>{const n=eWorth(c);return n?' (about '+n+' energy)':''};
+const GIFT_E=[20,0,30,0,40,20,100]; /* the least each day's coins are worth, in energy */
 const dayStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function giftInfo(){
   const t=dayStr(new Date()),y=new Date();y.setDate(y.getDate()-1);
   const g=G.gift,today=g.last===t,streak=today||g.last===dayStr(y),idx=today?(g.next+6)%7:(streak?g.next:0);
   return{ready:!today,idx,done:today?idx+1:idx,t};
 }
-const giftAt=k=>scaled(GIFTS[k]);
-const giftText=r=>[r.coins?fmtN(r.coins)+' coins':'',r.zap?r.zap+' energy':'',r.part?'a level '+r.part+' part':''].filter(Boolean).join(' and ');
+const giftAt=k=>{const r=scaled(GIFTS[k]);if(r.coins)r.coins=eFloor(r.coins,GIFT_E[k]);return r};
+const giftText=(r,w)=>[r.coins?fmtN(r.coins)+' coins'+(w?worthTxt(r.coins):''):'',r.zap?r.zap+' energy':'',r.part?'a level '+r.part+' part':''].filter(Boolean).join(' and ');
 function claimGift(dbl){
   const i=giftInfo();if(!i.ready)return;const r=giftAt(i.idx),m=dbl?2:1;let lf=0;
   if(r.coins)G.coins+=r.coins*m;if(r.zap)lf=addEnergy(r.zap*m);
-  G.gift={next:(i.idx+1)%7,last:i.t};note='Day '+(i.idx+1)+' gift'+(dbl?', doubled':'')+': '+giftText(r)+'.'+flaskNote(lf);if(i.idx===6)bump('gift');
+  G.gift={next:(i.idx+1)%7,last:i.t};note='Day '+(i.idx+1)+' gift'+(dbl?', doubled':'')+': '+giftText(r,1)+'.'+flaskNote(lf);if(i.idx===6){bump('gift');if(G.lvl>=WHEEL_LV){G.wheel=Object.assign(G.wheel||{},{d:i.t,spin:1,ad:0});note+=' Day 7 also brings a spin of the lucky wheel.'}}
   if(r.part){const ch=chainsIn(G);for(let k=0;k<m;k++)G.pending.push({c:ch[Math.floor(Math.random()*ch.length)],l:r.part});const before=note;placePending();note=before}
   sfx('gift');buzz('success');persist();render();openGift();
 }
@@ -2273,17 +2319,17 @@ function openContracts(){sheetKind='con';const b=conBoard();
   h+='<p class="hintline">New jobs in '+untilMidnight()+'. You can run '+(conSlots()>1?'two contracts':'one contract')+' at a time'+(G.lvl<TWOCON_LV?' (two from level '+TWOCON_LV+')':'')+'.</p>';
   persist();openSheet('Contracts',h);render()}
 
-/* ---------- lucky wheel: a free spin a day ---------- */
+/* ---------- lucky wheel (R9): one spin with the day 7 gift, and one more for an ad that day ---------- */
 const WHEEL_LV=ulvl('wheel');
 const WHEEL=[{k:'coins',w:20,img:'ui-coin'},{k:'zap',w:18,img:'ui-energy'},{k:'part3',w:14,img:'tool-3'},{k:'coins2',w:12,img:'ui-coin'},{k:'parcel',w:12,img:'ui-parcel'},{k:'charm',w:9,img:'ui-star'},{k:'grease',w:9,img:'tool-6'},{k:'part5',w:6,img:'ui-gift'}];
 const WCOL=['#f2c14e','#1f7a80','#e2574c','#f7f3e8','#6a5aa8','#3f9b5a','#b5532f','#ffd34d'];
-function wheelPrize(k){const r5=x=>Math.round(x/5)*5,L=G.lvl;return k==='coins'?{coins:r5(20+3*L)}:k==='coins2'?{coins:r5(60+8*L)}:k==='zap'?{zap:10}:k==='zap2'?{zap:25}:k==='part3'?{part:3}:k==='part5'?{part:5,gold:L>=GOLD_LV?1:0}:k==='parcel'?{parcel:1}:k==='charm'?{charm:10}:{grease:5}}
-const wheelText=p=>p.grease?'crate grease: your next '+p.grease+' crate taps make parts one level higher':p.charm?'a lucky charm: your next '+p.charm+' merges are three times as likely to be lucky':prizeText(p);
+function wheelPrize(k){const r5=x=>Math.round(x/5)*5,L=G.lvl;return k==='coins'?{coins:Math.max(r5(20+3*L),eFloor(0,40))}:k==='coins2'?{coins:Math.max(r5(60+8*L),eFloor(0,120))}:k==='zap'?{zap:10}:k==='zap2'?{zap:25}:k==='part3'?{part:3}:k==='part5'?{part:5,gold:L>=GOLD_LV?1:0}:k==='parcel'?{parcel:1}:k==='charm'?{charm:10}:{grease:5}}
+const wheelText=p=>p.coins?fmtN(p.coins)+' coins'+worthTxt(p.coins):p.grease?'crate grease: your next '+p.grease+' crate taps make parts one level higher':p.charm?'a lucky charm: your next '+p.charm+' merges are three times as likely to be lucky':prizeText(p);
 const wheelLabel=k=>{const p=wheelPrize(k);return p.coins?'+'+p.coins:p.zap?'+'+p.zap:p.part?(p.gold?'Gold':'Lv '+p.part):p.grease?'×'+p.grease:p.charm?'Luck':''};
-const wheelReady=()=>!!G&&G.lvl>=WHEEL_LV&&(!G.wheel||G.wheel.d!==dayStr(new Date()));
-const wheelAdOk=()=>G.lvl>=WHEEL_LV&&!!G.wheel&&G.wheel.d===dayStr(new Date())&&!G.wheel.ad&&(G.owned.noads||adsLeft()>0);
+const wheelReady=()=>!!G&&G.lvl>=WHEEL_LV&&!!G.wheel&&G.wheel.spin>0;
+const wheelAdOk=()=>G.lvl>=WHEEL_LV&&!!G.wheel&&G.wheel.d===dayStr(new Date())&&!G.wheel.spin&&!G.wheel.ad&&(G.owned.noads||adsLeft()>0);
 const wheelRot=k=>360-(k*45+22.5); /* turn that puts segment k under the pointer */
-let wheelBusy=false,wheelWon=''; /* the last prize, shown beside the wheel and not only in the tip line */
+let wheelBusy=false,wheelWon='',wheelWonD=''; /* the last prize, shown beside the wheel and not only in the tip line */
 function wheelSvg(){const seg=Math.PI/4,p=(t,r)=>(100+r*Math.sin(t)).toFixed(1)+' '+(100-r*Math.cos(t)).toFixed(1),last=G.wheel&&G.wheel.last!=null?G.wheel.last:-1;
   let h='<svg viewBox="0 0 200 200" class="wheel" role="img" aria-label="Lucky wheel"><circle cx="100" cy="100" r="97" fill="#8a5a00"/><g id="wheelG" style="transform:rotate('+(last>=0?wheelRot(last):0)+'deg)">';
   WHEEL.forEach((w,k)=>{const a=k*seg,b=a+seg,m=a+seg/2;h+='<path d="M100 100L'+p(a,91)+'A91 91 0 0 1 '+p(b,91)+'Z" fill="'+WCOL[k]+'" stroke="#fff8e6" stroke-width="2"/>';
@@ -2293,16 +2339,15 @@ function spinWheel(viaAd){
   if(wheelBusy||G.lvl<WHEEL_LV)return;if(viaAd?!wheelAdOk():!wheelReady())return;
   const go=()=>{if(wheelBusy)return;const tot=WHEEL.reduce((a,w)=>a+w.w,0);let r=Math.random()*tot,k=0;while(k<WHEEL.length-1&&r>=WHEEL[k].w){r-=WHEEL[k].w;k++}
     const from=G.wheel&&G.wheel.last!=null?wheelRot(G.wheel.last):0,t=dayStr(new Date());
-    if(viaAd){G.wheel.ad=1;if(!G.owned.noads)G.adDay.n++}else G.wheel={d:t,ad:0};G.wheel.last=k;
+    if(viaAd){G.wheel.ad=1;if(!G.owned.noads)G.adDay.n++}else Object.assign(G.wheel,{d:t,ad:0,spin:0});G.wheel.last=k;
     const p=wheelPrize(WHEEL[k].k);note='';let lf=0;if(p.grease)G.grease=(G.grease||0)+p.grease;else if(p.charm)G.charm=(G.charm||0)+p.charm;else if(p.zap)lf=addEnergy(p.zap);else grantPrize(p);const extra=note+flaskNote(lf);
     lastAct=G.act=Date.now();bump('wheel');persist();wheelBusy=true;
     const g=document.querySelector('#wheelG'),btns=document.querySelectorAll('#wheelGo,#wheelAd');btns.forEach(b=>{b.disabled=true});
-    const done=()=>{wheelBusy=false;wheelWon=wheelText(p);note='Lucky wheel: '+wheelText(p)+'.'+(extra?' '+extra:'');sfx('gift');buzz('success');render();if(!$('#sheet').hidden&&sheetKind==='gift')openGift()};
+    const done=()=>{wheelBusy=false;wheelWon=wheelText(p);wheelWonD=dayStr(new Date());note='Lucky wheel: '+wheelText(p)+'.'+(extra?' '+extra:'');sfx('gift');buzz('success');render();if(!$('#sheet').hidden&&sheetKind==='gift')openGift()};
     if(g&&!RM&&!$('#sheet').hidden){const to=from+360*5+((wheelRot(k)-from)%360+360)%360;g.style.transition='transform 3.2s cubic-bezier(.15,.7,.2,1)';requestAnimationFrame(()=>{g.style.transform='rotate('+to+'deg)'});sfx('swish');setTimeout(done,3400)}
     else done()};
   if(viaAd)showAd(go);else go();
 }
-let giftTab='today';
 /* ---------- what's next: one recommended action, picked from the state of the town ---------- */
 let NEXT_GO=[];
 const partList=req=>req.map(r=>CH[r[0]].names[r[1]-1].toLowerCase()+' (level '+r[1]+')').join(', ');
@@ -2315,9 +2360,9 @@ function nextList(){
   {const e=G.ev;if(e&&e.k==='storm'&&!e.safe&&!e.done)add(1,'ui-energy','Batten down: a storm is coming','Protect your small parts before it hits.',()=>{closeAll();evOpenTill=Date.now()+8000;evBar();reAnim($('#evbar'),'bump')})}
   ((G.con&&G.con.active)||[]).forEach(o=>{if(o.until-Date.now()<3*3600000)add(0,'ui-coin','Finish your contract by '+conDue(o),'It needs '+partList(o.req)+'.',()=>{closeAll();bumpOrder('.order.con');hintPair()})});
   {const j=G.wb;if(j&&j.a&&!j.done&&wbItemIdx()<0&&findReq([j.a,j.b]).every(f=>f>=0))add(1,'tool-6','Assemble the '+j.n.toLowerCase(),'Drag the '+CH[j.a[0]].names[j.a[1]-1].toLowerCase()+' onto the '+CH[j.b[0]].names[j.b[1]-1].toLowerCase()+', then deliver it from the Workbench card.',()=>{closeAll();bumpOrder('.order.wb')})}
-  if(giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady())add(1,'ui-gift',"Collect today's rewards",giftInfo().ready?'Your daily gift is waiting.':claimable()||weekClaimable()?'A finished task is waiting to be collected.':wheelReady()?'Your free spin of the lucky wheel is ready.':'A seasonal prize is ready.',()=>{closeAll();openBoard()});
+  if(giftInfo().ready||claimable()||weekClaimable()||wheelReady()||fairReady())add(1,'ui-gift',"Collect today's rewards",giftInfo().ready?'Your daily gift is waiting.':claimable()||weekClaimable()?'A finished task is waiting to be collected.':wheelReady()?'Your spin of the lucky wheel is ready.':'A seasonal prize is ready.',()=>{closeAll();openBoard()});
   {const tc=Math.floor(G.till||0),cap=townRate()*tillHours();if(tc>=TILL_MIN&&(tc>=cap*.6||tc>=200))add(1,'ui-coin','Collect '+fmtN(tc)+' coins from the town till','The till stops filling when it is full.',()=>{closeAll();collectTill()})}
-  {const f=festNow();if(f&&festReady(f))add(1,'ui-star','Claim a festival prize','You have enough tickets for the next prize.',()=>{closeAll();openFest()})}
+  {const f=festNow();if(f&&festReady(f))add(1,'ui-star','Claim a festival prize','You have enough tickets for the next prize.',()=>{closeAll();openWeek()})}
   if(achReady())add(1,'ui-star','Collect an achievement reward','One of your long-term goals is done.',()=>{closeAll();openProgress()});
   if(G.energy<2){const p=ePrice();if(G.coins>=p)add(1,'ui-energy','Turn coins into energy','40 energy for '+fmtN(p)+' coins. You have '+fmtN(G.coins)+'. The price rises by half with each buy and resets tomorrow.',()=>{closeAll();coinEnergy(1)});
     else add(0,'ui-energy','Out of energy','Deliver what you can, collect rewards, or wait: 1 energy every 2 minutes.',()=>{closeAll();openNoEnergy()})}
@@ -2341,20 +2386,18 @@ function openNext(){sheetKind='next';const L=nextList(),top=L[0],more=L.slice(1,
    stands in one line and opens that system's own page. The systems underneath are unchanged, so saves carry over. */
 let BOARD_GO=[],boardBack=0; /* boardBack: the title of a page opened from the board, so it gets a way back */
 function boardRows(){const R=[],add=(ready,img,t,d,b,go)=>R.push({ready:!!ready,img,t,d,b,go});
-  {const i=giftInfo();add(i.ready,'ui-gift','Daily gift',i.ready?'Day '+(i.idx+1)+' of 7 is waiting.':'Collected for today. Day '+(i.done%7+1)+' comes tomorrow.',i.ready?'Collect':'View',()=>openGift('today'))}
-  {const t=tasksToday();if(t){const d=t.list.filter(taskDone).length;add(claimable(),'ui-star','Daily tasks',d+' of '+t.list.length+' done'+(claimable()?'. A reward is ready.':t.chest?'. The chest is open.':'. Finish all for the chest.'),claimable()?'Collect':'Tasks',()=>openGift('tasks'))}}
-  if(G.lvl>=WEEK_LV){const w=weekNow(),d=w.list.filter(x=>x.got>=x.n).length;add(weekClaimable(),'ui-star','This week',d+' of '+w.list.length+' weekly challenges done'+(weekClaimable()?'. A reward is ready.':'.'),weekClaimable()?'Collect':'View',()=>openGift('tasks'))}
-  if(G.lvl>=WHEEL_LV)add(wheelReady(),'ui-coin','Lucky wheel',wheelReady()?'Your free spin is ready.':'Next free spin in '+untilMidnight()+'.',wheelReady()?'Spin':'View',()=>openGift('today'));
-  {const f=festNow();if(f)add(festReady(f),'ui-star','Weekly festival',fmtN(f.t)+' tickets'+(festReady(f)?'. A prize is ready.':'.'),festReady(f)?'Claim':'Prizes',()=>openFest())}
-  if(fairOn())add(fairReady(),'ui-gift','Seasonal fair',fairReady()?'A prize is ready.':'Stalls and prizes for the season.',fairReady()?'Claim':'View',()=>openFair());
+  {const i=giftInfo(),sp=wheelReady(),W=G.lvl>=WHEEL_LV;add(i.ready||sp,'ui-gift','Daily gift',sp&&!i.ready?'Your spin of the lucky wheel is ready.':i.ready?'Day '+(i.idx+1)+' of 7 is waiting.'+(i.idx===6&&W?' It brings a spin of the lucky wheel.':''):'Collected for today. Day '+(i.done%7+1)+' comes tomorrow.'+(W&&i.done%7!==6?' Day 7 brings a wheel spin.':''),i.ready?'Collect':sp?'Spin':'View',()=>openGift())}
+  {const t=tasksToday();if(t){const f=festNow(),w=G.lvl>=WEEK_LV?weekNow():null,d=t.list.filter(taskDone).length,rd=claimable()||weekClaimable()||festReady(f),bits=[d+' of '+t.list.length+' tasks today'];
+    if(w)bits.push(w.list.filter(x=>x.got>=x.n).length+' of '+w.list.length+' weekly challenges');if(f)bits.push(fmtN(f.t)+' festival tickets');
+    add(rd,'ui-star','This week',bits.join(', ')+(rd?'. A reward is ready.':'.'),rd?'Collect':'Open',()=>openWeek())}}
+  if(fairOn())add(fairReady(),'ui-gift','Seasonal fair',fairReady()?'A prize or a stall order is ready.':'Stall orders are on your order cards; ribbons win eight prizes.',fairReady()?'Claim':'View',()=>openFair());
   {const cb=conBoard();if(cb){const a=cb.active.slice().sort((x,y)=>x.until-y.until)[0],fresh=cb.seen!==cb.day&&cb.offers.length>0&&!cb.active.length;add(fresh,'ui-coin','Contracts',a?'Your contract is due at '+conDue(a)+'.':cb.offers.length+' on the board today.',a?'View':'Jobs',()=>openContracts())}}
-  if(G.lvl>=CW_LV){const p=cwDNow(),S=G.cwd;add(false,'ui-album','Daily crossword',S.done?'Solved today'+(S.streak>1?', '+S.streak+' days in a row':'')+'. A new mini in '+untilMidnight()+'.':S.solved.length+' of '+p.words.length+' words. Five quick words, new every day'+(S.streak>0?'. Keep your '+S.streak+'-day streak going':'')+'.',S.done?'View':S.solved.length?'Continue':'Play',()=>openCwD())}
-  if(G.lvl>=CW_LV){cwNow();const S=G.cw,n=cwNow().words.length;add(false,'ui-album','Weekly crossword',S.done?'Crossword Row is restored. New puzzle in '+untilMonday()+'.':S.solved.length+' of '+n+' words solved.',S.done?'View':S.solved.length?'Continue':'Play',()=>openCw())}
+  if(G.lvl>=CW_LV){const p=cwDNow(),S=G.cwd,n=cwNow().words.length,C=G.cw;
+    add(false,'ui-album','Crosswords','Daily mini: '+(S.done?'solved'+(S.streak>1?', '+S.streak+' days in a row':''):S.solved.length+' of '+p.words.length+' words')+'. Weekly: '+(C.done?'Crossword Row is restored':C.solved.length+' of '+n+' words')+'.',!S.done?(S.solved.length?'Continue':'Play'):!C.done?'Weekly':'View',()=>!S.done||C.done?openCwD():openCw())}
   if(G.ctown||G.lvl>=ulvl('county')){const n=COUNTY_TOWNS.reduce((a,t)=>a+ctStage(t),0),L=COUNTY_TOWNS.filter(t=>ctStage(t)>=5).length;add(false,'ui-train','County towns',G.countyDone?'Larkspur County is whole again. All eight towns are linked.':n+' of 40 buildings restored, '+L+' of 8 towns on the County Line.','View',()=>openCounty())}
   {const got=ACH.reduce((a,x)=>a+achAt(x),0),all=ACH.reduce((a,x)=>a+x.t.length,0);add(achReady(),'ui-star','Achievements',got+' of '+all+' reached'+(achReady()?'. A reward is ready.':'.'),achReady()?'Collect':'View',()=>openProgress('a'))}
-  {tillUpdate();const tc=Math.floor(G.till||0),n=G.done.filter(d=>d===2).length;if(n){const bank=G.lvl>=BANK_LV?' Bank: vault level '+(bankLv('v')+1)+', ledgers level '+(bankLv('l')+1)+'.':'';
-    add(tc>=TILL_MIN&&tc>=Math.min(200,townRate()*tillHours()*.6),'ui-coin','Town till and bank',fmtN(tc)+' coins in the till.'+bank,tc>=TILL_MIN?'Collect':'View',()=>openTill())}}
-  {const n=(G.stats&&G.stats.parcel)||0;add(false,'ui-gift','Parcels',n?fmtN(n)+' opened so far. They drop from merges of level 4 and up and open by themselves.':'Parcels drop from merges of level 4 and up and open by themselves.','',null)}
+  {tillUpdate();const tc=Math.floor(G.till||0),n=G.done.filter(d=>d===2).length;if(n){const up=G.lvl>=BANK_LV?' Upgrades: size level '+(bankLv('v')+1)+', takings level '+(bankLv('l')+1)+'.':'';
+    add(tc>=TILL_MIN&&tc>=Math.min(200,townRate()*tillHours()*.6),'ui-coin','Town till',fmtN(tc)+' coins in the till.'+up,tc>=TILL_MIN?'Collect':'View',()=>openTill())}}
   return R.sort((a,b)=>(b.ready-a.ready))}
 const boardReadyNow=()=>{try{return boardRows().filter(r=>r.ready).length}catch(e){return 0}},boardReady=memo(boardReadyNow,700);
 function openBoard(){sheetKind='board';const R=boardRows(),rd=R.filter(r=>r.ready);BOARD_GO=R.map(r=>r.go);
@@ -2364,42 +2407,47 @@ function openBoard(){sheetKind='board';const R=boardRows(),rd=R.filter(r=>r.read
   h+='<h3 class="sec">'+(rd.length?'Everything else':'Your goals')+'</h3><div class="prods">'+R.map((r,k)=>r.ready?'':row(r,k)).join('')+'</div>';
   openSheet('Town Board',h)}
 function openGift(tab){
-  /* two tabs: Today (seasonal fair, notice, wheel, daily gift) and Tasks (daily tasks and weekly challenges) */
-  const i=giftInfo(),hasT=!!tasksToday()||G.lvl>=WEEK_LV,refresh=!$('#sheet').hidden&&sheetKind==='gift';
-  if(typeof tab==='string')giftTab=tab;
-  else if(!refresh)giftTab=!i.ready&&!wheelReady()&&!fairReady()&&(claimable()||weekClaimable())?'tasks':'today';
-  if(!hasT)giftTab='today';
-  sheetKind='gift';
-  let h='';
-  if(hasT)h+='<div class="ptabs"><button data-gtab="today"'+(giftTab==='today'?' class="on"':'')+'>Today'+(i.ready||wheelReady()||fairReady()?' <i class="dot"></i>':'')+'</button><button data-gtab="tasks"'+(giftTab==='tasks'?' class="on"':'')+'>Tasks'+(tasksToday()?' '+tasksToday().list.filter(taskDone).length+'/'+tasksToday().list.length:'')+(claimable()||weekClaimable()?' <i class="dot"></i>':'')+'</button></div>';
-  if(giftTab==='today'){
-  h+=fairCard();
-  if(G.lvl>=CW_LV){cwNow();const S=G.cw,n=cwNow().words.length;h+='<h3 class="sec">Weekly challenge</h3><div class="prods"><div class="wk"><img src="art/bld-'+CODE[3]+'-done.png" alt=""><div><b>Weekly crossword</b><small>'+(S.done?'Crossword Row is restored. New puzzle in '+untilMonday()+'.':S.solved.length+' of '+n+' words. Each one restores a house on Crossword Row.')+'</small></div><button class="btn'+(S.done?' alt':'')+'" id="toCw">'+(S.done?'View':S.solved.length?'Continue':'Play')+'</button></div></div>'}
-  {const f=festNow(),cb=conBoard();if(f||cb){h+='<div class="prods">';
-    if(f)h+='<div class="wk"><img src="art/ui-star.png" alt=""><div><b>Weekly festival</b><small>'+fmtN(f.t)+' tickets'+(festReady(f)?'. A prize is ready!':'')+'</small></div><button class="btn'+(festReady(f)?'':' alt')+'" id="toFest">'+(festReady(f)?'Claim':'Prizes')+'</button></div>';
-    if(cb){const a=cb.active.slice().sort((x,y)=>x.until-y.until)[0];h+='<div class="wk"><img src="art/ui-coin.png" alt=""><div><b>Contracts</b><small>'+(a?'Your contract is due at '+conDue(a)+'.':cb.offers.length+' on the board today.')+'</small></div><button class="btn'+(!a&&cb.seen!==cb.day&&cb.offers.length?'':' alt')+'" id="toCon">Jobs</button></div>'}
-    h+='</div>'}}
-  {const r=ruleNow();if(r){const R=RULES[r.k];h+='<h3 class="sec">Town notice</h3><div class="prods"><div class="wk"><img src="art/'+R.ic+'.png" alt=""><div><b>'+R.n+'</b><small>'+R.d+'<br>Next notice in '+untilMonday().replace(/ /g,'\u00a0')+'.</small></div></div></div>'}}
-  if(G.lvl>=WHEEL_LV){const rd=wheelReady();h+='<h3 class="sec">Lucky wheel</h3><div class="wheelbox">'+wheelSvg()+'<div>'+(wheelWon?'<p class="wheelwon"><b>You won '+wheelWon+'!</b></p>':'')+'<p>'+(rd?'One free spin a day. Every slice is a prize.':'Today\'s free spin is used. A new one at midnight.')+'</p>'
-      +(rd?'<button class="btn" id="wheelGo">Spin</button>':wheelAdOk()?'<button class="btn alt" id="wheelAd">'+adWord('Spin again')+'</button>':'<p class="hintline">Next free spin in '+untilMidnight()+'.</p>')+'</div></div>'}
-  h+='<h3 class="sec">Daily gift</h3><p>A gift every day. Each one is better than the last, and missing a day starts the week again.</p><div class="days">';
-  GIFTS.forEach((_,k)=>{const r=giftAt(k);h+='<div class="day'+(k<i.done?' got':'')+(i.ready&&k===i.idx?' now':'')+'"><b>Day '+(k+1)+(k<i.done?' ✓':'')+'</b>'+giftText(r)+'</div>'});
+  /* R9: Today is the daily gift (with the wheel on day 7) and the week's notice. Tasks, weekly challenges and the festival
+     are one page, This week; the fair, contracts and crosswords have their own rows on the Town Board */
+  if(tab==='tasks'){openWeek();return}
+  const i=giftInfo(),W=G.lvl>=WHEEL_LV,td=dayStr(new Date());sheetKind='gift';let h='';
+  if(W&&(wheelReady()||wheelAdOk()||(wheelWon&&wheelWonD===td))){const rd=wheelReady();h+='<h3 class="sec">Lucky wheel</h3><div class="wheelbox">'+wheelSvg()+'<div>'+(wheelWon&&wheelWonD===td?'<p class="wheelwon"><b>You won '+wheelWon+'!</b></p>':'')+'<p>'+(rd?'Your spin is ready. Every slice is a prize.':'Your next spin comes with the next day 7 gift.')+'</p>'
+      +(rd?'<button class="btn" id="wheelGo">Spin</button>':wheelAdOk()?'<button class="btn alt" id="wheelAd">'+adWord('Spin again')+'</button>':'')+'</div></div>'}
+  h+='<h3 class="sec">Daily gift</h3><p>A gift every day. Each one is better than the last, and missing a day starts the week again.'+(W?' Day 7 also brings a spin of the lucky wheel.':'')+'</p><div class="days">';
+  GIFTS.forEach((_,k)=>{const r=giftAt(k);h+='<div class="day'+(k<i.done?' got':'')+(i.ready&&k===i.idx?' now':'')+'"><b>Day '+(k+1)+(k<i.done?' ✓':'')+'</b>'+giftText(r)+(k===6&&W?' and a wheel spin':'')+'</div>'});
   h+='</div>'+(i.ready?'<button class="btn" id="giftGo">Collect day '+(i.idx+1)+'</button><button class="btn alt" id="giftX2">'+adWord('Collect double')+'</button>':'<p><b>Collected for today.</b> Come back tomorrow for day '+(i.done%7+1)+'.</p>');
-  }else{
-  h+='<h3 class="sec">Daily tasks</h3>';
-  const t=tasksToday();
-  if(!t)h+='<p>Daily tasks open at level 3. You are level '+G.lvl+'.</p>';
-  else{h+='<div class="prods">';
-    t.list.forEach((x,k)=>{const d=taskDone(x),tot=x.k==='high'?1:x.n,got=Math.min(x.got,tot);
-      h+='<div class="wk task'+(d?' done':'')+'"><img src="art/ui-'+(x.claimed?'star':'coin')+'.png" alt=""><div><b>'+TASK[x.k].t(x.n)+'</b><small>'+(x.claimed?'Collected':got+' of '+tot+' · '+x.coins+' coins')+'</small><span class="bar2"><i style="width:'+(got/tot*100)+'%"></i></span></div>'+(x.claimed?'<span class="own">Done ✓</span>':'<button class="btn" data-task="'+k+'"'+(d?'':' disabled')+'>Collect</button>')+'</div>'});
-    const all=t.list.every(x=>x.claimed);
-    h+='<div class="wk chest"><img src="art/ui-gift.png" alt=""><div><b>Finish all '+(t.list.length>3?'four':'three')+'</b><small>'+(t.chest?'Opened today':chestCoins(t)+' coins, 25 energy and a level 4 part')+'</small></div>'+(t.chest?'<span class="own">Opened ✓</span>':'<button class="btn" id="chestGo"'+(all?'':' disabled')+'>Open</button>')+'</div></div><p class="hintline">New tasks in '+untilMidnight()+'.</p>'}
-  if(G.lvl>=WEEK_LV){const w=weekNow();h+='<h3 class="sec">This week</h3><div class="prods">';
-    w.list.forEach((x,k)=>{const d=x.got>=x.n;h+='<div class="wk task'+(x.claimed?' done':'')+'"><img src="art/ui-'+(x.claimed?'star':'coin')+'.png" alt=""><div><b>'+WEEK[x.k].t(x.n)+'</b><small>'+(x.claimed?'Collected':fmtN(x.got)+' of '+fmtN(x.n)+' · '+x.coins+' coins')+'</small><span class="bar2"><i style="width:'+(x.got/x.n*100)+'%"></i></span></div>'+(x.claimed?'<span class="own">Done ✓</span>':'<button class="btn" data-week="'+k+'"'+(d?'':' disabled')+'>Collect</button>')+'</div>'});
-    const all=w.list.every(x=>x.claimed);h+='<div class="wk chest"><img src="art/ui-gift.png" alt=""><div><b>Finish all five</b><small>'+(w.chest?'Opened this week':(250+20*G.lvl)+' coins, 40 energy and a golden level 5 part')+'</small></div>'+(w.chest?'<span class="own">Opened ✓</span>':'<button class="btn" id="weekGo"'+(all?'':' disabled')+'>Open</button>')+'</div></div><p class="hintline">New challenges in '+untilMonday()+'.</p>'}
-  }
+  {const r=ruleNow();if(r){const R=RULES[r.k];h+='<h3 class="sec">Town notice</h3><div class="prods"><div class="wk"><img src="art/'+R.ic+'.png" alt=""><div><b>'+R.n+'</b><small>'+R.d+'<br>Next notice in '+untilMonday().replace(/ /g,' ')+'.</small></div></div></div>'}}
   openSheet('Today',h);
 }
+/* R9: one weekly track. Daily tasks, weekly challenges and the weekly festival share one page, and finishing a task or a
+   challenge also earns festival tickets, so everything feeds the same ten (or thirteen) prizes. Each system keeps its own
+   save state, so old saves carry over unchanged. */
+const TK_TASK=10,TK_WEEK=25,TK_WCHEST=50; /* tickets for a task, a weekly challenge and the weekly chest (the daily chest gives 20) */
+function openWeek(){
+  const t=tasksToday();sheetKind='fest';
+  if(!t){openSheet('This week','<p>Daily tasks open at level 3. You are level '+G.lvl+'.</p><p>Small goals every day, big ones every week, and from level '+FEST_LV+' a festival with ten prizes that everything here counts toward.</p>');return}
+  const f=festNow(),w=G.lvl>=WEEK_LV?weekNow():null,tk=n=>f?' · +'+n+' tickets':'';let h='';
+  if(f){const A=festAt(),nx=A.find(a=>f.t<a),pv=[0].concat(A).filter(a=>a<=f.t).pop(),rd=A.filter((a,k)=>f.t>=a&&!f.got.includes(k)).length,np=nx?festPrize(A.indexOf(nx)):null;
+    h+='<div class="festtop"><b>The '+festName(f.wk)+' · '+fmtN(f.t)+' tickets</b><span>Ends in '+untilMonday()+'</span></div>';
+    h+=nx?'<span class="bar2"><i style="width:'+Math.round((f.t-pv)/(nx-pv)*100)+'%"></i></span><p class="hintline">'+fmtN(nx-f.t)+' more for the next prize: '+prizeText(np)+'.</p>':'<p class="hintline">Every prize reached. A new festival starts on Monday.</p>';
+    if(rd)h+='<button class="btn" id="festAll">Collect '+(rd>1?rd+' prizes':'your prize')+'</button>'}
+  else h+='<p class="hintline">From level '+FEST_LV+', everything on this page also earns festival tickets toward ten prizes a week.</p>';
+  h+='<h3 class="sec">Today</h3><div class="prods">';
+  t.list.forEach((x,k)=>{const d=taskDone(x),tot=x.k==='high'?1:x.n,got=Math.min(x.got,tot);
+    h+='<div class="wk task'+(d?' done':'')+'"><img src="art/ui-'+(x.claimed?'star':'coin')+'.png" alt=""><div><b>'+TASK[x.k].t(x.n)+'</b><small>'+(x.claimed?'Collected':got+' of '+tot+' · '+x.coins+' coins'+tk(TK_TASK))+'</small><span class="bar2"><i style="width:'+(got/tot*100)+'%"></i></span></div>'+(x.claimed?'<span class="own">Done ✓</span>':'<button class="btn" data-task="'+k+'"'+(d?'':' disabled')+'>Collect</button>')+'</div>'});
+  {const all=t.list.every(x=>x.claimed);h+='<div class="wk chest"><img src="art/ui-gift.png" alt=""><div><b>Finish all '+(t.list.length>3?'four':'three')+'</b><small>'+(t.chest?'Opened today':chestCoins(t)+' coins, 25 energy and a level 4 part'+tk(20))+'</small></div>'+(t.chest?'<span class="own">Opened ✓</span>':'<button class="btn" id="chestGo"'+(all?'':' disabled')+'>Open</button>')+'</div></div><p class="hintline">New tasks in '+untilMidnight()+'.</p>'}
+  if(w){h+='<h3 class="sec">This week</h3><div class="prods">';
+    w.list.forEach((x,k)=>{const d=x.got>=x.n;h+='<div class="wk task'+(x.claimed?' done':'')+'"><img src="art/ui-'+(x.claimed?'star':'coin')+'.png" alt=""><div><b>'+WEEK[x.k].t(x.n)+'</b><small>'+(x.claimed?'Collected':fmtN(x.got)+' of '+fmtN(x.n)+' · '+x.coins+' coins'+tk(TK_WEEK))+'</small><span class="bar2"><i style="width:'+(x.got/x.n*100)+'%"></i></span></div>'+(x.claimed?'<span class="own">Done ✓</span>':'<button class="btn" data-week="'+k+'"'+(d?'':' disabled')+'>Collect</button>')+'</div>'});
+    const all=w.list.every(x=>x.claimed);h+='<div class="wk chest"><img src="art/ui-gift.png" alt=""><div><b>Finish all five</b><small>'+(w.chest?'Opened this week':(250+20*G.lvl)+' coins, 40 energy and a golden level 5 part'+tk(TK_WCHEST))+'</small></div>'+(w.chest?'<span class="own">Opened ✓</span>':'<button class="btn" id="weekGo"'+(all?'':' disabled')+'>Open</button>')+'</div></div><p class="hintline">New challenges in '+untilMonday()+'.</p>'}
+  else if(G.lvl<WEEK_LV)h+='<p class="hintline">Weekly challenges join this page at level '+WEEK_LV+'.</p>';
+  if(f){h+='<h3 class="sec">Festival prizes</h3><p class="hintline">Tickets: 1 a merge, 5 a train or request, 10 a delivery or task, 20 the daily chest, '+TK_WEEK+' a weekly challenge and '+TK_WCHEST+' the weekly chest.</p><div class="prods">';
+    festAt().forEach((a,k)=>{const p=festPrize(k),got=f.got.includes(k),ok=f.t>=a,tx=prizeText(p);
+      h+='<div class="wk sm'+(got?' done':ok?' ready':'')+(k===festAt().length-1&&!got&&!ok?' chest':'')+'"><img src="'+prizeImg(p)+'" alt=""><div><b>'+tx.charAt(0).toUpperCase()+tx.slice(1)+'</b><small>'+fmtN(a)+' tickets</small></div>'+(got?'<span class="own">Collected ✓</span>':ok?'<button class="btn" data-fest="'+k+'">Collect</button>':'<span class="lock">'+fmtN(a-f.t)+' to go</span>')+'</div>'});
+    h+='</div><p class="hintline">Prizes you reach but do not collect are added for you when the festival ends.</p>'}
+  openSheet('This week',h)}
+function claimFestAll(){const f=festNow();if(!f)return;const A=festAt(),ks=A.map((a,k)=>k).filter(k=>f.t>=A[k]&&!f.got.includes(k));if(!ks.length)return;
+  note='';const ps=[];ks.forEach(k=>{f.got.push(k);const p=festPrize(k);grantPrize(p);ps.push(prizeText(p));bump('fest')});const ex=note;
+  note='Festival prize'+(ks.length>1?'s':'')+': '+ps.join('; ')+'.'+(ex?' '+ex:'');sfx('gift');buzz('success');persist();render();openWeek()}
 /* late-game energy taper: from level 30, energy from trains, contracts and parcels shrinks to half by level 45. With
    upgraded crates (more good parts and free taps) these paid back more energy than the parts cost, so energy stopped
    being a limit. Prize energy (daily gift, festivals, the wheel) is untouched. */
@@ -2547,7 +2595,7 @@ function showLevel(){
   if(uiBusy())return;
   lvPend=null;luShown=Date.now();
   $('#luN').textContent=u.to;$('#luT').textContent=u.news?'New in Larkspur':'Level '+u.to+'!';$('#luGo').textContent=u.news?'Got it':'Collect';
-  $('#luP').textContent=u.news?u.news:'+'+u.zap+' energy and +'+u.coins+' coins'+(u.parcels?', plus '+(u.parcels>1?u.parcels+' parcels':'a parcel'):'')+'.'+(u.chest?' Your mayor\'s chest added a level 5 part.':'')+decoLine(u)+(u.emax?' Your energy tank now holds '+u.emax+'.':'')+(u.flask?' '+u.flask+' went to backup energy.':'')+(u.spill?' Backup was full, so '+u.spill+' was lost.':'');
+  $('#luP').textContent=u.news?u.news:'+'+u.zap+' energy and +'+fmtN(u.coins)+' coins'+worthTxt(u.coins)+(u.parcels?', plus '+(u.parcels>1?u.parcels+' parcels':'a parcel'):'')+'.'+(u.chest?' Your mayor\'s chest added a level 5 part.':'')+decoLine(u)+(u.emax?' Your energy tank now holds '+u.emax+'.':'')+(u.flask?' '+u.flask+' went to backup energy.':'')+(u.spill?' Backup was full, so '+u.spill+' was lost.':'');
   luCards(u.unlocks);
   {const nx=nextUnlock(u.to);$('#luNext').textContent=u.news?'Tap your level star any time to see what every level unlocks.':nx?'Next unlock: '+ulk(nx).filter(k=>!staleUnlock(k)).map(k=>UNAME[k]).join(' and ')+' at level '+nx+'.':'Every unlock is open. Each new level brings a mayor\'s chest.'}
   $('#lvlup').hidden=false;$('#luGo').focus();sfx('level');buzz('success');
@@ -2604,8 +2652,8 @@ function openTill(){
     h='<p>Your '+n+' restored building'+(n>1?'s earn ':' earns ')+'<b>'+fmtRate(r)+' coins an hour</b>. The till holds '+hrs+' hours of that, up to '+cap+' coins, so collect it now and then.</p>';
     h+='<span class="bar2"><i style="width:'+Math.min(100,c/Math.max(1,cap)*100)+'%"></i></span><p class="hintline">'+c+' of '+cap+' coins in the till.'+(c<TILL_MIN?' The next coins appear in about '+(mins<90?mins+' minutes':Math.round(mins/60)+' hours')+'.':'')+'</p>';
     if(c>=TILL_MIN)h+='<button class="btn" id="tillGo">Collect '+c+' coins</button>'}
-  h+='<h3 class="sec">Town bank</h3>';
-  if(G.lvl<BANK_LV)h+='<p>The town bank opens at level '+BANK_LV+'. It lets the till hold more and earn faster.</p>';
+  h+='<h3 class="sec">Till upgrades</h3>';
+  if(G.lvl<BANK_LV)h+='<p>Till upgrades open at level '+BANK_LV+'. They let the till hold more and earn faster.</p>';
   else h+='<div class="prods">'+bankRow('v')+bankRow('l')+'</div>';
   if(n&&G.lvl>=SPRUCE_LV){const d=G.done.reduce((a,x,i)=>a+(x===2?sprLv(i):0),0);h+='<p class="hintline">Upgrades: '+d+' of '+SPRUCE.length*n+' bought. Tap any restored building on the street to add more.</p>'}
   openSheet('Town till',h);
@@ -2614,12 +2662,12 @@ function bankRow(k){
   const V=k==='v',lv=bankLv(k),arr=V?VAULT:LEDGER,top=lv>=arr.length-1,cost=lvC((V?VAULT_COST:LEDGER_COST)[lv]);
   const now=V?'Holds '+VAULT[lv]+' hours of earnings':lv?'The town earns '+Math.round(LEDGER[lv]*100)+'% more':'No bonus yet';
   const nx=top?'':V?'Next: '+VAULT[lv+1]+' hours':'Next: '+Math.round(LEDGER[lv+1]*100)+'% more';
-  return '<div class="wk"><img src="art/'+(V?'ui-coin':'ui-album')+'.png" alt=""><div><b>'+(V?'Vault':'Ledgers')+' · level '+(lv+1)+'</b><small>'+now+'</small>'+(nx?'<small>'+nx+'</small>':'')+'</div>'+(top?'<span class="own">Top level ✓</span>':'<button class="btn" data-bank="'+k+'"'+(G.coins<cost?' disabled':'')+'>'+fmtN(cost)+' coins</button>')+'</div>';
+  return '<div class="wk"><img src="art/'+(V?'ui-coin':'ui-album')+'.png" alt=""><div><b>'+(V?'Till size':'Takings')+' · level '+(lv+1)+'</b><small>'+now+'</small>'+(nx?'<small>'+nx+'</small>':'')+'</div>'+(top?'<span class="own">Top level ✓</span>':'<button class="btn" data-bank="'+k+'"'+(G.coins<cost?' disabled':'')+'>'+fmtN(cost)+' coins</button>')+'</div>';
 }
 function bankUp(k){
   if(G.lvl<BANK_LV)return;const V=k==='v',lv=bankLv(k),arr=V?VAULT:LEDGER;if(lv>=arr.length-1)return;const cost=lvC((V?VAULT_COST:LEDGER_COST)[lv]);if(G.coins<cost)return;
   tillUpdate();G.coins-=cost;G.bank[k]=lv+1;
-  note=V?'Bigger vault: the till now holds '+VAULT[lv+1]+' hours of earnings.':'Better ledgers: the town now earns '+Math.round(LEDGER[lv+1]*100)+'% more.';
+  note=V?'Bigger till: it now holds '+VAULT[lv+1]+' hours of earnings.':'Better takings: the town now earns '+Math.round(LEDGER[lv+1]*100)+'% more.';
   sfx('gift');buzz('success');persist();render();openTill();
 }
 /* timers trust the device clock: if it moved back, a timer could sit days away ("Next train · 1d 8h"). Each one is capped
@@ -2677,10 +2725,10 @@ function taskEvent(k,n,v){
     if(taskDone(x)){note=(note?note+' ':'')+'Task done: '+TASK[k].t(x.n)+'. Collect it on the Town Board.';sfx('coin')}});
 }
 function claimTask(i){const t=tasksToday();if(!t)return;const x=t.list[i];if(!x||x.claimed||!taskDone(x))return;
-  x.claimed=1;G.coins+=x.coins;note='Task reward: +'+x.coins+' coins and 10 XP.';addXP(10);sfx('coin');persist();render();openGift()}
+  x.claimed=1;G.coins+=x.coins;note='Task reward: +'+x.coins+' coins and 10 XP.';addXP(10);festTickets(TK_TASK);sfx('coin');persist();render();openWeek()}
 function claimChest(){const t=tasksToday();if(!t||t.chest||!t.list.every(x=>x.claimed))return;
   t.chest=1;const c=chestCoins(t),ch=chainsIn(G);G.coins+=c;G.pending.push({c:ch[Math.floor(Math.random()*ch.length)],l:4});placePending();const lf=addEnergy(25);
-  note='Chest opened: +'+c+' coins, +25 energy and a level 4 part.'+flaskNote(lf);addXP(25);festTickets(20,1);sfx('gift');buzz('success');persist();render();openGift()}
+  note='Chest opened: +'+c+' coins, +25 energy and a level 4 part.'+flaskNote(lf);addXP(25);festTickets(20,1);sfx('gift');buzz('success');persist();render();openWeek()}
 function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const mins=Math.ceil((m-n)/60000);return mins>=60?Math.floor(mins/60)+' h '+(mins%60)+' min':mins+' min'}
 
 /* ---------- Rosa's market ---------- */
@@ -2795,7 +2843,22 @@ function spruceArt(i){
 }
 let decoSlot=0,decoView=0,freshDeco=-1;
 function decoArt(k){const a=(G.decor||{})[k]||[];return a.map((d,j)=>{const D=d&&DECOR.find(x=>x.k===d);if(!D)return'';const cx=100*(j+1);
-  return '<image class="deco'+(freshDeco===k*10+j?' dnew':'')+'" href="art/deco-'+d+'.png" x="'+(cx-D.w/2)+'" y="'+(171-D.h)+'" width="'+D.w+'" height="'+D.h+'" preserveAspectRatio="xMidYMax meet"/>'}).join('')}
+  const sc=Math.min(DECO_SCALE,66/D.w),w=D.w*sc,hh=D.h*sc; /* wide props stop at 66 units so they do not cover a doorway */
+  return '<ellipse class="dshd" cx="'+cx+'" cy="172" rx="'+(w*.42).toFixed(1)+'" ry="3.2"/><image class="deco'+(freshDeco===k*10+j?' dnew':'')+'" href="art/deco-'+d+'.png" x="'+(cx-w/2).toFixed(1)+'" y="'+(173-hh).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" preserveAspectRatio="xMidYMax meet"/>'}).join('')}
+/* R10/R18c: decorations were too small to see on a phone (10 to 30 px). They are drawn half as big again, and each one also
+   plants something on the skyline behind its gap: a tree in the season's colours, or for the flagpole a tall flag, so a
+   decorated street changes shape above the rooftops. Drawn behind the buildings, so only the part above the roofs shows. */
+const DECO_SCALE=1.5;const SKYFLAG=['#c2574f','#2f6b8a','#d9a21b','#3f7a4a','#6a5aa8','#1f7a80'];
+function skyArt(k){const a=(G.decor||{})[k]||[];if(!a.some(Boolean))return'';const se=seasonOf(new Date());let h='<g class="sky" aria-hidden="true">';
+  const leaf=se==='autumn'?['#c9772f','#d9a21b','#b5532f']:se==='spring'?['#86b86a','#e7b6c8','#9cc77c']:se==='summer'?['#4f8a4b','#5f9c55','#467d43']:null;
+  a.forEach((d,j)=>{if(!d)return;const x=100*(j+1),s=((k*7+j*13)%5)/10; /* a little variety per slot */
+    if(d==='flagpole'){h+='<path d="M'+x+' 168V14" stroke="#c9c2b4" stroke-width="2.6"/><circle cx="'+x+'" cy="13" r="2.6" fill="#d9a21b"/><path class="sflag" d="M'+(x+1)+' 17q11 -4 22 0t22 0v16q-11 -4 -22 0t-22 0z" fill="'+SKYFLAG[k%SKYFLAG.length]+'" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>';return}
+    const top=34+s*24,tall=d==='statue'||d==='fountain';
+    h+='<path d="M'+x+' 168V'+(top+14)+'" stroke="#6b4f36" stroke-width="'+(tall?5:6)+'" stroke-linecap="round"/>';
+    if(!leaf){h+='<path d="M'+x+' '+(top+30)+'l-14 -16M'+x+' '+(top+22)+'l13 -15M'+x+' '+(top+40)+'l18 -10M'+x+' '+(top+14)+'l-7 -12" stroke="#6b4f36" stroke-width="2.4" stroke-linecap="round"/><path d="M'+(x-17)+' '+(top+13)+'q3 -2 6 0M'+(x+10)+' '+(top+6)+'q3 -2 6 0" stroke="#f4f7f8" stroke-width="3" stroke-linecap="round"/>';return}
+    if(tall)h+='<ellipse cx="'+x+'" cy="'+(top+16)+'" rx="13" ry="30" fill="'+leaf[2]+'"/><ellipse cx="'+(x-3)+'" cy="'+(top+10)+'" rx="8" ry="20" fill="'+leaf[0]+'" opacity=".8"/>';
+    else h+='<circle cx="'+(x-12)+'" cy="'+(top+20)+'" r="15" fill="'+leaf[2]+'"/><circle cx="'+(x+12)+'" cy="'+(top+18)+'" r="16" fill="'+leaf[0]+'"/><circle cx="'+x+'" cy="'+(top+6)+'" r="18" fill="'+leaf[1]+'"/><circle cx="'+(x-5)+'" cy="'+(top+2)+'" r="7" fill="#fff" opacity=".18"/>'});
+  return h+'</g>'}
 function openDecor(k){
   if(k===undefined)k=view;decoView=k;
   if(G.lvl<DECOR_LV){note='Street decorations open at level '+DECOR_LV+'.';$('#sheet').hidden=true;render();return}
@@ -2924,9 +2987,9 @@ function weekNow(){if(!G||G.lvl<WEEK_LV)return null;const wk=weekStr(new Date())
 function weekEvent(k,n){const w=G&&G.lvl>=WEEK_LV?weekNow():null;if(!w)return;
   w.list.forEach(x=>{if(x.k!==k||x.got>=x.n)return;x.got=Math.min(x.n,x.got+(n||1));if(x.got>=x.n){note=(note?note+' ':'')+'Weekly challenge done: '+WEEK[k].t(x.n)+'. Collect it on the Town Board.';sfx('coin')}})}
 function weekClaimable(){const w=G&&G.lvl>=WEEK_LV?weekNow():null;return !!w&&(w.list.some(x=>x.got>=x.n&&!x.claimed)||(!w.chest&&w.list.every(x=>x.claimed)))}
-function claimWeek(i){const w=weekNow();if(!w)return;const x=w.list[i];if(!x||x.claimed||x.got<x.n)return;x.claimed=1;G.coins+=x.coins;note='Weekly challenge reward: +'+x.coins+' coins and 15 XP.';addXP(15);sfx('coin');persist();render();openGift()}
+function claimWeek(i){const w=weekNow();if(!w)return;const x=w.list[i];if(!x||x.claimed||x.got<x.n)return;x.claimed=1;G.coins+=x.coins;note='Weekly challenge reward: +'+x.coins+' coins and 15 XP.';addXP(15);festTickets(TK_WEEK);sfx('coin');persist();render();openWeek()}
 function claimWeekChest(){const w=weekNow();if(!w||w.chest||!w.list.every(x=>x.claimed))return;w.chest=1;const c=250+20*G.lvl;G.coins+=c;
-  {const b=note;grantPrize({part:5,gold:1});note=b}const lf=addEnergy(40); /* grantPrize also adds the golden part to the album */note='Weekly chest: +'+c+' coins, +40 energy and a golden level 5 part.'+flaskNote(lf);addXP(50);sfx('gift');buzz('success');persist();render();openGift()}
+  {const b=note;grantPrize({part:5,gold:1});note=b}const lf=addEnergy(40); /* grantPrize also adds the golden part to the album */note='Weekly chest: +'+c+' coins, +40 energy and a golden level 5 part.'+flaskNote(lf);addXP(50);festTickets(TK_WCHEST);sfx('gift');buzz('success');persist();render();openWeek()}
 
 /* ---------- county orders ---------- */
 const countyOn=()=>G.lvl>=ulvl('county')||townDone();
@@ -3482,21 +3545,11 @@ function festTickets(n,el){
   if(festAt().filter(a=>f.t>=a).length>was)note=(note?note+' ':'')+'Festival prize ready: tap the ticket next to your level.';
   if(el&&n>=5)setTimeout(()=>{const b=$('#giftBtn');if(b&&!b.hidden)rise('+'+n+' tickets',b)},350);
 }
-function openFest(){
-  sheetKind='fest';const f=festNow();
-  if(!f){openSheet('Weekly festival','<p>The weekly festival opens at level '+FEST_LV+'. You are level '+G.lvl+'.</p><p>Each week, merges, deliveries, trains and requests earn tickets toward ten prizes.</p>');return}
-  const nx=festAt().find(a=>f.t<a),pv=[0].concat(festAt()).filter(a=>a<=f.t).pop();
-  let h='<p>Earn tickets all week: 1 for each merge, 5 for a train or a request, 10 for a delivery and 20 for the daily chest.</p><div class="festtop"><b>'+f.t+' tickets</b><span>Ends in '+untilMonday()+'</span></div>';
-  h+=nx?'<span class="bar2"><i style="width:'+Math.round((f.t-pv)/(nx-pv)*100)+'%"></i></span><p class="hintline">'+(nx-f.t)+' more for the next prize.</p>':'<p class="hintline">Every prize reached. A new festival starts on Monday.</p>';
-  h+='<div class="prods">';
-  festAt().forEach((a,k)=>{const p=festPrize(k),got=f.got.includes(k),ok=f.t>=a,tx=prizeText(p);
-    h+='<div class="wk sm'+(got?' done':ok?' ready':'')+(k===festAt().length-1&&!got&&!ok?' chest':'')+'"><img src="'+prizeImg(p)+'" alt=""><div><b>'+tx.charAt(0).toUpperCase()+tx.slice(1)+'</b><small>'+a+' tickets</small></div>'+(got?'<span class="own">Collected ✓</span>':ok?'<button class="btn" data-fest="'+k+'">Collect</button>':'<span class="lock">'+(a-f.t)+' to go</span>')+'</div>'});
-  openSheet('The '+festName(f.wk),h+'</div><p class="hintline">Prizes you reach but do not collect are added for you when the festival ends.</p>');
-}
+function openFest(){openWeek()} /* R9: the festival lives on This week, with tasks and challenges */
 function claimFest(k){
   const f=festNow();if(!f||f.got.includes(k)||f.t<festAt()[k])return;f.got.push(k);
   const p=festPrize(k);note='';grantPrize(p);note='Festival prize: '+prizeText(p)+'.'+(p.vouch?' Use it in the workshop.':'')+(note?' '+note:'');
-  bump('fest');sfx('gift');buzz('success');persist();render();openFest();
+  bump('fest');sfx('gift');buzz('success');persist();render();openWeek();
 }
 function festIntroNote(){if(G.lvl>=FEST_LV&&!G.festIntro&&G.told.intro){G.festIntro=1;festNow();note='New: the weekly festival. This week it is the '+festName()+'. Merges, deliveries, trains and requests earn tickets toward ten prizes. Tap the ticket next to your level.';persist(true)}}
 
@@ -3587,10 +3640,10 @@ function openFair(){
     h+='<div class="wk sm'+(got?' done':ok?' ready':'')+(k===FAIR_AT.length-1&&!got&&!ok?' chest':'')+'"><img src="'+prizeImg(p)+'" alt=""><div><b>'+tx.charAt(0).toUpperCase()+tx.slice(1)+'</b><small>'+a+' ribbons</small></div>'+(got?'<span class="own">Collected ✓</span>':ok?'<button class="btn" data-fairp="'+k+'">Collect</button>':'<span class="lock">'+(a-f.r)+' to go</span>')+'</div>'});
   openSheet(F.n,h+'</div><p class="hintline">Prizes you reach but do not collect are added for you when the event ends.</p>');
 }
-function deliverStall(k){const f=fairOn();const o=f&&f.stall[k];if(!o||o.done)return;const found=findReq([[o.c,o.l]]);if(found[0]<0)return;
+function deliverStall(k,strip){const f=fairOn();const o=f&&f.stall[k];if(!o||o.done)return;const found=findReq([[o.c,o.l]]);if(found[0]<0)return;
   const gb=goldBonus(found,3),was=FAIR_AT.filter(a=>f.r>=a).length;G.board[found[0]]=null;o.done=1;f.r+=stallRibO(o);G.coins+=stallPay(o.l)+gb;
   note='Stall order delivered: +'+stallRibO(o)+' ribbons and +'+(stallPay(o.l)+gb)+' coins.'+(FAIR_AT.filter(a=>f.r>=a).length>was?' A prize is ready to collect.':'');
-  addXP(2*o.l);festTickets(5);lastAct=G.act=Date.now();sel=-1;lastGen=-1;sfx('deliver');buzz('success');placePending();persist();render();openFair()}
+  addXP(2*o.l);festTickets(5);lastAct=G.act=Date.now();sel=-1;lastGen=-1;sfx('deliver');buzz('success');placePending();persist();render();if(!strip)openFair()}
 function claimFair(k){const f=fairOn();if(!f||f.got.includes(k)||f.r<FAIR_AT[k])return;f.got.push(k);const p=fairPrize(k,fairDef());note='';grantPrize(p);
   note=fairDef().n+' prize: '+prizeText(p)+'.'+(p.vouch?' Use it in the workshop.':'')+(note?' '+note:'');
   if(f.got.length===FAIR_AT.length){bump('fair');note+=' You won every prize!'}sfx('gift');buzz('success');persist();render();openFair()}
@@ -3703,7 +3756,8 @@ const cwCur=()=>cwMode==='d'?cwDNow():cwNow(),cwSt=()=>{cwCur();return cwMode===
 const cwdReady=()=>!!G&&G.lvl>=CW_LV&&!!cwDNow()&&!G.cwd.done;
 const cwdPrize=()=>scaled({coins:40,zap:10});
 function openCwD(){if(G.lvl<CW_LV){openSheet('Daily crossword','<p>The daily crossword opens at level '+CW_LV+'.</p>');return}cwMode='d';cwSel=null;cwDNow();sheetKind='cw';if(!G.cwd.t0){G.cwd.t0=Date.now();persist(true)}
-  openSheet('Daily crossword','<p class="hintline">Five words about the town, new every day. Days solved: '+(G.cwd.days||0)+(G.cwd.streak>1?' · '+G.cwd.streak+' days in a row':'')+'.</p><div id="cwBox"></div>');cwBox()}
+  openSheet('Daily crossword',cwTabs('d')+'<p class="hintline">Five words about the town, new every day. Days solved: '+(G.cwd.days||0)+(G.cwd.streak>1?' · '+G.cwd.streak+' days in a row':'')+'.</p><div id="cwBox"></div>');cwBox()}
+const cwTabs=m=>'<div class="ptabs"><button data-cwm="d"'+(m==='d'?' class="on"':'')+'>Daily mini'+(G.cwd&&G.cwd.done?' ✓':'')+'</button><button data-cwm="w"'+(m==='w'?' class="on"':'')+'>Weekly'+(G.cw&&G.cw.done?' ✓':'')+'</button></div>';
 const cwAns=p=>{const a={};p.words.forEach(x=>x.cells.forEach((k,i)=>a[k]=x.w[i]));return a};
 const cwReady=()=>G&&G.lvl>=CW_LV&&cwNow()&&!G.cw.done;
 function cwHouses(p){return'<div class="cwrow" aria-label="Crossword Row: '+cwSt().solved.length+' of '+p.words.length+' houses restored">'+p.words.map((x,i)=>{const b=(i*5+3)%TOWN;return'<img src="art/bld-'+CODE[b]+'-'+(cwSt().solved.includes(i)?'done':'ruin')+'.png" alt="">'}).join('')+'</div>'}
@@ -3719,7 +3773,7 @@ function cwBox(){const p=cwCur(),a=cwAns(p),S=cwSt(),D=cwMode==='d';if(!cwSel||!
   setH('#cwBox',h)}
 const cwPrize=()=>scaled({zap:30,part:5,gold:1});
 function openCw(){if(G.lvl<CW_LV){openSheet('Weekly crossword','<p>The weekly crossword opens at level '+CW_LV+'.</p>');return}if(cwMode!=='w')cwSel=null;cwMode='w';cwNow();sheetKind='cw';if(!G.cw.t0){G.cw.t0=Date.now();persist(true)}
-  openSheet('Weekly crossword','<p class="hintline">A new puzzle every Monday, built from the town and the railway. Weeks completed: '+(G.cw.weeks||0)+(G.cw.streak>1?' · '+G.cw.streak+' in a row':'')+'.</p><div id="cwBox"></div>');cwBox()}
+  openSheet('Weekly crossword',cwTabs('w')+'<p class="hintline">A new puzzle every Monday, built from the town and the railway. Weeks completed: '+(G.cw.weeks||0)+(G.cw.streak>1?' · '+G.cw.streak+' in a row':'')+'.</p><div id="cwBox"></div>');cwBox()}
 function cwCheck(i){const p=cwCur(),S=cwSt(),x=p.words[i];if(S.solved.includes(i)||!x.cells.every((k,j)=>S.fill[k]===x.w[j]))return false;
   S.solved.push(i);const W=x.w.charAt(0)+x.w.slice(1).toLowerCase();if(cwMode==='d'){note=W+'!';sfx('pop')}else{const c=scaled({coins:15}).coins;G.coins+=c;note=W+'! A house on Crossword Row is restored. +'+c+' coins.';sfx('build')}
   if(cwMode==='d'&&S.solved.length===p.words.length&&!S.done){S.done=1;S.days=(S.days||0)+1;S.streak=(S.streak||0)+1;const pz=cwdPrize();note='';grantPrize(pz);note='Daily crossword solved'+(S.streak>1?', '+S.streak+' days in a row':'')+'! '+prizeText(pz)+'.'+(note?' '+note:'');bump('cwd');taskEvent('cwd');sfx('gift');buzz('success')}
@@ -3977,13 +4031,13 @@ function openEarn(){
   let h='<p>Everything that earns coins and energy, and every way to grow your town. Tap a button to go straight there.</p><div class="prods"><h3>Coins</h3>';
   h+=row('face-hattie','Requests and freight trains','The cards above the yard. Fill them with parts for coins. Trains pay energy too.');
   h+=row('ui-coin','Town till',G.done.some(d=>d===2)?'Restored buildings earn '+fmtRate(townRate())+' coins an hour. Tap the coins over the town to collect.':'Restored buildings earn coins every hour. Restore your first one to start.',go('till'));
-  h+=row('ui-gift','Daily tasks and weekly challenges','Small goals every day, big ones every week, each with coins and a chest.',at(3,go('gift')),L<3);
+  h+=row('ui-gift','This week','Daily tasks, weekly challenges and the festival on one page. Each goal pays coins and festival tickets.',at(3,go('week')),L<3);
   h+=row('ui-album','Album','Every new part you discover pays coins the first time.',go('album'));
   h+=row('tool-5','Combos','Merge again within 3 seconds. From the third merge in a row, each one pays bonus coins.');
   h+=row('ui-star','Street goals and achievements','Big prizes for finishing a street and for milestones. Tap a building to see its street goals.',go('ach','Achievements'));
   h+=row('ui-parcel','Sell spare parts','Tap a part you do not need, then Sell. Higher parts sell for more.');
   h+='<h3>Energy</h3>'+row('ui-energy','It refills by itself','1 energy every 2 minutes, up to '+maxE()+'. Each new level adds more and grows the tank.');
-  h+=row('ui-gift','Daily gift and lucky wheel','A gift every day, and from level '+WHEEL_LV+' a free spin.',go('gift'));
+  h+=row('ui-gift','Daily gift and lucky wheel','A gift every day, better each day in a row. From level '+WHEEL_LV+', day 7 brings a spin of the lucky wheel.',go('gift'));
   h+=row('ui-energy','Backup energy','Energy you win while your tank is full is saved beside the counter, up to one full tank. It pours in by itself when you run out.');
   if(adsLeft()>0)h+=row('ui-energy','20 energy',G.owned.noads?adsLeft()+' left today.':'Watch a short ad. '+adsLeft()+' left today.',go('ad',G.owned.noads?'Collect':'Watch'));
   h+=row('ui-energy','40 energy for coins','The price rises by half with each buy and resets every day.',go('e40',fmtN(ePrice())+' coins'));
@@ -3993,17 +4047,17 @@ function openEarn(){
   h+=row('ui-shed','The shed','Drag a part onto the shed button to keep it for later. Buy more slots inside.',go('shed'));
   h+=row('tool-6','The Workbench','Gus posts a job for two parts from different lines. Drag one onto the other to assemble it, then deliver it for big XP.',at(BENCH_LV,''),L<BENCH_LV);
   h+=row('ui-train','Steam','Merge coal for stronger fuel and drag it onto a crate: its next taps make parts one level higher.',at(STEAM_LV,''),L<STEAM_LV);
-  h+=row('ui-coin','Town bank','Make the till hold more and earn faster.',at(BANK_LV,go('till','Bank')),L<BANK_LV);
+  h+=row('ui-coin','Till upgrades','Make the till hold more and earn faster.',at(BANK_LV,go('till','Upgrade')),L<BANK_LV);
   h+=row('deco-planter','Decorations','Benches, fountains and more on a finished street make it earn 5% more each.',at(DECOR_LV,go('decor')),L<DECOR_LV);
   h+=row('ui-train','The Evening Express','Build Larkspur its own train, car by car. Each car makes the town better for good, and the finished express pays coins every evening.',go('express'),!expOn());
   h+=row('ui-train','Silver Lake','The branch line: a second town to restore, at the end of the Express run.',go('silver','Go there'),!branchOpen());
-  h+=row('ui-gift','Seasonal events','Four times a year, a fair with its own crate of parts and a decoration you can only win there.',go('gift','Today'),L<FAIR_LV);
+  h+=row('ui-gift','Seasonal events','Four times a year, a fair with its own crate of parts and a decoration you can only win there.',go('fair','Visit'),L<FAIR_LV);
   if(soon.length)h+='<p class="hintline">Still to come: '+soon.join(', ')+'. Tap your level star to see when each one opens.</p>';
   h+='<h3>Shop</h3>'+row('ui-gift','Coin packs and bundles','For when you want to go faster. Packs grow with your level.',go('shop','Shop'))+'</div>';
   openSheet('Earn and grow',h);
 }
 function earnGo(k){
-  if(k==='till')openTill();else if(k==='gift')openGift();else if(k==='album')openAlbum();else if(k==='ach')openProgress('a');else if(k==='shop')openShop();
+  if(k==='till')openTill();else if(k==='gift')openGift();else if(k==='week')openWeek();else if(k==='fair')openFair();else if(k==='album')openAlbum();else if(k==='ach')openProgress('a');else if(k==='shop')openShop();
   else if(k==='ad')adEnergy();else if(k==='e40')coinEnergy();else if(k==='ws')openWorkshop();else if(k==='shed')openShed();else if(k==='decor')openDecor(view);else if(k==='silver'){$('#sheet').hidden=true;view=NS-1;drawTown();render()}else if(k==='express')openExpress();
   else if(k==='bld'){const i=firstDone();if(i>=0)openBuilding(i);else toast('Restore a building first.')}}
 
@@ -4246,7 +4300,9 @@ function scafSvg(x){let h='<g class="scaf" aria-hidden="true" stroke="#8a5a2b" s
   [70,102,134].forEach((y,n)=>{h+='<path d="M'+(x-44)+' '+y+'H'+(x+44)+'" stroke="#b07a3e" stroke-width="3.4"/>'+(n<2?'<path d="M'+(x-40)+' '+y+'L'+(x-14)+' '+(y+32)+'M'+(x+14)+' '+y+'L'+(x+40)+' '+(y+32)+'" stroke-width="1.6"/>':'')});return h+'</g>'}
 function dustSvg(i){const x=(i%8)*100+50;let h=scafSvg(x)+'<g class="dust" aria-hidden="true">';[[-34,-26,9],[-18,-12,11],[0,-4,12],[18,12,11],[34,26,9],[-26,-30,7],[26,30,7]].forEach(([o,dx,r],n)=>{h+='<circle cx="'+(x+o)+'" cy="'+(158-(n>4?10:0))+'" r="'+r+'" style="--dx:'+dx+'px;animation-delay:'+(n*40)+'ms"/>'});return h+'</g>'}
 /* the street reveal, for civic projects and street chapters: the street before and after, full screen */
-function townSnap(){const t=$('#town');return t?t.outerHTML.replace(/ id="town"/,'').replace(/<svg /,'<svg class="rvs" '):''}
+/* R10: the backdrop is its own layer (#townBk), a little larger than the street, so it can drift slower than the buildings */
+const townBkHtml=()=>'<g transform="translate(400 190) scale(1.12) translate(-400 -190)">'+(artB?'<image'+(STREETS[view].br?' class="brsc"':'')+' href="art/scene-'+STREETS[view].sc+'.png" x="0" y="0" width="800" height="190" preserveAspectRatio="none"/>':SCENE)+'</g>';
+function townSnap(){const t=$('#town');return t?t.outerHTML.replace(/ id="town"/,'').replace(/<svg ([^>]*)>/,(m,a)=>'<svg class="rvs" '+a+'>'+townBkHtml()):''}
 function revealStreet(kick,name,text,snap,then){const el=$('#reveal');if(!el){if(then)then();return}
   el.querySelector('.rv-k').textContent=kick;el.querySelector('.rv-n').textContent=name;el.querySelector('.rv-p').textContent=text;el.querySelector('.rv-who').hidden=true;
   const art=el.querySelector('.rv-art');art.classList.add('street');let sv=art.querySelector('.rv-street');if(!sv){sv=document.createElement('div');sv.className='rv-street';art.appendChild(sv)}
@@ -4364,12 +4420,13 @@ function shape(i){
 /* foreground scenery: grass, flowers and fence posts in the gaps between buildings, in front of the townsfolk, by season */
 function fgDraw(){const g=document.getElementById('fg');if(!g||!G)return;const se=seasonOf(new Date()),sig=view+se+(LITE?'l':'');if(g.dataset.sig===sig)return;g.dataset.sig=sig;
   let r=(view+1)*9301;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;const grass=se==='winter'?'#dfe8ea':se==='autumn'?'#a98b4a':'#6f9a52',fl=se==='winter'?[]:se==='autumn'?['#c4682f','#d9a21b']:['#e7b6c8','#ffd34d','#ffffff','#b9a6e0'];
-  let h='';for(let k=0;k<=8;k++){const x=k*100;if(k%2===view%2&&k>0&&k<8)h+='<g opacity=".95"><path d="M'+(x-11)+' 190V176M'+(x+11)+' 190V176" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><path d="M'+(x-14)+' 181H'+(x+14)+'" stroke="#a8733f" stroke-width="2.4" stroke-linecap="round"/></g>';
+  let h='';for(let k=-1;k<=9;k++){const x=k*100;if(k%2===view%2&&k>0&&k<8)h+='<g opacity=".95"><path d="M'+(x-11)+' 190V176M'+(x+11)+' 190V176" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><path d="M'+(x-14)+' 181H'+(x+14)+'" stroke="#a8733f" stroke-width="2.4" stroke-linecap="round"/></g>';
     for(let t=0;t<(LITE?2:4);t++){const tx=x+(rnd()-.5)*26,ht=7+rnd()*7;h+='<path d="M'+(tx-4).toFixed(1)+' 190Q'+(tx-3).toFixed(1)+' '+(190-ht*.6).toFixed(1)+' '+(tx-6).toFixed(1)+' '+(190-ht).toFixed(1)+'Q'+tx.toFixed(1)+' '+(190-ht*.5).toFixed(1)+' '+tx.toFixed(1)+' '+(190-ht-2).toFixed(1)+'Q'+(tx+1).toFixed(1)+' '+(190-ht*.5).toFixed(1)+' '+(tx+6).toFixed(1)+' '+(190-ht).toFixed(1)+'Q'+(tx+3).toFixed(1)+' '+(190-ht*.6).toFixed(1)+' '+(tx+4).toFixed(1)+' 190Z" fill="'+grass+'"/>';
       if(fl.length&&rnd()<.6)h+='<circle cx="'+(tx+(rnd()-.5)*8).toFixed(1)+'" cy="'+(190-ht+1).toFixed(1)+'" r="2.2" fill="'+fl[Math.floor(rnd()*fl.length)]+'" stroke="rgba(60,40,20,.35)" stroke-width=".6"/>'}}
   g.innerHTML=h}
 function drawTown(){fgDraw();const lblOn=activeOrders(); /* with tiny labels, only the building being worked on keeps its name */
-  let h=(artB?'<image'+(STREETS[view].br?' class="brsc"':'')+' href="art/scene-'+STREETS[view].sc+'.png" x="0" y="0" width="800" height="190" preserveAspectRatio="none"/>':SCENE)+chapArt(view,false);{const fd=fairOn()&&fairDef();if(fd)h+=bunting(fd.col);else if(G.done.slice(view*8,view*8+8).every(d=>d===2))h+=bunting()}
+  /* R10: the backdrop sits in its own group, a little larger than the street, so it can drift slower than the buildings (parallax) */
+  setH('#townBk',townBkHtml());let h=skyArt(view)+chapArt(view,false);{const fd=fairOn()&&fairDef();if(fd)h+=bunting(fd.col);else if(G.done.slice(view*8,view*8+8).every(d=>d===2))h+=bunting()}
   if(G.ev&&G.ev.k==='storm'&&G.ev.done&&G.ev.clean)h+=rainbowSvg();
   for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+(i===freshB&&!RM?dustSvg(i):'')+'<text class="lbl'+(lblOn.includes(i)?' on':'')+'" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
   h+=decoArt(view)+twArt(view)+civicArt(view)+chapArt(view,true)+expParked(view);
@@ -4381,7 +4438,8 @@ function drawTown(){fgDraw();const lblOn=activeOrders(); /* with tiny labels, on
   setH('#town',h);setH('#ttb',top);if(Date.now()>freshT)freshB=-1;
   $('#stName').textContent=STREETS[view].n;$('#stPrev').disabled=view===0;
   const nx=view+1<NS&&streetOpen(view+1);$('#stNext').disabled=!nx;$('#stNext').title=view+1<NS&&!nx?(STREETS[view+1].br?'The branch line to Silver Lake opens at level '+BR_LV+', once the Express engine is built':'Opens when '+STREETS[view].n+' is finished'):'';
-  tillChip();ambLights();if(tvOpen)tvRender();
+  tillChip();ambLights();if(tvOpen)tvRender();if(window.parGo)parGo();
+  if(view!==ambView){ambView=view;ambSndT=Math.min(ambSndT,Date.now()+1500)} /* a new street's sounds start soon after you arrive */
 }
 
 /* ---------- rendering ---------- */
@@ -4557,6 +4615,12 @@ function render(pop,drop){
   if(countyOn()){countyFill();G.county.forEach((o,k)=>{const found=findReq(o.req,used),el=document.createElement('div');el.className='order county';
     el.innerHTML='<div><b>County order</b><small>'+o.t+'</small></div>'+needHtml(o.req,found);
     const btn=document.createElement('button');btn.className='btn';btn.textContent='Deliver +'+o.pay;btn.disabled=found.some(f=>f<0);if(!btn.disabled)el.classList.add('ready');btn.onclick=()=>deliverCounty(k,btn);el.appendChild(btn);os.appendChild(el)})}
+  /* R9: the seasonal fair's stall orders sit on the order strip, one card at a time (a ready one first) */
+  {const f=G.tut>=9&&fairOn(),F=f&&fairDef();if(F){const ks=f.stall.map((o,k)=>k).filter(k=>!f.stall[k].done);if(ks.length){
+    const k=ks.find(j=>findReq([[f.stall[j].c,f.stall[j].l]],new Set())[0]>=0),kk=k!=null?k:ks[0],o=f.stall[kk],found=findReq([[o.c,o.l]],used),el=document.createElement('div');el.className='order fair';
+    el.innerHTML='<div class="expT" role="button" tabindex="0" aria-label="'+F.n+': open the fair"><b>'+FOLK[fairHost(F)].n.split(' ')[0]+'\'s stall</b><small>+'+stallRibO(o)+' ribbons'+(ks.length>1?' · '+ks.length+' left':'')+'</small></div>'+needHtml([[o.c,o.l]],found);
+    const btn=document.createElement('button');btn.className='btn';btn.textContent='Give +'+stallPay(o.l);btn.setAttribute('aria-label','Give it to the stall for '+stallRibO(o)+' ribbons and '+stallPay(o.l)+' coins');btn.disabled=found[0]<0;if(!btn.disabled)el.classList.add('ready');btn.onclick=()=>deliverStall(kk,1);
+    el.querySelector('.expT').onclick=openFair;el.appendChild(btn);os.appendChild(el)}}}
   const el=document.createElement('div');el.className='order train';
   const btn=document.createElement('button');btn.className='btn';
   if(G.train){
@@ -4623,7 +4687,7 @@ $('#stPrev').onclick=()=>{if(view>0){view--;drawTown();slideTown(-1);focusTown()
 $('#stNext').onclick=()=>{if(view+1<NS&&streetOpen(view+1)){view++;drawTown();slideTown(1);focusTown()}};
 $('#decBtn').onclick=()=>{$('#menu').hidden=true;openDecor(view)};$('#expBtn').onclick=()=>{$('#menu').hidden=true;openExpress()};$('#shedBtn').onclick=openShed;$('#musBtn').onclick=()=>{$('#menu').hidden=true;openMuseum()};$('#albumBtn').onclick=()=>{$('#menu').hidden=true;openAlbum()};$('#giftBtn').onclick=openBoard;$('#shX').onclick=()=>{$('#sheet').hidden=true;sfx('close');if(fxB>=0){const i=fxB;fxB=-1;bldFx(i)}};
 $('#lvBtn').onclick=$('#xpBtn').onclick=()=>openProgress();
-$('#taskBtn').onclick=()=>openGift('tasks');$('#wsBtn').onclick=()=>{$('#menu').hidden=true;openWorkshop()};$('#mktBtn').onclick=()=>{$('#menu').hidden=true;openMarket()};
+$('#taskBtn').onclick=()=>openWeek();$('#wsBtn').onclick=()=>{$('#menu').hidden=true;openWorkshop()};$('#mktBtn').onclick=()=>{$('#menu').hidden=true;openMarket()};
 $('#prog').onclick=()=>{tillUpdate();if(Math.floor(G.till||0)>=TILL_MIN)collectTill();else openTill()};
 let tvOpen=false;
 function sizeTownView(){const v=$('#tview'),st=getComputedStyle(v),H=innerHeight-(parseFloat(st.paddingTop)||0)-(parseFloat(st.paddingBottom)||0);
@@ -4655,6 +4719,12 @@ function townTap(e){if(e.clientX!==undefined&&document.elementsFromPoint(e.clien
 $('#town').addEventListener('click',townTap);$('#townTop').addEventListener('click',townTap);
 $('#tvBtn').onclick=openTownView;$('#tvX').onclick=closeTownView;$('#tvBack').onclick=closeTownView;
 $('#tvMore').onclick=()=>{const d=$('#tvDrawer'),o=d.classList.toggle('open');$('#tvMore').setAttribute('aria-expanded',o?'true':'false');sfx(o?'open':'close')};
+/* R10: parallax. Panning the full town view moves the backdrop at a quarter of the street's speed and the foreground
+   grass and fences a little faster, so the street has depth. Not under reduced motion. */
+{let pq=0;const sc=$('#townScroll'),par=()=>{pq=0;const bk=$('#townBk'),fg=$('#townFg');if(!bk||!fg)return;
+  if(!tvOpen||RM){bk.style.transform='';fg.style.transform='';return}const max=sc.scrollWidth-sc.clientWidth,p=max>0?sc.scrollLeft/max-.5:0,k=$('#town').getBoundingClientRect().width/800;
+  bk.style.transform='translate3d('+(p*70*k).toFixed(1)+'px,0,0)';fg.style.transform='translate3d('+(-p*36*k).toFixed(1)+'px,0,0)'}; /* layers move on the compositor: moving a group inside the street's SVG repainted it every frame */
+ sc.addEventListener('scroll',()=>{if(!pq)pq=requestAnimationFrame(par)},{passive:true});window.parGo=()=>{if(!pq)pq=requestAnimationFrame(par)}}
 /* swipe past either end of a street to walk on to the next one */
 {let sx=0,sy=0,sl=0,on=false;const sc=$('#townScroll');
  sc.addEventListener('touchstart',e=>{if(!tvOpen||e.touches.length!==1)return;on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;sl=sc.scrollLeft},{passive:true});
@@ -4682,7 +4752,7 @@ $('#privBtn').onclick=()=>{$('#menu').hidden=true;try{Promise.resolve(NATIVE.adP
 /* Android back button (the store app calls this): close whatever is open, top first */
 const BACK={reveal:'#reveal .rv-go',guide:'#gSkip',cloudq:'#cqNo',lvlup:'#luGo',remq:'#remNo',ad:'#adNo',pay:'#payNo',confirm:'#newNo',help:'#helpClose',sheet:'#shX',menu:'#menuClose',tview:'#tvX'};
 window.larkspurBack=()=>{if(!$('#scene').hidden){nextLine();return true}const id=Object.keys(BACK).find(k=>!$('#'+k).hidden);if(!id)return false;$(BACK[id]).click();return true};
-$('#shB').addEventListener('click',e=>{{const wb=e.target.closest('[data-ware]');if(wb){shelfTake(wb.dataset.ware);return}}{const bd=e.target.closest('[data-board]');if(bd){const f=BOARD_GO[+bd.dataset.board];if(f){boardBack=1;f()}return}}{const nx=e.target.closest('[data-next]');if(nx){const f=NEXT_GO[+nx.dataset.next];if(f)f();return}}if(e.target.closest('#toFest')){openFest();return}if(e.target.closest('#toCw')){openCw();return}{const q=e.target.closest('[data-cwk]');if(q){cwType(q.dataset.cwk);return}const c=e.target.closest('[data-cw]');if(c){cwTap(c.dataset.cw);return}const l=e.target.closest('[data-cwl]');if(l){cwSel={w:+l.dataset.cwl,k:0};cwBox();return}if(e.target.closest('#cwHint')){cwHint();return}if(e.target.closest('#cwNext')){cwNext();return}}if(e.target.closest('#toCon')){openContracts();return}{const mu=e.target.closest('[data-museum]');if(mu){donate(mu.dataset.museum);return}const xb=e.target.closest('[data-exh]');if(xb){exhEnter(xb.dataset.exh==='open'?'open':+xb.dataset.exh);return}const lv=e.target.closest('[data-livery]');if(lv){setLivery(lv.dataset.livery);return}if(e.target.closest('#toRoutes')){openRoutes();return}}const sl=e.target.closest('.slot[data-k]');if(sl){unstore(+sl.dataset.k);return}if(e.target.closest('#rackGo')){rackIdle();return}
+$('#shB').addEventListener('click',e=>{{const wb=e.target.closest('[data-ware]');if(wb){shelfTake(wb.dataset.ware);return}}{const bd=e.target.closest('[data-board]');if(bd){const f=BOARD_GO[+bd.dataset.board];if(f){boardBack=1;f()}return}}{const nx=e.target.closest('[data-next]');if(nx){const f=NEXT_GO[+nx.dataset.next];if(f)f();return}}if(e.target.closest('#toFest')){openWeek();return}if(e.target.closest('#festAll')){claimFestAll();return}{const cm=e.target.closest('[data-cwm]');if(cm){if(cm.dataset.cwm==='d')openCwD();else openCw();return}}if(e.target.closest('#toCw')){openCw();return}{const q=e.target.closest('[data-cwk]');if(q){cwType(q.dataset.cwk);return}const c=e.target.closest('[data-cw]');if(c){cwTap(c.dataset.cw);return}const l=e.target.closest('[data-cwl]');if(l){cwSel={w:+l.dataset.cwl,k:0};cwBox();return}if(e.target.closest('#cwHint')){cwHint();return}if(e.target.closest('#cwNext')){cwNext();return}}if(e.target.closest('#toCon')){openContracts();return}{const mu=e.target.closest('[data-museum]');if(mu){donate(mu.dataset.museum);return}const xb=e.target.closest('[data-exh]');if(xb){exhEnter(xb.dataset.exh==='open'?'open':+xb.dataset.exh);return}const lv=e.target.closest('[data-livery]');if(lv){setLivery(lv.dataset.livery);return}if(e.target.closest('#toRoutes')){openRoutes();return}}const sl=e.target.closest('.slot[data-k]');if(sl){unstore(+sl.dataset.k);return}if(e.target.closest('#rackGo')){rackIdle();return}
   if(e.target.closest('#slotBuy')){const c=slotCost();if(G.coins>=c&&G.shedCap<shedMax()){G.coins-=c;G.shedCap++;sfx('spawn');persist();render();openShed()}return}
   const fv=e.target.closest('[data-vouch]');if(fv){upgrade(fv.dataset.vouch,true);return}
   const up=e.target.closest('[data-up]');if(up){upgrade(up.dataset.up);return}

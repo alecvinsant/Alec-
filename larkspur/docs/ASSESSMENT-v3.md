@@ -1185,8 +1185,8 @@ Seen but not changed: at 320 px the "Ready" tab on an order card touches the top
 - **R1** (needs the owner's accounts): the RevenueCat key, AdMob unit and app ids, `npm run sync` on a Mac, and optionally a Sentry key and signing team. `npm run check` lists 4 items to fix and 2 to check.
 - **R2:** the real-device checklist.
 - **R17:** done in section 21.
-- **R9, the rest:** fold the wheel into the gift, the bank into the till, and tasks, weekly challenges and the festival into one track. These need the owner's decision.
-- **R10 and R13, the rest:** parallax, larger street decorations, ambience per street.
+- **R9, the rest:** done in section 22.
+- **R10 and R13, the rest:** done in section 22.
 - **Measurements:** a playthrough-program run on the current build (session endings, free yard cells at level 24) and play data for the new rewards.
 
 
@@ -1236,6 +1236,88 @@ All 12 browser tests pass with no page errors. The town was checked by screensho
 
 - A real older phone. Headless rendering leaves out GPU paint cost, and the Light graphics thresholds are untested on hardware.
 - Getting the frame after a tap into a single 16.7 ms step at 4× would need the rest of the order strip and the info panel built only when their inputs change, or the town's SVG decorations moved to layers the compositor can animate without repainting. Both are larger changes.
+
+
+## 22. Fourth round: fewer reward systems, a deeper town, street sounds and coins in energy (R9, R10, R13, R7)
+
+The owner asked for the rest of R9, R10, R13 and R7 after section 21. **The scores in section 12 still rate the game as I played it.** Nothing here was measured with players or with the playthrough program.
+
+### 1. Coin prizes measured in energy (R7, point 3)
+
+**What I found first.** Coin prizes already grew with the level (section 17). At level 57 the smallest coin slice on the wheel (190 coins) was already worth more than one 40-energy buy at the day's opening price (170 coins). So the prizes were not flat. What was missing was any sign of what a prize was worth.
+
+| Change | Detail |
+|---|---|
+| **Coin prizes say what they are worth** | The day's gift, the wheel and the level-up card add "(about N energy)", worked out from today's opening energy price. For example, at level 57 day 7 reads "990 coins (about 305 energy) and a level 7 part". |
+| **A floor in energy** | Each gift day's coins and each wheel coin slice is worth at least a set amount of energy. Gift days: 20, 30, 40, 20 and 100 energy on the days with coins. Wheel: one buy for the small slice and three buys for the large one. The floors rarely matter after level 15. Before that they lift the wheel's coin slices, for example from 35 to 50 and from 100 to 150 coins at level 5. |
+
+### 2. Fewer reward systems (R9)
+
+| Before | Now |
+|---|---|
+| A free spin of the lucky wheel every day from level 5, plus one more for an ad | **One spin with the day 7 gift**, plus one more for an ad that day. The Today page shows the wheel only when a spin is waiting. |
+| Daily gifts of 20 coins, 20 energy, 40 coins, a level 3 part, 60 coins and 20 energy, a level 4 part, then 150 coins and a level 5 part (before level scaling) | Days 1–6 are bigger: 30 coins, 25 energy, 50 coins, a level 3 part with 10 energy, 80 coins and 20 energy, a level 4 part with 40 coins. Day 7 stays the same and adds the wheel spin. |
+| The town bank (vault and ledgers) as a section of the till page | **Till upgrades**: "Till size" and "Takings". The rules and saves are unchanged. The bank was already part of the till page, so this was mostly a rename. |
+| Daily tasks and weekly challenges on a "Tasks" tab; the festival on its own page | **One page, This week.** It shows the festival track and its next prize, today's tasks, this week's challenges and the prize list, plus a "Collect all" button for ready prizes. Every task and challenge now also earns festival tickets: 10 for a task, 25 for a challenge, 50 for the weekly chest (the daily chest already gave 20). The ticket button, the task button and the board all open this page. |
+| Seasonal fair stall orders only on the fair's page | **A stall card on the order strip**: one order at a time, with a ready one first. "Give" delivers it without opening a page. Tapping the card's title opens the fair. |
+| Daily and weekly crosswords as two rows | One **Crosswords** row, with Daily and Weekly tabs on the puzzle page. |
+| Town Board: 12 rows (gift, tasks, week, wheel, festival, fair, contracts, two crosswords, county, achievements, till and bank, parcels) | **7 rows, 8 during a fair**: daily gift, This week, seasonal fair, contracts, crosswords, county towns, achievements, town till. The parcels row only explained parcels; that explanation stays on the help page. |
+| Today page: fair, weekly crossword, festival and contracts cards, the notice, the wheel and the gift | **At most 3 sections**: the wheel (only when a spin is waiting), the daily gift and the town notice. |
+
+**Saves.** No system lost its save state. An old save whose daily spin was not used today keeps that spin once. Everything else carries over as it was.
+
+**What this costs the player.** The week now gives fewer free prizes. At level 30, six daily spins were worth roughly 350 coins, 11 energy and a few parts, parcels and helpers. The bigger gift days return about 180 coins and 24 energy. The parts and helpers from those six spins are gone. That is the trade R9 asked for: fewer systems, with more weight in each. But it is a cut, and play data should show whether players miss the daily spin. If they do, the next step is to add a part to day 2 rather than bring the daily spin back.
+
+**The extra tickets.** Tasks and challenges add at most about 450 tickets a week. From level 25 the ten-prize track needs 6,000 tickets, so this is a nudge, not a shortcut.
+
+### 3. A deeper town (R10)
+
+| Change | Detail |
+|---|---|
+| **Parallax** | The backdrop (hills, sea, sky art) and the foreground (grass, flowers, fences) are now separate layers. Panning the full town view moves the backdrop more slowly than the buildings and the foreground a little faster. At the ends of a street the backdrop sits about 87 px from the middle, and the foreground about 45 px the other way. Moving between streets parts the layers the same way. Off under reduced motion. |
+| **Bigger decorations** | Decorations are drawn 1.5 times as large, standing on the ground with a soft shadow. Wide ones stop at 66 units so they do not cover a doorway. At 390 px wide: bench 41×34 → 61×50 px, mailbox 24×41 → 36×61, statue 36×65 → 54×97, wagon 67×41 → 79×48. |
+| **Decorations change the skyline** | Each placed decoration also puts a tree behind its gap between buildings, so a decorated street gets a row of treetops above the roofs. The trees follow the season: blossom in spring, deep green in summer, russet in autumn, bare branches with snow in winter. The fountain and statue get a tall poplar. The flagpole flies a large flag above the rooftops in the street's colour. |
+
+**Frame cost.** My first version moved the layers inside the street's SVG. Panning at a 4× CPU slowdown then lost a fifth of its frames: 272–296 frames in 6 s instead of about 355, and the 95th-percentile frame went from 16.8 to 33.4 ms. The final version puts the backdrop and foreground in their own composited layers. On the same test it matches the old build: 346–355 frames, 95th percentile 16.7–16.8 ms. Yard tap bursts (`tools/perf-taps.js`, three interleaved runs each) were unchanged too: 95th percentile 33.3 ms on both builds, and 1–2 frames over 50 ms on the new build against 3–5 on the old.
+
+### 4. Sounds for each street (R13)
+
+All sounds are made live, like the old birdsong, so no audio files were added. They follow the street on screen. A new street's sounds start within 1.5 s of arriving.
+
+| Street | By day | At night |
+|---|---|---|
+| Front Street | Birds, the station's two-note bell | Crickets |
+| Fairground Row | Crowd murmur, the high striker's bell, a calliope toot | Crickets |
+| Orchard Lane | Bees, a cowbell across the orchard, birds | Crickets |
+| Harbor Row | Gulls, lapping water, a halyard ringing on a mast | Water and a foghorn (also at dusk) |
+| Summit Road | Pigeons, hooves on the road, the town clock's four notes, birds | Crickets |
+| Silver Lake | Water, oars, birds; a loon at dawn and dusk | A loon, water and crickets |
+
+The far-off train whistle still plays now and then everywhere except the lake.
+
+**Loudness** (`tools/measure-ambience.js`: 60 s of each street's ambience alone, through the game's audio chain). The old ambience was −38.8 LUFS by day and −43.7 at night on every street. The new streets measure −37.7 to −46.3 by day and −40.4 to −44.5 at night, with true peaks of −24 dBFS or lower. That is quieter than any music or effect. The whole mix, measured with `tools/measure-loudness.js` as before, is unchanged: −15.8 LUFS by day and −15.6 in the evening.
+
+### How it was checked
+
+| Test | Result |
+|---|---|
+| `tools/tests/p5-rewards.test.js` (level 57 save) | An old save keeps today's unused spin, and spinning uses it up. Day 7 brings a spin, says so, and shows the coins' energy worth; day 1 brings none. The Today page has 3 sections, the wheel first. The Town Board has 7 rows, and the folded rows are gone. This week shows Today, This week and Festival prizes, with a way back. A task gave 12 tickets and a challenge 30 (with the balloons chapter's +20%). The festival button and the old task button both open This week. Collect all took 3 prizes. The till page says Till upgrades, Till size and Takings. Crossword tabs switch both ways. A second run, with the clock set to 20 December (Winter Lights), showed the stall card as ready; Give delivered it for 28 ribbons, and the board had 8 rows. No page errors. |
+| `tools/tests/p5-town.test.js` | Decoration sizes are as above, with the skyline layer, flag and season changes. Panning gives opposite offsets for the backdrop and foreground, with none in the street strip. The slide animations run on both layers. The six streets' day ambiences are all different, and the harbor and lake nights differ from crickets. A new street's sounds start within 1.5 s. No page errors. |
+| All earlier tests (P0 to P4) | All pass with no page errors. The crossword test was pointed at the new Crosswords row. |
+
+Evidence is in `docs/evidence/v3/round4/`:
+- screenshots: This week, Today, the Town Board, the till page, the fair stall card, the decorated street and the town view in summer;
+- `ambience-per-street.jsonl`;
+- `town-pan-frames.txt`;
+- `yard-taps-frames.txt`.
+
+### Still open
+
+- **Nothing here was played by real players.** The smaller weekly prize total, the extra tickets and the energy floors are first guesses that need play data.
+- **R9 could go further.** Contracts and county towns are still their own systems. Achievements could join the weekly track. Each step needs the owner's decision.
+- **Art.** The skyline trees and flags are simple vector shapes in the game's palette, not painted art like the buildings. An artist could replace them one for one.
+- **Sound by ear.** The street sounds were measured offline, not heard on a phone speaker. The bees and the foghorn in particular need listening to.
+- **R1, R2 and the bot rerun** are unchanged from section 20.
 
 
 ## Appendix A: evidence and how to reproduce

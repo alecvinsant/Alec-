@@ -1,0 +1,19 @@
+# Town view panned back and forth for 6 s at a 4x CPU slowdown, level 57 save, Front Street with 7 decorations. Interleaved runs.
+# First version: parallax by moving groups inside the street SVG (repainted every frame):
+{"file":"zz-before-r4.html","frames":346,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}
+{"file":"index.html","frames":272,"p50":16.7,"p95":33.4,"over50":0,"max":33.4}
+{"file":"zz-before-r4.html","frames":356,"p50":16.7,"p95":16.7,"over50":0,"max":16.8}
+{"file":"index.html","frames":279,"p50":16.7,"p95":33.4,"over50":0,"max":49.9}
+{"file":"zz-before-r4.html","frames":354,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}
+{"file":"index.html","frames":294,"p50":16.7,"p95":33.4,"over50":0,"max":33.4}
+{"file":"zz-before-r4.html","frames":356,"p50":16.7,"p95":16.8,"over50":0,"max":33.3}
+{"file":"index.html","frames":296,"p50":16.7,"p95":33.4,"over50":0,"max":33.4}
+# Final version: backdrop and foreground in their own composited layers:
+{"file":"zz-before-r4.html","frames":354,"p50":16.7,"p95":16.8,"over50":0,"max":33.3}
+{"file":"index.html","frames":351,"p50":16.7,"p95":16.7,"over50":0,"max":33.4}
+{"file":"zz-before-r4.html","frames":354,"p50":16.7,"p95":16.7,"over50":0,"max":33.4}
+{"file":"index.html","frames":355,"p50":16.7,"p95":16.8,"over50":0,"max":33.3}
+{"file":"zz-before-r4.html","frames":353,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}
+{"file":"index.html","frames":346,"p50":16.7,"p95":16.8,"over50":1,"max":50.1}
+{"file":"zz-before-r4.html","frames":349,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}
+{"file":"index.html","frames":351,"p50":16.7,"p95":16.7,"over50":0,"max":33.4}

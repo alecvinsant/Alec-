@@ -14,7 +14,7 @@ const save = fs.readFileSync(path.join(__dirname, 'fixtures', 'late-save-L57.jso
   R.shapes = await page.evaluate(() => { const o = []; for (let d = 0; d < 14; d++) { const p = cwBuild('mini2026-12-' + (d + 1), { N: 7, max: 5, len: 6 }); o.push([p.words.length, Math.max(...p.words.map(w => w.w.length)), p.rows, p.cols]) } return o });
   const weeklyBefore = await page.evaluate(() => { cwNow(); return JSON.stringify(G.cw) });
   await page.evaluate(() => openBoard()); await sleep(300);
-  await page.evaluate(() => [...document.querySelectorAll('#shB [data-board]')].find(b => /Daily crossword/.test(b.getAttribute('aria-label'))).click()); await sleep(300);
+  await page.evaluate(() => [...document.querySelectorAll('#shB [data-board]')].find(b => /Crosswords/.test(b.getAttribute('aria-label'))).click()); await sleep(300);
   R.opened = await page.evaluate(() => ({ title: $('#shT').textContent, cells: document.querySelectorAll('.cwc').length, stars: document.querySelectorAll('.cwstars i').length }));
   await page.screenshot({ path: path.join(os.tmpdir(), 'p3-mini.png') });
   const coins0 = await page.evaluate(() => G.coins);
