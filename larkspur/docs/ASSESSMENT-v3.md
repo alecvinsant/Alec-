@@ -1317,7 +1317,91 @@ Evidence is in `docs/evidence/v3/round4/`:
 - **R9 could go further.** Contracts and county towns are still their own systems. Achievements could join the weekly track. Each step needs the owner's decision.
 - **Art.** The skyline trees and flags are simple vector shapes in the game's palette, not painted art like the buildings. An artist could replace them one for one.
 - **Sound by ear.** The street sounds were measured offline, not heard on a phone speaker. The bees and the foghorn in particular need listening to.
-- **R1, R2 and the bot rerun** are unchanged from section 20.
+- **R1 and R2** are unchanged from section 20. The bot rerun is done in section 23.
+
+
+## 23. Bot rerun after the fourth round: current build against the round 2 build
+
+After section 22 the owner asked for the playthrough program (section 18) to be run again, so that the rounds 3 and 4 changes are measured and not just described. **The scores in section 12 still rate the game as I played it.** These are bot runs, not players.
+
+### How the runs were made
+
+- **Two runs from fresh saves to level 57, with the same driver and settings:**
+  - **Run E** played the current build (commit 995eb01).
+  - **Run F** played the round 2 build (commit 94caccd), which is the build run D played in section 18.
+- **Driver changes since run D.** The driver now collects every reward that shows a red dot. On the current build it does this through the Town Board, opening each ready row and pressing its Collect buttons. On the round 2 build it uses the old sheets. Without this, the current build's reward changes would go unmeasured. Run F is the fair comparison for run E. Run D is listed only for reference, because it used the older driver.
+- **A driver bug fixed mid-run.** Up to day 10 of run E, the driver clicked "Seasonal fair" rows below the fold by screen position, and those clicks did nothing (159 of run E's 163 fair "collects" are from days 0–10). Real prizes were not taken, so this did not change the game state. The driver now scrolls each button into view and checks that the click changed something. Both runs were resumed from their saved state at the same point. After the fix, the driver logged one click that changed nothing in either run.
+- **Run length.** Each run took about 5 hours of real time, in 2-hour pieces resumed from saved state.
+- **Errors.** No game errors in either run. The only lines in `errors.jsonl` are the driver being stopped at each 2-hour limit.
+
+Evidence: `docs/evidence/v3/paired-runs-2/` holds both runs' logs, four screenshots each (L22, L41, L50, L57), the driver (`bot/bot.js`), the analysis script (`bot/analyze.py`) and its output (`analysis.json`).
+
+### Pacing: three days faster to level 57
+
+| Level reached on day | 10 | 15 | 20 | 24 | 30 | 35 | 40 | 45 | 50 | 56 | 57 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **E, current build** | 1 | 2 | **4** | 7 | **10** | 18 | **28** | **37** | **45** | **55** | **57** |
+| F, round 2 build | 1 | 3 | 5 | 7 | 11 | 19 | 29 | 38 | 47 | 58 | 60 |
+| D, round 2 build, old driver | 1 | 3 | 5 | 8 | 12 | 19 | 29 | 40 | 47 | 58 | 60 |
+
+Days per level for E (F in brackets):
+- L20–30: 0.6 (0.6)
+- L30–40: 1.8 (1.8)
+- L40–50: 1.7 (1.8)
+- L50–56: 1.67 (1.83)
+
+Run E reached level 57 on day 57, against day 60 for both round 2 runs. Most of the gain came after level 40. **The slowest stretch is still L35–40, at 2 days a level in all three runs.**
+
+### Where the gain came from: cheaper repeat energy buys
+
+| | E, current | F, round 2 |
+|---|---|---|
+| 40-energy buys | **334** | 258 |
+| Median price, L20–39 | **185** | 245 |
+| Median price, L40–57 | **405** | 515 |
+| Coins spent on energy, whole run | 218k | 211k |
+
+Round 3 changed the daily price rise for energy from double to half again per buy (section 19). The driver buys while a batch costs under a third of its coins, up to six batches each time it runs out. For about the same coins it bought **76 more batches, about 3,000 more energy**, and that energy accounts for the three days.
+
+### Session endings, coins and board space
+
+| | E, current | F, round 2 |
+|---|---|---|
+| Sessions ending on energy, L1–19 | 100% | 100% |
+| Sessions ending on energy, L20–39 | **88%** | 81% |
+| Sessions ending on energy, L40–57 | 98% | 98% |
+| Median coins at session end, L20–39 | 5.3k | 5.3k |
+| Median coins at session end, L40–57 | 15.1k | 14.8k |
+| Free cells at level 24 | **17** | 10 |
+| Median free cells at session end, L40–57 | **11** | 8 |
+| Items sold to make room | **4** | 55 |
+| Waits with no useful move | **100** | 165 |
+| Upgrades bought | 117 | 134 |
+
+What this shows:
+
+- **Energy, not timers, ends more sessions in L20–39.** Fewer sessions stall waiting for a timer or for coins. That was the aim of the round 2 and round 3 pacing work.
+- **The board is less cluttered late.** The late-game clutter work (R15) shows here. The driver had to sell items to make room only 4 times, against 55. It also waited with nothing useful to do 100 times, against 165.
+- **Coins still pile up late in both builds.** A median 15k coins at the end of a late session is 30 or more opening energy buys. The driver stops buying because of its price rule, not because it runs out of coins. A real player who buys less often will see even larger balances.
+- **Fewer upgrades.** The current build bought 17 fewer upgrades. Its coins went into energy instead.
+
+### Rewards collected (current build only)
+
+Over 57 days the driver collected from these Town Board rows:
+- **Daily gift:** 67
+- **This week** (tasks, challenges and festival prizes): 530
+- **Town till:** 228
+- **Seasonal fair:** 4 real prizes after the click fix
+
+The round 2 build's sheets do not label their prizes the same way, so the two runs can't be compared row by row.
+
+### What this suggests
+
+These need the owner's judgement and data from real players. I have not changed the game for them.
+
+1. **L35–40 is the slowest stretch, at 2 days a level in every run.** If launch data shows players leaving there, lower the XP needed for L35–40 by about 10%, or add one more yard action that unlocks around L35.
+2. **Late coins are still worth less than they could be.** A late sink would help: for example, decorations that cost 5–20k, or a route leg priced against coins on hand. The repeat energy price (half again per buy) could also stay as it is, as long as balances stay high.
+3. **Energy remains the late-game gate:** 98% of L40–57 sessions end on it. That is normal for the genre and is where the shop earns its money. The cheaper repeat price already gives a steady player about 5% faster progress without an extra purchase.
 
 
 ## Appendix A: evidence and how to reproduce

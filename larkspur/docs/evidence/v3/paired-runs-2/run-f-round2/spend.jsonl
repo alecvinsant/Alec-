@@ -1,0 +1,1357 @@
+{"day":0,"lvl":"5","energy40":50,"coins":339}
+{"day":0,"lvl":"6","coins":830,"offered":["100 coins","100 coins","100 coins","100 coins","Back to the yard"],"chose":"100 coins"}
+{"day":0,"lvl":"6","coins":858,"offered":["300 coins","100 coins","100 coins","100 coins","Back to the yard"],"chose":"100 coins"}
+{"day":0,"lvl":"6","coins":652,"offered":["100 coins","300 coins","300 coins","100 coins","Back to the yard"],"chose":"100 coins"}
+{"day":0,"lvl":"6","energy40":100,"coins":590}
+{"day":0,"lvl":"6","coins":529,"offered":["300 coins","300 coins","300 coins","100 coins","Back to the yard"],"chose":"100 coins"}
+{"day":0,"lvl":"7","coins":630,"offered":["300 coins","300 coins","300 coins","300 coins","Back to the yard"],"chose":"300 coins"}
+{"day":0,"lvl":"7","coins":499,"offered":["300 coins","300 coins","300 coins","Back to the yard"],"chose":"300 coins"}
+{"day":1,"lvl":"9","energy40":50,"coins":803}
+{"day":1,"lvl":"9","coins":1174,"offered":["100 coins","800 coins","300 coins","300 coins","800 coins","100 coins","Back to the yard"],"chose":"100 coins"}
+{"day":1,"lvl":"10","coins":1297,"offered":["800 coins","300 coins","300 coins","800 coins","300 coins","100 coins","Back to the yard"],"chose":"100 coins"}
+{"day":1,"lvl":"10","coins":1077,"offered":["300 coins","800 coins","300 coins","300 coins","800 coins","300 coins","Back to the yard"],"chose":"300 coins"}
+{"day":1,"lvl":"10","coins":873,"offered":["800 coins","800 coins","300 coins","300 coins","800 coins","300 coins","Back to the yard"],"chose":"300 coins"}
+{"day":1,"lvl":"10","coins":694,"offered":["300 coins","300 coins","Back to the yard"],"chose":"300 coins"}
+{"day":1,"lvl":"10","coins":840,"offered":["300 coins","800 coins","800 coins","800 coins","800 coins","800 coins","Back to the yard"],"chose":"300 coins"}
+{"day":1,"lvl":"10","coins":858,"offered":["800 coins","800 coins","800 coins","800 coins","800 coins","800 coins","Back to the yard"]}
+{"day":1,"lvl":"10","coins":967,"offered":["800 coins","800 coins","800 coins","800 coins","800 coins","800 coins","Back to the yard"]}
+{"day":1,"lvl":"10","energy40":100,"coins":1067}
+{"day":1,"lvl":"11","coins":1135,"offered":["840 coins","840 coins","840 coins","840 coins","840 coins","840 coins","110 coins","Back to the yard"],"chose":"110 coins"}
+{"day":1,"lvl":"11","coins":1218,"offered":["840 coins","840 coins","840 coins","840 coins","840 coins","840 coins","110 coins","Back to the yard"],"chose":"110 coins"}
+{"day":1,"lvl":"11","energy40":210,"coins":658}
+{"day":2,"lvl":"12","energy40":55,"coins":1326}
+{"day":2,"lvl":"12","coins":2086,"offered":["880 coins","880 coins","880 coins","880 coins","880 coins","880 coins","110 coins","Back to the yard"],"chose":"110 coins"}
+{"day":2,"lvl":"12","coins":2004,"offered":["110 coins","880 coins","880 coins","880 coins","880 coins","880 coins","880 coins","Back to the yard"],"chose":"110 coins"}
+{"day":2,"lvl":"12","coins":1999,"offered":["330 coins","880 coins","880 coins","880 coins","880 coins","880 coins","880 coins","Back to the yard"],"chose":"330 coins"}
+{"day":2,"lvl":"13","coins":1495,"offered":["920 coins","920 coins","920 coins","920 coins","920 coins","920 coins","920 coins","Back to the yard"],"chose":"920 coins"}
+{"day":2,"lvl":"13","energy40":110,"coins":985}
+{"day":2,"lvl":"13","coins":1248,"offered":["920 coins","920 coins","920 coins","920 coins","920 coins","920 coins","110 coins","Back to the yard"],"chose":"110 coins"}
+{"day":2,"lvl":"13","energy40":230,"coins":690}
+{"day":2,"lvl":"13","coins":1407,"offered":["920 coins","920 coins","920 coins","920 coins","920 coins","920 coins","110 coins","Back to the yard"],"chose":"110 coins"}
+{"day":2,"lvl":"14","energy40":480,"coins":1735}
+{"day":3,"lvl":"14","coins":2302,"offered":["960 coins","960 coins","960 coins","960 coins","960 coins","960 coins","120 coins","Back to the yard"],"chose":"120 coins"}
+{"day":3,"lvl":"14","coins":2380,"offered":["960 coins","960 coins","960 coins","960 coins","960 coins","960 coins","120 coins","Back to the yard"],"chose":"120 coins"}
+{"day":3,"lvl":"14","energy40":60,"coins":2338}
+{"day":3,"lvl":"15","coins":2168,"offered":["130 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","Back to the yard"],"chose":"130 coins"}
+{"day":3,"lvl":"15","coins":2125,"offered":["380 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","Back to the yard"],"chose":"380 coins"}
+{"day":3,"lvl":"15","coins":1835,"offered":["1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","Back to the yard"],"chose":"1000 coins"}
+{"day":3,"lvl":"15","energy40":130,"coins":526}
+{"day":3,"lvl":"15","coins":1494,"offered":["1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","Back to the yard"]}
+{"day":3,"lvl":"15","coins":1596,"offered":["1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","Back to the yard"]}
+{"day":3,"lvl":"15","coins":1805,"offered":["1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","130 coins","Back to the yard"],"chose":"130 coins"}
+{"day":3,"lvl":"15","coins":1424,"offered":["130 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","1000 coins","Back to the yard"],"chose":"130 coins"}
+{"day":3,"lvl":"15","energy40":250,"coins":884}
+{"day":4,"lvl":"16","energy40":65,"coins":2084}
+{"day":4,"lvl":"17","coins":3783,"offered":["1100 coins","1100 coins","1100 coins","1100 coins","2700 coins","1100 coins","2700 coins","1100 coins"],"chose":"410 coins"}
+{"day":4,"lvl":"17","coins":3470,"offered":["410 coins","1100 coins","1100 coins","1100 coins","1100 coins","2700 coins","1100 coins","2700 coins"],"chose":"410 coins"}
+{"day":4,"lvl":"17","coins":3240,"offered":["1100 coins","1100 coins","1100 coins","1100 coins","1100 coins","2700 coins","1100 coins","2700 coins"],"chose":"1100 coins"}
+{"day":4,"lvl":"17","coins":2267,"offered":["1100 coins","1100 coins","1100 coins","1100 coins","1100 coins","1100 coins","Back to the yard"],"chose":"1100 coins"}
+{"day":4,"lvl":"17","energy40":140,"coins":1200}
+{"day":4,"lvl":"17","energy40":270,"coins":2735}
+{"day":4,"lvl":"17","energy40":540,"coins":2705}
+{"day":5,"lvl":"19","coins":885,"offered":["Back to the yard"]}
+{"day":5,"lvl":"19","coins":1128,"offered":["Back to the yard"]}
+{"day":5,"lvl":"19","coins":1200,"offered":["1150 coins","1150 coins","1150 coins","1150 coins","1150 coins","Back to the yard"]}
+{"day":5,"lvl":"19","coins":1627,"offered":["1150 coins","1150 coins","1150 coins","1150 coins","1150 coins","Back to the yard"],"chose":"1150 coins"}
+{"day":5,"lvl":"19","coins":998,"offered":["Back to the yard"]}
+{"day":5,"lvl":"19","energy40":75,"coins":1013}
+{"day":5,"lvl":"19","coins":977,"offered":["Back to the yard"]}
+{"day":5,"lvl":"19","coins":2766,"offered":["1150 coins","1150 coins","1150 coins","1150 coins","Back to the yard"],"chose":"1150 coins"}
+{"day":5,"lvl":"19","coins":2010,"offered":["1150 coins","1150 coins","1150 coins","Back to the yard"],"chose":"1150 coins"}
+{"day":5,"lvl":"19","coins":1492,"offered":["1150 coins","1150 coins","Back to the yard"],"chose":"1150 coins"}
+{"day":5,"lvl":"19","coins":439,"offered":["Back to the yard"]}
+{"day":5,"lvl":"19","energy40":150,"coins":678}
+{"day":5,"lvl":"19","coins":540,"offered":["Back to the yard"]}
+{"day":5,"lvl":"20","coins":847,"offered":["Back to the yard"]}
+{"day":5,"lvl":"20","coins":1537,"offered":["1200 coins","Back to the yard"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":1742,"offered":["1200 coins","Back to the yard"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":2135,"offered":["1200 coins","Back to the yard"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","energy40":300,"coins":2243}
+{"day":5,"lvl":"20","coins":1943,"offered":["1200 coins","Back to the yard"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":2769,"offered":["1200 coins","Back to the yard"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":3099,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","energy40":600,"coins":3177}
+{"day":5,"lvl":"20","coins":2825,"offered":["1200 coins","Back to the yard"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":3400,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":4455,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":4776,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":4887,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":5149,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":5249,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":5830,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":6057,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","coins":6184,"offered":["3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins","3000 coins"],"chose":"1200 coins"}
+{"day":5,"lvl":"20","energy40":1200,"coins":6184}
+{"day":6,"lvl":"22","energy40":80,"coins":433}
+{"day":6,"lvl":"22","energy40":160,"coins":666}
+{"day":6,"lvl":"22","energy40":320,"coins":1982}
+{"day":6,"lvl":"22","energy40":640,"coins":2657}
+{"day":7,"lvl":"23","energy40":85,"coins":1936}
+{"day":7,"lvl":"23","coins":1714,"offered":["1300 coins","Back to the yard"],"chose":"1300 coins"}
+{"day":7,"lvl":"23","coins":1801,"offered":["1300 coins","Back to the yard"],"chose":"1300 coins"}
+{"day":7,"lvl":"23","coins":1909,"offered":["1300 coins","Back to the yard"],"chose":"1300 coins"}
+{"day":7,"lvl":"24","coins":3301,"offered":["1350 coins","Back to the yard"],"chose":"1350 coins"}
+{"day":7,"lvl":"24","coins":3606,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"1350 coins"}
+{"day":7,"lvl":"24","coins":3973,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"1350 coins"}
+{"day":7,"lvl":"24","coins":4075,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"1350 coins"}
+{"day":7,"lvl":"24","coins":4197,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"1350 coins"}
+{"day":7,"lvl":"24","coins":4867,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"1350 coins"}
+{"day":7,"lvl":"24","energy40":170,"coins":5369}
+{"day":7,"lvl":"24","coins":5305,"offered":["1350 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"1350 coins"}
+{"day":7,"lvl":"24","coins":4070,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"3400 coins"}
+{"day":7,"lvl":"24","coins":806,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":2561,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":2770,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":2866,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":3507,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"]}
+{"day":7,"lvl":"24","coins":3606,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins"],"chose":"3400 coins"}
+{"day":7,"lvl":"24","coins":380,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":561,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":863,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":947,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","energy40":340,"coins":1167}
+{"day":7,"lvl":"24","coins":830,"offered":["Back to the yard"]}
+{"day":7,"lvl":"24","coins":1234,"offered":["Back to the yard"]}
+{"day":8,"lvl":"24","coins":2973,"offered":["Back to the yard"]}
+{"day":8,"lvl":"24","coins":3588,"offered":["3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","3400 coins","Back to the yard"],"chose":"3400 coins"}
+{"day":8,"lvl":"24","coins":374,"offered":["Back to the yard"]}
+{"day":8,"lvl":"24","coins":577,"offered":["Back to the yard"]}
+{"day":8,"lvl":"25","energy40":90,"coins":3356}
+{"day":8,"lvl":"26","energy40":180,"coins":660}
+{"day":9,"lvl":"26","coins":480,"offered":["Back to the yard"]}
+{"day":9,"lvl":"26","coins":1659,"offered":["Back to the yard"]}
+{"day":9,"lvl":"26","coins":2737,"offered":["Back to the yard"]}
+{"day":9,"lvl":"26","coins":3171,"offered":["Back to the yard"]}
+{"day":9,"lvl":"26","coins":3885,"offered":["3600 coins","3600 coins","3600 coins","3600 coins","3600 coins","3600 coins","Back to the yard"],"chose":"3600 coins"}
+{"day":9,"lvl":"26","coins":375,"offered":["Back to the yard"]}
+{"day":9,"lvl":"26","coins":472,"offered":["Back to the yard"]}
+{"day":9,"lvl":"26","coins":1446,"offered":["Back to the yard"]}
+{"day":9,"lvl":"26","coins":3258,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":4118,"offered":["3700 coins","3700 coins","3700 coins","3700 coins","3700 coins","Back to the yard"],"chose":"3700 coins"}
+{"day":9,"lvl":"27","coins":1431,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":1868,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":2678,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":4548,"offered":["3700 coins","3700 coins","3700 coins","3700 coins","Back to the yard"]}
+{"day":9,"lvl":"27","coins":2570,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":2791,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":2881,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3100,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3185,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3546,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3738,"offered":["3700 coins","3700 coins","3700 coins","3700 coins","Back to the yard"]}
+{"day":9,"lvl":"27","coins":3901,"offered":["3700 coins","3700 coins","3700 coins","3700 coins","Back to the yard"],"chose":"3700 coins"}
+{"day":9,"lvl":"27","coins":323,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":947,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":1034,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","energy40":95,"coins":1085}
+{"day":9,"lvl":"27","coins":1080,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":1722,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":1818,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3112,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3343,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3436,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3639,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","energy40":190,"coins":3701}
+{"day":9,"lvl":"27","coins":3511,"offered":["Back to the yard"]}
+{"day":9,"lvl":"27","coins":3735,"offered":["3700 coins","3700 coins","3700 coins","Back to the yard"]}
+{"day":9,"lvl":"27","coins":3922,"offered":["3700 coins","3700 coins","3700 coins","Back to the yard"],"chose":"3700 coins"}
+{"day":10,"lvl":"27","coins":1040,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":10,"lvl":"27","coins":2560,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":10,"lvl":"28","energy40":95,"coins":1039}
+{"day":10,"lvl":"28","energy40":190,"coins":4367}
+{"day":10,"lvl":"28","energy40":380,"coins":6245}
+{"day":11,"lvl":"29","coins":815,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":11,"lvl":"29","coins":1888,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":11,"lvl":"29","coins":2307,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":11,"lvl":"29","coins":3820,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":11,"lvl":"29","coins":4715,"offered":["Free","Free","Free","Free","Free","Free","Free","3900 coins"],"chose":"3900 coins"}
+{"day":11,"lvl":"29","coins":4804,"offered":["Free","3900 coins","Free","Free","Free","Free","Free","Free"],"chose":"3900 coins"}
+{"day":11,"lvl":"29","coins":2907,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":11,"lvl":"29","coins":3592,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":11,"lvl":"29","coins":4619,"offered":["Free","Free","Free","Free","Free","Free","Free","3900 coins"],"chose":"3900 coins"}
+{"day":11,"lvl":"29","coins":5092,"offered":["Free","Free","Free","Free","Free","Free","Free","3900 coins"],"chose":"3900 coins"}
+{"day":11,"lvl":"29","coins":5746,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"],"chose":"3900 coins"}
+{"day":11,"lvl":"29","coins":7205,"offered":["Free","Free","Free","Free","Free","Free","Free","3900 coins"]}
+{"day":11,"lvl":"30","coins":7601,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":7686,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":4829,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":5722,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":5903,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":6394,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":6796,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":6889,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":7075,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":7560,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":8134,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":8221,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","energy40":100,"coins":9034}
+{"day":11,"lvl":"30","coins":8934,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":9029,"offered":["Free","Free","Free","Free","Free","Free","Free","4000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":10000,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":11200,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":11400,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":11500,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":11700,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","energy40":200,"coins":11700}
+{"day":11,"lvl":"30","coins":11700,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":11800,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":11,"lvl":"30","coins":12400,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":12,"lvl":"30","coins":14100,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":12,"lvl":"30","coins":14600,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":12,"lvl":"30","coins":14800,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":12,"lvl":"30","coins":14900,"offered":["Free","4000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"4000 coins"}
+{"day":12,"lvl":"30","coins":11100,"offered":["Free","10000 coins","Free","10000 coins","Free","10000 coins","Free","10000 coins"],"chose":"10000 coins"}
+{"day":12,"lvl":"30","coins":1463,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":12,"lvl":"30","coins":2351,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":12,"lvl":"30","coins":3031,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":12,"lvl":"30","coins":3118,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":12,"lvl":"30","coins":3705,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":12,"lvl":"30","coins":4068,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":12,"lvl":"31","energy40":100,"coins":5391}
+{"day":12,"lvl":"31","energy40":200,"coins":1619}
+{"day":12,"lvl":"31","energy40":410,"coins":3696}
+{"day":12,"lvl":"31","energy40":820,"coins":6647}
+{"day":13,"lvl":"31","energy40":100,"coins":1291}
+{"day":13,"lvl":"31","energy40":200,"coins":2646}
+{"day":13,"lvl":"31","energy40":410,"coins":4937}
+{"day":13,"lvl":"31","energy40":820,"coins":5441}
+{"day":13,"lvl":"31","energy40":1650,"coins":5763}
+{"day":14,"lvl":"32","coins":818,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":14,"lvl":"32","coins":960,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":14,"lvl":"32","coins":1752,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":14,"lvl":"32","energy40":110,"coins":3773}
+{"day":14,"lvl":"32","coins":3104,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":14,"lvl":"32","energy40":210,"coins":3647}
+{"day":14,"lvl":"32","coins":3756,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":14,"lvl":"32","energy40":420,"coins":4254}
+{"day":14,"lvl":"32","coins":5139,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":14,"lvl":"32","coins":6653,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"32","energy40":110,"coins":9097}
+{"day":15,"lvl":"32","energy40":210,"coins":9762}
+{"day":15,"lvl":"32","energy40":420,"coins":5215}
+{"day":15,"lvl":"32","coins":4810,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"32","coins":7284,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"32","coins":7947,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"32","energy40":840,"coins":8807}
+{"day":15,"lvl":"32","coins":7993,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"32","coins":10700,"offered":["Free","10500 coins","Free","10500 coins","Free","10500 coins","Free","10500 coins"],"chose":"10500 coins"}
+{"day":15,"lvl":"32","coins":312,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"32","coins":3473,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"33","coins":5071,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"33","coins":5191,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":15,"lvl":"33","energy40":1700,"coins":6401}
+{"day":16,"lvl":"33","coins":7757,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":9143,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":9221,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":9451,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":11600,"offered":["Free","10750 coins","Free","Free","10750 coins","Free","10750 coins","Free"],"chose":"10750 coins"}
+{"day":16,"lvl":"33","coins":1710,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":2176,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","energy40":110,"coins":2636}
+{"day":16,"lvl":"33","coins":3747,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":4373,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","energy40":220,"coins":4559}
+{"day":16,"lvl":"33","energy40":430,"coins":5401}
+{"day":16,"lvl":"33","coins":5571,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":6574,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","energy40":860,"coins":7154}
+{"day":16,"lvl":"33","coins":6930,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":8161,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","energy40":1700,"coins":8374}
+{"day":16,"lvl":"33","coins":6724,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":9059,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":9789,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":10100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":16,"lvl":"33","coins":10100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":12100,"offered":["Free","10750 coins","Free","Free","10750 coins","Free","10750 coins","Free"],"chose":"10750 coins"}
+{"day":17,"lvl":"33","coins":2140,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":2230,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":2406,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":4140,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":5596,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":5929,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":6025,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","energy40":110,"coins":6883}
+{"day":17,"lvl":"33","coins":6782,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"33","coins":7272,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":17,"lvl":"34","energy40":220,"coins":8918}
+{"day":17,"lvl":"34","energy40":440,"coins":10600}
+{"day":17,"lvl":"34","energy40":880,"coins":3246}
+{"day":18,"lvl":"34","energy40":110,"coins":5487}
+{"day":18,"lvl":"34","energy40":220,"coins":8739}
+{"day":18,"lvl":"34","energy40":440,"coins":12400}
+{"day":18,"lvl":"34","energy40":880,"coins":3126}
+{"day":19,"lvl":"34","energy40":110,"coins":5687}
+{"day":19,"lvl":"34","energy40":220,"coins":9233}
+{"day":19,"lvl":"34","energy40":440,"coins":12200}
+{"day":19,"lvl":"35","coins":1617,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":19,"lvl":"35","coins":1806,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":3923,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":4480,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":5192,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","energy40":110,"coins":5403}
+{"day":20,"lvl":"35","coins":5346,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":8594,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":8839,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","energy40":230,"coins":9740}
+{"day":20,"lvl":"35","coins":9647,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","energy40":450,"coins":10400}
+{"day":20,"lvl":"35","coins":9919,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":10200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","energy40":900,"coins":11000}
+{"day":20,"lvl":"35","coins":10100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":11900,"offered":["Free","Free","Free","11250 coins","Free","11250 coins","Free","11250 coins"],"chose":"11250 coins"}
+{"day":20,"lvl":"35","coins":702,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":2616,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":3281,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":20,"lvl":"35","coins":3650,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":5760,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":5978,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":6077,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":6164,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":6467,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":9524,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":10300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":10400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","energy40":110,"coins":11400}
+{"day":21,"lvl":"35","coins":11500,"offered":["Free","Free","Free","Free","11250 coins","Free","11250 coins","Free"],"chose":"11250 coins"}
+{"day":21,"lvl":"35","coins":2194,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"35","coins":2785,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"36","energy40":230,"coins":3481}
+{"day":21,"lvl":"36","coins":639,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"36","coins":820,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"36","energy40":460,"coins":1629}
+{"day":21,"lvl":"36","coins":2555,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"36","coins":2594,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"36","energy40":920,"coins":2769}
+{"day":21,"lvl":"36","coins":2502,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":21,"lvl":"36","coins":5669,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":4498,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":4588,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","energy40":110,"coins":4789}
+{"day":22,"lvl":"36","coins":4685,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":8863,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":9761,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":11000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":11100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":12300,"offered":["Free","Free","Free","Free","Free","11500 coins","Free","11500 coins"],"chose":"11500 coins"}
+{"day":22,"lvl":"36","coins":1456,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","energy40":230,"coins":1480}
+{"day":22,"lvl":"36","coins":1274,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":2611,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","energy40":460,"coins":2629}
+{"day":22,"lvl":"36","coins":2199,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":3673,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","energy40":920,"coins":3691}
+{"day":22,"lvl":"36","coins":2789,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","coins":4059,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":22,"lvl":"36","energy40":1850,"coins":7014}
+{"day":23,"lvl":"36","coins":1608,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"36","coins":1850,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"36","coins":2022,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"36","coins":2449,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"36","energy40":110,"coins":3427}
+{"day":23,"lvl":"36","coins":3338,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"36","coins":3969,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"36","coins":5188,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"36","coins":6945,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":23,"lvl":"37","energy40":240,"coins":8545}
+{"day":23,"lvl":"37","energy40":470,"coins":10700}
+{"day":23,"lvl":"37","energy40":940,"coins":11800}
+{"day":24,"lvl":"37","energy40":120,"coins":11200}
+{"day":24,"lvl":"37","energy40":240,"coins":13400}
+{"day":24,"lvl":"37","energy40":470,"coins":14300}
+{"day":24,"lvl":"37","energy40":940,"coins":15100}
+{"day":25,"lvl":"37","energy40":120,"coins":6643}
+{"day":25,"lvl":"37","energy40":240,"coins":6988}
+{"day":25,"lvl":"38","energy40":480,"coins":15100}
+{"day":25,"lvl":"38","coins":1299,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":25,"lvl":"38","coins":2171,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":25,"lvl":"38","coins":2261,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":3182,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":5457,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":6412,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":6625,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":6718,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":8590,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","energy40":120,"coins":8681}
+{"day":26,"lvl":"38","coins":10200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":12500,"offered":["Free","Free","Free","Free","Free","12000 coins","Free","Free"],"chose":"12000 coins"}
+{"day":26,"lvl":"38","energy40":240,"coins":12700}
+{"day":26,"lvl":"38","coins":12500,"offered":["Free","Free","Free","Free","Free","Free","12000 coins","Free"],"chose":"12000 coins"}
+{"day":26,"lvl":"38","coins":13800,"offered":["Free","Free","Free","Free","Free","12000 coins","Free","Free"],"chose":"12000 coins"}
+{"day":26,"lvl":"38","energy40":480,"coins":15100}
+{"day":26,"lvl":"38","coins":16300,"offered":["Free","Free","Free","Free","Free","12000 coins","Free","Free"],"chose":"12000 coins"}
+{"day":26,"lvl":"38","energy40":960,"coins":16500}
+{"day":26,"lvl":"38","coins":16400,"offered":["Free","Free","Free","Free","Free","12000 coins","Free","Free"],"chose":"12000 coins"}
+{"day":26,"lvl":"38","coins":18600,"offered":["Free","Free","Free","Free","Free","12000 coins","Free","Free"],"chose":"12000 coins"}
+{"day":26,"lvl":"38","coins":20100,"offered":["Free","12000 coins","Free","Free","Free","Free","Free","12000 coins"],"chose":"12000 coins"}
+{"day":26,"lvl":"38","coins":9425,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":9549,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","coins":10200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":26,"lvl":"38","energy40":1900,"coins":10200}
+{"day":27,"lvl":"38","coins":9955,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"38","coins":10900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"38","coins":11000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"38","coins":11300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"38","coins":11400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"38","coins":11900,"offered":["Free","Free","Free","Free","Free","Free","12000 coins","Free"]}
+{"day":27,"lvl":"38","coins":12800,"offered":["Free","Free","Free","Free","Free","12000 coins","Free","Free"],"chose":"12000 coins"}
+{"day":27,"lvl":"39","coins":14200,"offered":["Free","Free","Free","Free","Free","12250 coins","Free","Free"],"chose":"12250 coins"}
+{"day":27,"lvl":"39","coins":14500,"offered":["Free","Free","Free","Free","Free","12250 coins","Free","Free"],"chose":"12250 coins"}
+{"day":27,"lvl":"39","coins":15800,"offered":["Free","Free","Free","Free","Free","12250 coins","Free","Free"],"chose":"12250 coins"}
+{"day":27,"lvl":"39","coins":17700,"offered":["Free","Free","Free","Free","Free","12250 coins","Free","Free"],"chose":"12250 coins"}
+{"day":27,"lvl":"39","coins":6533,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":6699,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":6894,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":7566,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":7825,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":7938,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":8714,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","energy40":120,"coins":8714}
+{"day":27,"lvl":"39","coins":8794,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":9014,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","energy40":250,"coins":9020}
+{"day":27,"lvl":"39","coins":10600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":12100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","coins":13000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":27,"lvl":"39","energy40":490,"coins":13300}
+{"day":27,"lvl":"39","coins":12800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":14300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":15400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":15500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":15900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":17200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","energy40":120,"coins":18400}
+{"day":28,"lvl":"39","coins":19200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":20700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":22500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","energy40":250,"coins":24400}
+{"day":28,"lvl":"39","coins":24200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":24200,"offered":["Free","24500 coins","Free","24500 coins","Free","24500 coins","Free","24500 coins"]}
+{"day":28,"lvl":"39","coins":26200,"offered":["Free","24500 coins","Free","24500 coins","Free","24500 coins","Free","24500 coins"],"chose":"24500 coins"}
+{"day":28,"lvl":"39","coins":2765,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","energy40":490,"coins":2819}
+{"day":28,"lvl":"39","coins":2401,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":3089,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":3513,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":5713,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":5967,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","coins":6061,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":28,"lvl":"39","energy40":980,"coins":6339}
+{"day":28,"lvl":"39","coins":5425,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":29,"lvl":"39","coins":8334,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":29,"lvl":"39","coins":8613,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":29,"lvl":"39","coins":8885,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":29,"lvl":"39","coins":8969,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":29,"lvl":"39","coins":9250,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":29,"lvl":"40","energy40":130,"coins":5729}
+{"day":29,"lvl":"40","energy40":250,"coins":7207}
+{"day":29,"lvl":"40","energy40":500,"coins":8899}
+{"day":29,"lvl":"40","energy40":1000,"coins":8750}
+{"day":29,"lvl":"40","energy40":2000,"coins":8954}
+{"day":30,"lvl":"40","energy40":130,"coins":5537}
+{"day":30,"lvl":"40","energy40":250,"coins":9760}
+{"day":30,"lvl":"40","energy40":500,"coins":14400}
+{"day":30,"lvl":"40","energy40":1000,"coins":14700}
+{"day":30,"lvl":"40","energy40":2000,"coins":13800}
+{"day":31,"lvl":"41","energy40":130,"coins":7272}
+{"day":31,"lvl":"41","energy40":250,"coins":7238}
+{"day":31,"lvl":"41","energy40":510,"coins":11700}
+{"day":31,"lvl":"41","energy40":1000,"coins":15400}
+{"day":31,"lvl":"41","energy40":2050,"coins":14500}
+{"day":32,"lvl":"41","coins":623,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":32,"lvl":"41","coins":1034,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":32,"lvl":"41","coins":1125,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":32,"lvl":"41","coins":1451,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":32,"lvl":"41","coins":1671,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":32,"lvl":"41","energy40":130,"coins":5786}
+{"day":32,"lvl":"41","energy40":250,"coins":5731}
+{"day":32,"lvl":"41","energy40":510,"coins":5585}
+{"day":32,"lvl":"41","energy40":1000,"coins":5168}
+{"day":32,"lvl":"41","energy40":2050,"coins":8255}
+{"day":33,"lvl":"42","coins":1332,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","energy40":130,"coins":1419}
+{"day":33,"lvl":"42","coins":1307,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":3679,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":4653,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":6326,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","energy40":260,"coins":6447}
+{"day":33,"lvl":"42","coins":6187,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":6665,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":9227,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":11200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":11700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":12200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":12500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","coins":12700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","energy40":520,"coins":12800}
+{"day":33,"lvl":"42","coins":12400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":33,"lvl":"42","energy40":1050,"coins":12800}
+{"day":33,"lvl":"42","coins":11800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":14300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":15300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":15600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":15700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":15900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":16200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":16200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","energy40":130,"coins":16200}
+{"day":34,"lvl":"42","coins":16600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","energy40":260,"coins":16800}
+{"day":34,"lvl":"42","coins":16600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":16600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":18500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":20200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":2000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":3042,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":3414,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":3498,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","coins":3594,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"42","energy40":520,"coins":3609}
+{"day":34,"lvl":"42","coins":3119,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","coins":3822,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","coins":4026,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","energy40":1050,"coins":4035}
+{"day":34,"lvl":"43","coins":3056,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","coins":5925,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","coins":6846,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","coins":7051,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","coins":7565,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":34,"lvl":"43","energy40":2100,"coins":7667}
+{"day":34,"lvl":"43","coins":6191,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":8572,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":9696,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":9915,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":10000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","energy40":130,"coins":10700}
+{"day":35,"lvl":"43","coins":10700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":14400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":15200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":15300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":15900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","energy40":270,"coins":16000}
+{"day":35,"lvl":"43","coins":16200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":18000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":19800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":20100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":20300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","energy40":530,"coins":20500}
+{"day":35,"lvl":"43","coins":20000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":25300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":25500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":26200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":26400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":35,"lvl":"43","coins":26600,"offered":["Free","26500 coins","Free","26500 coins","Free","26500 coins","Free","26500 coins"]}
+{"day":35,"lvl":"43","energy40":1050,"coins":26700}
+{"day":35,"lvl":"43","coins":25600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":29100,"offered":["Free","26500 coins","Free","26500 coins","Free","26500 coins","Free","26500 coins"],"chose":"26500 coins"}
+{"day":36,"lvl":"43","coins":3023,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":3465,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":3633,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","energy40":130,"coins":3685}
+{"day":36,"lvl":"43","coins":3635,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":3686,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","energy40":270,"coins":3704}
+{"day":36,"lvl":"43","energy40":530,"coins":3547}
+{"day":36,"lvl":"43","coins":3669,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":4269,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":7744,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":10200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":10600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","energy40":1050,"coins":10700}
+{"day":36,"lvl":"43","coins":9696,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","coins":9744,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"43","energy40":2100,"coins":9753}
+{"day":36,"lvl":"44","coins":5429,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":36,"lvl":"44","coins":8972,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":5120,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":6094,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":6142,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":6206,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","energy40":140,"coins":6209}
+{"day":37,"lvl":"44","coins":8766,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","energy40":270,"coins":8793}
+{"day":37,"lvl":"44","coins":8541,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":12300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":13600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":13700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","energy40":540,"coins":14100}
+{"day":37,"lvl":"44","coins":13700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":14900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","energy40":1100,"coins":14900}
+{"day":37,"lvl":"44","energy40":2150,"coins":14500}
+{"day":37,"lvl":"44","coins":12400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":14400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":17000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":18100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","coins":22900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":37,"lvl":"44","energy40":4300,"coins":23000}
+{"day":38,"lvl":"44","coins":702,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":1051,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","energy40":140,"coins":1111}
+{"day":38,"lvl":"44","coins":1222,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":1646,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":3054,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":4147,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":4903,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","energy40":270,"coins":5085}
+{"day":38,"lvl":"44","coins":4963,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":7527,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":7715,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"44","coins":9021,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"45","coins":9673,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"45","coins":10500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"45","energy40":550,"coins":10600}
+{"day":38,"lvl":"45","coins":10000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":38,"lvl":"45","coins":10400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":12100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":13700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":14300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":14500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":14700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":15600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":16500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":20100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","energy40":140,"coins":21400}
+{"day":39,"lvl":"45","coins":22000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":28000,"offered":["Free","27500 coins","Free","27500 coins","Free","27500 coins","Free","27500 coins"],"chose":"27500 coins"}
+{"day":39,"lvl":"45","coins":730,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":1795,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":2081,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","energy40":280,"coins":3700}
+{"day":39,"lvl":"45","coins":3462,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":3804,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","energy40":550,"coins":3816}
+{"day":39,"lvl":"45","coins":3574,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","energy40":1100,"coins":3833}
+{"day":39,"lvl":"45","coins":2853,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":4635,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":5820,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":6490,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","energy40":2200,"coins":6650}
+{"day":39,"lvl":"45","coins":4709,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":7549,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":10800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":11000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":11100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":39,"lvl":"45","coins":11800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":14900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":15000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":15700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":15900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":16200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":16400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":17500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":17900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":18600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","energy40":140,"coins":18700}
+{"day":40,"lvl":"45","coins":18600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"45","coins":20500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":24000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":24200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":24400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":24800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":25700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","energy40":280,"coins":25900}
+{"day":40,"lvl":"46","coins":25600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":26000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":30300,"offered":["Free","28000 coins","Free","28000 coins","Free","28000 coins","Free","28000 coins"],"chose":"28000 coins"}
+{"day":40,"lvl":"46","coins":2677,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","energy40":560,"coins":3689}
+{"day":40,"lvl":"46","coins":3500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":5723,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":7474,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":7959,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":8233,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","coins":8554,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":40,"lvl":"46","energy40":1100,"coins":9504}
+{"day":41,"lvl":"46","coins":9684,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":13200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":13400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":14900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":15200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":15600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":15800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","energy40":140,"coins":15800}
+{"day":41,"lvl":"46","coins":16700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":17000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":17200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","energy40":280,"coins":17200}
+{"day":41,"lvl":"46","coins":20000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":21500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":22200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":22600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","energy40":560,"coins":22600}
+{"day":41,"lvl":"46","coins":22300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","energy40":1100,"coins":22400}
+{"day":41,"lvl":"46","coins":21900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":22200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":25900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":26100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":26300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":26700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","energy40":2250,"coins":26800}
+{"day":41,"lvl":"46","coins":25200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":25900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","energy40":4500,"coins":26000}
+{"day":41,"lvl":"46","coins":24000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":25300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":25600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":26000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":41,"lvl":"46","coins":26400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"46","coins":29200,"offered":["Free","28000 coins","Free","28000 coins","Free","Free","28000 coins","Free"],"chose":"28000 coins"}
+{"day":42,"lvl":"46","coins":29400,"offered":["Free","28000 coins","Free","28000 coins","Free","Free","28000 coins","Free"],"chose":"28000 coins"}
+{"day":42,"lvl":"47","coins":31800,"offered":["Free","Free","28500 coins","Free","Free","28500 coins","Free","28500 coins"],"chose":"28500 coins"}
+{"day":42,"lvl":"47","coins":3622,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":3918,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":4002,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":4450,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","energy40":140,"coins":4588}
+{"day":42,"lvl":"47","coins":4752,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":5399,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":8093,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":8436,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":8613,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":8978,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","energy40":290,"coins":9008}
+{"day":42,"lvl":"47","coins":9030,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":10600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":13200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":13400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","energy40":570,"coins":13800}
+{"day":42,"lvl":"47","coins":13400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":13900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","energy40":1150,"coins":14000}
+{"day":42,"lvl":"47","coins":12900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","energy40":2300,"coins":13000}
+{"day":42,"lvl":"47","coins":10700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":11600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":12200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":14500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":15900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":16600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":17000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":17400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","coins":17700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":42,"lvl":"47","energy40":4550,"coins":17900}
+{"day":43,"lvl":"47","coins":14300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":15600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":18500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":18600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":19200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":19300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":20400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":21000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":24000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":25300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":25700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":26300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","energy40":140,"coins":26400}
+{"day":43,"lvl":"47","coins":26400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":27800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":29700,"offered":["Free","28500 coins","Free","Free","Free","28500 coins","Free","28500 coins"],"chose":"28500 coins"}
+{"day":43,"lvl":"47","coins":1648,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":1953,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":2252,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","energy40":290,"coins":3201}
+{"day":43,"lvl":"47","coins":2911,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":3541,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":5777,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":8509,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":8830,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"47","coins":9595,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"48","coins":10400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"48","coins":10700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"48","coins":10900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":43,"lvl":"48","energy40":580,"coins":10900}
+{"day":44,"lvl":"48","coins":12600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":14200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":14500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":14800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":15200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":16200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":17300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":17900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":21700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":21800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":22300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":22700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":23100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":23300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","energy40":150,"coins":23600}
+{"day":44,"lvl":"48","coins":23500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":24300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","energy40":290,"coins":24400}
+{"day":44,"lvl":"48","coins":26700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":29300,"offered":["Free","29000 coins","Free","Free","Free","29000 coins","Free","29000 coins"],"chose":"29000 coins"}
+{"day":44,"lvl":"48","coins":29500,"offered":["Free","Free","Free","Free","29000 coins","Free","29000 coins","Free"],"chose":"29000 coins"}
+{"day":44,"lvl":"48","coins":878,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":1234,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":2275,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":3506,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":3729,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":4497,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","energy40":580,"coins":4560}
+{"day":44,"lvl":"48","coins":4293,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":6905,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":8190,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":8444,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":9403,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":9675,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":10100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","energy40":1150,"coins":10200}
+{"day":44,"lvl":"48","coins":9332,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","energy40":2300,"coins":9484}
+{"day":44,"lvl":"48","coins":7427,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":7823,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":44,"lvl":"48","coins":7889,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"48","coins":11400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"48","coins":12000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"48","coins":12600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"48","coins":13100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"48","coins":14000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"48","coins":14100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"48","coins":14800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","energy40":150,"coins":16700}
+{"day":45,"lvl":"49","coins":16600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":18700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":21100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":21400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":22000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","energy40":300,"coins":22600}
+{"day":45,"lvl":"49","coins":22300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":2151,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":2407,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":2654,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":2952,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":2997,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","energy40":590,"coins":3000}
+{"day":45,"lvl":"49","coins":3409,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":6137,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":7157,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":7554,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":8019,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","coins":8460,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":45,"lvl":"49","energy40":1200,"coins":8475}
+{"day":45,"lvl":"49","coins":7305,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":11300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":12000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":12400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":12500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":12700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":13100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":13300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":13700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":15200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":15300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":18300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":18500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":18800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":19400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","energy40":150,"coins":19500}
+{"day":46,"lvl":"49","coins":19300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":20000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":23100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":23500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":23600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":23800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":24100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","energy40":300,"coins":24800}
+{"day":46,"lvl":"49","coins":24700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":24800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":28000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":31200,"offered":["Free","Free","Free","Free","Free","29500 coins","Free","29500 coins"],"chose":"29500 coins"}
+{"day":46,"lvl":"49","coins":1796,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","coins":3178,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":46,"lvl":"49","energy40":590,"coins":3276}
+{"day":46,"lvl":"49","coins":2943,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"49","coins":4678,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"49","coins":6327,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"49","coins":9810,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"49","coins":10100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"49","coins":10200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":11700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":12300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":13300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":13400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","energy40":150,"coins":13400}
+{"day":47,"lvl":"50","coins":13900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":14200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":16500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":18900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":19100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":19800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":19900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":20600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":21200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","energy40":300,"coins":21300}
+{"day":47,"lvl":"50","coins":21900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","energy40":600,"coins":22100}
+{"day":47,"lvl":"50","coins":21600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":23700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":26100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":26300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","energy40":1200,"coins":26900}
+{"day":47,"lvl":"50","coins":25800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":29000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":30400,"offered":["Free","Free","Free","Free","Free","Free","30000 coins","Free"],"chose":"30000 coins"}
+{"day":47,"lvl":"50","coins":30500,"offered":["Free","Free","Free","Free","Free","Free","30000 coins","Free"],"chose":"30000 coins"}
+{"day":47,"lvl":"50","energy40":2400,"coins":32300}
+{"day":47,"lvl":"50","coins":29900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":47,"lvl":"50","coins":31200,"offered":["Free","Free","Free","Free","Free","30000 coins","Free","Free"],"chose":"30000 coins"}
+{"day":47,"lvl":"50","energy40":4800,"coins":31200}
+{"day":48,"lvl":"50","coins":28900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":29000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":30200,"offered":["Free","Free","Free","Free","Free","30000 coins","Free","Free"],"chose":"30000 coins"}
+{"day":48,"lvl":"50","coins":465,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":1004,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":1492,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":1531,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":2911,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","energy40":150,"coins":3001}
+{"day":48,"lvl":"50","coins":3415,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":8007,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":8109,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":9351,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","energy40":300,"coins":9400}
+{"day":48,"lvl":"50","coins":9336,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","energy40":600,"coins":9683}
+{"day":48,"lvl":"50","coins":9104,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","energy40":1200,"coins":9167}
+{"day":48,"lvl":"50","coins":7991,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":8803,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":9174,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","energy40":2400,"coins":9201}
+{"day":48,"lvl":"50","coins":7284,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":8938,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":10200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":10800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":11000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":15400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":16600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":16700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"50","coins":17000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"51","coins":18800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"51","coins":19100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"51","coins":20000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":48,"lvl":"51","energy40":4900,"coins":20100}
+{"day":48,"lvl":"51","coins":15200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":18900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":20200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":20300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":21200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":21400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":22000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":22700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":22800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":23000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":23600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":23700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":25700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":27000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":27500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":27600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":27800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","energy40":150,"coins":28500}
+{"day":49,"lvl":"51","coins":28800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":31500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":31600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":33000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":33200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":33900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","energy40":310,"coins":34000}
+{"day":49,"lvl":"51","coins":34600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":36200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":39000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":39600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","energy40":610,"coins":39800}
+{"day":49,"lvl":"51","coins":40100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","coins":40200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":49,"lvl":"51","energy40":1200,"coins":40200}
+{"day":49,"lvl":"51","coins":39000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":42300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":42400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":43800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":44600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":45300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":1222,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","energy40":150,"coins":1339}
+{"day":50,"lvl":"51","coins":1858,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":2831,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":7960,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":8597,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":9087,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":9135,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":9177,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":11000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","energy40":230,"coins":11100}
+{"day":50,"lvl":"51","coins":11000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":11800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":13100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":13200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":13700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":14000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":14400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":18800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":19700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":20600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":21300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","energy40":230,"coins":21400}
+{"day":50,"lvl":"51","coins":21300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":50,"lvl":"51","coins":22000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"51","coins":23700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":24600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":27300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":27400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":27900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":28000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":28300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":29000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","energy40":120,"coins":29000}
+{"day":51,"lvl":"52","coins":29100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":31700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":34400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":34600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","energy40":230,"coins":34700}
+{"day":51,"lvl":"52","coins":34500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":37800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":38000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":41100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":41500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":41600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":42000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":42000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","energy40":470,"coins":42100}
+{"day":51,"lvl":"52","coins":41600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":41800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":42800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":43000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","energy40":930,"coins":43000}
+{"day":51,"lvl":"52","coins":42700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","energy40":1850,"coins":43000}
+{"day":51,"lvl":"52","coins":41200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":41400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","energy40":3700,"coins":41500}
+{"day":51,"lvl":"52","coins":37800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":38200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":42600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":43900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":44000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":44800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":45600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","coins":46600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":51,"lvl":"52","energy40":7450,"coins":46800}
+{"day":51,"lvl":"52","coins":39500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":44500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":20300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":20500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":20800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":20800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":21500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":25100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":25200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":27500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":27600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":27700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","energy40":120,"coins":27700}
+{"day":52,"lvl":"52","coins":28200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","energy40":230,"coins":29500}
+{"day":52,"lvl":"52","coins":29200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":34000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":34100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":34600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":35400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":35700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":35800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":36200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":36500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":36900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":37000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","energy40":470,"coins":37000}
+{"day":52,"lvl":"52","coins":37200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":40100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"52","coins":42600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":44200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":44400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":46000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","energy40":950,"coins":46200}
+{"day":52,"lvl":"53","coins":45300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":45900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","energy40":1900,"coins":45900}
+{"day":52,"lvl":"53","coins":44000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":44300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":44400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":44500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","energy40":3800,"coins":45400}
+{"day":52,"lvl":"53","energy40":7550,"coins":41700}
+{"day":52,"lvl":"53","coins":34800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":52,"lvl":"53","coins":35000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":38400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":39000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":40600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":40700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":41500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":41700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":42600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":42700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":42700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":43400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","energy40":120,"coins":43500}
+{"day":53,"lvl":"53","coins":43600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":43900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","energy40":240,"coins":43900}
+{"day":53,"lvl":"53","coins":43700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":44200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","energy40":470,"coins":44200}
+{"day":53,"lvl":"53","coins":43800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","energy40":950,"coins":43900}
+{"day":53,"lvl":"53","coins":43000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","energy40":1900,"coins":43200}
+{"day":53,"lvl":"53","coins":41300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":41600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","energy40":3800,"coins":42000}
+{"day":53,"lvl":"53","coins":38200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":39000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":39000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","energy40":7550,"coins":39000}
+{"day":53,"lvl":"53","coins":31700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":34400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":34500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":35800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":35800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":36700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":42100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":42200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":42500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":42900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":43400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":43700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":47200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":378,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":510,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":53,"lvl":"53","coins":1022,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":6642,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":6886,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":7175,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":7277,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":7760,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":7883,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":8173,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":8297,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":9155,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":9423,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":9729,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":10200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","energy40":120,"coins":10200}
+{"day":54,"lvl":"53","coins":10300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"53","coins":12700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":16000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":16300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":16600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":17300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","energy40":240,"coins":17800}
+{"day":54,"lvl":"54","coins":17600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":22000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":22100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":23400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":24200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":24400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":24800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":25100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":25200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","energy40":480,"coins":25500}
+{"day":54,"lvl":"54","coins":25000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":25100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":27400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":28800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":29800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":30100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","energy40":960,"coins":30100}
+{"day":54,"lvl":"54","coins":29100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":54,"lvl":"54","coins":29400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":32300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":32400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":33900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":34100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":34200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":34600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":38500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":38600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":39000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","energy40":120,"coins":39000}
+{"day":55,"lvl":"54","coins":39100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":39400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":44600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":44700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":47600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":48000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":48900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":49100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","energy40":240,"coins":49100}
+{"day":55,"lvl":"54","coins":48900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":49200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":51500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":51500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":52900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":53300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":53900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","energy40":480,"coins":54000}
+{"day":55,"lvl":"54","coins":53500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","energy40":960,"coins":53600}
+{"day":55,"lvl":"54","coins":52900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":55,"lvl":"54","coins":53200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":55700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":55700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":55800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":58700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":59500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":59600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":59700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":60000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":60800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":62800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":62900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":62900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":64300,"offered":["Free","64000 coins","Free","64000 coins","Free","64000 coins","Free","64000 coins"],"chose":"64000 coins"}
+{"day":56,"lvl":"54","coins":717,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":756,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","energy40":120,"coins":806}
+{"day":56,"lvl":"54","coins":956,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":4376,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"54","coins":5550,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"55","coins":6983,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"55","coins":7671,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"55","energy40":240,"coins":8723}
+{"day":56,"lvl":"55","coins":8489,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"55","coins":12700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"55","coins":14800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":56,"lvl":"55","energy40":490,"coins":14800}
+{"day":56,"lvl":"55","coins":15500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":18200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":19800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":20200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":20400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":20500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":21400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":21600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":21800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":22600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","energy40":120,"coins":23000}
+{"day":57,"lvl":"55","coins":22900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":23000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":23200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":25300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":27400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","energy40":240,"coins":27400}
+{"day":57,"lvl":"55","coins":27200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":27300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":30800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":32200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":32900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":33400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":34400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":34900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","energy40":490,"coins":34900}
+{"day":57,"lvl":"55","coins":34400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","energy40":980,"coins":34500}
+{"day":57,"lvl":"55","coins":34600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","energy40":1950,"coins":34600}
+{"day":57,"lvl":"55","coins":32700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":33300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","energy40":3900,"coins":33600}
+{"day":57,"lvl":"55","coins":29700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":29800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":30500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":30700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":33600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":33700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":35200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","coins":35300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":57,"lvl":"55","energy40":7800,"coins":35400}
+{"day":57,"lvl":"55","coins":28800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":31300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":31400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":32900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":33000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":33300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":34500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":34600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":35300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","energy40":120,"coins":35400}
+{"day":58,"lvl":"55","coins":35300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":39300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":40200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":40400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":40700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","energy40":240,"coins":40700}
+{"day":58,"lvl":"55","coins":40500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":40900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":44700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"55","coins":44700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":48700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":48900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":49000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":49000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":49600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","energy40":500,"coins":49600}
+{"day":58,"lvl":"56","energy40":990,"coins":49200}
+{"day":58,"lvl":"56","coins":48500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":48600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":48800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","energy40":2000,"coins":48900}
+{"day":58,"lvl":"56","coins":50400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":52100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":52800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":53200,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","coins":53300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":58,"lvl":"56","energy40":3950,"coins":53700}
+{"day":59,"lvl":"56","coins":53500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":27700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":28400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":28600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":29900,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":30800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","energy40":120,"coins":30800}
+{"day":59,"lvl":"56","coins":31000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":31400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","energy40":250,"coins":31300}
+{"day":59,"lvl":"56","coins":31600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":32000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","energy40":500,"coins":32800}
+{"day":59,"lvl":"56","coins":32300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":32600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":34000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":35700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":35800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":37400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":37500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":37700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":38000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","energy40":990,"coins":38000}
+{"day":59,"lvl":"56","coins":37000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":41500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":41600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":41600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":42300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":42800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":43000,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":43100,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":43400,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":43700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":44500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":44700,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":45500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","energy40":2000,"coins":45600}
+{"day":59,"lvl":"56","coins":43600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":44500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":46600,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":49300,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":49500,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":49800,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":910,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":980,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":59,"lvl":"56","coins":1023,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":60,"lvl":"56","coins":3643,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":60,"lvl":"56","coins":4979,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}
+{"day":60,"lvl":"56","coins":5490,"offered":["Free","Free","Free","Free","Free","Free","Free","Free"]}

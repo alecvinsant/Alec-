@@ -1,0 +1,405 @@
+{"day":0,"min":210,"why":"idle:out of energy"}
+{"day":0,"min":270,"why":"idle:out of energy"}
+{"day":0,"min":240,"why":"idle:out of energy"}
+{"day":1,"min":720,"why":"idle:out of energy"}
+{"day":1,"min":210,"why":"idle:out of energy"}
+{"day":1,"min":270,"why":"idle:out of energy"}
+{"day":1,"min":240,"why":"idle:out of energy"}
+{"day":2,"min":720,"why":"idle:out of energy"}
+{"day":2,"min":210,"why":"idle:out of energy"}
+{"day":2,"min":270,"why":"idle:out of energy"}
+{"day":2,"min":240,"why":"idle:out of energy"}
+{"day":3,"min":720,"why":"idle:out of energy"}
+{"day":3,"min":210,"why":"idle:out of energy"}
+{"day":3,"min":270,"why":"idle:out of energy"}
+{"day":3,"min":240,"why":"idle:out of energy"}
+{"day":4,"min":720,"why":"idle:out of energy"}
+{"day":4,"min":210,"why":"idle:out of energy"}
+{"day":4,"min":270,"why":"idle:out of energy"}
+{"day":4,"min":240,"why":"idle:out of energy"}
+{"day":5,"min":720,"why":"idle:out of energy"}
+{"day":5,"min":210,"why":"idle:out of energy"}
+{"day":5,"min":270,"why":"idle:out of energy"}
+{"day":5,"min":240,"why":"idle:out of energy"}
+{"day":6,"min":720,"why":"idle:out of energy"}
+{"day":6,"min":210,"why":"idle:out of energy"}
+{"day":6,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":6,"min":240,"why":"idle:out of energy"}
+{"day":6,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":6,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":6,"min":180,"why":"idle:out of energy"}
+{"day":6,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":7,"min":690,"why":"idle:out of energy"}
+{"day":7,"min":210,"why":"idle:out of energy"}
+{"day":7,"min":270,"why":"idle:out of energy"}
+{"day":7,"min":240,"why":"idle:out of energy"}
+{"day":8,"min":720,"why":"idle:out of energy"}
+{"day":8,"min":210,"why":"idle:out of energy"}
+{"day":8,"min":270,"why":"idle:out of energy"}
+{"day":8,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":8,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":8,"min":180,"why":"idle:out of energy"}
+{"day":8,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":8,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":660,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":240,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":9,"min":120,"why":"idle:out of energy"}
+{"day":10,"min":720,"why":"idle:out of energy"}
+{"day":10,"min":210,"why":"idle:out of energy"}
+{"day":10,"min":270,"why":"idle:out of energy"}
+{"day":10,"min":240,"why":"idle:out of energy"}
+{"day":10,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":10,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":10,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":10,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":600,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":240,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":11,"min":120,"why":"idle:out of energy"}
+{"day":12,"min":720,"why":"idle:out of energy"}
+{"day":12,"min":30,"why":"idle:blocked: bake8(no crate),river7(no crate),wood7(no crate),tool6(no crate)"}
+{"day":12,"min":180,"why":"idle:out of energy"}
+{"day":12,"min":30,"why":"idle:blocked: bake8(no crate),farm8(no crate),cloth7(no crate),lamp6(no crate)"}
+{"day":12,"min":240,"why":"idle:out of energy"}
+{"day":12,"min":240,"why":"idle:out of energy"}
+{"day":12,"min":30,"why":"idle:blocked: tool6(no crate),farm7(no crate),bake6(no crate)"}
+{"day":13,"min":690,"why":"idle:out of energy"}
+{"day":13,"min":30,"why":"idle:blocked: seed7(no crate),cloth5(no crate),river7(no crate)"}
+{"day":13,"min":180,"why":"idle:blocked: seed7(no crate),cloth5(no crate),river7(no crate)"}
+{"day":13,"min":30,"why":"idle:blocked: seed7(no crate),cloth5(no crate),river7(no crate)"}
+{"day":13,"min":180,"why":"idle:blocked: seed7(no crate),cloth5(no crate),river7(no crate)"}
+{"day":13,"min":30,"why":"idle:blocked: seed8(no crate),lamp7(no crate),cloth5(no crate),river7(no crate)"}
+{"day":13,"min":30,"why":"idle:blocked: seed8(no crate),lamp7(no crate),cloth5(no crate),river7(no crate)"}
+{"day":13,"min":210,"why":"idle:out of energy"}
+{"day":13,"min":30,"why":"idle:blocked: seed6(no crate),river7(no crate)"}
+{"day":13,"min":30,"why":"idle:blocked: bake6(no crate),river7(no crate)"}
+{"day":13,"min":30,"why":"idle:blocked: river6(no crate),tool5(no crate),river7(no crate)"}
+{"day":13,"min":30,"why":"idle:blocked: post4(no crate),tool5(no crate),river7(no crate)"}
+{"day":13,"min":120,"why":"idle:out of energy"}
+{"day":14,"min":720,"why":"idle:out of energy"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":150,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":30,"why":"idle:blocked: tool5(no crate),bake6(no crate)"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":120,"why":"idle:out of energy"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":14,"min":180,"why":"idle:out of energy"}
+{"day":14,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":15,"min":690,"why":"idle:waiting: coins/timers"}
+{"day":15,"min":30,"why":"idle:blocked: tool7(no crate),lamp6(no crate)"}
+{"day":15,"min":30,"why":"idle:blocked: cloth7(no crate),cloth7(no crate),lamp6(no crate),lamp6(no crate)"}
+{"day":15,"min":150,"why":"idle:out of energy"}
+{"day":15,"min":30,"why":"idle:blocked: cloth7(no crate),tool7(no crate),river5(no crate)"}
+{"day":15,"min":240,"why":"idle:out of energy"}
+{"day":15,"min":30,"why":"idle:blocked: seed7(no crate),post6(no crate)"}
+{"day":15,"min":30,"why":"idle:blocked: seed7(no crate),post6(no crate),wood6(no crate)"}
+{"day":15,"min":180,"why":"idle:out of energy"}
+{"day":15,"min":30,"why":"idle:blocked: post7(no crate),tool5(no crate),river6(no crate),bake6(no crate)"}
+{"day":15,"min":30,"why":"idle:blocked: bake5(no crate),post7(no crate),tool5(no crate),river6(no crate)"}
+{"day":16,"min":660,"why":"idle:out of energy"}
+{"day":16,"min":30,"why":"idle:blocked: bake5(no crate),river6(no crate),wood6(no crate)"}
+{"day":16,"min":180,"why":"idle:blocked: bake5(no crate),river6(no crate),wood6(no crate)"}
+{"day":16,"min":30,"why":"idle:blocked: river7(no crate)"}
+{"day":16,"min":30,"why":"idle:blocked: farm5(no crate),river6(no crate),lamp6(no crate),cloth6(no crate)"}
+{"day":16,"min":30,"why":"idle:blocked: river7(no crate),bake6(no crate)"}
+{"day":16,"min":30,"why":"idle:blocked: river7(no crate),bake6(no crate),seed6(no crate)"}
+{"day":16,"min":30,"why":"idle:blocked: bake6(no crate),post7(no crate)"}
+{"day":16,"min":120,"why":"idle:out of energy"}
+{"day":16,"min":30,"why":"idle:blocked: tool7(no crate),post7(no crate)"}
+{"day":16,"min":210,"why":"idle:out of energy"}
+{"day":17,"min":720,"why":"idle:out of energy"}
+{"day":17,"min":30,"why":"idle:blocked: bake7(no crate),post7(no crate)"}
+{"day":17,"min":30,"why":"idle:blocked: seed7(no crate),tool5(no crate),post7(no crate)"}
+{"day":17,"min":150,"why":"idle:blocked: seed7(no crate),tool5(no crate),post7(no crate)"}
+{"day":17,"min":30,"why":"idle:blocked: tool7(no crate),post7(no crate)"}
+{"day":17,"min":30,"why":"idle:blocked: river6(no crate),post7(no crate)"}
+{"day":17,"min":210,"why":"idle:out of energy"}
+{"day":17,"min":240,"why":"idle:out of energy"}
+{"day":17,"min":30,"why":"idle:blocked: lamp8(no crate),bake7(no crate),river6(no crate),post7(no crate)"}
+{"day":18,"min":690,"why":"idle:out of energy"}
+{"day":18,"min":30,"why":"idle:blocked: seed7(no crate),post7(no crate)"}
+{"day":18,"min":180,"why":"idle:out of energy"}
+{"day":18,"min":270,"why":"idle:out of energy"}
+{"day":18,"min":30,"why":"idle:blocked: river7(no crate)"}
+{"day":18,"min":30,"why":"idle:blocked: lamp5(no crate),wood7(no crate),farm6(no crate)"}
+{"day":18,"min":30,"why":"idle:blocked: wood8(no crate),seed8(no crate),cloth8(no crate),lamp5(no crate),wood7(no crate),river6(no crate)"}
+{"day":18,"min":150,"why":"idle:out of energy"}
+{"day":18,"min":30,"why":"idle:blocked: wood8(no crate),seed8(no crate),cloth8(no crate),lamp5(no crate),river6(no crate)"}
+{"day":19,"min":690,"why":"idle:blocked: wood8(no crate),seed8(no crate),cloth8(no crate),lamp5(no crate),river6(no crate)"}
+{"day":19,"min":30,"why":"idle:blocked: lamp5(no crate)"}
+{"day":19,"min":180,"why":"idle:out of energy"}
+{"day":19,"min":270,"why":"idle:out of energy"}
+{"day":19,"min":240,"why":"idle:out of energy"}
+{"day":20,"min":720,"why":"idle:out of energy"}
+{"day":20,"min":30,"why":"idle:blocked: seed7(no crate)"}
+{"day":20,"min":180,"why":"idle:out of energy"}
+{"day":20,"min":30,"why":"idle:blocked: seed5(no crate),bake5(no crate),post7(no crate)"}
+{"day":20,"min":30,"why":"idle:blocked: tool7(no crate),post7(no crate)"}
+{"day":20,"min":30,"why":"idle:blocked: cloth7(no crate),seed6(no crate),post7(no crate)"}
+{"day":20,"min":180,"why":"idle:out of energy"}
+{"day":20,"min":240,"why":"idle:out of energy"}
+{"day":20,"min":30,"why":"idle:blocked: post7(no crate)"}
+{"day":21,"min":690,"why":"idle:out of energy"}
+{"day":21,"min":30,"why":"idle:blocked: cloth6(no crate),bake6(no crate)"}
+{"day":21,"min":30,"why":"idle:blocked: cloth7(no crate),post6(no crate)"}
+{"day":21,"min":150,"why":"idle:blocked: cloth7(no crate),post6(no crate)"}
+{"day":21,"min":270,"why":"idle:out of energy"}
+{"day":21,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":21,"min":30,"why":"idle:blocked: wood6(no crate),seed6(no crate),lamp6(no crate)"}
+{"day":21,"min":30,"why":"idle:blocked: bake5(no crate),post7(no crate)"}
+{"day":21,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":21,"min":30,"why":"idle:blocked: wood6(no crate)"}
+{"day":21,"min":30,"why":"idle:blocked: post7(no crate)"}
+{"day":21,"min":60,"why":"idle:out of energy"}
+{"day":21,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":21,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":660,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":30,"why":"idle:blocked: tool6(no crate)"}
+{"day":22,"min":150,"why":"idle:out of energy"}
+{"day":22,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":120,"why":"idle:out of energy"}
+{"day":22,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":22,"min":210,"why":"idle:waiting: coins/timers"}
+{"day":23,"min":720,"why":"idle:out of energy"}
+{"day":23,"min":30,"why":"idle:blocked: bake6(no crate),cloth6(no crate)"}
+{"day":23,"min":180,"why":"idle:out of energy"}
+{"day":23,"min":30,"why":"idle:blocked: lamp8(no crate),cloth8(no crate),post6(no crate),post7(no crate)"}
+{"day":23,"min":240,"why":"idle:out of energy"}
+{"day":23,"min":30,"why":"idle:blocked: cloth8(no crate),post7(no crate),river7(no crate)"}
+{"day":23,"min":30,"why":"idle:blocked: cloth8(no crate),post7(no crate),river7(no crate)"}
+{"day":23,"min":180,"why":"idle:out of energy"}
+{"day":23,"min":30,"why":"idle:blocked: wood8(no crate),river8(no crate),lamp8(no crate),post7(no crate)"}
+{"day":23,"min":30,"why":"idle:blocked: wood8(no crate),river8(no crate),lamp8(no crate),post7(no crate),tool6(no crate),cloth6(no crate)"}
+{"day":24,"min":660,"why":"idle:out of energy"}
+{"day":24,"min":30,"why":"idle:blocked: lamp8(no crate),post7(no crate)"}
+{"day":24,"min":30,"why":"idle:blocked: wood4(no crate),lamp8(no crate),post7(no crate)"}
+{"day":24,"min":150,"why":"idle:blocked: wood4(no crate),lamp8(no crate),post7(no crate)"}
+{"day":24,"min":30,"why":"idle:blocked: cloth7(no crate),seed6(no crate)"}
+{"day":24,"min":30,"why":"idle:blocked: seed6(no crate),lamp6(no crate)"}
+{"day":24,"min":30,"why":"idle:blocked: post5(no crate),seed6(no crate)"}
+{"day":24,"min":30,"why":"idle:blocked: wood7(no crate),lamp6(no crate),cloth6(no crate)"}
+{"day":24,"min":30,"why":"idle:blocked: wood7(no crate),lamp6(no crate),cloth7(no crate)"}
+{"day":24,"min":120,"why":"idle:out of energy"}
+{"day":24,"min":240,"why":"idle:out of energy"}
+{"day":25,"min":720,"why":"idle:out of energy"}
+{"day":25,"min":30,"why":"idle:blocked: tool6(no crate),cloth7(no crate),cloth7(no crate)"}
+{"day":25,"min":180,"why":"idle:out of energy"}
+{"day":25,"min":30,"why":"idle:blocked: tool7(no crate),farm6(no crate)"}
+{"day":25,"min":30,"why":"idle:blocked: bake5(no crate),tool7(no crate)"}
+{"day":25,"min":210,"why":"idle:blocked: bake5(no crate),tool7(no crate)"}
+{"day":25,"min":240,"why":"idle:out of energy"}
+{"day":26,"min":720,"why":"idle:out of energy"}
+{"day":26,"min":30,"why":"idle:blocked: post5(no crate),seed6(no crate),river6(no crate)"}
+{"day":26,"min":30,"why":"idle:blocked: lamp5(no crate),post5(no crate)"}
+{"day":26,"min":150,"why":"idle:out of energy"}
+{"day":26,"min":30,"why":"idle:blocked: river6(no crate),seed6(no crate)"}
+{"day":26,"min":30,"why":"idle:blocked: seed6(no crate),post6(no crate),seed6(no crate)"}
+{"day":26,"min":30,"why":"idle:blocked: seed6(no crate),post6(no crate)"}
+{"day":26,"min":30,"why":"idle:blocked: lamp5(no crate),cloth6(no crate),tool6(no crate),post6(no crate),lamp6(no crate)"}
+{"day":26,"min":30,"why":"idle:blocked: lamp6(no crate),tool5(no crate),seed6(no crate),tool6(no crate)"}
+{"day":26,"min":120,"why":"idle:out of energy"}
+{"day":26,"min":30,"why":"idle:blocked: river7(no crate),lamp5(no crate),tool6(no crate)"}
+{"day":26,"min":210,"why":"idle:blocked: river7(no crate),lamp5(no crate),tool6(no crate)"}
+{"day":26,"min":30,"why":"idle:blocked: farm7(no crate),river7(no crate),tool6(no crate)"}
+{"day":27,"min":690,"why":"idle:out of energy"}
+{"day":27,"min":30,"why":"idle:blocked: tool7(no crate),farm6(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: cloth6(no crate),farm6(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: seed7(no crate),lamp5(no crate),farm6(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: farm6(no crate),lamp5(no crate),seed7(no crate),lamp5(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: farm6(no crate),seed7(no crate),tool6(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: bake5(no crate),tool7(no crate),tool6(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: lamp6(no crate),tool6(no crate),bake5(no crate),tool7(no crate)"}
+{"day":27,"min":270,"why":"idle:blocked: lamp6(no crate),tool6(no crate),bake5(no crate),tool7(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: bake6(no crate),farm6(no crate),seed6(no crate),tool6(no crate)"}
+{"day":27,"min":30,"why":"idle:blocked: seed7(no crate),wood6(no crate)"}
+{"day":27,"min":180,"why":"idle:out of energy"}
+{"day":28,"min":720,"why":"idle:out of energy"}
+{"day":28,"min":30,"why":"idle:blocked: tool7(no crate),farm7(no crate),seed6(no crate)"}
+{"day":28,"min":30,"why":"idle:blocked: tool7(no crate),farm7(no crate)"}
+{"day":28,"min":30,"why":"idle:blocked: tool7(no crate),farm7(no crate),bake6(no crate),river6(no crate)"}
+{"day":28,"min":120,"why":"idle:out of energy"}
+{"day":28,"min":30,"why":"idle:blocked: post7(no crate),farm7(no crate),wood6(no crate),cloth6(no crate),seed6(no crate)"}
+{"day":28,"min":30,"why":"idle:blocked: post7(no crate),farm7(no crate)"}
+{"day":28,"min":210,"why":"idle:out of energy"}
+{"day":28,"min":240,"why":"idle:out of energy"}
+{"day":29,"min":720,"why":"idle:out of energy"}
+{"day":29,"min":210,"why":"idle:out of energy"}
+{"day":29,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":29,"min":240,"why":"idle:waiting: coins/timers"}
+{"day":29,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":29,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":29,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":29,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":29,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":29,"min":90,"why":"idle:out of energy"}
+{"day":29,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":30,"min":690,"why":"idle:out of energy"}
+{"day":30,"min":210,"why":"idle:out of energy"}
+{"day":30,"min":270,"why":"idle:out of energy"}
+{"day":30,"min":240,"why":"idle:out of energy"}
+{"day":31,"min":720,"why":"idle:out of energy"}
+{"day":31,"min":210,"why":"idle:out of energy"}
+{"day":31,"min":270,"why":"idle:out of energy"}
+{"day":31,"min":240,"why":"idle:out of energy"}
+{"day":32,"min":720,"why":"idle:out of energy"}
+{"day":32,"min":210,"why":"idle:out of energy"}
+{"day":32,"min":270,"why":"idle:out of energy"}
+{"day":32,"min":240,"why":"idle:out of energy"}
+{"day":33,"min":720,"why":"idle:out of energy"}
+{"day":33,"min":210,"why":"idle:out of energy"}
+{"day":33,"min":270,"why":"idle:out of energy"}
+{"day":33,"min":240,"why":"idle:out of energy"}
+{"day":34,"min":720,"why":"idle:out of energy"}
+{"day":34,"min":210,"why":"idle:out of energy"}
+{"day":34,"min":270,"why":"idle:out of energy"}
+{"day":34,"min":270,"why":"idle:out of energy"}
+{"day":34,"min":240,"why":"idle:out of energy"}
+{"day":35,"min":720,"why":"idle:out of energy"}
+{"day":35,"min":210,"why":"idle:out of energy"}
+{"day":35,"min":270,"why":"idle:out of energy"}
+{"day":35,"min":240,"why":"idle:out of energy"}
+{"day":36,"min":720,"why":"idle:out of energy"}
+{"day":36,"min":210,"why":"idle:out of energy"}
+{"day":36,"min":270,"why":"idle:out of energy"}
+{"day":36,"min":240,"why":"idle:out of energy"}
+{"day":36,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":36,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":660,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":120,"why":"idle:out of energy"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":180,"why":"idle:out of energy"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":37,"min":180,"why":"idle:waiting: coins/timers"}
+{"day":38,"min":720,"why":"idle:out of energy"}
+{"day":38,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":38,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":38,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":38,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":38,"min":90,"why":"idle:out of energy"}
+{"day":38,"min":30,"why":"idle:waiting: coins/timers"}
+{"day":38,"min":240,"why":"idle:out of energy"}
+{"day":38,"min":240,"why":"idle:out of energy"}
+{"day":39,"min":720,"why":"idle:out of energy"}
+{"day":39,"min":210,"why":"idle:out of energy"}
+{"day":39,"min":270,"why":"idle:out of energy"}
+{"day":39,"min":240,"why":"idle:out of energy"}
+{"day":40,"min":720,"why":"idle:out of energy"}
+{"day":40,"min":210,"why":"idle:out of energy"}
+{"day":40,"min":270,"why":"idle:out of energy"}
+{"day":40,"min":240,"why":"idle:out of energy"}
+{"day":41,"min":720,"why":"idle:out of energy"}
+{"day":41,"min":210,"why":"idle:out of energy"}
+{"day":41,"min":270,"why":"idle:out of energy"}
+{"day":41,"min":240,"why":"idle:out of energy"}
+{"day":42,"min":720,"why":"idle:out of energy"}
+{"day":42,"min":210,"why":"idle:out of energy"}
+{"day":42,"min":270,"why":"idle:out of energy"}
+{"day":42,"min":240,"why":"idle:out of energy"}
+{"day":43,"min":720,"why":"idle:out of energy"}
+{"day":43,"min":210,"why":"idle:out of energy"}
+{"day":43,"min":270,"why":"idle:out of energy"}
+{"day":43,"min":240,"why":"idle:out of energy"}
+{"day":44,"min":720,"why":"idle:out of energy"}
+{"day":44,"min":210,"why":"idle:out of energy"}
+{"day":44,"min":270,"why":"idle:out of energy"}
+{"day":44,"min":240,"why":"idle:out of energy"}
+{"day":45,"min":720,"why":"idle:out of energy"}
+{"day":45,"min":210,"why":"idle:out of energy"}
+{"day":45,"min":270,"why":"idle:out of energy"}
+{"day":45,"min":240,"why":"idle:out of energy"}
+{"day":46,"min":720,"why":"idle:out of energy"}
+{"day":46,"min":210,"why":"idle:out of energy"}
+{"day":46,"min":270,"why":"idle:out of energy"}
+{"day":46,"min":240,"why":"idle:out of energy"}
+{"day":47,"min":720,"why":"idle:out of energy"}
+{"day":47,"min":210,"why":"idle:out of energy"}
+{"day":47,"min":270,"why":"idle:out of energy"}
+{"day":47,"min":240,"why":"idle:out of energy"}
+{"day":48,"min":720,"why":"idle:out of energy"}
+{"day":48,"min":210,"why":"idle:out of energy"}
+{"day":48,"min":270,"why":"idle:out of energy"}
+{"day":48,"min":240,"why":"idle:out of energy"}
+{"day":49,"min":720,"why":"idle:out of energy"}
+{"day":49,"min":210,"why":"idle:out of energy"}
+{"day":49,"min":270,"why":"idle:out of energy"}
+{"day":49,"min":240,"why":"idle:out of energy"}
+{"day":50,"min":720,"why":"idle:out of energy"}
+{"day":50,"min":210,"why":"idle:out of energy"}
+{"day":50,"min":270,"why":"idle:out of energy"}
+{"day":50,"min":240,"why":"idle:out of energy"}
+{"day":51,"min":720,"why":"idle:out of energy"}
+{"day":51,"min":210,"why":"idle:out of energy"}
+{"day":51,"min":270,"why":"idle:out of energy"}
+{"day":51,"min":240,"why":"idle:out of energy"}
+{"day":52,"min":720,"why":"idle:out of energy"}
+{"day":52,"min":210,"why":"idle:out of energy"}
+{"day":52,"min":270,"why":"idle:out of energy"}
+{"day":52,"min":240,"why":"idle:out of energy"}
+{"day":53,"min":720,"why":"idle:out of energy"}
+{"day":53,"min":210,"why":"idle:out of energy"}
+{"day":53,"min":270,"why":"idle:out of energy"}
+{"day":53,"min":240,"why":"idle:out of energy"}
+{"day":54,"min":720,"why":"idle:out of energy"}
+{"day":54,"min":210,"why":"idle:out of energy"}
+{"day":54,"min":270,"why":"idle:out of energy"}
+{"day":54,"min":240,"why":"idle:out of energy"}
+{"day":55,"min":720,"why":"idle:out of energy"}
+{"day":55,"min":210,"why":"idle:out of energy"}
+{"day":55,"min":270,"why":"idle:out of energy"}
+{"day":55,"min":240,"why":"idle:out of energy"}
+{"day":56,"min":720,"why":"idle:out of energy"}
+{"day":56,"min":210,"why":"idle:out of energy"}
+{"day":56,"min":270,"why":"idle:out of energy"}
+{"day":56,"min":240,"why":"idle:out of energy"}
+{"day":57,"min":720,"why":"idle:out of energy"}
+{"day":57,"min":210,"why":"idle:out of energy"}
+{"day":57,"min":270,"why":"idle:out of energy"}
+{"day":57,"min":240,"why":"idle:out of energy"}
+{"day":58,"min":720,"why":"idle:out of energy"}
+{"day":58,"min":210,"why":"idle:out of energy"}
+{"day":58,"min":270,"why":"idle:out of energy"}
+{"day":58,"min":240,"why":"idle:out of energy"}
+{"day":59,"min":720,"why":"idle:out of energy"}
+{"day":59,"min":210,"why":"idle:out of energy"}
+{"day":59,"min":270,"why":"idle:out of energy"}
+{"day":59,"min":240,"why":"idle:out of energy"}
+{"day":60,"min":720,"why":"idle:out of energy"}
