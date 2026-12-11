@@ -1166,6 +1166,30 @@ Screenshots: `docs/evidence/v3/round3/`.
 - The loudness was measured offline, not by ear on a phone speaker.
 
 
+## 20. Small fixes after round 3
+
+After the third round, the owner asked what was still open from the assessment, then approved three small fixes. **The scores in section 12 still rate the game as I played it.**
+
+| # | Problem | Change | Check |
+|---|---|---|---|
+| **Q12** | Timers trusted the device clock. Moving the clock back left the next train a day or more away ("Next train · 1d 8h"). | Each timer is capped at the longest it can really be: next train 90 s, a train at the platform 7.5 min, a rush request 3 min, the Workbench cooldown 8 min, a contract its own 6–18 hours, an event 10 min. A welcome offer or save time in the future is pulled back to now. The cap runs on start, on return to the game and every second, so a clock change mid-game is also caught. Normal timers are untouched. | `tools/tests/p4-small-fixes.test.js` moves a fake clock back 34 hours, both mid-game and across a restart. The train read 1:29 (89 s), the Workbench 8 min and the contract 6 h, and the save time was no longer in the future. A normal 45 s train timer stayed at 45 s. |
+| **R16** | The menu was one flat list of 14–20 rows, with settings mixed in with places in the game. | Four groups with headings: **Your town** (workshop, market, decorations, Express, museum, album), **Help** (how to play, earn and grow, about and privacy, ad privacy), **Settings** (sound, music, larger text, light graphics, line symbols, reminders, vibration, crash reports), **Your save** (save now, new game). Settings rows are a little more compact, still at least 44 px tall. Each group is labelled for screen readers. Button ids and behaviour are unchanged. | The same test reads the menu in order with its headings and toggles a setting. Screenshot checked. |
+| **R12** | On a 320 px wide phone the whole street is squeezed into a strip about 60 px tall, so building names drew at about 4–5 px. They cannot all be enlarged without running into each other. | When names would draw under 9 px, they hide, **except the building being worked on**, which is drawn at a readable size (13 px measured). A tap on any building still opens its page with its name. The full town view keeps every label. Larger screens are unchanged. | At 320×568: only the ordered building's label shows, at 13 px. At 390×844: all 8 labels show at 15 px with no overlaps. |
+
+All 12 browser tests pass with no page errors.
+
+Seen but not changed: at 320 px the "Ready" tab on an order card touches the top of the card's title, and the 3 px line-box overlap between card titles and subtitles is not visible. Neither needs a change now.
+
+### Still open from the assessment
+
+- **R1** (needs the owner's accounts): the RevenueCat key, AdMob unit and app ids, `npm run sync` on a Mac, and optionally a Sentry key and signing team. `npm run check` lists 4 items to fix and 2 to check.
+- **R2:** the real-device checklist.
+- **R17:** redraw only the yard cells that changed, then re-measure rapid taps at a 4× CPU slowdown.
+- **R9, the rest:** fold the wheel into the gift, the bank into the till, and tasks, weekly challenges and the festival into one track. These need the owner's decision.
+- **R10 and R13, the rest:** parallax, larger street decorations, ambience per street.
+- **Measurements:** a playthrough-program run on the current build (session endings, free yard cells at level 24) and play data for the new rewards.
+
+
 ## Appendix A: evidence and how to reproduce
 
 All under `docs/evidence/v3/`:

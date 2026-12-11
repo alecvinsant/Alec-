@@ -54,7 +54,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .win{fill:#2c3d46;stroke:none;opacity:0}
 .s1 .win{opacity:.35}.s2 .win{opacity:1;fill:#ffe79a}
 .lbl{font-family:var(--body);font-size:var(--lf,11px);font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:rgba(244,247,245,.9);stroke-width:3px;stroke-linejoin:round}
-.s0 .lbl{fill:#45535a;font-weight:400}
+.s0 .lbl{fill:#45535a;font-weight:400}.tinylbl .app .town .lbl{display:none}.tinylbl .app .town .lbl.on{display:inline;font-size:var(--lfa);stroke-width:6px}
 .s1,.s2{filter:drop-shadow(2px 3px 0 rgba(34,49,58,.22))}body.lite .s1,body.lite .s2,body.lite .pi,body.lite .lvb img{filter:none}
 .shd{fill:#22313a;opacity:.14}.s0 .shd{opacity:.05}
 .scaf path{fill:none;stroke:#a8733f;stroke-width:2.5;stroke-linecap:round}
@@ -153,7 +153,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .modal .box{background:var(--paper);border-radius:12px;padding:16px;max-width:420px;width:100%;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;display:grid;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .modal h2{font-family:var(--display);font-weight:400;font-size:22px;color:var(--teal);margin:0}
 .modal p{margin:0}
-.menulist{display:grid;gap:8px}
+.menulist{display:grid;gap:8px}.msec{margin:14px 2px 6px;font:700 11.5px var(--body);text-transform:uppercase;letter-spacing:.5px;color:var(--mute)}.msec:first-of-type{margin-top:6px}.mset{gap:5px}.mset .btn{min-height:44px;padding-top:6px;padding-bottom:6px;font-size:14.5px}
 .menulist .btn{text-align:left}
 #saveTxt{font-size:12.5px;color:var(--mute)}
 #done{background:#e0f0ef;border-radius:8px;padding:10px}
@@ -892,16 +892,24 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
 <div class="modal" id="menu" hidden><div class="box" role="dialog" aria-label="Menu">
   <div class="menuhead"><img src="art/app-icon.png" alt=""><h2>Larkspur Junction</h2></div>
   <div id="done" hidden><b>The whole town is open again.</b> All five streets are restored. Next, Larkspur builds an Evening Express of its own, car by car, on the work-order cards. Trains, townsfolk and county towns keep bringing orders too.</div>
-  <div class="menulist">
+  <h3 class="msec">Your town</h3>
+  <div class="menulist" role="group" aria-label="Your town">
     <button class="btn alt" id="wsBtn"><img class="ui" src="art/gen-tool.png" alt="">Workshop</button>
     <button class="btn alt" id="mktBtn" hidden><img class="ui" src="art/face-rosa.png" alt="">Rosa's market</button>
     <button class="btn alt" id="decBtn" hidden><img class="ui" src="art/deco-planter.png" alt="">Decorate the street</button>
     <button class="btn alt" id="expBtn" hidden><img class="ui" src="art/ui-train.png" alt="">The Evening Express</button>
     <button class="btn alt" id="musBtn" hidden><img class="ui" src="art/deco-statue.png" alt="">Town museum</button>
     <button class="btn alt" id="albumBtn"><img class="ui" src="art/ui-album.png" alt="">Collection album</button>
+  </div>
+  <h3 class="msec">Help</h3>
+  <div class="menulist" role="group" aria-label="Help">
     <button class="btn alt" id="helpBtn"><img class="ui" src="art/ui-help.png" alt="">How to play</button>
     <button class="btn alt" id="earnBtn"><img class="ui" src="art/ui-coin.png" alt="">Earn and grow</button>
     <button class="btn alt" id="aboutBtn"><img class="ui" src="art/ui-train.png" alt="">About and privacy</button>
+    <button class="btn alt" id="privBtn" hidden><img class="ui" src="art/ui-help.png" alt="">Ad privacy choices</button>
+  </div>
+  <h3 class="msec">Settings</h3>
+  <div class="menulist mset" role="group" aria-label="Settings">
     <button class="btn alt" id="sound"><img class="ui" src="art/ui-sound.png" alt=""><span id="soundT"></span></button>
     <button class="btn alt" id="music"><img class="ui" src="art/ui-sound.png" alt=""><span id="musicT"></span></button>
     <button class="btn alt" id="bigTxt"><img class="ui" src="art/ui-menu.png" alt=""><span id="bigT"></span></button>
@@ -910,7 +918,9 @@ html.bigtxt .cell .lv{font-size:12.5px;line-height:17px;padding:0 5px}html.bigtx
     <button class="btn alt" id="remBtn" hidden><img class="ui" src="art/ui-energy.png" alt=""><span id="remT"></span></button>
     <button class="btn alt" id="buzzBtn" hidden><img class="ui" src="art/ui-sound.png" alt=""><span id="buzzT"></span></button>
     <button class="btn alt" id="crashBtn" hidden><img class="ui" src="art/ui-help.png" alt=""><span id="crashT"></span></button>
-    <button class="btn alt" id="privBtn" hidden><img class="ui" src="art/ui-help.png" alt="">Ad privacy choices</button>
+  </div>
+  <h3 class="msec">Your save</h3>
+  <div class="menulist" role="group" aria-label="Your save">
     <button class="btn alt" id="saveBtn"><img class="ui" src="art/ui-save.png" alt="">Save now</button>
     <button class="btn alt" id="newBtn">New game</button>
   </div>
@@ -2609,7 +2619,13 @@ function bankUp(k){
   note=V?'Bigger vault: the till now holds '+VAULT[lv+1]+' hours of earnings.':'Better ledgers: the town now earns '+Math.round(LEDGER[lv+1]*100)+'% more.';
   sfx('gift');buzz('success');persist();render();openTill();
 }
-function welcomeBack(){conTick();if(G.ev){const away=Math.max(0,Date.now()-(G.ts||Date.now()));['until','next','hit'].forEach(k=>{if(G.ev[k])G.ev[k]+=away})}if(G.req&&G.req.rush&&Date.now()>G.req.until){G.req=null;G.nextTrain=Date.now()+20000}shiftTick();const away=Date.now()-(G.ts||Date.now());
+/* timers trust the device clock: if it moved back, a timer could sit days away ("Next train · 1d 8h"). Each one is capped
+   at the longest it can really be. Runs on start, on return and every second, so a clock change mid-game is caught too. */
+function clockClamp(){if(!G)return;const now=Date.now(),cap=(o,k,m)=>{if(o&&typeof o[k]==='number'&&o[k]>now+m)o[k]=now+m};
+  cap(G,'nextTrain',90000);cap(G.train,'until',450000);if(G.req&&G.req.rush)cap(G.req,'until',RUSH_MS);cap(G.wb,'at',WB_GAP);
+  ((G.con&&G.con.active)||[]).forEach(o=>cap(o,'until',(o.hrs||18)*3600000));if(G.ev)['until','next','hit'].forEach(k=>cap(G.ev,k,600000));
+  cap(G.welcome,'t',0);cap(G,'ts',0)}
+function welcomeBack(){clockClamp();conTick();if(G.ev){const away=Math.max(0,Date.now()-(G.ts||Date.now()));['until','next','hit'].forEach(k=>{if(G.ev[k])G.ev[k]+=away})}if(G.req&&G.req.rush&&Date.now()>G.req.until){G.req=null;G.nextTrain=Date.now()+20000}shiftTick();const away=Date.now()-(G.ts||Date.now());
   if(away>30*60000&&G.shift&&G.shift.n>=3&&hasBin(G)&&G.told.intro)setTimeout(()=>{if(!note){note='Gus made '+G.shift.n+' parts while you were away. Tap his bin to take them.';render()}},50);tillUpdate();const c=Math.floor(G.till||0);if(away>30*60000&&c>=TILL_MIN&&G.told.intro)note='Welcome back. While you were away the town earned '+c+' coins. Tap the coins over the buildings to collect them.'}
 
 /* ---------- workshop: crate upgrades ---------- */
@@ -4201,7 +4217,7 @@ function ambLights(){
     if(sprLv(i)>=2)h+='<circle cx="'+(x+49)+'" cy="116" r="16" fill="url(#gGlow)" opacity="'+(night?1:.6)+'"/><rect x="'+(x+46)+'" y="112" width="6" height="8" rx="1.5" fill="#ffe8a3"/>';
     if(sprLv(i)>=4&&!(G.dmg&&G.dmg[i])){const k=(VEH[i]||VEH[0])[0];if(night)h+='<g opacity=".6">'+vehSvg(i,x,170)+'</g>';if(k!=='bike')h+='<ellipse cx="'+(x+30)+'" cy="162" rx="14" ry="6" fill="url(#gGlow)" opacity="'+(night?.9:.5)+'"/>'}
     if(sprLv(i)>=5&&!(G.dmg&&G.dmg[i]))h+=lightsPts(x).map(q=>'<circle cx="'+q[0].toFixed(1)+'" cy="'+(q[1]+2).toFixed(1)+'" r="6" fill="url(#gGlow)" opacity="'+(night?.9:.5)+'"/>').join('')}
-  if(night)for(let i=view*8;i<view*8+8;i++)h+='<text class="lbl nlbl" x="'+((i%8)*100+50)+'" y="180">'+BLD[i].n+'</text>';
+  if(night)for(let i=view*8;i<view*8+8;i++)h+='<text class="lbl nlbl'+(activeOrders().includes(i)?' on':'')+'" x="'+((i%8)*100+50)+'" y="180">'+BLD[i].n+'</text>';
   setH(g,h);
 }
 function ambTrain(){const g=document.getElementById('ambT');if(!g||RM||g.firstChild)return;g.innerHTML='<g class="train">'+(typeof expDoneAll==='function'&&expDoneAll()?expTrainG(CARS.length,0,182,-1):TRAIN_SVG)+'</g>';setTimeout(()=>{g.innerHTML=''},8300)}
@@ -4342,10 +4358,10 @@ function fgDraw(){const g=document.getElementById('fg');if(!g||!G)return;const s
     for(let t=0;t<(LITE?2:4);t++){const tx=x+(rnd()-.5)*26,ht=7+rnd()*7;h+='<path d="M'+(tx-4).toFixed(1)+' 190Q'+(tx-3).toFixed(1)+' '+(190-ht*.6).toFixed(1)+' '+(tx-6).toFixed(1)+' '+(190-ht).toFixed(1)+'Q'+tx.toFixed(1)+' '+(190-ht*.5).toFixed(1)+' '+tx.toFixed(1)+' '+(190-ht-2).toFixed(1)+'Q'+(tx+1).toFixed(1)+' '+(190-ht*.5).toFixed(1)+' '+(tx+6).toFixed(1)+' '+(190-ht).toFixed(1)+'Q'+(tx+3).toFixed(1)+' '+(190-ht*.6).toFixed(1)+' '+(tx+4).toFixed(1)+' 190Z" fill="'+grass+'"/>';
       if(fl.length&&rnd()<.6)h+='<circle cx="'+(tx+(rnd()-.5)*8).toFixed(1)+'" cy="'+(190-ht+1).toFixed(1)+'" r="2.2" fill="'+fl[Math.floor(rnd()*fl.length)]+'" stroke="rgba(60,40,20,.35)" stroke-width=".6"/>'}}
   g.innerHTML=h}
-function drawTown(){fgDraw();
+function drawTown(){fgDraw();const lblOn=activeOrders(); /* with tiny labels, only the building being worked on keeps its name */
   let h=(artB?'<image'+(STREETS[view].br?' class="brsc"':'')+' href="art/scene-'+STREETS[view].sc+'.png" x="0" y="0" width="800" height="190" preserveAspectRatio="none"/>':SCENE)+chapArt(view,false);{const fd=fairOn()&&fairDef();if(fd)h+=bunting(fd.col);else if(G.done.slice(view*8,view*8+8).every(d=>d===2))h+=bunting()}
   if(G.ev&&G.ev.k==='storm'&&G.ev.done&&G.ev.clean)h+=rainbowSvg();
-  for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+(i===freshB&&!RM?dustSvg(i):'')+'<text class="lbl" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
+  for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+(i===freshB&&!RM?dustSvg(i):'')+'<text class="lbl'+(lblOn.includes(i)?' on':'')+'" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
   h+=decoArt(view)+twArt(view)+civicArt(view)+chapArt(view,true)+expParked(view);
   tillUpdate();tillReady=Math.floor(G.till||0)>=TILL_MIN;
   let top='';freshVeh=-1;for(let i=view*8;i<view*8+8;i++){const u=upBadge(i);if(u)top+='<g data-b="'+i+'">'+u+'</g>';if(G.dmg&&G.dmg[i]){const x=(i%8)*100+50;top+='<g class="dmgb" data-b="'+i+'"><circle cx="'+(x-36)+'" cy="64" r="11" fill="#c2574f" stroke="#fff" stroke-width="2.2"/><path d="M'+(x-36)+' 57.5v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="'+(x-36)+'" cy="70" r="1.8" fill="#fff"/></g>'}}
@@ -4404,7 +4420,7 @@ function fit(){
   if(T>Tmax){cs=Math.max(cs,Math.min(csW,W>500?100:60,Math.floor((avail-Tmax-(ROWS-1)*GP-BY)/ROWS)));T=Math.min(avail-bh(cs),300,Math.round(H*.33))}
   else if(T<Tmin){cs=Math.max(CMIN,Math.min(cs,Math.floor((avail-Tmin-(ROWS-1)*GP-BY)/ROWS)));T=avail-bh(cs)}
   const tall=!NATIVE&&T<52;root.classList.toggle('tall',tall);if(tall){T=96;cs=Math.max(34,Math.min(csW,50))}
-  T=Math.max(52,Math.floor(T));root.style.setProperty('--th',T+'px');{const tb=$('.townbox');if(tb)tb.classList.toggle('short',T<110)}root.style.setProperty('--lf',Math.min(13.5,Math.max(11,11*150/T)).toFixed(1)+'px');$('#board').style.setProperty('--cs',cs+'px');
+  T=Math.max(52,Math.floor(T));root.style.setProperty('--th',T+'px');{const tb=$('.townbox');if(tb)tb.classList.toggle('short',T<110)}{const lf=Math.min(13.5,Math.max(11,11*150/T));root.style.setProperty('--lf',lf.toFixed(1)+'px');/* the street is drawn 190 units high in T pixels: below about 9 px on screen the names are unreadable (320 px phones), so they hide, except the one being built, which is drawn at a readable size; a tap on any building still shows its name */root.classList.toggle('tinylbl',lf*T/190<9);root.style.setProperty('--lfa',Math.min(46,11*190/T).toFixed(1)+'px')}$('#board').style.setProperty('--cs',cs+'px');
   if(G&&G.tut<9)requestAnimationFrame(placeHand);
 }
 function focusTown(){const sc=$('#townScroll'),i=activeOrders()[0];if(i===undefined||Math.floor(i/8)!==view)return;const x=((i%8)*100+50)/800*sc.scrollWidth-sc.clientWidth/2;try{sc.scrollTo({left:Math.max(0,x),behavior:'smooth'})}catch(e){sc.scrollLeft=Math.max(0,x)}}
@@ -4705,7 +4721,7 @@ $('#newNo').onclick=()=>{$('#confirm').hidden=true};$('#newYes').onclick=()=>{$(
 $('#saveBtn').onclick=()=>{persist();pushCloud(true);if(!CLOUD){const el=$('#saveTxt');el.textContent='Saved on this device just now'}};
 window.addEventListener('resize',fit);if(window.ResizeObserver){fitRO=new ResizeObserver(()=>fit());['.bar','.lvrow','#orders','.foot','#yard'].forEach(q=>{const e=$(q);if(e)fitRO.observe(e)})}
 setInterval(()=>{
-  ambDraw();townLife();ambSound();if(civicHas(6)&&view===1&&!uiBusy()&&new Date().getDay()===6&&dayPhase(new Date())==='night'&&Math.random()<.06)fireworks(3);if(coinBusy&&Date.now()-coinT>3000){coinBusy=0;coinShown=null;showCoins(G.coins)}
+  clockClamp();ambDraw();townLife();ambSound();if(civicHas(6)&&view===1&&!uiBusy()&&new Date().getDay()===6&&dayPhase(new Date())==='night'&&Math.random()<.06)fireworks(3);if(coinBusy&&Date.now()-coinT>3000){coinBusy=0;coinShown=null;showCoins(G.coins)}
   if(!drag&&shiftTick())render();
   const before=G.energy;tickEnergy();
   if(G.energy!==before){setH('#energy',eTxt());$('#refill').dataset.off=G.coins<ePrice()||G.energy>=maxE()}
