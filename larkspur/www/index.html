@@ -202,9 +202,9 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .cell .lv.fq,.slot .lv.fq{background:#c98a12}
 .order .btn img{width:14px;height:14px;vertical-align:-2px;margin:0 1px 0 4px}
 .order .btn.poor:not(:disabled){background:#8f8578;box-shadow:0 2px 0 #6b6257}
-.upb{animation:upb 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.upbs{animation:upb 1.6s ease-in-out infinite}
 @keyframes upb{50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.upb{animation:none}}
+@media (prefers-reduced-motion:reduce){.upb,.upbs{animation:none}}
 .ord{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .ordc,.ordl,.polk{display:flex;flex-wrap:wrap;gap:6px}
 .ordc button,.ordl button,.polk button{position:relative;border:2px solid var(--line);background:#fff;border-radius:10px;min-width:44px;min-height:44px;padding:3px;font:700 16px var(--body);color:var(--ink)}
@@ -272,7 +272,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .chip.ready{background:var(--mustard);color:#2a1d00;border-color:#b8860b;display:flex;align-items:center;gap:4px;animation:chipP .9s infinite alternate}
 .chip img{width:15px;height:15px}
 @keyframes chipP{to{box-shadow:0 0 0 4px rgba(217,162,27,.35)}}
-.tillc{cursor:pointer;animation:bob 1.1s infinite alternate;transform-box:fill-box}
+.tillc{cursor:pointer}.tillcs{animation:bob 1.1s infinite alternate}
 .lvbox{justify-items:center;text-align:center}
 .lvbox .btn{min-width:170px}
 .evbar{position:absolute;left:6px;right:6px;bottom:6px;z-index:4;display:flex;align-items:center;gap:8px;background:rgba(255,250,236,.97);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:4px 8px;box-shadow:0 3px 8px rgba(0,0,0,.18);min-height:40px;animation:evin .35s ease-out}
@@ -600,7 +600,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 #amb .tint{mix-blend-mode:multiply}
 #amb .star{animation:tw 2.6s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.2}}
-#amb .snow{animation:snowf linear infinite}
+#amb .snow{animation:snowf linear infinite}.snowg{animation:snowg linear infinite}@keyframes snowg{from{transform:translateY(0)}to{transform:translateY(210px)}}
 @keyframes snowf{from{transform:translate(0,-10px)}to{transform:translate(var(--sx),200px)}}
 #amb .leaf{animation:leaff linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes leaff{0%{transform:translate(0,-10px) rotate(0)}100%{transform:translate(var(--sx),200px) rotate(620deg)}}
@@ -615,7 +615,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @keyframes oldf{to{transform:translateY(26px);opacity:0}}
 #amb .dust{opacity:0;animation:dust .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
 @keyframes dust{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.3) translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){#amb .cl,#amb .star,#amb .ffly{animation:none}#amb .snow,#amb .leaf,#amb .train{display:none}}
+@media (prefers-reduced-motion:reduce){#amb .cl,#amb .star,#amb .ffly{animation:none}#amb .snow,#amb .snowg,#amb .leaf,#amb .train{display:none}}
 .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e3edef;border-radius:10px;padding:4px}
 .ptabs button{border:0;background:none;border-radius:7px;padding:7px 6px;font-weight:700;color:var(--mute)}
 .ptabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(34,49,58,.18)}
@@ -635,7 +635,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
  .foot{height:46px}#info{padding:4px 8px}#info p{font-size:11.5px;line-height:1.25;-webkit-line-clamp:2}#info .btn,#info .acts .btn{min-height:28px;padding:3px 9px;font-size:13px}.bar .pill{height:30px}}
 @media(max-width:350px){.pill{padding:0 6px;font-size:13px}.pill.ib{min-width:32px;padding:0 5px}}
 html.tall,html.tall body{overflow:auto;height:auto}html.tall .app{height:auto}
-@media(prefers-reduced-motion:reduce){.cell,.fresh .bld,.fresh .bimg,.spark,.rise,.coach,.tillc,.chip.ready,.lvstar,.xp.gain,.pill.tk.gain{animation:none!important}.bld{transition:none}}
+@media(prefers-reduced-motion:reduce){.cell,.fresh .bld,.fresh .bimg,.spark,.rise,.coach,.tillc,.tillcs,.upbs,.chip.ready,.lvstar,.xp.gain,.pill.tk.gain{animation:none!important}.bld{transition:none}}
 
 /* v18 polish */
 #energy,#coins,#shedN,#xpT,#taskN,#festN{font-variant-numeric:tabular-nums}
@@ -1332,9 +1332,11 @@ function audio(){
   sfxBus=AC.createGain();sfxBus.connect(master);
   musBus=AC.createGain();musBus.gain.value=.95;musBus.connect(master);
   /* a small warm room: a generated reverb tail shared by effects and music */
-  try{const len=Math.floor(AC.sampleRate*1.4),ir=AC.createBuffer(2,len,AC.sampleRate);
-    for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let k=0;k<len;k++){lp=lp*.55+(Math.random()*2-1)*.45;d[k]=lp*Math.pow(1-k/len,3.2)}}
-    const cv=AC.createConvolver();cv.buffer=ir;const wet=AC.createGain();wet.gain.value=.5;cv.connect(wet);wet.connect(master);
+  /* the reverb tail is built in two small tasks after the first tap, not inside it (it held up the first tap on slow phones);
+     the room is silent for those few milliseconds */
+  try{const len=Math.floor(AC.sampleRate*1.4),ir=AC.createBuffer(2,len,AC.sampleRate),cv=AC.createConvolver(),A=AC;
+    const fill=c=>{const d=ir.getChannelData(c);let lp=0;for(let k=0;k<len;k++){lp=lp*.55+(Math.random()*2-1)*.45;const e=1-k/len,e3=e*e*e;d[k]=lp*e3*(.8+.2*e)}}; /* e^3.2 within a few percent, without Math.pow */
+    setTimeout(()=>{fill(0);setTimeout(()=>{fill(1);if(A.state!=='closed')cv.buffer=ir},0)},40);const wet=AC.createGain();wet.gain.value=.5;cv.connect(wet);wet.connect(master);
     const s1=AC.createGain(),s2=AC.createGain();s1.gain.value=.16;s2.gain.value=.26;sfxBus.connect(s1);s1.connect(cv);musBus.connect(s2);s2.connect(cv)}catch(e){}
   noiseBuf=AC.createBuffer(1,Math.floor(AC.sampleRate*.5),AC.sampleRate);const ch=noiseBuf.getChannelData(0);for(let k=0;k<ch.length;k++)ch[k]=Math.random()*2-1;
   return AC;
@@ -2328,7 +2330,8 @@ function nextList(){
      else if(G.train)add(0,'ui-train','Load the freight train','It needs '+partList(G.train.req)+'.',()=>{closeAll();hintPair()})}}
   if(!L.length)add(0,'ui-star','Make bigger parts','Merge two matching parts. Higher levels fill bigger orders.',()=>{closeAll();hintPair()});
   return L}
-const nextReady=()=>{try{return nextList()[0].ready}catch(e){return false}};
+const memo=(f,ms)=>{let v,t=-1e9;return()=>{const n=performance.now();if(n-t>ms){v=f();t=n}return v}}; /* red-dot checks: a second's delay is fine, and render runs on every tap */
+const nextReady=memo(()=>{try{return nextList()[0].ready}catch(e){return false}},700);
 function openNext(){sheetKind='next';const L=nextList(),top=L[0],more=L.slice(1,4);NEXT_GO=L.map(x=>x.go);
   let h='<div class="nxtop"><img src="art/'+top.img+'.png" alt=""><div><small>Best next step</small><b>'+top.t+'</b><p>'+top.d+'</p></div><button class="btn" data-next="0">Go</button></div>';
   if(more.length)h+='<h3 class="sec">Also worth doing</h3><div class="prods">'+more.map((x,k)=>'<div class="wk"><img src="art/'+x.img+'.png" alt=""><div><b>'+x.t+'</b><small>'+x.d+'</small></div><button class="btn alt" data-next="'+(k+1)+'">Go</button></div>').join('')+'</div>';
@@ -2353,7 +2356,7 @@ function boardRows(){const R=[],add=(ready,img,t,d,b,go)=>R.push({ready:!!ready,
     add(tc>=TILL_MIN&&tc>=Math.min(200,townRate()*tillHours()*.6),'ui-coin','Town till and bank',fmtN(tc)+' coins in the till.'+bank,tc>=TILL_MIN?'Collect':'View',()=>openTill())}}
   {const n=(G.stats&&G.stats.parcel)||0;add(false,'ui-gift','Parcels',n?fmtN(n)+' opened so far. They drop from merges of level 4 and up and open by themselves.':'Parcels drop from merges of level 4 and up and open by themselves.','',null)}
   return R.sort((a,b)=>(b.ready-a.ready))}
-const boardReady=()=>{try{return boardRows().filter(r=>r.ready).length}catch(e){return 0}};
+const boardReadyNow=()=>{try{return boardRows().filter(r=>r.ready).length}catch(e){return 0}},boardReady=memo(boardReadyNow,700);
 function openBoard(){sheetKind='board';const R=boardRows(),rd=R.filter(r=>r.ready);BOARD_GO=R.map(r=>r.go);
   let h='<p class="hintline">'+(rd.length?rd.length+(rd.length>1?' things are':' thing is')+' ready to collect.':'Nothing to collect right now. Here is where everything stands.')+'</p>';
   const row=(r,k)=>'<div class="wk'+(r.ready?' brd':'')+'"><img src="art/'+r.img+'.png" alt=""><div><b>'+r.t+'</b><small>'+r.d+'</small></div>'+(r.go?'<button class="btn'+(r.ready?'':' alt')+'" data-board="'+k+'" aria-label="'+r.b+': '+r.t+'">'+r.b+'</button>':'')+'</div>';
@@ -4126,14 +4129,20 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
    shadows on yard parts and buildings go and fewer townsfolk walk. Saved, so a slow phone starts in lite mode next time. */
 let LITE=localStorage.getItem('lk-lite')==='1'||(navigator.hardwareConcurrency||8)<=2;
 function liteSet(on){LITE=!!on;document.body.classList.toggle('lite',LITE);try{localStorage.setItem('lk-lite',LITE?'1':'0')}catch(e){}}
-function frameCheck(){if(LITE||document.hidden)return;const f=[];let l=0;const t=n=>{if(l)f.push(n-l);l=n;if(f.length<90)requestAnimationFrame(t);else{f.sort((a,b)=>a-b);
-  const med=f[45],slow=f.filter(x=>x>34).length/f.length;if(med>22||slow>.2)liteSet(1)}};requestAnimationFrame(t)}
+function frameCheck(during){if(LITE||document.hidden)return;const f=[];let l=0;const t=n=>{if(l)f.push(n-l);l=n;if(f.length<90)requestAnimationFrame(t);else{f.sort((a,b)=>a-b);
+  const med=f[45],slow=f.filter(x=>x>34).length/f.length,twice=f.filter(x=>x>24).length/f.length;
+  if(med>22||slow>.2||(during&&(slow>.08||twice>.3)))liteSet(1)}};requestAnimationFrame(t)}
+/* the same check while the player taps the yard, where slow phones struggle most: the first three tap bursts of a session */
+let tapChecks=0,tapCheckT=0;
+function tapCheck(){if(LITE||tapChecks>=3||performance.now()<tapCheckT)return;tapChecks++;tapCheckT=performance.now()+20000;frameCheck(1)}
 addEventListener('load',()=>{if(LITE)document.body.classList.add('lite');setTimeout(frameCheck,4000);setTimeout(frameCheck,60000)});
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let coinShown=null,coinBusy=0,coinT=0;
 /* big late-game numbers (energy 208/208 +208, coins 516.7k, shed 117/125) can push the Menu button off a narrow screen:
    compact the top bar in steps, only as far as needed */
-function fitBar(){const b=document.querySelector('header.bar');if(!b)return;b.classList.remove('tight','tighter');
+let fitBarK='';
+function fitBar(){const b=document.querySelector('header.bar');if(!b)return;const k=innerWidth+'|'+b.textContent+'|'+document.documentElement.className;if(k===fitBarK)return;fitBarK=k; /* measuring forces a layout: only when something in the bar changed */
+  b.classList.remove('tight','tighter');
   if(b.scrollWidth>b.clientWidth+1){b.classList.add('tight');if(b.scrollWidth>b.clientWidth+1)b.classList.add('tighter')}}
 function showCoins(v){setT('#coins',v>=1e6?(v/1e6).toFixed(v>=1e7?1:2)+'M':v>=1e5?Math.round(v/1000)+'k':v>=10000?(v/1000).toFixed(1)+'k':v)}
 function grabCells(idxs){return idxs.map(i=>{const c=document.querySelector('.cell[data-i="'+i+'"]'),im=c&&c.querySelector('img');return c&&im?{src:im.getAttribute('src'),r:c.getBoundingClientRect()}:null}).filter(Boolean)}
@@ -4198,9 +4207,10 @@ function ambDraw(force){
   h+='</g><g id="ambRe"></g><g id="ambT"></g>';
   if(ph!=='day')h+='<rect class="tint" width="800" height="190" fill="'+(night?'#4a5f9c':ph==='dusk'?'url(#gDusk)':'url(#gDawn)')+'" opacity="'+(night?.62:.6)+'"/>';
   if(night){h+='<circle cx="738" cy="28" r="26" fill="url(#gGlow)" opacity=".45"/><circle cx="738" cy="28" r="10" fill="#fdf6d8"/>';
-    for(let k=0;k<28;k++)h+='<circle class="star" cx="'+rnd(6,794).toFixed(0)+'" cy="'+rnd(4,50).toFixed(0)+'" r="'+rnd(.5,1.3).toFixed(1)+'" fill="#fff" style="animation-delay:-'+rnd(0,3).toFixed(1)+'s"/>'}
+    for(let g=0;g<4;g++){h+='<g class="star" style="animation-delay:-'+(g*.65).toFixed(2)+'s">';for(let k=0;k<7;k++)h+='<circle cx="'+rnd(6,794).toFixed(0)+'" cy="'+rnd(4,50).toFixed(0)+'" r="'+rnd(.5,1.3).toFixed(1)+'" fill="#fff"/>';h+='</g>'}} /* 28 stars in 4 twinkling groups: 4 animations instead of 28 */
   h+='<g id="ambL"></g><g id="ambP">';
-  if(se==='winter')for(let k=0;k<24;k++)h+='<circle class="snow" cx="'+rnd(0,800).toFixed(0)+'" cy="0" r="'+rnd(1,2.2).toFixed(1)+'" fill="#fff" opacity=".9" style="--sx:'+rnd(-30,30).toFixed(0)+'px;animation-duration:'+rnd(7,12).toFixed(1)+'s;animation-delay:-'+rnd(0,12).toFixed(1)+'s"/>';
+  if(se==='winter')for(let g=0;g<3;g++){ /* 3 falling layers of 8 flakes, each flake drawn twice one period apart so the loop is seamless: 3 animations instead of 24 */
+      h+='<g class="snowg" style="animation-duration:'+(8+g*2.2).toFixed(1)+'s;animation-delay:-'+rnd(0,8).toFixed(1)+'s">';for(let k=0;k<8;k++){const x=rnd(0,800).toFixed(0),y=rnd(-210,0),r=rnd(1,2.2).toFixed(1);h+='<circle cx="'+x+'" cy="'+y.toFixed(0)+'" r="'+r+'" fill="#fff" opacity=".9"/><circle cx="'+x+'" cy="'+(y+210).toFixed(0)+'" r="'+r+'" fill="#fff" opacity=".9"/>'}h+='</g>'}
   else if(se==='autumn'||se==='spring')for(let k=0;k<8;k++)h+='<ellipse class="leaf" cx="'+rnd(0,760).toFixed(0)+'" cy="0" rx="'+(se==='spring'?2.2:2.8)+'" ry="'+(se==='spring'?1.6:1.5)+'" fill="'+(se==='spring'?['#f6c0cf','#fbd7e1','#f1a9bf']:['#d9772b','#c4572e','#e3a33a'])[k%3]+'" style="--sx:'+rnd(40,120).toFixed(0)+'px;animation-duration:'+rnd(9,15).toFixed(1)+'s;animation-delay:-'+rnd(0,15).toFixed(1)+'s"/>';
   else if(night)for(let k=0;k<8;k++)h+='<circle class="ffly" cx="'+rnd(20,780).toFixed(0)+'" cy="'+rnd(110,170).toFixed(0)+'" r="1.6" fill="#fff3a6" style="--sx:'+rnd(-14,14).toFixed(0)+'px;animation-delay:-'+rnd(0,4).toFixed(1)+'s"/>';
   svg.innerHTML=h+'</g>';ambLights();{const tt=$('#townTop');if(tt)tt.classList.toggle('nt',night)}
@@ -4364,8 +4374,10 @@ function drawTown(){fgDraw();const lblOn=activeOrders(); /* with tiny labels, on
   for(let i=view*8;i<view*8+8;i++){const b=BLD[i];h+='<g class="s'+G.done[i]+(i===freshB?' fresh':'')+'" data-b="'+i+'" style="--c:'+b.c+'"><ellipse class="shd" cx="'+((i%8)*100+50)+'" cy="'+(artB?167:161)+'" rx="42" ry="4"/>'+(artB?bimg(i):shape(i))+(G.dmg&&G.dmg[i]&&G.done[i]===2?'<g class="sdmg">'+spruceArt(i)+'</g>'+dmgSvg(i):spruceArt(i))+(i===freshB&&!RM?dustSvg(i):'')+'<text class="lbl'+(lblOn.includes(i)?' on':'')+'" x="'+((i%8)*100+50)+'" y="180">'+b.n+'</text></g>'}
   h+=decoArt(view)+twArt(view)+civicArt(view)+chapArt(view,true)+expParked(view);
   tillUpdate();tillReady=Math.floor(G.till||0)>=TILL_MIN;
-  let top='';freshVeh=-1;for(let i=view*8;i<view*8+8;i++){const u=upBadge(i);if(u)top+='<g data-b="'+i+'">'+u+'</g>';if(G.dmg&&G.dmg[i]){const x=(i%8)*100+50;top+='<g class="dmgb" data-b="'+i+'"><circle cx="'+(x-36)+'" cy="64" r="11" fill="#c2574f" stroke="#fff" stroke-width="2.2"/><path d="M'+(x-36)+' 57.5v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="'+(x-36)+'" cy="70" r="1.8" fill="#fff"/></g>'}}
-  if(tillReady)for(let i=view*8;i<view*8+8;i++)if(G.done[i]===2){const x=(i%8)*100+50;top+='<g class="tillc"><circle cx="'+x+'" cy="62" r="19" fill="transparent"/><circle cx="'+x+'" cy="62" r="12" fill="#fff7dc" stroke="#b8860b" stroke-width="2"/><image href="art/ui-coin.png" x="'+(x-9.5)+'" y="52.5" width="19" height="19"/></g>'}
+  let top='',ups='',coins='';freshVeh=-1;for(let i=view*8;i<view*8+8;i++){const u=upBadge(i);if(u)ups+='<g data-b="'+i+'">'+u+'</g>';if(G.dmg&&G.dmg[i]){const x=(i%8)*100+50;top+='<g class="dmgb" data-b="'+i+'"><circle cx="'+(x-36)+'" cy="64" r="11" fill="#c2574f" stroke="#fff" stroke-width="2.2"/><path d="M'+(x-36)+' 57.5v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="'+(x-36)+'" cy="70" r="1.8" fill="#fff"/></g>'}}
+  if(tillReady)for(let i=view*8;i<view*8+8;i++)if(G.done[i]===2){const x=(i%8)*100+50;coins+='<g class="tillc"><circle cx="'+x+'" cy="62" r="19" fill="transparent"/><circle cx="'+x+'" cy="62" r="12" fill="#fff7dc" stroke="#b8860b" stroke-width="2"/><image href="art/ui-coin.png" x="'+(x-9.5)+'" y="52.5" width="19" height="19"/></g>'}
+  /* the arrows and the coins each bob as one group: two animations instead of up to sixteen */
+  if(ups)top+='<g class="upbs">'+ups+'</g>';if(coins)top+='<g class="tillcs">'+coins+'</g>';
   setH('#town',h);setH('#ttb',top);if(Date.now()>freshT)freshB=-1;
   $('#stName').textContent=STREETS[view].n;$('#stPrev').disabled=view===0;
   const nx=view+1<NS&&streetOpen(view+1);$('#stNext').disabled=!nx;$('#stNext').title=view+1<NS&&!nx?(STREETS[view+1].br?'The branch line to Silver Lake opens at level '+BR_LV+', once the Express engine is built':'Opens when '+STREETS[view].n+' is finished'):'';
@@ -4578,7 +4590,7 @@ function dropCell(x,y,from){const it=G.board[from];const cs=$('#board').clientWi
     if(d<bd){bd=d;best=j}const o=G.board[j];if(it&&it.c&&o&&o.c===it.c&&o.l===it.l&&it.l<8&&d<md){md=d;mt=j}});
   if(mt>=0&&md<=cs*1.0)return mt;return bd<=cs*.85?best:-1}
 function clearMarks(){document.querySelectorAll('.cell.match,.cell.lift').forEach(c=>c.classList.remove('match','lift'));$('#shedBtn').classList.remove('dropzone')}
-$('#board').addEventListener('pointerdown',e=>{
+$('#board').addEventListener('pointerdown',e=>{tapCheck();
   const c=e.target.closest('.cell');if(!c)return;e.preventDefault();
   drag={from:+c.dataset.i,x:e.clientX,y:e.clientY,moved:false};try{$('#board').setPointerCapture(e.pointerId)}catch(x){}
 });

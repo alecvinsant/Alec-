@@ -1184,10 +1184,58 @@ Seen but not changed: at 320 px the "Ready" tab on an order card touches the top
 
 - **R1** (needs the owner's accounts): the RevenueCat key, AdMob unit and app ids, `npm run sync` on a Mac, and optionally a Sentry key and signing team. `npm run check` lists 4 items to fix and 2 to check.
 - **R2:** the real-device checklist.
-- **R17:** redraw only the yard cells that changed, then re-measure rapid taps at a 4× CPU slowdown.
+- **R17:** done in section 21.
 - **R9, the rest:** fold the wheel into the gift, the bank into the till, and tasks, weekly challenges and the festival into one track. These need the owner's decision.
 - **R10 and R13, the rest:** parallax, larger street decorations, ambience per street.
 - **Measurements:** a playthrough-program run on the current build (session endings, free yard cells at level 24) and play data for the new rewards.
+
+
+## 21. Smoother frames on slow phones (R17)
+
+The owner approved the R17 work after the small fixes. **The scores in section 12 still rate the game as I played it.** Everything here was measured in headless Chromium at a 4× CPU slowdown. That is a rough stand-in for an older phone, and it does not capture GPU paint cost, so a real older phone is still the check that matters.
+
+### What I found first
+
+- **The yard already redrew only the cells that changed.** R17 assumed it redrew all of them. Each cell keeps a signature of what it shows and is skipped when that is unchanged, and the order strip is only swapped in when its content changed. So the recommended fix was already in place, and the cost was elsewhere.
+- **The first tap of a session started the sound,** and starting it built a 1.4-second stereo reverb sample by sample inside the tap (about 134,000 `Math.pow` calls). That produced the worst frame of every run, 150–280 ms.
+- **Every redraw forced a full page layout** to check whether the top bar overflowed (`fitBar`, 3.5 ms a tap at 4×), and recomputed two red-dot checks that walk every goal system (2.5 ms).
+- **The biggest cost was between taps:** 115 animations ran at once (28 twinkling stars, 24 snowflakes, 8 bobbing till coins, 8 upgrade arrows, walkers, clouds and the yard's own). Most are SVG, which the browser repaints on the main thread. The trace showed style, paint and layer updates taking about 13–14 ms of every 16.7 ms frame at 4× even with no input, so any tap pushed a frame over. With every animation switched off, the 95th-percentile frame during taps fell to 16.8 ms.
+- **The town additions of rounds 2 and 3 had made this worse** than the build I first assessed (table below, "before this work").
+
+### Changes
+
+| Change | Detail |
+|---|---|
+| Sound starts without stalling the tap | The reverb is built in two short tasks after the tap, with cheaper maths (a cube times a small correction in place of `Math.pow(x, 3.2)`). The room is silent for those few milliseconds. Loudness re-measured: −15.8 LUFS by day, unchanged. |
+| `fitBar` measures only when needed | It runs only when the top bar's text, the screen width or the page's size classes change. |
+| Red dots refresh at most every 0.7 s | The "What's next" and Town Board dots are cached for 0.7 s instead of recomputed on every tap. |
+| Fewer animations, same look | Stars twinkle in 4 groups of 7 (4 animations instead of 28). Snow falls in 3 layers of 8 flakes, each flake drawn twice one loop apart so the fall is seamless (3 instead of 24). Till coins and upgrade arrows each bob as one group (2 instead of up to 16). Running animations at the level 57 save: **115 → 51**. Reduced motion still hides the snow and stills the rest. |
+| Light graphics also checks during play | The automatic check from section 19 now also samples frames during the first three tap bursts of a session, not only while idle, and turns Light graphics on if they run slow. |
+| Tried and removed | Pausing the town's animations while the player taps (Light graphics only). Pausing and resuming every animation cost a full style pass of its own: worst frames rose to 116–183 ms. Removed. |
+
+### Measurements
+
+`tools/perf-taps.js`: the level 57 save, 30 taps 120 ms apart, 500 frames, 4× CPU slowdown. The three builds were run interleaved, 6 runs each; medians across runs:
+
+| Build | 95th % frame | 99th % frame | Frames over 50 ms | Worst frame | Script per redraw |
+|---|---|---|---|---|---|
+| The build I assessed | 33.4 ms | 50 ms | 3 (range 1–5) | 150 ms | 11.5 ms |
+| Before this work (after rounds 2 and 3) | 33.4 ms | 50 ms | 3.5 (2–6) | 167 ms | 13.6 ms |
+| **Now** | **33.3 ms** | **33.4 ms** | **1.5 (1–3)** | **83 ms** | **9.9 ms** |
+
+An earlier set of 6 interleaved runs, before the coins and arrows were grouped, gave the same picture with more spread: the build before this work at p95 50 ms and 10 frames over 50 ms, against 33.4 ms and 3.5 now.
+
+- **Visible jank roughly halved:** fewer frames over 50 ms, the worst frame about half as long, and the 99th percentile down to two frames (33.4 ms).
+- **The 95th percentile did not move.** Frames come in steps of 16.7 ms, and the frame right after a tap still takes two steps at 4×. R17's target of "p95 under 33 ms" is just missed on this measure (33.3 ms).
+- **These numbers are not comparable with section 9's p95 of 55 ms.** That was a level 20 save that is no longer kept, on a different day; on the level 57 save the original build measures 33.4 ms. Compare within the table only.
+- Runs vary a lot: single runs ranged from 1 to 34 frames over 50 ms on the same build, which is why the table uses medians of interleaved runs.
+
+All 12 browser tests pass with no page errors. The town was checked by screenshot (coins, arrows and snow in place), and a tap on a coin still collects the till.
+
+### Still open
+
+- A real older phone. Headless rendering leaves out GPU paint cost, and the Light graphics thresholds are untested on hardware.
+- Getting the frame after a tap into a single 16.7 ms step at 4× would need the rest of the order strip and the info panel built only when their inputs change, or the town's SVG decorations moved to layers the compositor can animate without repainting. Both are larger changes.
 
 
 ## Appendix A: evidence and how to reproduce
