@@ -709,7 +709,8 @@ body.played .cell.gen .pi{margin-bottom:0}
 .ffx img{width:56px;height:56px;border-radius:50%;background:#fff8e8;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25);object-fit:cover;object-position:top}
 .ffx span{background:#fff;color:var(--ink);font:700 13px var(--body);padding:5px 10px;border-radius:12px 12px 12px 3px;box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:nowrap}
 @keyframes ffx{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}12%{opacity:1;transform:translate(-50%,-62%) scale(1.06)}20%{transform:translate(-50%,-62%) scale(1)}78%{opacity:1;transform:translate(-50%,-88%)}100%{opacity:0;transform:translate(-50%,-112%)}}
-.deco{filter:drop-shadow(0 1.5px 1px rgba(40,25,10,.3))}
+.deco{filter:drop-shadow(0 1.5px 1px rgba(40,25,10,.3))}.deco.gild{filter:sepia(.5) saturate(1.6) drop-shadow(0 0 2.5px #ffd34d)}
+.dslots button.gd{border-color:#d9a21b;background:#fff4cf}.dslots button.gd img{filter:sepia(.5) saturate(1.6)}
 .deco.dnew{transform-box:fill-box;transform-origin:center bottom;animation:dnew .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes dnew{from{transform:scale(.2) translateY(-20px);opacity:0}}
 .dslots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
@@ -1220,7 +1221,7 @@ const WEEK={merge:{t:n=>'Make '+fmtN(n)+' merges'},train:{t:n=>'Load '+n+' freig
 const RUSH_LV=ulvl('rush'),RUSH_MS=180000,RUSH_P=.3; /* rush orders: from level 6, 3 minutes, 3 in 10 requests */
 const UNAME={bench:'the Workbench',steam:'steam',chapters:'street chapters',museum:'the town museum',routes:'Express routes',vehicles:'vehicles',lights:'string lights',rods:'lightning rods',notice:'the town notice',seasons:'seasonal events',wheel:'the lucky wheel',events:'town events',contracts:'contracts',storms:'storms',boldc:'bold contracts',fires:'fires',crate8:'crate level 8',shed24:'a bigger shed',express:'express freight',gilding:'golden buildings',twocon:'a second contract',grandfest:'the grand festival',luck5:'luckier merges',charter:'county charters',tillplus:'a richer till',mayor:'mayor of Larkspur',tasks:'daily tasks',spruce:'building upgrades',workshop:'the workshop',rush:'rush orders',festival:'the weekly festival',bank:'till upgrades',salvage:'salvage crates',shift:"Gus's night shift",longtrain:'longer trains',gold:'golden parts',warehouse:'the warehouse',task4:'a fourth daily task',story:'townsfolk stories',master:'the master workshop',weekly:'weekly challenges',bigmkt:'a bigger market',polish:'golden polish',decor:'street decorations',county:'county orders',xp0:'the Evening Express',xp1:'the express tender',xp2:'the express mail car',xp3:'the express baggage car',xp4:'the express dining car',xp5:'the express sleeping car',xp6:'the express parlor car',xp7:'the express observation car'};
 const UNDESC={bench:'Gus posts a job for two parts from different lines. Drag one onto the other to assemble them, then deliver the assembly for big XP.',steam:'Coal turns up from Workbench jobs, county orders, routes and the Evening Express. Merge two of a kind for stronger fuel, then drag it onto a crate: its next taps make parts one level higher.',chapters:'Once a street is finished, one of its townsfolk has a bigger plan for it: six chapters that change the streets for good, each with a lasting perk.',museum:'Donate a level 8 part of each line to open its exhibit. Each one adds 3% to all XP. Once the Evening Express is finished, it also takes level 8 parts to the weekly county exhibition.',routes:'A new route every week, with three legs, prizes and a postcard for the album.',vehicles:'Each building can get its own vehicle, parked out front.',lights:'Twinkling string lights for fully upgraded buildings.',rods:'Lightning rods keep buildings safe, and a caught bolt charges the building: 50% more till for a day.',notice:'One special rule each week, like twice the lucky merges or richer freight trains.',seasons:'A fair each season, with stall orders, ribbons and eight prizes.',wheel:'Day 7 of the daily gift brings a spin of the lucky wheel: coins, energy, parts or a helper.',events:'Surprises while you play: gold rushes, peddlers, lucky hours and crows.',contracts:'Pay a deposit, deliver in time, earn a big reward. Miss it and lose the deposit.',storms:'Batten down in time and the storm leaves salvage parts behind. Leave the yard open and parts may blow away.',boldc:'One harder job on the board with a much bigger reward.',fires:'Put out fires fast for a reward from the Fire Hall crew, before they burn parts and spread.',
-crate8:'One more crate level: more level 4 parts and free taps.',shed24:'The shed can grow to 24 slots.',express:'Some trains want four parts and pay double plus a parcel.',gilding:'Gild a fully upgraded building so it earns 50% more.',twocon:'Run two contracts at once.',grandfest:'Three extra festival prizes after the tenth.',luck5:'Lucky merges happen about 5 times in 100.',charter:'County orders pay 30% more and bring more energy.',tillplus:'The town till earns 10% more.',mayor:"A mayor's chest at every level after 50.",tasks:'Three small goals a day and a chest for finishing them.',spruce:'Spend coins on a restored building so it earns more.',workshop:'Upgrade crates for better parts and free taps.',rush:'Timed requests that pay double plus a bonus part.',festival:'A new festival every week with ten prizes.',bank:'Upgrade the till so it holds more and earns faster.',salvage:"Three random parts for coins at Rosa's market, with the odds shown.",shift:'Gus fills a bin with parts while you are away.',longtrain:'Some trains want three parts and pay 50% more.',gold:'About 1 in 100 parts comes out golden and pays triple.',warehouse:'The shed can grow to 20 slots.',task4:'Four tasks a day and a bigger chest.',story:'A three-part story for each person, with a reward only they can give.',master:'Two more crate levels, with level 4 parts and more free taps.',weekly:'Five big goals each week and a large chest.',bigmkt:'A fourth shelf item and two special orders a day.',polish:"Turn any part golden at Rosa's market.",decor:'Decorate finished streets so they earn more.',county:'Big orders from neighboring towns once your work orders run out.',xp0:'Build Larkspur its own train once the town is restored. The locomotive comes first: freight trains pay 25% more.',xp1:'The town till earns 10% more.',xp2:'Townsfolk requests pay 25% more.',xp3:'Four more slots in the shed.',xp4:'County orders pay 20% more.',xp5:'Your energy tank holds 10 more.',xp6:'Lucky merges come more often.',xp7:'The finished express runs every evening, with a reward that grows with the till.'};
+crate8:'One more crate level: more level 4 parts and free taps.',shed24:'The shed can grow to 24 slots.',express:'Some trains want four parts and pay double plus a parcel.',gilding:'Gild a street decoration so it counts twice, or a fully upgraded building so it earns 50% more.',twocon:'Run two contracts at once.',grandfest:'Three extra festival prizes after the tenth.',luck5:'Lucky merges happen about 5 times in 100.',charter:'County orders pay 30% more and bring more energy.',tillplus:'The town till earns 10% more.',mayor:"A mayor's chest at every level after 50.",tasks:'Three small goals a day and a chest for finishing them.',spruce:'Spend coins on a restored building so it earns more.',workshop:'Upgrade crates for better parts and free taps.',rush:'Timed requests that pay double plus a bonus part.',festival:'A new festival every week with ten prizes.',bank:'Upgrade the till so it holds more and earns faster.',salvage:"Three random parts for coins at Rosa's market, with the odds shown.",shift:'Gus fills a bin with parts while you are away.',longtrain:'Some trains want three parts and pay 50% more.',gold:'About 1 in 100 parts comes out golden and pays triple.',warehouse:'The shed can grow to 20 slots.',task4:'Four tasks a day and a bigger chest.',story:'A three-part story for each person, with a reward only they can give.',master:'Two more crate levels, with level 4 parts and more free taps.',weekly:'Five big goals each week and a large chest.',bigmkt:'A fourth shelf item and two special orders a day.',polish:"Turn any part golden at Rosa's market.",decor:'Decorate finished streets so they earn more.',county:'Big orders from neighboring towns once your work orders run out.',xp0:'Build Larkspur its own train once the town is restored. The locomotive comes first: freight trains pay 25% more.',xp1:'The town till earns 10% more.',xp2:'Townsfolk requests pay 25% more.',xp3:'Four more slots in the shed.',xp4:'County orders pay 20% more.',xp5:'Your energy tank holds 10 more.',xp6:'Lucky merges come more often.',xp7:'The finished express runs every evening, with a reward that grows with the till.'};
 const ACH=[
  {k:'merge',n:'Merge master',d:n=>'Make '+n+' merges',t:[50,250,1000,5000,20000]},
  {k:'bld',n:'Restorer',d:n=>'Restore '+n+' buildings',t:[5,10,20,30,40]},
@@ -1604,7 +1605,7 @@ function norm(s){
    s.pending=s.pending.filter(it=>{if(fl(it)){r+=it.e;return false}return true});s.res=Math.min(mx,r)}
   s.board.forEach((it,i)=>{if(it&&it.p&&!it.k)s.board[i]=newParcel(s)});s.pending.forEach((it,i)=>{if(it&&it.p&&!it.k)s.pending[i]=newParcel(s)});
   if(!s.gild||typeof s.gild!=='object')s.gild={};if(s.wheel===undefined)s.wheel=null;if(s.wheel&&typeof s.wheel==='object'&&s.wheel.spin===undefined)s.wheel.spin=s.wheel.d!==dayStr(new Date())&&(s.lvl||1)>=WHEEL_LV?1:0;if(s.wheel&&typeof s.wheel==='object')s.wheel.spin=s.wheel.spin>0?1:0;if(s.con===undefined)s.con=null;if(s.ev===undefined)s.ev=null;if(!s.dmg||typeof s.dmg!=='object')s.dmg={};
-  if(!s.decor||typeof s.decor!=='object')s.decor={};if(!s.exp||typeof s.exp!=='object')s.exp={c:0,s:0,run:'',runs:0};if(!s.hello)s.hello={d:'',g:{}};
+  if(!s.decor||typeof s.decor!=='object')s.decor={};if(!s.dgild||typeof s.dgild!=='object')s.dgild={};if(!s.exp||typeof s.exp!=='object')s.exp={c:0,s:0,run:'',runs:0};if(!s.hello)s.hello={d:'',g:{}};
   if(!s.tid)s.tid=newTid();if(s.act==null)s.act=s.ts||0;if(!Array.isArray(s.cloudSkip))s.cloudSkip=[];
   if(s.grid!==7){const nb=Array(N).fill(null);s.board.forEach((it,i)=>{if(it)nb[(i%6)*7+Math.floor(i/6)]=it});s.board=nb;s.grid=7}
   return s;
@@ -2368,6 +2369,7 @@ function nextList(){
     else add(0,'ui-energy','Out of energy','Deliver what you can, collect rewards, or wait: 1 energy every 2 minutes.',()=>{closeAll();openNoEnergy()})}
   if(G.lvl>=ulvl('workshop')){const ups=chainsIn(G).filter(c=>crateLv(c)<crateMax()).map(c=>({c,p:lvC(CRATE_COST[crateLv(c)])})).sort((a,b)=>a.p-b.p);
     if(ups.length&&G.coins>=ups[0].p*3)add(0,'gen-'+ups[0].c,'Upgrade your '+CH[ups[0].c].genName.toLowerCase(),'For '+fmtN(ups[0].p)+' coins it makes better parts and more free taps, for good.',()=>{closeAll();openWorkshop(ups[0].c)})}
+  {const s=decoSpend();if(s)add(0,'deco-'+s.D.k,s.t,s.d,()=>{closeAll();decoSlot=s.j;openDecor(s.k)})}
   {const a=activeOrders();if(a.length){const bi=a[0],req=BLD[bi].st[G.done[bi]];add(0,'ui-star','Restore the '+BLD[bi].n,'It needs '+partList(req)+'. Merge two matching parts to make the next level.',()=>{closeAll();hintPair()})}
    else{const x=expCur(),r=routeCur();if(x&&x.open)add(0,'ui-train','Build the '+x.car.n,'The next car of the Evening Express needs '+partList(x.req)+'.',()=>{closeAll();bumpOrder('.order.exp')});
      else if(r)add(0,'ui-train','Run the Express to '+r.dest.n,'This leg needs '+partList(r.req)+'.',()=>{closeAll();bumpOrder('.order.route')});
@@ -2375,6 +2377,14 @@ function nextList(){
      else if(G.train)add(0,'ui-train','Load the freight train','It needs '+partList(G.train.req)+'.',()=>{closeAll();hintPair()})}}
   if(!L.length)add(0,'ui-star','Make bigger parts','Merge two matching parts. Higher levels fill bigger orders.',()=>{closeAll();hintPair()});
   return L}
+/* the best decoration buy or gilding that costs at most half the coins in hand: an empty spot first, then gold leaf */
+function decoSpend(){if(!G||G.lvl<DECOR_LV)return null;const bud=G.coins/2;let gd=null;
+  for(let k=0;k<NS;k++){if(!streetDone(k))continue;const a=(G.decor||{})[k]||Array(DECO_SLOTS).fill(null),on=new Set(a.filter(Boolean));
+    for(let j=0;j<DECO_SLOTS;j++){const d=a[j];
+      if(!d){const D=DECOR.filter(x=>!x.ex&&!on.has(x.k)&&decoC(x)<=bud).sort((x,y)=>decoC(y)-decoC(x))[0];
+        if(D)return{k,j,D,t:'Decorate '+STREETS[k].n,d:'A '+D.n.toLowerCase()+' for '+fmtN(decoC(D))+' coins makes the whole street earn 5% more.'};continue}
+      const D=DECOR.find(x=>x.k===d);if(!gd&&D&&G.lvl>=GILD_LV&&!dgOn(k,j)&&decoC(D)<=bud)gd={k,j,D,t:'Gild the '+D.n.toLowerCase()+' on '+STREETS[k].n,d:'For '+fmtN(decoC(D))+' coins it glows gold and counts twice: the street earns 5% more.'}}}
+  return gd}
 const memo=(f,ms)=>{let v,t=-1e9;return()=>{const n=performance.now();if(n-t>ms){v=f();t=n}return v}}; /* red-dot checks: a second's delay is fine, and render runs on every tap */
 const nextReady=memo(()=>{try{return nextList()[0].ready}catch(e){return false}},700);
 function openNext(){sheetKind='next';const L=nextList(),top=L[0],more=L.slice(1,4);NEXT_GO=L.map(x=>x.go);
@@ -2609,11 +2619,19 @@ const bankLv=k=>(G.bank&&G.bank[k])||0;
 const ledgerMul=()=>(1+LEDGER[bankLv('l')])*(G&&G.lvl>=ulvl('tillplus')?1.1:1);
 const tillHours=()=>VAULT[bankLv('v')];
 const DECOR_LV=ulvl('decor'),DECO_SLOTS=7,DECO_BONUS=.05;
-const DECOR=[{k:'bench',n:'Park bench',p:2000,w:34,h:28},{k:'planter',n:'Sunflower planter',p:2500,w:30,h:36},{k:'mailbox',n:'Mailbox',p:2750,w:20,h:34},
- {k:'notice-board',n:'Notice board',p:3250,w:34,h:38},{k:'water-pump',n:'Water pump',p:3750,w:40,h:30},{k:'flower-cart',n:'Flower cart',p:4500,w:36,h:34},
- {k:'flagpole',n:'Flagpole',p:5000,w:30,h:64},{k:'fountain',n:'Fountain',p:7000,w:32,h:44},{k:'wagon',n:'Horse and wagon',p:9000,w:56,h:34},{k:'statue',n:'Lantern statue',p:12000,w:30,h:54}];
+const DECOR=[{k:'bench',n:'Park bench',p:2000,w:34,h:28},{k:'planter',n:'Sunflower planter',p:2400,w:30,h:36},{k:'mailbox',n:'Mailbox',p:2800,w:20,h:34},
+ {k:'notice-board',n:'Notice board',p:3200,w:34,h:38},{k:'water-pump',n:'Water pump',p:3600,w:40,h:30},{k:'flower-cart',n:'Flower cart',p:4200,w:36,h:34},
+ {k:'flagpole',n:'Flagpole',p:4800,w:30,h:64},{k:'fountain',n:'Fountain',p:5600,w:32,h:44},{k:'wagon',n:'Horse and wagon',p:6800,w:56,h:34},{k:'statue',n:'Lantern statue',p:8000,w:30,h:54}];
+/* Late coin sink. From level 21 a free decoration goes up at every level, so by the late game the spots fill without costing
+   anything. Two things give late coins somewhere to go: decoration prices follow the level only up to level 40, where they
+   cost 5,000 to 20,000 coins and stay, and from GILD_LV any decoration that stands, bought or free, can be gilded for its own
+   price. A gilded decoration glows gold and counts twice for the street. None of this touches energy, which stays the limit. */
+const DECO_CAP_LV=40;
+const decoC=D=>{const v=(D.p||6000)*(1+.05*Math.max(0,Math.min((G&&G.lvl)||1,DECO_CAP_LV)-10));return v<1000?Math.round(v/10)*10:Math.round(v/50)*50};
+const dgOn=(k,j)=>!!(G.dgild&&G.dgild[k]&&G.dgild[k][j]);
 const decoOn=k=>((G.decor||{})[k]||[]).filter(Boolean).length;
-const decoMul=bi=>1+DECO_BONUS*decoOn(Math.floor(bi/8));
+const decoGildN=k=>((G.decor||{})[k]||[]).filter((d,j)=>d&&dgOn(k,j)).length;
+const decoMul=bi=>{const k=Math.floor(bi/8);return 1+DECO_BONUS*(decoOn(k)+decoGildN(k))};
 const bldRate=i=>G.dmg&&G.dmg[i]?0:(bRate(i)+sprStep(i)*sprLv(i))*decoMul(i)*(G.gild&&G.gild[i]?1.5:1)*(isOpen(i)?1.2:1)*(G.charge&&G.charge[i]>Date.now()?1.5:1);
 const PAINT_LV=10,PAINTS=[{n:'Original',f:''},{n:'Rosewood',f:'hue-rotate(-18deg) saturate(1.18)',sw:'#b9655a'},{n:'Sage',f:'hue-rotate(55deg) saturate(.82)',sw:'#8fa77a'},{n:'Harbor blue',f:'hue-rotate(165deg) saturate(.78)',sw:'#6f8fae'},{n:'Heritage',f:'sepia(.5) saturate(1.15) brightness(1.04)',sw:'#c9a46a'}],
   paintCost=i=>lvC(bRate(i)*320),paintOf=i=>(G.paint&&G.paint[i])||0; /* cosmetic coin sink from level 10 */
@@ -2844,7 +2862,7 @@ function spruceArt(i){
 let decoSlot=0,decoView=0,freshDeco=-1;
 function decoArt(k){const a=(G.decor||{})[k]||[];return a.map((d,j)=>{const D=d&&DECOR.find(x=>x.k===d);if(!D)return'';const cx=100*(j+1);
   const sc=Math.min(DECO_SCALE,66/D.w),w=D.w*sc,hh=D.h*sc; /* wide props stop at 66 units so they do not cover a doorway */
-  return '<ellipse class="dshd" cx="'+cx+'" cy="172" rx="'+(w*.42).toFixed(1)+'" ry="3.2"/><image class="deco'+(freshDeco===k*10+j?' dnew':'')+'" href="art/deco-'+d+'.png" x="'+(cx-w/2).toFixed(1)+'" y="'+(173-hh).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" preserveAspectRatio="xMidYMax meet"/>'}).join('')}
+  return '<ellipse class="dshd" cx="'+cx+'" cy="172" rx="'+(w*.42).toFixed(1)+'" ry="3.2"/><image class="deco'+(dgOn(k,j)?' gild':'')+(freshDeco===k*10+j?' dnew':'')+'" href="art/deco-'+d+'.png" x="'+(cx-w/2).toFixed(1)+'" y="'+(173-hh).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" preserveAspectRatio="xMidYMax meet"/>'}).join('')}
 /* R10/R18c: decorations were too small to see on a phone (10 to 30 px). They are drawn half as big again, and each one also
    plants something on the skyline behind its gap: a tree in the season's colours, or for the flagpole a tall flag, so a
    decorated street changes shape above the rooftops. Drawn behind the buildings, so only the part above the roofs shows. */
@@ -2864,20 +2882,29 @@ function openDecor(k){
   if(G.lvl<DECOR_LV){note='Street decorations open at level '+DECOR_LV+'.';$('#sheet').hidden=true;render();return}
   if(!streetDone(k)){openSheet('Decorate '+STREETS[k].n,'<p>Finish restoring '+STREETS[k].n+' first, then you can decorate it. Each decoration makes the whole street earn more.</p>');sheetKind='decor';return}
   if(!G.decor)G.decor={};const a=G.decor[k]||(G.decor[k]=Array(DECO_SLOTS).fill(null));decoSlot=Math.max(0,Math.min(DECO_SLOTS-1,decoSlot));const n=decoOn(k);
-  let h='<p>Each decoration makes every building on '+STREETS[k].n+' earn 5% more. '+n+' of '+DECO_SLOTS+' spots used, so the street earns '+Math.round(n*DECO_BONUS*100)+'% more now.</p>';
-  h+='<h3>Pick a spot</h3><div class="dslots">'+a.map((d,j)=>{const D=d&&DECOR.find(x=>x.k===d);return '<button class="'+(j===decoSlot?'on':'')+'" data-dslot="'+j+'" aria-pressed="'+(j===decoSlot)+'" aria-label="Spot '+(j+1)+(D?', '+D.n:', empty')+'">'+(D?'<img src="art/deco-'+d+'.png" alt="">':'<span>+</span>')+'<small>'+(j+1)+'</small></button>'}).join('')+'</div>';
+  const g=decoGildN(k),gOpen=G.lvl>=GILD_LV;
+  let h='<p>Each decoration makes every building on '+STREETS[k].n+' earn 5% more'+(gOpen?', and a gilded one 10%':'')+'. '+n+' of '+DECO_SLOTS+' spots used'+(g?', '+g+' gilded':'')+', so the street earns '+Math.round((n+g)*DECO_BONUS*100)+'% more now.</p>';
+  h+='<h3>Pick a spot</h3><div class="dslots">'+a.map((d,j)=>{const D=d&&DECOR.find(x=>x.k===d);return '<button class="'+(j===decoSlot?'on':'')+(dgOn(k,j)?' gd':'')+'" data-dslot="'+j+'" aria-pressed="'+(j===decoSlot)+'" aria-label="Spot '+(j+1)+(D?', '+(dgOn(k,j)?'gilded ':'')+D.n:', empty')+'">'+(D?'<img src="art/deco-'+d+'.png" alt="">':'<span>+</span>')+'<small>'+(j+1)+'</small></button>'}).join('')+'</div>';
+  {const d=a[decoSlot],D=d&&DECOR.find(x=>x.k===d);
+   if(D&&dgOn(k,decoSlot))h+='<p class="hintline">The '+D.n.toLowerCase()+' in spot '+(decoSlot+1)+' is gilded: it counts twice for the street.</p>';
+   else if(D&&gOpen){const c=decoC(D);h+='<div class="wk sm"><img src="art/deco-'+D.k+'.png" alt="" style="filter:sepia(.5) saturate(1.6)"><div><b>Gild the '+D.n.toLowerCase()+'</b><small>Gold leaf: it counts twice, +5% more for the street</small></div><button class="btn" id="decoGild"'+(G.coins<c?' disabled':'')+'>'+fmtN(c)+' coins</button></div>'}
+   else if(D&&G.lvl>=DECOR_LV)h+='<p class="hintline">At level '+GILD_LV+' you can gild a decoration so it counts twice.</p>'}
   h+='<p class="hintline">The spots run along the street from left to right, between the buildings.</p><h3>Decorations</h3>';
-  h+=DECOR.map(D=>{const cur=a[decoSlot]===D.k,own=!D.ex||(G.decoOwn&&G.decoOwn[D.k]),F=D.ex&&FAIRS.find(x=>x.k===D.ex);return '<div class="wk'+(cur?' done':own?'':' off')+'"><img src="art/deco-'+D.k+'.png" alt=""><div><b>'+D.n+'</b><small>'+(cur?'In spot '+(decoSlot+1):D.ex?(own?'Won at the '+F.n+' · +5% for the whole street':'Top prize of the '+F.n+' only'):'+5% for the whole street')+'</small></div>'+(cur?'<span class="own">Placed ✓</span>':D.ex?(own?'<button class="btn" data-deco="'+D.k+'">Place</button>':''):'<button class="btn" data-deco="'+D.k+'"'+(G.coins<lvC(D.p)?' disabled':'')+'>'+fmtN(lvC(D.p))+' coins</button>')+'</div>'}).join('');
+  h+=DECOR.map(D=>{const cur=a[decoSlot]===D.k,own=!D.ex||(G.decoOwn&&G.decoOwn[D.k]),F=D.ex&&FAIRS.find(x=>x.k===D.ex);return '<div class="wk'+(cur?' done':own?'':' off')+'"><img src="art/deco-'+D.k+'.png" alt=""><div><b>'+D.n+'</b><small>'+(cur?'In spot '+(decoSlot+1):D.ex?(own?'Won at the '+F.n+' · +5% for the whole street':'Top prize of the '+F.n+' only'):'+5% for the whole street')+'</small></div>'+(cur?'<span class="own">Placed ✓</span>':D.ex?(own?'<button class="btn" data-deco="'+D.k+'">Place</button>':''):'<button class="btn" data-deco="'+D.k+'"'+(G.coins<decoC(D)?' disabled':'')+'>'+fmtN(decoC(D))+' coins</button>')+'</div>'}).join('');
   if(a[decoSlot])h+='<button class="btn alt" id="decoClear">Clear spot '+(decoSlot+1)+'</button>';
   openSheet('Decorate '+STREETS[k].n,h);sheetKind='decor';
 }
 function buyDeco(key){
-  const k=decoView,D=DECOR.find(x=>x.k===key);if(!D||G.lvl<DECOR_LV||!streetDone(k)||G.coins<lvC(D.p)||(D.ex&&!(G.decoOwn&&G.decoOwn[D.k]))){sfx('no');return}
-  const a=G.decor[k],had=a[decoSlot]&&DECOR.find(x=>x.k===a[decoSlot]);G.coins-=lvC(D.p);a[decoSlot]=key;freshDeco=k*10+decoSlot;view=k;
-  note=D.n+' placed on '+STREETS[k].n+(had?', in place of the '+had.n.toLowerCase():'')+'. The street now earns '+Math.round(decoOn(k)*DECO_BONUS*100)+'% more.';
+  const k=decoView,D=DECOR.find(x=>x.k===key);if(!D||G.lvl<DECOR_LV||!streetDone(k)||(!D.ex&&G.coins<decoC(D))||(D.ex&&!(G.decoOwn&&G.decoOwn[D.k]))){sfx('no');return}
+  tillUpdate();const a=G.decor[k],had=a[decoSlot]&&DECOR.find(x=>x.k===a[decoSlot]);if(!D.ex)G.coins-=decoC(D);a[decoSlot]=key;freshDeco=k*10+decoSlot;view=k;
+  note=(dgOn(k,decoSlot)?'A gilded ':'')+(dgOn(k,decoSlot)?D.n.toLowerCase():D.n)+' placed on '+STREETS[k].n+(had?', in place of the '+had.n.toLowerCase():'')+'. The street now earns '+Math.round((decoOn(k)+decoGildN(k))*DECO_BONUS*100)+'% more.';
   const nx=a.findIndex(x=>!x);if(nx>=0)decoSlot=nx;lastAct=G.act=Date.now();sfx('upgrade');buzz('success');persist();render();focusTown();openDecor(k);setTimeout(()=>{freshDeco=-1},900);
 }
-function clearDeco(){const a=(G.decor||{})[decoView];if(!a||!a[decoSlot])return;a[decoSlot]=null;note='Spot '+(decoSlot+1)+' on '+STREETS[decoView].n+' is clear.';sfx('move');persist();render();openDecor(decoView)}
+function gildDeco(){const k=decoView,a=(G.decor||{})[k],d=a&&a[decoSlot],D=d&&DECOR.find(x=>x.k===d);if(!D||G.lvl<GILD_LV||!streetDone(k)||dgOn(k,decoSlot)||G.coins<decoC(D)){sfx('no');return}
+  tillUpdate();G.coins-=decoC(D);G.dgild=G.dgild||{};(G.dgild[k]=G.dgild[k]||Array(DECO_SLOTS).fill(0))[decoSlot]=1;freshDeco=k*10+decoSlot;view=k;bump('dgild');
+  note='The '+D.n.toLowerCase()+' on '+STREETS[k].n+' is gilded. The street now earns '+Math.round((decoOn(k)+decoGildN(k))*DECO_BONUS*100)+'% more.';
+  lastAct=G.act=Date.now();sfx('upgrade');buzz('success');persist();render();focusTown();openDecor(k);setTimeout(()=>{freshDeco=-1},900)}
+function clearDeco(){const a=(G.decor||{})[decoView];if(!a||!a[decoSlot])return;a[decoSlot]=null;note='Spot '+(decoSlot+1)+' on '+STREETS[decoView].n+' is clear.'+(dgOn(decoView,decoSlot)?' Its gold leaf stays for the next decoration you put there.':'');sfx('move');persist();render();openDecor(decoView)}
 function upBadge(i){if(G.lvl<SPRUCE_LV||G.done[i]!==2)return'';const t=sprLv(i);if(t>=SPRUCE.length||!sprOpen(t)||G.coins<lvC(bRate(i)*SPRUCE[t].k))return'';const x=(i%8)*100+50;
   return '<g class="upb"><circle cx="'+(x+37)+'" cy="64" r="16" fill="transparent"/><circle cx="'+(x+37)+'" cy="64" r="8" fill="#3f9b5a" stroke="#fff" stroke-width="1.8"/><path d="M'+(x+37)+' 68.4v-8.8M'+(x+33)+' 63.6l4-4 4 4" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'}
 function openBuilding(i){
@@ -4048,7 +4075,7 @@ function openEarn(){
   h+=row('tool-6','The Workbench','Gus posts a job for two parts from different lines. Drag one onto the other to assemble it, then deliver it for big XP.',at(BENCH_LV,''),L<BENCH_LV);
   h+=row('ui-train','Steam','Merge coal for stronger fuel and drag it onto a crate: its next taps make parts one level higher.',at(STEAM_LV,''),L<STEAM_LV);
   h+=row('ui-coin','Till upgrades','Make the till hold more and earn faster.',at(BANK_LV,go('till','Upgrade')),L<BANK_LV);
-  h+=row('deco-planter','Decorations','Benches, fountains and more on a finished street make it earn 5% more each.',at(DECOR_LV,go('decor')),L<DECOR_LV);
+  h+=row('deco-planter','Decorations','Benches, fountains and more on a finished street make it earn 5% more each. From level '+GILD_LV+' a gilded one counts twice.',at(DECOR_LV,go('decor')),L<DECOR_LV);
   h+=row('ui-train','The Evening Express','Build Larkspur its own train, car by car. Each car makes the town better for good, and the finished express pays coins every evening.',go('express'),!expOn());
   h+=row('ui-train','Silver Lake','The branch line: a second town to restore, at the end of the Express run.',go('silver','Go there'),!branchOpen());
   h+=row('ui-gift','Seasonal events','Four times a year, a fair with its own crate of parts and a decoration you can only win there.',go('fair','Visit'),L<FAIR_LV);
@@ -4704,7 +4731,7 @@ function tvRender(){if(!tvOpen)return;$('#tview').dataset.ph=ambPhase||'day';con
   $('#tvT').textContent=STREETS[k].br?'Silver Lake':'Larkspur Junction';$('#tvCoins b').textContent=G.coins>=10000?(G.coins/1000).toFixed(1)+'k':G.coins;
   $('#tvSum').innerHTML='<b>'+STREETS[k].n+'</b> · '+dn.length+' of 8 restored<small>'+(dn.length?'Earns '+fmtRate(rate)+' coins an hour · ':'')+(dn.length>=2?'tap townsfolk to say hello':'swipe to look around')+'</small>';
   $('#tvDots').innerHTML=STREETS.map((_,j)=>'<b class="'+(j===k?'on':streetOpen(j)?'':'lk')+'"></b>').join('');
-  let h='<p class="tvsum"><b>'+dn.length+' of 8 restored</b>'+(dn.length?' · earns '+fmtRate(rate)+' coins an hour':'')+(G.lvl>=DECOR_LV&&streetDone(k)?' · '+decoOn(k)+' of '+DECO_SLOTS+' spots decorated':'')+'</p>';
+  let h='<p class="tvsum"><b>'+dn.length+' of 8 restored</b>'+(dn.length?' · earns '+fmtRate(rate)+' coins an hour':'')+(G.lvl>=DECOR_LV&&streetDone(k)?' · '+decoOn(k)+' of '+DECO_SLOTS+' spots decorated'+(decoGildN(k)?', '+decoGildN(k)+' gilded':''):'')+'</p>';
   const folk=Object.keys(FOLK).filter(back);
   h+=dn.length>=2?'<p class="hintline">Townsfolk stroll between the buildings you restore. Tap one to say hello. Each has a small gift for you once a day.</p>':'<p class="hintline">Restore two buildings on this street and the townsfolk start walking it. Tap them to say hello.</p>';
   h+='<div class="tvfolk">'+Object.keys(FOLK).map(id=>'<span class="'+(!back(id)?'off':said[id]?'ok':'')+'" title="'+FOLK[id].n+'"><img src="art/face-'+id+'.png" alt="'+FOLK[id].n+(said[id]?', said hello today':'')+'"></span>').join('')+'</div>';
@@ -4759,7 +4786,7 @@ $('#shB').addEventListener('click',e=>{{const wb=e.target.closest('[data-ware]')
   const fz=e.target.closest('[data-fest]');if(fz){claimFest(+fz.dataset.fest);return}
   const fk=e.target.closest('[data-folk]');if(fk){folkCap(fk.dataset.folk);return}
   const mk=e.target.closest('[data-mkt]');if(mk){buyMkt(mk.dataset.mkt);return}
-  const ds=e.target.closest('[data-dslot]');if(ds){decoSlot=+ds.dataset.dslot;openDecor(decoView);return}const dc=e.target.closest('[data-deco]');if(dc){buyDeco(dc.dataset.deco);return}if(e.target.closest('#decoClear')){clearDeco();return}if(e.target.closest('#toDecor')){openDecor(Math.floor(+e.target.closest('#toDecor').dataset.k));return}
+  const ds=e.target.closest('[data-dslot]');if(ds){decoSlot=+ds.dataset.dslot;openDecor(decoView);return}const dc=e.target.closest('[data-deco]');if(dc){buyDeco(dc.dataset.deco);return}if(e.target.closest('#decoClear')){clearDeco();return}if(e.target.closest('#decoGild')){gildDeco();return}if(e.target.closest('#toDecor')){openDecor(Math.floor(+e.target.closest('#toDecor').dataset.k));return}
   const oc=e.target.closest('[data-oc]');if(oc){ordC=oc.dataset.oc;openMarket();return}const ol=e.target.closest('[data-ol]');if(ol){ordL=+ol.dataset.ol;openMarket();return}if(e.target.closest('#ordGo')){buyOrder();return}
   const su=e.target.closest('[data-sup]');if(su){buySup(su.dataset.sup);return}const po=e.target.closest('[data-pol]');if(po){polishPart(+po.dataset.pol);return}
   if(e.target.closest('#mktRe')){restock();return}if(e.target.closest('#toMkt')){openMarket();return}if(e.target.closest('#tillGo')){collectTill();return}

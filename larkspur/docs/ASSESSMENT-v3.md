@@ -1400,8 +1400,55 @@ The round 2 build's sheets do not label their prizes the same way, so the two ru
 These need the owner's judgement and data from real players. I have not changed the game for them.
 
 1. **L35–40 is the slowest stretch, at 2 days a level in every run.** If launch data shows players leaving there, lower the XP needed for L35–40 by about 10%, or add one more yard action that unlocks around L35.
-2. **Late coins are still worth less than they could be.** A late sink would help: for example, decorations that cost 5–20k, or a route leg priced against coins on hand. The repeat energy price (half again per buy) could also stay as it is, as long as balances stay high.
+2. **Late coins are still worth less than they could be.** Done in section 24, which also corrects this finding: the driver never used the existing coin sinks, so part of the pile came from the driver.
 3. **Energy remains the late-game gate:** 98% of L40–57 sessions end on it. That is normal for the genre and is where the shop earns its money. The cheaper repeat price already gives a steady player about 5% faster progress without an extra purchase.
+
+
+## 24. A late-game coin sink: gold leaf for decorations
+
+After section 23 the owner asked for two things:
+- give late-game coins somewhere to go, for example decorations costing 5,000–20,000 coins;
+- keep energy as the late-game limit.
+
+**The scores in section 12 still rate the game as I played it.**
+
+### What I found first
+
+- **Decorations already cost that much, but they stopped being a sink.** Their prices grew with the level: about 3,400–20,400 coins at level 24 and 6,700–40,200 at level 57. But from level 21, every level-up puts a free decoration on a finished street, cheapest kinds first. By the late game, the 42 spots (7 on each of 6 streets) fill up without the player paying anything. Buying a pricier one gives the same +5%, so nothing asked for coins.
+- **The bot overstated the pile of coins.** Section 23 said late coins pile up in both builds. The driver never opens the Decorate page and never gilds a building or fills a museum exhibit; it only upgrades crates and buys energy. Part of that pile is the driver, not the game. A real player has more places to spend.
+- **Nothing pointed a player at decorations.** The What's next list suggests a crate upgrade once coins reach three times its price, but no decoration.
+
+### What changed
+
+| Change | Detail |
+|---|---|
+| **Gold leaf for decorations** | From level 38 (with golden buildings), any decoration that stands, bought or free, can be gilded for its own price: 5,000 coins for a park bench up to 20,000 for the lantern statue, 15,000 for a fair prize. A gilded decoration glows gold in the town and counts twice for its street: +10% instead of +5%. The gold belongs to the spot: swapping the decoration keeps it, and clearing the spot keeps it for the next one. |
+| **Decoration prices stop rising at level 40** | The list was re-priced so that from level 40 it runs 5,000, 6,000, 7,000, 8,000, 9,000, 10,500, 12,000, 14,000, 17,000 and 20,000 coins, and stays there. Before level 40 prices are lower, as before: 3,400–13,600 at level 24. |
+| **What's next suggests it** | Once a decoration or gold leaf costs at most half the coins in hand, the list adds "Decorate Fairground Row: a horse and wagon for 17,000 coins …" (an empty spot first, the best item that fits) or "Gild the park bench on Front Street: for 5,000 coins …". It never adds a red dot. Go opens that spot. |
+| **Texts** | The Decorate page shows how many spots are gilded and the street's total bonus. The town view's summary counts gilded spots. The golden-buildings unlock card and the Earn page mention gold leaf. `START-HERE.md` gives the new prices. |
+
+**How much it can take.** Gilding every one of the 42 spots costs about 350,000 to 450,000 coins, depending on the mix of kinds (the free decorations lean to the cheaper ones). That is about twice what the bot spent on energy from level 40 to level 57 (192,000 coins). Swapping a free bench for a statue costs up to 20,000 coins more.
+
+**What it gives back.** Mostly looks. At the level 57 test save, Front Street earns 42 coins an hour, so +5% is about 2 coins an hour. With upgraded and gilded buildings a street earns more, but gold leaf never pays for itself quickly. That is intended: it turns spare coins into a visibly richer town without turning them into progress.
+
+### Energy stays the limit
+
+Nothing in this change gives or costs energy, XP or parts. The energy price still rises by half with each buy in a day (130, 190, 280 and 420 coins for the first four buys at level 57 in the test save), and a test checks that buying and gilding decorations leaves energy and the energy price unchanged.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| New test `tools/tests/p5-decor.test.js` | Passes: prices at levels 24, 40 and 57; a bench and its gold leaf at 5,000 each; a gilded decoration counts twice; the town draws it; swapping and clearing keep the gold; a won fair decoration is still placed free; no gold leaf before level 38; What's next picks an empty spot first, then gold leaf, and never more than half the coins; Go opens the spot; the energy price is unchanged; gold leaf survives a reload; old saves get an empty record; no page errors. |
+| All 14 earlier tests | Pass, with no page errors. |
+| Town view panned for 6 s at a 4× CPU slowdown, 7 decorations | With the final, lighter gold filter, 298–348 frames without gold and 315–346 with all seven gilded (6 interleaved pairs each). No measurable cost. A first, heavier filter was replaced after two slow runs. |
+
+Evidence: `docs/evidence/v3/v3/round5/` (the Decorate page with gold leaf, a gilded flagpole in the town, and the frame counts).
+
+### Still open
+
+- **Real players.** Whether players want gold leaf, and whether 5,000–20,000 coins feels right next to golden buildings, needs TestFlight data.
+- **Golden-building prices in `START-HERE.md`.** They quote 20,000 to 52,000 coins each before level scaling. At level 57 the game asks 67,000 to 201,000. I have not changed those prices; the guide's figure should be updated, or the scaling capped like decorations.
 
 
 ## Appendix A: evidence and how to reproduce

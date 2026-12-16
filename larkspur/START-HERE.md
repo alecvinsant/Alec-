@@ -351,9 +351,13 @@ the player's own currency.
 
 What coins are for late in the game: once the town is rebuilt (around level 40), the big purchases are golden
 buildings (20,000 to 52,000 coins each, about 1.4 million for all forty), the Evening Express (about 3,300 to 23,000
-coins a stage), street decorations (2,000 to 12,000 each) and bank upgrades (up to 30,000). A free player earns about
+coins a stage), street decorations and bank upgrades (up to 30,000). Decorations cost 5,000 to 20,000 coins each from
+level 40, where their price stops rising. Because a free decoration goes up at every level from 21, the spots fill
+without costing anything, so from level 38 any standing decoration can also be gilded for its own price (5,000 to
+20,000 coins): it glows gold and counts twice for its street, and the What's next list suggests it once coins build up.
+None of these touch energy, which stays the late-game limit. A free player earns about
 60,000 coins a day at that point, so these take weeks of saving, and a coin pack is a real shortcut. The prices are
-`gildCost`, `expCost`, `DECOR`, `VAULT_COST` and `LEDGER_COST` in `www/index.html`.
+`gildCost`, `expCost`, `DECOR` (with `decoC`), `VAULT_COST` and `LEDGER_COST` in `www/index.html`.
 
 ## Things to know
 
