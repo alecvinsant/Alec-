@@ -1448,7 +1448,8 @@ Evidence: `docs/evidence/v3/v3/round5/` (the Decorate page with gold leaf, a gil
 ### Still open
 
 - **Real players.** Whether players want gold leaf, and whether 5,000–20,000 coins feels right next to golden buildings, needs TestFlight data.
-- **Golden-building prices in `START-HERE.md`.** They quote 20,000 to 52,000 coins each before level scaling. At level 57 the game asks 67,000 to 201,000. I have not changed those prices; the guide's figure should be updated, or the scaling capped like decorations.
+- **Golden-building prices in `START-HERE.md`:** corrected after this section. The guide quoted 20,000 to 52,000 coins each, the base price before level scaling; it now gives measured prices at levels 40 and 57 for golden buildings, museum exhibits, route legs, liveries, Express stages, decorations and till upgrades, and the till's daily takings for a fully upgraded town (about 30,000 coins, 48,000 with every building gilded). The prices themselves are unchanged.
+- **Store images:** retaken from the current build after this section, and the Google Play feature graphic (1024 × 500) added at `store-assets/google-play-feature-graphic.png`. Two one-time intro cards (the Workbench tip and the first street chapter) were turned off in the capture tool's starting town, and a dotted title underline that touched the line below it on Express, route and chapter cards was given 2 px more room.
 
 
 ## Appendix A: evidence and how to reproduce

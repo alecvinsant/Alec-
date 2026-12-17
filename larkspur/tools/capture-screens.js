@@ -21,7 +21,7 @@ const BASE=`(()=>{const now=Date.now(),t=dayStr(new Date()),y=new Date();y.setDa
   Object.assign(G,{tut:9,guided:1,lvl:16,xp:420,energy:83,last:now,coins:2480,ts:now,act:now,festIntro:1,pending:[],train:null,nextTrain:now+900000,
    friend:{hattie:6,gus:5,rosa:4,pearl:3,abel:2,otis:1},till:0,tillT:now,shed:[],shedCap:6,dmg:{},ev:null,evT:0,
    gift:{next:2,last:dayStr(y)},hello:{d:'',g:{}},shift:{c:'tool',t:now,n:5},fest:{wk:weekStr(new Date()),t:640,got:[0,1,2,3,4]},market:null,con:null,
-   story:{},spruce:{0:5,1:4,2:5,3:4,4:4,5:5,6:3,7:4},rod:{1:1,6:1},fund:null,decoOwn:{}});
+   story:{},spruce:{0:5,1:4,2:5,3:4,4:4,5:5,6:3,7:4},rod:{1:1,6:1},fund:null,decoOwn:{},gtip:{bench:1,steam:1},chap:{k:0,s:0,told:0}});
   G.tasks={d:t,list:[{k:'merge',n:45,got:45,claimed:1,coins:63},{k:'train',n:1,got:1,claimed:0,coins:63},{k:'high',n:5,got:1,claimed:0,coins:63},{k:'req',n:3,got:1,claimed:0,coins:63}],chest:0};
   G.seen={};['tool','wood','seed','lamp','cloth','bake','farm','river'].forEach(c=>{for(let l=1;l<=7;l++)G.seen[c+l]=1});G.seen.tool8=1;G.paid={tool:1};G.gseen={tool5:1,wood6:1,seed4:1,lamp3:1,river6:1};
   lvPend=null;note='';sel=-1;achTold={};ACH.forEach(a=>{if(achReadyOne(a))achTold[a.k+achAt(a)]=1});dogT=Date.now()+600000;lifeT=0;G.rule=null;ruleNow();if(G.rule)G.rule.told=1})()`;

@@ -41,11 +41,14 @@ code zip small, it leaves out the copies of the game inside the iPhone and Andro
   earns more, a bigger shed, a bigger energy tank and so on). The finished train pulls in every evening from 5:15
   with coins that grow with the till, 40 energy and a parcel. Each car has its own short scene with the townsfolk.
 - **Express routes**, the endgame. Once the train is finished it runs a route to a new town every week: three legs
-  on a work-order card, each wanting level 6 to 8 parts and 12,000 to 40,000 coins (a little more every route).
+  on a work-order card, each wanting level 6 to 8 parts and coins: 8,000, 15,000 and 24,000 for the three legs, or
+  one, one and two-thirds and two and two-thirds days of the town till's takings if that is more (about 30,000 to
+  86,000 for a fully upgraded town, up to 129,000 with every building gilded).
   Finishing a route gives XP, 60 energy, two parcels, a golden level 7 part and a postcard for the album (twelve in
   all; after that the routes go round again for their prizes).
-- **Coin sinks for the late game**: the town museum (level 35) takes a level 8 part of each line plus 20,000 to
-  200,000 coins per exhibit, and each open exhibit adds 3% to all XP. Express liveries repaint the whole train for
+- **Coin sinks for the late game**: the town museum (level 35) takes a level 8 part of each line plus coins for each
+  exhibit, from 45,000 to 450,000 at level 35 and 67,000 to 670,000 at level 57 (the price grows with the level),
+  and each open exhibit adds 3% to all XP. Express liveries repaint the whole train for
   40,000 to 250,000 coins (gold leaf is free with all twelve postcards).
 - **Rewards that grow with you.** From level 9, daily gifts, festival and seasonal prizes, and coin packs pay more
   at every level: about 1.7 times as much at level 15, 2.7 times at 20, 5 times at 30 and 12 times at 50. Energy
@@ -349,15 +352,29 @@ themselves, up to 100 free energy a day. The bigger packs give more coins per do
 change a price later, change it in App Store Connect (and Play Console); the game shows whatever the store says, in
 the player's own currency.
 
-What coins are for late in the game: once the town is rebuilt (around level 40), the big purchases are golden
-buildings (20,000 to 52,000 coins each, about 1.4 million for all forty), the Evening Express (about 3,300 to 23,000
-coins a stage), street decorations and bank upgrades (up to 30,000). Decorations cost 5,000 to 20,000 coins each from
+What coins are for late in the game: once the town is rebuilt (around level 40), the big purchases are:
+
+| Purchase | Price at level 40 | Price at level 57 |
+| --- | --- | --- |
+| Golden building (each) | 50,000 to 130,000 (Silver Lake's up to 150,000) | 67,000 to 174,200 (Silver Lake's up to 201,000) |
+| All forty Larkspur buildings gilded | 3.6 million | 4.8 million |
+| Museum exhibit (nine) | 50,000 to 500,000 | 67,000 to 670,000 |
+| Express route leg, fully upgraded town | 29,500 to 78,500 | 32,500 to 86,000 |
+| Express livery | 40,000 to 250,000 | the same |
+| Evening Express stage | 2,550 to 17,850 | the same |
+| Street decoration, or gold leaf for one | 5,000 to 20,000 | the same |
+| Till upgrades (till size, takings) | 400 to 30,000 | the same |
+
+Golden buildings and museum exhibits grow with the level (5% more per level above 10), so at level 57 they cost 3.35
+times their base price. Decorations cost 5,000 to 20,000 coins each from
 level 40, where their price stops rising. Because a free decoration goes up at every level from 21, the spots fill
 without costing anything, so from level 38 any standing decoration can also be gilded for its own price (5,000 to
 20,000 coins): it glows gold and counts twice for its street, and the What's next list suggests it once coins build up.
-None of these touch energy, which stays the late-game limit. A free player earns about
-60,000 coins a day at that point, so these take weeks of saving, and a coin pack is a real shortcut. The prices are
-`gildCost`, `expCost`, `DECOR` (with `decoC`), `VAULT_COST` and `LEDGER_COST` in `www/index.html`.
+None of these touch energy, which stays the late-game limit. For income: a fully restored town with every building
+upgraded and the till upgrades bought takes about 30,000 coins a day in the till (about 48,000 with every building
+gilded), if the till is emptied at least every 12 hours; orders, trains and the evening express add more. So these
+take weeks of saving, and a coin pack is a real shortcut. The prices are `gildCost`, `MUSEUM_COST`, `routeCost`,
+`LIVERY`, `expCost`, `DECOR` (with `decoC`), `VAULT_COST` and `LEDGER_COST` in `www/index.html`.
 
 ## Things to know
 
