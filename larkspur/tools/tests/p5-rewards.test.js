@@ -1,6 +1,6 @@
 // Round 4 rewards: coin prizes measured in energy (R7.3) and fewer reward systems (R9):
 // the wheel on day 7 of the gift, the bank as till upgrades, one weekly page for tasks, challenges and the festival,
-// the fair stall on the order strip, one crossword row, and a Town Board of 8 rows.
+// the fair stall on the order strip, no crossword, and a Town Board of 7 rows.
 // Run: serve larkspur/www on port 8766, then: node tools/tests/p5-rewards.test.js
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), os = require('os');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -45,8 +45,8 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m) };
     openWeek(); const secs = [...document.querySelectorAll('#shB h3.sec')].map(h => h.textContent), title = $('#shT').textContent, back = !!$('#toToday');
     claimTask(0); const t1 = festNow().t; claimWeek(0); const t2 = festNow().t;
     return { rows, secs, title, back, task: t1 - t0, week: t2 - t1, stillWeek: $('#shT').textContent } });
-  ok(R.week.rows.length <= 8 && R.week.rows.length >= 7, 'Town Board should have 7 rows, 8 during a fair; has ' + R.week.rows.length);
-  ok(!R.week.rows.some(r => /Lucky wheel|Weekly festival|Parcels|Daily crossword|Weekly crossword|bank/.test(r)), 'folded rows still on the board');
+  ok(R.week.rows.length <= 7 && R.week.rows.length >= 6, 'Town Board should have 6 rows, 7 during a fair; has ' + R.week.rows.length);
+  ok(!R.week.rows.some(r => /Lucky wheel|Weekly festival|Parcels|Crossword|bank/.test(r)), 'folded rows still on the board');
   ok(/This week/.test(R.week.title) && R.week.back, 'This week page with a way back');
   ok(['Today', 'This week', 'Festival prizes'].every(x => R.week.secs.includes(x)), 'This week sections: ' + R.week.secs.join('/'));
   ok(R.week.task >= 10 && R.week.week >= 25, 'tickets from a task and a challenge: ' + R.week.task + ', ' + R.week.week);
@@ -61,9 +61,9 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m) };
   // --- till upgrades in place of the bank
   R.till = await page.evaluate(() => { openTill(); return { secs: [...document.querySelectorAll('#shB h3.sec')].map(h => h.textContent), rows: [...document.querySelectorAll('#shB .wk b')].map(b => b.textContent) } });
   ok(R.till.secs.includes('Till upgrades') && !R.till.secs.includes('Town bank') && R.till.rows.some(r => /Till size/.test(r)), 'till upgrades section');
-  // --- crosswords: one board row, two tabs
-  R.cw = await page.evaluate(() => { openCwD(); const a = !!document.querySelector('[data-cwm="w"]'); document.querySelector('[data-cwm="w"]').click(); const t = $('#shT').textContent; document.querySelector('[data-cwm="d"]').click(); return { a, t, back: $('#shT').textContent } });
-  ok(R.cw.a && /Weekly crossword/.test(R.cw.t) && /Daily crossword/.test(R.cw.back), 'crossword tabs');
+  // --- the crossword has been removed from the game
+  R.cw = await page.evaluate(() => ({ fn: typeof openCwD + typeof openCw, save: 'cw' in G || 'cwd' in G, text: /crossword/i.test(document.documentElement.innerHTML) }));
+  ok(R.cw.fn === 'undefinedundefined' && !R.cw.save && !R.cw.text, 'crossword gone: ' + JSON.stringify(R.cw));
   await hideAll();
   // --- the fair stall on the order strip: a second run with the clock inside Winter Lights
   {
@@ -78,7 +78,7 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m) };
       const r0 = f.r; card.querySelector('.btn').click(); openBoard(); const rows = [...document.querySelectorAll('#shB .wk b')].map(b => b.textContent);
       return { txt, rdy, ribbons: fairOn().r - r0, done: f.stall[0].done, rows } });
     ok(R.fair.txt && R.fair.rdy && R.fair.ribbons > 0 && R.fair.done === 1, 'stall card on the strip delivers: ' + JSON.stringify(R.fair));
-    ok(R.fair.rows && R.fair.rows.length === 8, 'board during a fair should have 8 rows');
+    ok(R.fair.rows && R.fair.rows.length === 7, 'board during a fair should have 7 rows');
     await p2.evaluate(() => { $('#sheet').hidden = true; G.board[G.board.findIndex(x => !x)] = { c: fairOn().stall[1].c, l: fairOn().stall[1].l }; render() });
     await p2.screenshot({ path: path.join(os.tmpdir(), 'p5-strip.png') });
     await c2.close();

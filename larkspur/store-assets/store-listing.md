@@ -11,10 +11,10 @@ Every claim here matches the game as played. Street and character names were che
 **Subtitle** (30): Merge parts, rebuild a town
 
 **Promotional text** (170, can change without review):
-Winter Lights is here: light the lamps on Front Street with Hattie's stall orders. Plus a new crossword every week, and every answer restores a house.
+Winter Lights is here: light the lamps on Front Street with Hattie's stall orders. Plus a new town notice every week that changes how the yard plays.
 
 **Keywords** (100, comma-separated, no spaces after commas):
-merge,restore,town,railway,train,cozy,puzzle,crossword,build,village,decorate,story,relaxing,word
+merge,restore,town,railway,train,cozy,puzzle,build,village,decorate,story,relaxing,dog,farm,fair
 
 **Description** (4,000):
 
@@ -30,6 +30,7 @@ MERGE AND BUILD
 A TOWN FULL OF PEOPLE
 • Nine townsfolk come home one by one: a mechanic, a shopkeeper, a baker, a showman, a riverboat captain, a schoolteacher and more.
 • Each has a story, a building to bring back and a reward only they can give.
+• Meet Biscuit, Hattie's scruffy dog. Pat him each day and he fetches something for you.
 • Restore five streets: Front Street, Fairground Row, Orchard Lane, Harbor Row and Summit Road. Then take the branch line to Silver Lake.
 
 THE RAILWAY RUNS AGAIN
@@ -38,7 +39,7 @@ THE RAILWAY RUNS AGAIN
 • Deliver county orders to the towns along the line.
 
 SOMETHING NEW EVERY WEEK
-• A weekly crossword written about the town. Every word you solve restores a house on Crossword Row.
+• A town notice every week that changes the rules: lucky weeks, freight weeks and more.
 • Seasonal fairs with their own crate, stall orders and prizes.
 • Daily tasks, a daily gift and a weekly festival.
 
