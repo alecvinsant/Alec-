@@ -15,9 +15,14 @@ const save = fs.readFileSync(path.join(__dirname, 'fixtures', 'late-save-L57.jso
   await page.click('#giftBtn'); await sleep(400);
   R.board = await page.evaluate(() => ({ title: $('#shT').textContent, ready: [...document.querySelectorAll('#shB .wk.brd b')].map(b => b.textContent), rows: [...document.querySelectorAll('#shB .wk b')].map(b => b.textContent), dot: $('#giftBtn').classList.contains('has') }));
   await page.screenshot({ path: path.join(os.tmpdir(), 'p3-board.png') });
-  // open the till from the board, then come back
-  const k = await page.evaluate(() => [...document.querySelectorAll('#shB [data-board]')].findIndex(b => /Town till/.test(b.getAttribute('aria-label'))));
+  // a ready till row collects in one tap and the board stays open
+  const tillBtn = () => page.evaluate(() => [...document.querySelectorAll('#shB [data-board]')].findIndex(b => /Town till/.test(b.getAttribute('aria-label'))));
+  let k = await tillBtn(); const c0 = await page.evaluate(() => G.coins);
   await page.locator('#shB [data-board]').nth(k).click(); await sleep(300);
+  R.oneTap = await page.evaluate(c0 => ({ title: $('#shT').textContent, till: Math.floor(G.till || 0), gained: G.coins - c0 }), c0);
+  if (R.oneTap.title !== 'Town Board' || R.oneTap.till !== 0 || R.oneTap.gained <= 0) { console.error('FAIL one-tap till collect', R.oneTap); process.exitCode = 1 }
+  // the emptied till row now opens the till, with a way back to the board
+  k = await tillBtn(); await page.locator('#shB [data-board]').nth(k).click(); await sleep(300);
   R.opened = await page.evaluate(() => ({ title: $('#shT').textContent, back: !!document.querySelector('#toToday') }));
   await page.click('#toToday'); await sleep(300);
   R.backTo = await page.evaluate(() => $('#shT').textContent);

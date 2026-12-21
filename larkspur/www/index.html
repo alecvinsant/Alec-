@@ -2463,7 +2463,8 @@ let BOARD_GO=[],boardBack=0; /* boardBack: the title of a page opened from the b
 let BOARD_NOW=[];
 /* f takes one reward and says whether it did; the board takes them all and sums them up in one line */
 function boardTake(f){const c0=G.coins,e0=G.energy,notes=[];let n=0;note='';
-  for(let k=0;k<99;k++){if(!f())break;n++;if(note)notes.push(note);note=''}
+  const sig=()=>JSON.stringify([G.coins,G.energy,G.res,G.xp,G.lvl,G.till,G.gift,G.tasks,G.week,G.fest,G.ach,G.wheel,G.pending.length]);
+  for(let k=0;k<99;k++){const s0=sig();if(!f()||sig()===s0)break; /* stops if a claim changed nothing, so a refused claim can never repeat */n++;if(note)notes.push(note);note=''}
   return{n,notes,coins:G.coins-c0,energy:G.energy-e0}}
 function boardCollect(k){const f=BOARD_NOW[k];if(!f)return;const r=f();
   if(r&&r.n>1)note='Collected '+r.n+' rewards'+(r.coins>0?': +'+fmtN(r.coins)+' coins':'')+(r.energy>0?(r.coins>0?', ':': ')+'+'+r.energy+' energy':'')+'.';else if(r&&r.notes.length)note=r.notes[0];

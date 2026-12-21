@@ -63,3 +63,17 @@ I measured the music but have not listened to it. Please listen to the four samp
 - an unreadable app copy.
 
 All 16 suites pass. `docs/DEVICE-TEST-CHECKLIST.md` has a new row to try this on a phone.
+
+## Final bug sweep before launch
+
+*21 December 2026.* A last check of the whole game for bugs, crashes and slowdowns.
+
+- **Code checks.** The game script parses cleanly. A lint pass found no real errors, only a few unused leftovers that do no harm. All 51 pictures and sounds the game refers to exist.
+- **Random play.** An automated player made 6,000 random moves over four runs, two from a new town and two from a level 57 town. The moves were taps, drags, menu buttons, the clock jumping ahead by up to a day, reloads, the app going to the background and different screen sizes. After every ten moves it checked for errors, numbers that had gone wrong (negative coins, energy over the limit, broken board pieces), placeholder text and missing pictures. It found no problems.
+- **Long sessions.** 800 rounds of menus, screen changes and taps. Memory levelled off at about 3.8 MB and the number of page elements and listeners stayed steady, so nothing builds up over a long session.
+- **Speed.** Rapid tapping holds 60 frames a second at the median.
+- **One safety fix.** The Town Board's one-tap Collect now stops if a claim changes nothing, so a refused claim can never repeat. No case was found where this happened; this only rules it out.
+- **Two tests brought up to date.** The Town Board test still expected a ready till to open its page, but since one-tap collect it collects in place. The test now checks both: a ready till collects, an empty till opens. Another test sometimes failed when a level-up card appeared during a step that sets the level directly; it now clears the card first. Neither was a bug in the game.
+- **Web test shop.** Copies run from this computer (or with `?testshop`) have a test shop that gives purchases for free. It is off in a hosted web copy, and the store apps only sell through the real store.
+
+All 16 suites pass. Before uploading, the release checker still lists the owner's steps: the purchase and ad account ids, `npm run sync`, and choosing a signing team.

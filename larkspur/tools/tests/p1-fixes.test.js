@@ -9,7 +9,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const page = ctx.pages()[0] || await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
   await page.goto(process.env.URL || 'http://localhost:8766/index.html'); await sleep(1500);
   const R = {};
-  const hideAll = () => page.evaluate(() => { ['#sheet', '#scene', '#lvlup', '#guide', '#reveal'].forEach(q => { const e = document.querySelector(q); if (e) e.hidden = true }); sceneQ = []; });
+  const hideAll = () => page.evaluate(() => { ['#sheet', '#scene', '#lvlup', '#guide', '#reveal'].forEach(q => { const e = document.querySelector(q); if (e) e.hidden = true }); sceneQ = []; lvPend = null; });
   // --- onboarding: play the real tutorial by tapping what it points at
   const t0 = await page.$('#title'); if (t0) { await t0.click(); await sleep(900); }
   let trainSeen = null;
@@ -44,7 +44,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await sleep(300);
   R.footer = await page.evaluate(() => (document.getElementById('e40Foot') || {}).textContent || null);
   R.next = await page.evaluate(() => nextList().slice(0, 3).map(x => x.t));
-  if (R.footer) { await page.click('#e40Foot'); await sleep(500); }
+  if (R.footer) { await hideAll(); await page.click('#e40Foot'); await sleep(500); }
   R.afterFooterBuy = await page.evaluate(() => ({ energy: G.energy, coins: G.coins, sheetOpen: !document.getElementById('sheet').hidden }));
   await hideAll();
   await page.evaluate(() => { G.energy = 0; openNoEnergy(); });
