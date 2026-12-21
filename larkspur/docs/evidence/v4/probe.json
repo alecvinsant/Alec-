@@ -1,0 +1,399 @@
+{
+ "sizes": [
+  {
+   "n": "small-320",
+   "overflowX": false,
+   "boardBottom": 517,
+   "innerH": 568,
+   "boardFits": true,
+   "cell": 30,
+   "smallButtons": 73,
+   "smallSample": [
+    {
+     "t": "65\n+86",
+     "w": 55,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "20.6k",
+     "w": 74,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "Storage shed",
+     "w": 42,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "Town Board: gifts, tasks and r",
+     "w": 42,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "Menu",
+     "w": 42,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "57",
+     "w": 32,
+     "h": 32,
+     "top": 48
+    },
+    {
+     "t": "7 / 11090 XP",
+     "w": 188,
+     "h": 14,
+     "top": 57
+    },
+    {
+     "t": "Next",
+     "w": 68,
+     "h": 30,
+     "top": 49
+    }
+   ],
+   "errs": 0
+  },
+  {
+   "n": "se-375",
+   "overflowX": false,
+   "boardBottom": 604,
+   "innerH": 667,
+   "boardFits": true,
+   "cell": 38,
+   "smallButtons": 74,
+   "smallSample": [
+    {
+     "t": "65\n+86\n+",
+     "w": 77,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "20.6k\n+",
+     "w": 97,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "0",
+     "w": 45,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "Town Board: gifts, tasks and r",
+     "w": 42,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "Menu",
+     "w": 42,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "57",
+     "w": 32,
+     "h": 32,
+     "top": 48
+    },
+    {
+     "t": "7 / 11090 XP",
+     "w": 243,
+     "h": 14,
+     "top": 57
+    },
+    {
+     "t": "Next",
+     "w": 68,
+     "h": 30,
+     "top": 49
+    }
+   ],
+   "errs": 0
+  },
+  {
+   "n": "phone-390",
+   "overflowX": false,
+   "boardBottom": 773,
+   "innerH": 844,
+   "boardFits": true,
+   "cell": 45,
+   "smallButtons": 33,
+   "smallSample": [
+    {
+     "t": "65\n+86\n+",
+     "w": 81,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "20.7k\n+",
+     "w": 101,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "0",
+     "w": 51,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "Town Board: gifts, tasks and r",
+     "w": 41,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "Menu",
+     "w": 42,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "57",
+     "w": 34,
+     "h": 34,
+     "top": 51
+    },
+    {
+     "t": "7 / 11090 XP",
+     "w": 256,
+     "h": 16,
+     "top": 60
+    },
+    {
+     "t": "Next",
+     "w": 68,
+     "h": 30,
+     "top": 53
+    }
+   ],
+   "errs": 0
+  },
+  {
+   "n": "promax-430",
+   "overflowX": false,
+   "boardBottom": 861,
+   "innerH": 932,
+   "boardFits": true,
+   "cell": 52,
+   "smallButtons": 34,
+   "smallSample": [
+    {
+     "t": "75/218+86\n+",
+     "w": 135,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "20.6k\n+",
+     "w": 101,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "0/10",
+     "w": 66,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "Town Board: gifts, tasks and r",
+     "w": 41,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "Menu",
+     "w": 42,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "57",
+     "w": 34,
+     "h": 34,
+     "top": 51
+    },
+    {
+     "t": "7 / 11090 XP",
+     "w": 296,
+     "h": 16,
+     "top": 60
+    },
+    {
+     "t": "Next",
+     "w": 68,
+     "h": 30,
+     "top": 53
+    }
+   ],
+   "errs": 0
+  },
+  {
+   "n": "ipad-820",
+   "overflowX": false,
+   "boardBottom": 1090,
+   "innerH": 1180,
+   "boardFits": true,
+   "cell": 85,
+   "smallButtons": 34,
+   "smallSample": [
+    {
+     "t": "65/218+86\n+",
+     "w": 135,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "20.7k\n+",
+     "w": 101,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "0/10",
+     "w": 67,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "Town Board: gifts, tasks and r",
+     "w": 41,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "Menu",
+     "w": 42,
+     "h": 38,
+     "top": 6
+    },
+    {
+     "t": "57",
+     "w": 34,
+     "h": 34,
+     "top": 51
+    },
+    {
+     "t": "7 / 11090 XP",
+     "w": 527,
+     "h": 16,
+     "top": 60
+    },
+    {
+     "t": "Next",
+     "w": 68,
+     "h": 30,
+     "top": 53
+    }
+   ],
+   "errs": 0
+  },
+  {
+   "n": "landscape-844",
+   "overflowX": false,
+   "boardBottom": 640,
+   "innerH": 390,
+   "boardFits": false,
+   "cell": 50,
+   "smallButtons": 31,
+   "smallSample": [
+    {
+     "t": "75/218+86\n+",
+     "w": 135,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "20.6k\n+",
+     "w": 101,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "0/10",
+     "w": 67,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "Town Board: gifts, tasks and r",
+     "w": 41,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "Menu",
+     "w": 42,
+     "h": 36,
+     "top": 6
+    },
+    {
+     "t": "57",
+     "w": 32,
+     "h": 32,
+     "top": 48
+    },
+    {
+     "t": "7 / 11090 XP",
+     "w": 348,
+     "h": 14,
+     "top": 57
+    },
+    {
+     "t": "Next",
+     "w": 68,
+     "h": 30,
+     "top": 49
+    }
+   ],
+   "errs": 0
+  }
+ ],
+ "a11y": {
+  "buttons": 125,
+  "noName": 0,
+  "noNameSample": [],
+  "imgsNoAlt": 0,
+  "cellsLabelled": 42,
+  "lang": "en"
+ },
+ "netLate": [],
+ "reload": {
+  "before": {
+   "lvl": 57,
+   "coins": 20556,
+   "xp": 7
+  },
+  "after": {
+   "lvl": 57,
+   "coins": 20556,
+   "xp": 7
+  },
+  "same": true,
+  "errs": []
+ },
+ "badSave": {
+  "errs": [],
+  "lvl": 1,
+  "boardCells": 42,
+  "backup": [
+   "pz",
+   "larkspur-events",
+   "larkspur-save"
+  ]
+ },
+ "netFresh": [],
+ "freshErrs": []
+}

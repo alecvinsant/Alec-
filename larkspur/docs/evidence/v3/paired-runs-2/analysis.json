@@ -1,0 +1,261 @@
+{
+ "D (round 2 build, first driver)": {
+  "days": {
+   "10": 1,
+   "15": 3,
+   "20": 5,
+   "24": 8,
+   "30": 12,
+   "35": 19,
+   "40": 29,
+   "45": 40,
+   "50": 47,
+   "56": 58,
+   "57": 60
+  },
+  "daysPerLevel": {
+   "1-20": null,
+   "20-30": 0.7,
+   "30-40": 1.7,
+   "40-50": 1.8,
+   "50-56": 1.83
+  },
+  "coinsAtLevel": {
+   "10": 1256,
+   "20": 909,
+   "24": 3746,
+   "30": 5203,
+   "40": 26400,
+   "50": 13800,
+   "57": 22400
+  },
+  "freeAtLevel": {
+   "10": null,
+   "20": null,
+   "24": null,
+   "30": null,
+   "40": null,
+   "50": null,
+   "57": null
+  },
+  "sessionEnds": {
+   "L1-19": {
+    "sessions": 23,
+    "endings": {
+     "energy": 23
+    },
+    "energyShare": 1.0,
+    "medianCoins": 559,
+    "maxCoins": 2946,
+    "medianFree": null,
+    "minFree": null
+   },
+   "L20-39": {
+    "sessions": 91,
+    "endings": {
+     "energy": 75,
+     "timers/coins": 16
+    },
+    "energyShare": 0.82,
+    "medianCoins": 4952,
+    "maxCoins": 23600,
+    "medianFree": null,
+    "minFree": null
+   },
+   "L40-57": {
+    "sessions": 123,
+    "endings": {
+     "energy": 121,
+     "timers/coins": 2
+    },
+    "energyShare": 0.98,
+    "medianCoins": 14400,
+    "maxCoins": 42100,
+    "medianFree": null,
+    "minFree": null
+   }
+  },
+  "energyBuys": 311,
+  "energyBuyMedianPrice": 430,
+  "upgrades": 89,
+  "collections": {},
+  "errors": 3,
+  "lastLevel": 57,
+  "lastDay": 60
+ },
+ "F (round 2 build)": {
+  "days": {
+   "10": 1,
+   "15": 3,
+   "20": 5,
+   "24": 7,
+   "30": 11,
+   "35": 19,
+   "40": 29,
+   "45": 38,
+   "50": 47,
+   "56": 58,
+   "57": 60
+  },
+  "daysPerLevel": {
+   "1-20": null,
+   "20-30": 0.6,
+   "30-40": 1.8,
+   "40-50": 1.8,
+   "50-56": 1.83
+  },
+  "coinsAtLevel": {
+   "10": 1294,
+   "20": 838,
+   "24": 2777,
+   "30": 7547,
+   "40": 9924,
+   "50": 11700,
+   "57": 6584
+  },
+  "freeAtLevel": {
+   "10": 26,
+   "20": 16,
+   "24": 10,
+   "30": 20,
+   "40": 8,
+   "50": 13,
+   "57": 1
+  },
+  "sessionEnds": {
+   "L1-19": {
+    "sessions": 21,
+    "endings": {
+     "energy": 21
+    },
+    "energyShare": 1.0,
+    "medianCoins": 618,
+    "maxCoins": 2148,
+    "medianFree": 21,
+    "minFree": 9
+   },
+   "L20-39": {
+    "sessions": 93,
+    "endings": {
+     "energy": 75,
+     "timers/coins": 18
+    },
+    "energyShare": 0.81,
+    "medianCoins": 5282,
+    "maxCoins": 24200,
+    "medianFree": 12,
+    "minFree": 3
+   },
+   "L40-57": {
+    "sessions": 125,
+    "endings": {
+     "energy": 122,
+     "timers/coins": 3
+    },
+    "energyShare": 0.98,
+    "medianCoins": 14800,
+    "maxCoins": 60300,
+    "medianFree": 8,
+    "minFree": 1
+   }
+  },
+  "energyBuys": 258,
+  "energyBuyMedianPrice": 395,
+  "upgrades": 134,
+  "collections": {
+   "gift": 644
+  },
+  "errors": 3,
+  "lastLevel": 57,
+  "lastDay": 60
+ },
+ "E (current build)": {
+  "days": {
+   "10": 1,
+   "15": 2,
+   "20": 4,
+   "24": 7,
+   "30": 10,
+   "35": 18,
+   "40": 28,
+   "45": 37,
+   "50": 45,
+   "56": 55,
+   "57": 57
+  },
+  "daysPerLevel": {
+   "1-20": null,
+   "20-30": 0.6,
+   "30-40": 1.8,
+   "40-50": 1.7,
+   "50-56": 1.67
+  },
+  "coinsAtLevel": {
+   "10": 1078,
+   "20": 4947,
+   "24": 3533,
+   "30": 6893,
+   "40": 740,
+   "50": 10100,
+   "57": 1296
+  },
+  "freeAtLevel": {
+   "10": 26,
+   "20": 16,
+   "24": 17,
+   "30": 12,
+   "40": 9,
+   "50": 8,
+   "57": 6
+  },
+  "sessionEnds": {
+   "L1-19": {
+    "sessions": 19,
+    "endings": {
+     "energy": 19
+    },
+    "energyShare": 1.0,
+    "medianCoins": 523,
+    "maxCoins": 3100,
+    "medianFree": 20,
+    "minFree": 14
+   },
+   "L20-39": {
+    "sessions": 91,
+    "endings": {
+     "energy": 80,
+     "timers/coins": 11
+    },
+    "energyShare": 0.88,
+    "medianCoins": 5335,
+    "maxCoins": 32600,
+    "medianFree": 12,
+    "minFree": 1
+   },
+   "L40-57": {
+    "sessions": 118,
+    "endings": {
+     "energy": 116,
+     "timers/coins": 2
+    },
+    "energyShare": 0.98,
+    "medianCoins": 15100,
+    "maxCoins": 61900,
+    "medianFree": 11.0,
+    "minFree": 1
+   }
+  },
+  "energyBuys": 334,
+  "energyBuyMedianPrice": 270,
+  "upgrades": 117,
+  "collections": {
+   "Daily gift": 67,
+   "This week": 530,
+   "Town till": 228,
+   "Seasonal fair": 163
+  },
+  "errors": 4,
+  "lastLevel": 57,
+  "lastDay": 57
+ }
+}

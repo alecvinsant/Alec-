@@ -1,0 +1,587 @@
+{"day":0,"sess":1,"tag":"This week","btn":"Collect"}
+{"day":0,"sess":2,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":0,"sess":2,"tag":"This week","btn":"Collect"}
+{"day":0,"sess":2,"tag":"Town till","btn":"Collect 105 coins"}
+{"day":0,"sess":3,"tag":"This week","btn":"Collect"}
+{"day":0,"sess":3,"tag":"This week","btn":"Open"}
+{"day":0,"sess":3,"tag":"Town till","btn":"Collect 140 coins"}
+{"day":0,"sess":4,"tag":"This week","btn":"Collect 3 prizes"}
+{"day":0,"sess":4,"tag":"Town till","btn":"Collect 243 coins"}
+{"day":1,"sess":5,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":1,"sess":5,"tag":"Seasonal fair","btn":"Collect"}
+{"day":1,"sess":5,"tag":"Town till","btn":"Collect 326 coins"}
+{"day":1,"sess":5,"tag":"This week","btn":"Collect"}
+{"day":1,"sess":6,"tag":"This week","btn":"Collect 5 prizes"}
+{"day":1,"sess":6,"tag":"This week","btn":"Collect"}
+{"day":1,"sess":6,"tag":"This week","btn":"Collect"}
+{"day":1,"sess":6,"tag":"This week","btn":"Open"}
+{"day":1,"sess":6,"tag":"Town till","btn":"Collect 404 coins"}
+{"day":1,"sess":7,"tag":"This week","btn":"Collect 2 prizes"}
+{"day":1,"sess":7,"tag":"Town till","btn":"Collect 548 coins"}
+{"day":1,"sess":8,"tag":"This week","btn":"Collect your prize"}
+{"day":1,"sess":8,"tag":"Town till","btn":"Collect 562 coins"}
+{"day":2,"sess":9,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":2,"sess":9,"tag":"This week","btn":"Collect your prize"}
+{"day":2,"sess":9,"tag":"Seasonal fair","btn":"Collect"}
+{"day":2,"sess":9,"tag":"Town till","btn":"Collect 721 coins"}
+{"day":2,"sess":10,"tag":"This week","btn":"Collect"}
+{"day":2,"sess":10,"tag":"This week","btn":"Collect"}
+{"day":2,"sess":10,"tag":"Town till","btn":"Collect 696 coins"}
+{"day":2,"sess":11,"tag":"This week","btn":"Collect your prize"}
+{"day":2,"sess":11,"tag":"Seasonal fair","btn":"Collect"}
+{"day":2,"sess":11,"tag":"Town till","btn":"Collect 804 coins"}
+{"day":2,"sess":12,"tag":"Town till","btn":"Collect 923 coins"}
+{"day":3,"sess":13,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":3,"sess":13,"tag":"Town till","btn":"Collect 973 coins"}
+{"day":3,"sess":14,"tag":"This week","btn":"Collect"}
+{"day":3,"sess":14,"tag":"This week","btn":"Collect"}
+{"day":3,"sess":14,"tag":"Town till","btn":"Collect 888 coins"}
+{"day":3,"sess":15,"tag":"This week","btn":"Collect"}
+{"day":3,"sess":15,"tag":"This week","btn":"Open"}
+{"day":3,"sess":15,"tag":"Town till","btn":"Collect 1054 coins"}
+{"day":3,"sess":16,"tag":"Town till","btn":"Collect 1059 coins"}
+{"day":4,"sess":17,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":4,"sess":17,"tag":"Town till","btn":"Collect 1062 coins"}
+{"day":4,"sess":17,"tag":"This week","btn":"Collect"}
+{"day":4,"sess":18,"tag":"This week","btn":"Collect"}
+{"day":4,"sess":18,"tag":"Town till","btn":"Collect 934 coins"}
+{"day":4,"sess":19,"tag":"This week","btn":"Collect"}
+{"day":4,"sess":19,"tag":"Town till","btn":"Collect 1026 coins"}
+{"day":4,"sess":20,"tag":"This week","btn":"Collect"}
+{"day":4,"sess":20,"tag":"This week","btn":"Open"}
+{"day":4,"sess":20,"tag":"This week","btn":"Collect"}
+{"day":4,"sess":20,"tag":"This week","btn":"Collect"}
+{"day":4,"sess":20,"tag":"This week","btn":"Collect"}
+{"day":4,"sess":20,"tag":"Town till","btn":"Collect 989 coins"}
+{"day":5,"sess":21,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":5,"sess":21,"tag":"Town till","btn":"Collect 989 coins"}
+{"day":5,"sess":21,"tag":"This week","btn":"Collect"}
+{"day":5,"sess":22,"tag":"This week","btn":"Collect"}
+{"day":5,"sess":22,"tag":"Seasonal fair","btn":"Collect"}
+{"day":5,"sess":22,"tag":"Town till","btn":"Collect 904 coins"}
+{"day":5,"sess":23,"tag":"Town till","btn":"Collect 1071 coins"}
+{"day":5,"sess":24,"tag":"This week","btn":"Collect"}
+{"day":5,"sess":24,"tag":"This week","btn":"Open"}
+{"day":5,"sess":24,"tag":"Town till","btn":"Collect 976 coins"}
+{"day":6,"sess":25,"tag":"Daily gift","btn":"Collect day 7"}
+{"day":6,"sess":25,"tag":"Daily gift","btn":"Spin"}
+{"day":6,"sess":25,"tag":"Town till","btn":"Collect 1146 coins"}
+{"day":6,"sess":26,"tag":"This week","btn":"Collect"}
+{"day":6,"sess":26,"tag":"This week","btn":"Collect"}
+{"day":6,"sess":26,"tag":"Seasonal fair","btn":"Collect"}
+{"day":6,"sess":26,"tag":"Town till","btn":"Collect 1038 coins"}
+{"day":6,"sess":27,"tag":"Town till","btn":"Collect 1224 coins"}
+{"day":6,"sess":28,"tag":"Town till","btn":"Collect 1177 coins"}
+{"day":7,"sess":29,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":7,"sess":29,"tag":"Town till","btn":"Collect 1177 coins"}
+{"day":7,"sess":30,"tag":"This week","btn":"Collect"}
+{"day":7,"sess":30,"tag":"This week","btn":"Collect"}
+{"day":7,"sess":30,"tag":"Town till","btn":"Collect 1094 coins"}
+{"day":7,"sess":31,"tag":"Town till","btn":"Collect 1249 coins"}
+{"day":7,"sess":32,"tag":"This week","btn":"Collect"}
+{"day":7,"sess":32,"tag":"This week","btn":"Open"}
+{"day":7,"sess":32,"tag":"Town till","btn":"Collect 1203 coins"}
+{"day":8,"sess":33,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":8,"sess":33,"tag":"Town till","btn":"Collect 1207 coins"}
+{"day":8,"sess":34,"tag":"This week","btn":"Collect 2 prizes"}
+{"day":8,"sess":34,"tag":"This week","btn":"Collect"}
+{"day":8,"sess":34,"tag":"This week","btn":"Collect"}
+{"day":8,"sess":34,"tag":"This week","btn":"Collect"}
+{"day":8,"sess":34,"tag":"This week","btn":"Open"}
+{"day":8,"sess":34,"tag":"This week","btn":"Collect"}
+{"day":8,"sess":34,"tag":"Seasonal fair","btn":"Collect"}
+{"day":8,"sess":34,"tag":"Town till","btn":"Collect 585 coins"}
+{"day":8,"sess":35,"tag":"This week","btn":"Collect 2 prizes"}
+{"day":8,"sess":35,"tag":"This week","btn":"Collect"}
+{"day":8,"sess":35,"tag":"This week","btn":"Collect"}
+{"day":8,"sess":35,"tag":"Town till","btn":"Collect 1185 coins"}
+{"day":9,"sess":35,"tag":"This week","btn":"Collect your prize"}
+{"day":9,"sess":36,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":9,"sess":36,"tag":"Town till","btn":"Collect 1130 coins"}
+{"day":9,"sess":37,"tag":"This week","btn":"Collect your prize"}
+{"day":9,"sess":37,"tag":"This week","btn":"Collect"}
+{"day":9,"sess":37,"tag":"This week","btn":"Collect"}
+{"day":9,"sess":37,"tag":"Town till","btn":"Collect 995 coins"}
+{"day":9,"sess":38,"tag":"Town till","btn":"Collect 1075 coins"}
+{"day":9,"sess":39,"tag":"This week","btn":"Collect your prize"}
+{"day":9,"sess":39,"tag":"Town till","btn":"Collect 1075 coins"}
+{"day":10,"sess":40,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":10,"sess":40,"tag":"This week","btn":"Collect your prize"}
+{"day":10,"sess":40,"tag":"This week","btn":"Collect"}
+{"day":10,"sess":40,"tag":"Seasonal fair","btn":"Collect"}
+{"day":10,"sess":40,"tag":"Town till","btn":"Collect 1092 coins"}
+{"day":10,"sess":41,"tag":"This week","btn":"Collect"}
+{"day":10,"sess":41,"tag":"This week","btn":"Collect"}
+{"day":10,"sess":41,"tag":"This week","btn":"Collect"}
+{"day":10,"sess":41,"tag":"Town till","btn":"Collect 556 coins"}
+{"day":10,"sess":42,"tag":"This week","btn":"Collect your prize"}
+{"day":10,"sess":42,"tag":"Town till","btn":"Collect 1134 coins"}
+{"day":11,"sess":43,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":11,"sess":43,"tag":"This week","btn":"Collect your prize"}
+{"day":11,"sess":43,"tag":"Town till","btn":"Collect 1134 coins"}
+{"day":11,"sess":43,"tag":"This week","btn":"Collect"}
+{"day":11,"sess":43,"tag":"This week","btn":"Collect"}
+{"day":11,"sess":43,"tag":"This week","btn":"Collect"}
+{"day":11,"sess":44,"tag":"Town till","btn":"Collect 1005 coins"}
+{"day":11,"sess":45,"tag":"Town till","btn":"Collect 1145 coins"}
+{"day":11,"sess":46,"tag":"Town till","btn":"Collect 1126 coins"}
+{"day":12,"sess":47,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":12,"sess":47,"tag":"Town till","btn":"Collect 1145 coins"}
+{"day":12,"sess":47,"tag":"This week","btn":"Collect"}
+{"day":12,"sess":48,"tag":"This week","btn":"Collect"}
+{"day":12,"sess":48,"tag":"This week","btn":"Collect"}
+{"day":12,"sess":48,"tag":"Town till","btn":"Collect 1004 coins"}
+{"day":12,"sess":49,"tag":"Town till","btn":"Collect 1145 coins"}
+{"day":12,"sess":50,"tag":"Town till","btn":"Collect 1145 coins"}
+{"day":13,"sess":51,"tag":"Daily gift","btn":"Collect day 7"}
+{"day":13,"sess":51,"tag":"Daily gift","btn":"Spin"}
+{"day":13,"sess":51,"tag":"Town till","btn":"Collect 1145 coins"}
+{"day":13,"sess":52,"tag":"This week","btn":"Collect"}
+{"day":13,"sess":52,"tag":"This week","btn":"Collect"}
+{"day":13,"sess":52,"tag":"This week","btn":"Collect"}
+{"day":13,"sess":52,"tag":"Seasonal fair","btn":"Collect"}
+{"day":13,"sess":52,"tag":"Town till","btn":"Collect 871 coins"}
+{"day":13,"sess":53,"tag":"This week","btn":"Collect"}
+{"day":13,"sess":53,"tag":"This week","btn":"Open"}
+{"day":13,"sess":53,"tag":"Town till","btn":"Collect 877 coins"}
+{"day":13,"sess":54,"tag":"Town till","btn":"Collect 736 coins"}
+{"day":14,"sess":55,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":14,"sess":55,"tag":"Town till","btn":"Collect 1185 coins"}
+{"day":14,"sess":56,"tag":"This week","btn":"Collect"}
+{"day":14,"sess":56,"tag":"This week","btn":"Collect"}
+{"day":14,"sess":56,"tag":"Town till","btn":"Collect 1044 coins"}
+{"day":14,"sess":57,"tag":"Town till","btn":"Collect 1195 coins"}
+{"day":14,"sess":58,"tag":"Town till","btn":"Collect 1195 coins"}
+{"day":15,"sess":59,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":15,"sess":59,"tag":"Town till","btn":"Collect 1195 coins"}
+{"day":15,"sess":60,"tag":"This week","btn":"Collect 2 prizes"}
+{"day":15,"sess":60,"tag":"This week","btn":"Collect"}
+{"day":15,"sess":60,"tag":"This week","btn":"Collect"}
+{"day":15,"sess":60,"tag":"This week","btn":"Collect"}
+{"day":15,"sess":60,"tag":"This week","btn":"Collect your prize"}
+{"day":15,"sess":60,"tag":"Town till","btn":"Collect 1048 coins"}
+{"day":15,"sess":61,"tag":"This week","btn":"Collect your prize"}
+{"day":15,"sess":61,"tag":"Town till","btn":"Collect 1195 coins"}
+{"day":15,"sess":61,"tag":"Town till","btn":"Collect 1195 coins"}
+{"day":15,"sess":62,"tag":"Town till","btn":"Collect 1195 coins"}
+{"day":16,"sess":63,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":16,"sess":63,"tag":"This week","btn":"Collect your prize"}
+{"day":16,"sess":63,"tag":"This week","btn":"Collect"}
+{"day":16,"sess":63,"tag":"Town till","btn":"Collect 1195 coins"}
+{"day":16,"sess":64,"tag":"This week","btn":"Collect"}
+{"day":16,"sess":64,"tag":"This week","btn":"Collect"}
+{"day":16,"sess":64,"tag":"This week","btn":"Collect"}
+{"day":16,"sess":64,"tag":"Town till","btn":"Collect 1053 coins"}
+{"day":16,"sess":65,"tag":"This week","btn":"Collect your prize"}
+{"day":16,"sess":65,"tag":"Town till","btn":"Collect 1202 coins"}
+{"day":16,"sess":65,"tag":"Town till","btn":"Collect 1202 coins"}
+{"day":16,"sess":66,"tag":"Town till","btn":"Collect 1202 coins"}
+{"day":17,"sess":67,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":17,"sess":67,"tag":"Town till","btn":"Collect 1202 coins"}
+{"day":17,"sess":67,"tag":"This week","btn":"Collect"}
+{"day":17,"sess":68,"tag":"This week","btn":"Collect your prize"}
+{"day":17,"sess":68,"tag":"This week","btn":"Collect"}
+{"day":17,"sess":68,"tag":"Town till","btn":"Collect 1058 coins"}
+{"day":17,"sess":69,"tag":"Town till","btn":"Collect 1207 coins"}
+{"day":17,"sess":70,"tag":"Town till","btn":"Collect 1207 coins"}
+{"day":18,"sess":71,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":18,"sess":71,"tag":"This week","btn":"Collect your prize"}
+{"day":18,"sess":71,"tag":"Town till","btn":"Collect 1216 coins"}
+{"day":18,"sess":72,"tag":"This week","btn":"Collect"}
+{"day":18,"sess":72,"tag":"This week","btn":"Collect"}
+{"day":18,"sess":72,"tag":"Town till","btn":"Collect 1070 coins"}
+{"day":18,"sess":73,"tag":"This week","btn":"Collect"}
+{"day":18,"sess":73,"tag":"Town till","btn":"Collect 1222 coins"}
+{"day":18,"sess":74,"tag":"This week","btn":"Collect your prize"}
+{"day":18,"sess":74,"tag":"This week","btn":"Collect"}
+{"day":18,"sess":74,"tag":"This week","btn":"Open"}
+{"day":18,"sess":74,"tag":"Town till","btn":"Collect 1228 coins"}
+{"day":19,"sess":75,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":19,"sess":75,"tag":"Town till","btn":"Collect 1239 coins"}
+{"day":19,"sess":76,"tag":"This week","btn":"Collect"}
+{"day":19,"sess":76,"tag":"This week","btn":"Collect"}
+{"day":19,"sess":76,"tag":"Town till","btn":"Collect 1091 coins"}
+{"day":19,"sess":77,"tag":"This week","btn":"Collect your prize"}
+{"day":19,"sess":77,"tag":"This week","btn":"Collect"}
+{"day":19,"sess":77,"tag":"Town till","btn":"Collect 858 coins"}
+{"day":19,"sess":78,"tag":"This week","btn":"Collect"}
+{"day":19,"sess":78,"tag":"This week","btn":"Collect"}
+{"day":19,"sess":78,"tag":"This week","btn":"Open"}
+{"day":19,"sess":78,"tag":"Town till","btn":"Collect 862 coins"}
+{"day":20,"sess":79,"tag":"Daily gift","btn":"Collect day 7"}
+{"day":20,"sess":79,"tag":"Daily gift","btn":"Spin"}
+{"day":20,"sess":79,"tag":"Town till","btn":"Collect 1384 coins"}
+{"day":20,"sess":80,"tag":"This week","btn":"Collect"}
+{"day":20,"sess":80,"tag":"This week","btn":"Collect"}
+{"day":20,"sess":80,"tag":"This week","btn":"Collect"}
+{"day":20,"sess":80,"tag":"This week","btn":"Collect"}
+{"day":20,"sess":80,"tag":"Town till","btn":"Collect 703 coins"}
+{"day":20,"sess":81,"tag":"Town till","btn":"Collect 1412 coins"}
+{"day":20,"sess":82,"tag":"Town till","btn":"Collect 1419 coins"}
+{"day":21,"sess":83,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":21,"sess":83,"tag":"Town till","btn":"Collect 1419 coins"}
+{"day":21,"sess":84,"tag":"This week","btn":"Collect"}
+{"day":21,"sess":84,"tag":"This week","btn":"Collect"}
+{"day":21,"sess":84,"tag":"Town till","btn":"Collect 1246 coins"}
+{"day":21,"sess":85,"tag":"This week","btn":"Collect"}
+{"day":21,"sess":85,"tag":"Town till","btn":"Collect 1419 coins"}
+{"day":21,"sess":86,"tag":"Town till","btn":"Collect 1419 coins"}
+{"day":21,"sess":86,"tag":"Town till","btn":"Collect 1419 coins"}
+{"day":22,"sess":87,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":22,"sess":87,"tag":"Town till","btn":"Collect 1419 coins"}
+{"day":22,"sess":88,"tag":"This week","btn":"Collect 3 prizes"}
+{"day":22,"sess":88,"tag":"This week","btn":"Collect"}
+{"day":22,"sess":88,"tag":"This week","btn":"Collect"}
+{"day":22,"sess":88,"tag":"This week","btn":"Collect"}
+{"day":22,"sess":88,"tag":"Town till","btn":"Collect 1258 coins"}
+{"day":22,"sess":89,"tag":"This week","btn":"Collect your prize"}
+{"day":22,"sess":89,"tag":"Town till","btn":"Collect 1435 coins"}
+{"day":22,"sess":90,"tag":"This week","btn":"Collect"}
+{"day":22,"sess":90,"tag":"Town till","btn":"Collect 1435 coins"}
+{"day":23,"sess":91,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":23,"sess":91,"tag":"This week","btn":"Collect your prize"}
+{"day":23,"sess":91,"tag":"This week","btn":"Collect"}
+{"day":23,"sess":91,"tag":"Town till","btn":"Collect 1442 coins"}
+{"day":23,"sess":92,"tag":"This week","btn":"Collect your prize"}
+{"day":23,"sess":92,"tag":"This week","btn":"Collect"}
+{"day":23,"sess":92,"tag":"This week","btn":"Collect"}
+{"day":23,"sess":92,"tag":"Town till","btn":"Collect 1265 coins"}
+{"day":23,"sess":93,"tag":"Town till","btn":"Collect 1442 coins"}
+{"day":23,"sess":94,"tag":"This week","btn":"Collect"}
+{"day":23,"sess":94,"tag":"Town till","btn":"Collect 1447 coins"}
+{"day":24,"sess":95,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":24,"sess":95,"tag":"This week","btn":"Collect your prize"}
+{"day":24,"sess":95,"tag":"This week","btn":"Collect"}
+{"day":24,"sess":95,"tag":"Town till","btn":"Collect 1447 coins"}
+{"day":24,"sess":96,"tag":"This week","btn":"Collect"}
+{"day":24,"sess":96,"tag":"This week","btn":"Collect"}
+{"day":24,"sess":96,"tag":"Town till","btn":"Collect 1270 coins"}
+{"day":24,"sess":97,"tag":"This week","btn":"Collect"}
+{"day":24,"sess":97,"tag":"This week","btn":"Open"}
+{"day":24,"sess":97,"tag":"Town till","btn":"Collect 1447 coins"}
+{"day":24,"sess":98,"tag":"Town till","btn":"Collect 1447 coins"}
+{"day":25,"sess":99,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":25,"sess":99,"tag":"This week","btn":"Collect your prize"}
+{"day":25,"sess":99,"tag":"Town till","btn":"Collect 1447 coins"}
+{"day":25,"sess":100,"tag":"This week","btn":"Collect"}
+{"day":25,"sess":100,"tag":"This week","btn":"Collect"}
+{"day":25,"sess":100,"tag":"This week","btn":"Collect"}
+{"day":25,"sess":100,"tag":"This week","btn":"Collect"}
+{"day":25,"sess":100,"tag":"This week","btn":"Open"}
+{"day":25,"sess":100,"tag":"Town till","btn":"Collect 1270 coins"}
+{"day":25,"sess":101,"tag":"This week","btn":"Collect your prize"}
+{"day":25,"sess":101,"tag":"Town till","btn":"Collect 1447 coins"}
+{"day":25,"sess":102,"tag":"Town till","btn":"Collect 1455 coins"}
+{"day":26,"sess":103,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":26,"sess":103,"tag":"Town till","btn":"Collect 1455 coins"}
+{"day":26,"sess":104,"tag":"This week","btn":"Collect"}
+{"day":26,"sess":104,"tag":"This week","btn":"Collect"}
+{"day":26,"sess":104,"tag":"This week","btn":"Collect"}
+{"day":26,"sess":104,"tag":"This week","btn":"Collect"}
+{"day":26,"sess":104,"tag":"This week","btn":"Open"}
+{"day":26,"sess":104,"tag":"This week","btn":"Collect"}
+{"day":26,"sess":104,"tag":"Town till","btn":"Collect 1455 coins"}
+{"day":26,"sess":105,"tag":"Town till","btn":"Collect 1093 coins"}
+{"day":27,"sess":106,"tag":"Daily gift","btn":"Collect day 7"}
+{"day":27,"sess":106,"tag":"Daily gift","btn":"Spin"}
+{"day":27,"sess":106,"tag":"This week","btn":"Collect your prize"}
+{"day":27,"sess":106,"tag":"Town till","btn":"Collect 1417 coins"}
+{"day":27,"sess":107,"tag":"This week","btn":"Collect"}
+{"day":27,"sess":107,"tag":"This week","btn":"Collect"}
+{"day":27,"sess":107,"tag":"This week","btn":"Collect"}
+{"day":27,"sess":107,"tag":"Town till","btn":"Collect 1094 coins"}
+{"day":27,"sess":108,"tag":"This week","btn":"Collect"}
+{"day":27,"sess":108,"tag":"This week","btn":"Open"}
+{"day":27,"sess":108,"tag":"This week","btn":"Collect"}
+{"day":27,"sess":108,"tag":"Town till","btn":"Collect 1455 coins"}
+{"day":27,"sess":109,"tag":"Town till","btn":"Collect 1464 coins"}
+{"day":28,"sess":110,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":28,"sess":110,"tag":"Town till","btn":"Collect 1464 coins"}
+{"day":28,"sess":110,"tag":"This week","btn":"Collect"}
+{"day":28,"sess":111,"tag":"This week","btn":"Collect"}
+{"day":28,"sess":111,"tag":"This week","btn":"Collect"}
+{"day":28,"sess":111,"tag":"Town till","btn":"Collect 1284 coins"}
+{"day":28,"sess":112,"tag":"Town till","btn":"Collect 1464 coins"}
+{"day":28,"sess":113,"tag":"Town till","btn":"Collect 1464 coins"}
+{"day":29,"sess":114,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":29,"sess":114,"tag":"Town till","btn":"Collect 1464 coins"}
+{"day":29,"sess":115,"tag":"This week","btn":"Collect your prize"}
+{"day":29,"sess":115,"tag":"This week","btn":"Collect"}
+{"day":29,"sess":115,"tag":"This week","btn":"Collect your prize"}
+{"day":29,"sess":115,"tag":"This week","btn":"Collect"}
+{"day":29,"sess":115,"tag":"This week","btn":"Collect"}
+{"day":29,"sess":115,"tag":"This week","btn":"Collect"}
+{"day":29,"sess":115,"tag":"This week","btn":"Collect"}
+{"day":29,"sess":115,"tag":"Town till","btn":"Collect 1285 coins"}
+{"day":29,"sess":116,"tag":"This week","btn":"Collect your prize"}
+{"day":29,"sess":116,"tag":"Town till","btn":"Collect 1464 coins"}
+{"day":29,"sess":117,"tag":"This week","btn":"Collect your prize"}
+{"day":29,"sess":117,"tag":"This week","btn":"Collect"}
+{"day":29,"sess":117,"tag":"Town till","btn":"Collect 1476 coins"}
+{"day":29,"sess":117,"tag":"Town till","btn":"Collect 1476 coins"}
+{"day":30,"sess":118,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":30,"sess":118,"tag":"This week","btn":"Collect your prize"}
+{"day":30,"sess":118,"tag":"Town till","btn":"Collect 1476 coins"}
+{"day":30,"sess":119,"tag":"This week","btn":"Collect"}
+{"day":30,"sess":119,"tag":"This week","btn":"Collect"}
+{"day":30,"sess":119,"tag":"This week","btn":"Collect"}
+{"day":30,"sess":119,"tag":"This week","btn":"Collect"}
+{"day":30,"sess":119,"tag":"This week","btn":"Open"}
+{"day":30,"sess":119,"tag":"Town till","btn":"Collect 1294 coins"}
+{"day":30,"sess":120,"tag":"This week","btn":"Collect your prize"}
+{"day":30,"sess":120,"tag":"Town till","btn":"Collect 1476 coins"}
+{"day":30,"sess":121,"tag":"Town till","btn":"Collect 1476 coins"}
+{"day":31,"sess":122,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":31,"sess":122,"tag":"Town till","btn":"Collect 1476 coins"}
+{"day":31,"sess":122,"tag":"This week","btn":"Collect"}
+{"day":31,"sess":123,"tag":"This week","btn":"Collect your prize"}
+{"day":31,"sess":123,"tag":"This week","btn":"Collect"}
+{"day":31,"sess":123,"tag":"This week","btn":"Collect"}
+{"day":31,"sess":123,"tag":"Town till","btn":"Collect 1294 coins"}
+{"day":31,"sess":124,"tag":"This week","btn":"Collect your prize"}
+{"day":31,"sess":124,"tag":"Town till","btn":"Collect 1489 coins"}
+{"day":31,"sess":125,"tag":"Town till","btn":"Collect 1489 coins"}
+{"day":32,"sess":126,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":32,"sess":126,"tag":"Town till","btn":"Collect 1489 coins"}
+{"day":32,"sess":127,"tag":"This week","btn":"Collect your prize"}
+{"day":32,"sess":127,"tag":"This week","btn":"Collect"}
+{"day":32,"sess":127,"tag":"This week","btn":"Collect"}
+{"day":32,"sess":127,"tag":"This week","btn":"Collect"}
+{"day":32,"sess":127,"tag":"Town till","btn":"Collect 1305 coins"}
+{"day":32,"sess":128,"tag":"Town till","btn":"Collect 1489 coins"}
+{"day":32,"sess":129,"tag":"Town till","btn":"Collect 1489 coins"}
+{"day":33,"sess":130,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":33,"sess":130,"tag":"Town till","btn":"Collect 1489 coins"}
+{"day":33,"sess":131,"tag":"This week","btn":"Collect"}
+{"day":33,"sess":131,"tag":"This week","btn":"Collect"}
+{"day":33,"sess":131,"tag":"Town till","btn":"Collect 1319 coins"}
+{"day":33,"sess":132,"tag":"This week","btn":"Collect"}
+{"day":33,"sess":132,"tag":"This week","btn":"Collect"}
+{"day":33,"sess":132,"tag":"This week","btn":"Open"}
+{"day":33,"sess":132,"tag":"Town till","btn":"Collect 1132 coins"}
+{"day":33,"sess":133,"tag":"This week","btn":"Collect your prize"}
+{"day":33,"sess":133,"tag":"Town till","btn":"Collect 565 coins"}
+{"day":34,"sess":134,"tag":"Daily gift","btn":"Collect day 7"}
+{"day":34,"sess":134,"tag":"Daily gift","btn":"Spin"}
+{"day":34,"sess":134,"tag":"Town till","btn":"Collect 1505 coins"}
+{"day":34,"sess":135,"tag":"This week","btn":"Collect"}
+{"day":34,"sess":135,"tag":"This week","btn":"Collect"}
+{"day":34,"sess":135,"tag":"Town till","btn":"Collect 1320 coins"}
+{"day":34,"sess":136,"tag":"Town till","btn":"Collect 1505 coins"}
+{"day":34,"sess":137,"tag":"Town till","btn":"Collect 1505 coins"}
+{"day":35,"sess":138,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":35,"sess":138,"tag":"This week","btn":"Collect your prize"}
+{"day":35,"sess":138,"tag":"Town till","btn":"Collect 1510 coins"}
+{"day":35,"sess":139,"tag":"This week","btn":"Collect"}
+{"day":35,"sess":139,"tag":"This week","btn":"Collect"}
+{"day":35,"sess":139,"tag":"Town till","btn":"Collect 1324 coins"}
+{"day":35,"sess":140,"tag":"This week","btn":"Collect"}
+{"day":35,"sess":140,"tag":"Town till","btn":"Collect 1510 coins"}
+{"day":35,"sess":141,"tag":"Town till","btn":"Collect 1510 coins"}
+{"day":36,"sess":142,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":36,"sess":142,"tag":"Town till","btn":"Collect 1510 coins"}
+{"day":36,"sess":142,"tag":"This week","btn":"Collect"}
+{"day":36,"sess":143,"tag":"This week","btn":"Collect 2 prizes"}
+{"day":36,"sess":143,"tag":"This week","btn":"Collect"}
+{"day":36,"sess":143,"tag":"This week","btn":"Collect"}
+{"day":36,"sess":143,"tag":"This week","btn":"Collect"}
+{"day":36,"sess":143,"tag":"This week","btn":"Collect your prize"}
+{"day":36,"sess":143,"tag":"This week","btn":"Open"}
+{"day":36,"sess":143,"tag":"This week","btn":"Collect"}
+{"day":36,"sess":143,"tag":"This week","btn":"Collect"}
+{"day":36,"sess":143,"tag":"Town till","btn":"Collect 1325 coins"}
+{"day":36,"sess":144,"tag":"This week","btn":"Collect your prize"}
+{"day":36,"sess":144,"tag":"Town till","btn":"Collect 1510 coins"}
+{"day":36,"sess":145,"tag":"This week","btn":"Collect your prize"}
+{"day":36,"sess":145,"tag":"This week","btn":"Collect"}
+{"day":36,"sess":145,"tag":"Town till","btn":"Collect 1517 coins"}
+{"day":37,"sess":146,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":37,"sess":146,"tag":"Town till","btn":"Collect 1517 coins"}
+{"day":37,"sess":146,"tag":"This week","btn":"Collect"}
+{"day":37,"sess":147,"tag":"This week","btn":"Collect your prize"}
+{"day":37,"sess":147,"tag":"This week","btn":"Collect"}
+{"day":37,"sess":147,"tag":"Town till","btn":"Collect 1329 coins"}
+{"day":37,"sess":148,"tag":"This week","btn":"Collect"}
+{"day":37,"sess":148,"tag":"Town till","btn":"Collect 1517 coins"}
+{"day":37,"sess":149,"tag":"This week","btn":"Collect your prize"}
+{"day":37,"sess":149,"tag":"This week","btn":"Collect"}
+{"day":37,"sess":149,"tag":"This week","btn":"Open"}
+{"day":37,"sess":149,"tag":"Town till","btn":"Collect 1517 coins"}
+{"day":38,"sess":150,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":38,"sess":150,"tag":"This week","btn":"Collect your prize"}
+{"day":38,"sess":150,"tag":"Town till","btn":"Collect 1517 coins"}
+{"day":38,"sess":151,"tag":"This week","btn":"Collect"}
+{"day":38,"sess":151,"tag":"This week","btn":"Collect"}
+{"day":38,"sess":151,"tag":"This week","btn":"Collect"}
+{"day":38,"sess":151,"tag":"Town till","btn":"Collect 1331 coins"}
+{"day":38,"sess":152,"tag":"Town till","btn":"Collect 1527 coins"}
+{"day":38,"sess":153,"tag":"This week","btn":"Collect your prize"}
+{"day":38,"sess":153,"tag":"Town till","btn":"Collect 1527 coins"}
+{"day":39,"sess":154,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":39,"sess":154,"tag":"Town till","btn":"Collect 1527 coins"}
+{"day":39,"sess":155,"tag":"This week","btn":"Collect"}
+{"day":39,"sess":155,"tag":"This week","btn":"Collect"}
+{"day":39,"sess":155,"tag":"Town till","btn":"Collect 1339 coins"}
+{"day":39,"sess":156,"tag":"Town till","btn":"Collect 1450 coins"}
+{"day":39,"sess":157,"tag":"This week","btn":"Collect"}
+{"day":39,"sess":157,"tag":"This week","btn":"Collect your prize"}
+{"day":39,"sess":157,"tag":"This week","btn":"Collect"}
+{"day":39,"sess":157,"tag":"Town till","btn":"Collect 1527 coins"}
+{"day":40,"sess":158,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":40,"sess":158,"tag":"Town till","btn":"Collect 1527 coins"}
+{"day":40,"sess":159,"tag":"This week","btn":"Collect"}
+{"day":40,"sess":159,"tag":"Town till","btn":"Collect 1484 coins"}
+{"day":40,"sess":160,"tag":"This week","btn":"Collect"}
+{"day":40,"sess":160,"tag":"Town till","btn":"Collect 1692 coins"}
+{"day":40,"sess":161,"tag":"Town till","btn":"Collect 1692 coins"}
+{"day":41,"sess":162,"tag":"Daily gift","btn":"Collect day 7"}
+{"day":41,"sess":162,"tag":"Daily gift","btn":"Spin"}
+{"day":41,"sess":162,"tag":"This week","btn":"Collect your prize"}
+{"day":41,"sess":162,"tag":"This week","btn":"Collect"}
+{"day":41,"sess":162,"tag":"Town till","btn":"Collect 1692 coins"}
+{"day":41,"sess":163,"tag":"This week","btn":"Collect"}
+{"day":41,"sess":163,"tag":"This week","btn":"Collect"}
+{"day":41,"sess":163,"tag":"Town till","btn":"Collect 1482 coins"}
+{"day":41,"sess":164,"tag":"Town till","btn":"Collect 1692 coins"}
+{"day":41,"sess":165,"tag":"Town till","btn":"Collect 1692 coins"}
+{"day":42,"sess":166,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":42,"sess":166,"tag":"Town till","btn":"Collect 1707 coins"}
+{"day":42,"sess":166,"tag":"This week","btn":"Collect"}
+{"day":42,"sess":167,"tag":"This week","btn":"Collect"}
+{"day":42,"sess":167,"tag":"This week","btn":"Collect"}
+{"day":42,"sess":167,"tag":"This week","btn":"Collect"}
+{"day":42,"sess":167,"tag":"This week","btn":"Open"}
+{"day":42,"sess":167,"tag":"Town till","btn":"Collect 1497 coins"}
+{"day":42,"sess":168,"tag":"This week","btn":"Collect your prize"}
+{"day":42,"sess":168,"tag":"Town till","btn":"Collect 1707 coins"}
+{"day":42,"sess":169,"tag":"Town till","btn":"Collect 1707 coins"}
+{"day":43,"sess":170,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":43,"sess":170,"tag":"Town till","btn":"Collect 1707 coins"}
+{"day":43,"sess":170,"tag":"This week","btn":"Collect"}
+{"day":43,"sess":171,"tag":"This week","btn":"Collect 3 prizes"}
+{"day":43,"sess":171,"tag":"This week","btn":"Collect"}
+{"day":43,"sess":171,"tag":"This week","btn":"Collect"}
+{"day":43,"sess":171,"tag":"This week","btn":"Collect"}
+{"day":43,"sess":171,"tag":"Town till","btn":"Collect 1496 coins"}
+{"day":43,"sess":172,"tag":"This week","btn":"Collect your prize"}
+{"day":43,"sess":172,"tag":"This week","btn":"Collect"}
+{"day":43,"sess":172,"tag":"This week","btn":"Collect"}
+{"day":43,"sess":172,"tag":"Town till","btn":"Collect 1724 coins"}
+{"day":43,"sess":173,"tag":"This week","btn":"Collect your prize"}
+{"day":43,"sess":173,"tag":"Town till","btn":"Collect 1724 coins"}
+{"day":44,"sess":174,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":44,"sess":174,"tag":"This week","btn":"Collect"}
+{"day":44,"sess":174,"tag":"Town till","btn":"Collect 1724 coins"}
+{"day":44,"sess":175,"tag":"This week","btn":"Collect your prize"}
+{"day":44,"sess":175,"tag":"This week","btn":"Collect"}
+{"day":44,"sess":175,"tag":"This week","btn":"Collect"}
+{"day":44,"sess":175,"tag":"This week","btn":"Collect"}
+{"day":44,"sess":175,"tag":"Town till","btn":"Collect 1511 coins"}
+{"day":44,"sess":175,"tag":"Town till","btn":"Collect 1511 coins"}
+{"day":44,"sess":176,"tag":"Town till","btn":"Collect 1724 coins"}
+{"day":44,"sess":177,"tag":"This week","btn":"Collect your prize"}
+{"day":44,"sess":177,"tag":"This week","btn":"Collect"}
+{"day":44,"sess":177,"tag":"This week","btn":"Open"}
+{"day":44,"sess":177,"tag":"Town till","btn":"Collect 1724 coins"}
+{"day":45,"sess":178,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":45,"sess":178,"tag":"Town till","btn":"Collect 1724 coins"}
+{"day":45,"sess":179,"tag":"This week","btn":"Collect your prize"}
+{"day":45,"sess":179,"tag":"This week","btn":"Collect"}
+{"day":45,"sess":179,"tag":"This week","btn":"Collect"}
+{"day":45,"sess":179,"tag":"This week","btn":"Collect"}
+{"day":45,"sess":179,"tag":"Town till","btn":"Collect 1517 coins"}
+{"day":45,"sess":180,"tag":"This week","btn":"Collect your prize"}
+{"day":45,"sess":180,"tag":"Town till","btn":"Collect 1730 coins"}
+{"day":45,"sess":181,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":45,"sess":181,"tag":"Town till","btn":"Collect 1730 coins"}
+{"day":46,"sess":182,"tag":"This week","btn":"Collect"}
+{"day":46,"sess":182,"tag":"This week","btn":"Collect"}
+{"day":46,"sess":182,"tag":"Town till","btn":"Collect 1730 coins"}
+{"day":46,"sess":183,"tag":"This week","btn":"Collect"}
+{"day":46,"sess":183,"tag":"This week","btn":"Collect"}
+{"day":46,"sess":183,"tag":"This week","btn":"Open"}
+{"day":46,"sess":183,"tag":"Town till","btn":"Collect 1516 coins"}
+{"day":46,"sess":184,"tag":"This week","btn":"Collect your prize"}
+{"day":46,"sess":184,"tag":"Town till","btn":"Collect 1738 coins"}
+{"day":46,"sess":185,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":46,"sess":185,"tag":"Town till","btn":"Collect 1738 coins"}
+{"day":47,"sess":186,"tag":"This week","btn":"Collect"}
+{"day":47,"sess":186,"tag":"This week","btn":"Collect"}
+{"day":47,"sess":186,"tag":"Town till","btn":"Collect 1738 coins"}
+{"day":47,"sess":187,"tag":"This week","btn":"Collect your prize"}
+{"day":47,"sess":187,"tag":"This week","btn":"Collect"}
+{"day":47,"sess":187,"tag":"Town till","btn":"Collect 1524 coins"}
+{"day":47,"sess":188,"tag":"Town till","btn":"Collect 1738 coins"}
+{"day":47,"sess":189,"tag":"Daily gift","btn":"Collect day 7"}
+{"day":47,"sess":189,"tag":"Daily gift","btn":"Spin"}
+{"day":47,"sess":189,"tag":"Town till","btn":"Collect 1738 coins"}
+{"day":48,"sess":190,"tag":"This week","btn":"Collect"}
+{"day":48,"sess":190,"tag":"This week","btn":"Collect"}
+{"day":48,"sess":190,"tag":"This week","btn":"Collect"}
+{"day":48,"sess":190,"tag":"Town till","btn":"Collect 1738 coins"}
+{"day":48,"sess":191,"tag":"Town till","btn":"Collect 1533 coins"}
+{"day":48,"sess":192,"tag":"Town till","btn":"Collect 1749 coins"}
+{"day":48,"sess":193,"tag":"Daily gift","btn":"Collect day 1"}
+{"day":48,"sess":193,"tag":"This week","btn":"Collect your prize"}
+{"day":48,"sess":193,"tag":"Town till","btn":"Collect 1749 coins"}
+{"day":49,"sess":194,"tag":"This week","btn":"Collect"}
+{"day":49,"sess":194,"tag":"This week","btn":"Collect"}
+{"day":49,"sess":194,"tag":"Town till","btn":"Collect 1695 coins"}
+{"day":49,"sess":195,"tag":"This week","btn":"Collect"}
+{"day":49,"sess":195,"tag":"Town till","btn":"Collect 1533 coins"}
+{"day":49,"sess":196,"tag":"This week","btn":"Collect"}
+{"day":49,"sess":196,"tag":"This week","btn":"Open"}
+{"day":49,"sess":196,"tag":"Town till","btn":"Collect 1749 coins"}
+{"day":49,"sess":197,"tag":"Daily gift","btn":"Collect day 2"}
+{"day":49,"sess":197,"tag":"Town till","btn":"Collect 1749 coins"}
+{"day":49,"sess":197,"tag":"This week","btn":"Collect"}
+{"day":50,"sess":198,"tag":"This week","btn":"Collect 2 prizes"}
+{"day":50,"sess":198,"tag":"This week","btn":"Collect"}
+{"day":50,"sess":198,"tag":"Town till","btn":"Collect 1749 coins"}
+{"day":50,"sess":199,"tag":"This week","btn":"Collect 2 prizes"}
+{"day":50,"sess":199,"tag":"This week","btn":"Collect"}
+{"day":50,"sess":199,"tag":"Town till","btn":"Collect 1543 coins"}
+{"day":50,"sess":200,"tag":"This week","btn":"Collect 3 prizes"}
+{"day":50,"sess":200,"tag":"This week","btn":"Collect"}
+{"day":50,"sess":200,"tag":"This week","btn":"Collect"}
+{"day":50,"sess":200,"tag":"This week","btn":"Collect"}
+{"day":50,"sess":200,"tag":"Town till","btn":"Collect 1761 coins"}
+{"day":50,"sess":201,"tag":"Daily gift","btn":"Collect day 3"}
+{"day":50,"sess":201,"tag":"This week","btn":"Collect your prize"}
+{"day":50,"sess":201,"tag":"Town till","btn":"Collect 1776 coins"}
+{"day":51,"sess":202,"tag":"This week","btn":"Collect"}
+{"day":51,"sess":202,"tag":"This week","btn":"Collect"}
+{"day":51,"sess":202,"tag":"Town till","btn":"Collect 1776 coins"}
+{"day":51,"sess":203,"tag":"This week","btn":"Collect your prize"}
+{"day":51,"sess":203,"tag":"Town till","btn":"Collect 1557 coins"}
+{"day":51,"sess":204,"tag":"Town till","btn":"Collect 1776 coins"}
+{"day":51,"sess":205,"tag":"Daily gift","btn":"Collect day 4"}
+{"day":51,"sess":205,"tag":"Town till","btn":"Collect 1776 coins"}
+{"day":51,"sess":205,"tag":"This week","btn":"Collect"}
+{"day":52,"sess":206,"tag":"This week","btn":"Collect"}
+{"day":52,"sess":206,"tag":"This week","btn":"Collect"}
+{"day":52,"sess":206,"tag":"This week","btn":"Collect your prize"}
+{"day":52,"sess":206,"tag":"Town till","btn":"Collect 1776 coins"}
+{"day":52,"sess":207,"tag":"Town till","btn":"Collect 1571 coins"}
+{"day":52,"sess":208,"tag":"Town till","btn":"Collect 1793 coins"}
+{"day":52,"sess":209,"tag":"Daily gift","btn":"Collect day 5"}
+{"day":52,"sess":209,"tag":"This week","btn":"Collect your prize"}
+{"day":52,"sess":209,"tag":"This week","btn":"Collect"}
+{"day":52,"sess":209,"tag":"Town till","btn":"Collect 1793 coins"}
+{"day":53,"sess":210,"tag":"This week","btn":"Collect"}
+{"day":53,"sess":210,"tag":"Town till","btn":"Collect 1793 coins"}
+{"day":53,"sess":211,"tag":"This week","btn":"Collect"}
+{"day":53,"sess":211,"tag":"This week","btn":"Collect"}
+{"day":53,"sess":211,"tag":"This week","btn":"Open"}
+{"day":53,"sess":211,"tag":"Town till","btn":"Collect 1572 coins"}
+{"day":53,"sess":212,"tag":"Town till","btn":"Collect 1799 coins"}
+{"day":53,"sess":213,"tag":"Daily gift","btn":"Collect day 6"}
+{"day":53,"sess":213,"tag":"This week","btn":"Collect your prize"}
+{"day":53,"sess":213,"tag":"Town till","btn":"Collect 1799 coins"}
+{"day":54,"sess":214,"tag":"This week","btn":"Collect"}
+{"day":54,"sess":214,"tag":"This week","btn":"Collect"}
+{"day":54,"sess":214,"tag":"This week","btn":"Collect"}
+{"day":54,"sess":214,"tag":"This week","btn":"Collect"}
+{"day":54,"sess":214,"tag":"This week","btn":"Open"}
+{"day":54,"sess":214,"tag":"This week","btn":"Collect"}
+{"day":54,"sess":214,"tag":"Town till","btn":"Collect 1799 coins"}

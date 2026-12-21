@@ -1,0 +1,427 @@
+{"lvl":"1","day":0,"card":"Water Tower","btn":"Build10","coins":"100"}
+{"lvl":"1","day":0,"card":"Water Tower","btn":"Build25","coins":"95"}
+{"lvl":"2","day":0,"card":"Depot","btn":"Build35","coins":"96"}
+{"lvl":"2","day":0,"card":"Depot","btn":"Build65","coins":"98"}
+{"lvl":"3","day":0,"card":"General Store","btn":"Build25","coins":"103"}
+{"lvl":"3","day":0,"card":"General Store","btn":"Build65","coins":"121"}
+{"lvl":"3","day":0,"card":"Lunch Counter","btn":"Build70","coins":"100"}
+{"lvl":"4","day":0,"card":"Lunch Counter","btn":"Build100","coins":"167"}
+{"lvl":"4","day":0,"card":"Schoolhouse","btn":"Build40","coins":"94"}
+{"lvl":"4","day":0,"card":"Schoolhouse","btn":"Build80","coins":"88"}
+{"lvl":"4","day":0,"card":"Freight train","btn":"Load +75","coins":"91"}
+{"lvl":"4","day":0,"card":"Hattie","btn":"Give +53","coins":"181"}
+{"lvl":"5","day":0,"card":"Hotel","btn":"Build100","coins":"343"}
+{"lvl":"5","day":0,"card":"Hotel","btn":"Build150","coins":"427"}
+{"lvl":"6","day":0,"card":"Freight train","btn":"Load +48","coins":"1141"}
+{"lvl":"6","day":0,"card":"Hattie","btn":"Give +53","coins":"1189"}
+{"lvl":"6","day":0,"card":"Clock Tower","btn":"Build150","coins":"1293"}
+{"lvl":"7","day":0,"card":"Clock Tower","btn":"Build200","coins":"1216"}
+{"lvl":"7","day":0,"card":"Grand Station","btn":"Build200","coins":"370"}
+{"lvl":"7","day":0,"card":"Freight train","btn":"Load +150","coins":"197"}
+{"lvl":"8","day":0,"card":"Grand Station","btn":"Build150","coins":"765"}
+{"lvl":"8","day":0,"card":"Bandstand","btn":"Build55","coins":"793"}
+{"lvl":"8","day":0,"card":"Bandstand","btn":"Build70","coins":"768"}
+{"lvl":"8","day":0,"card":"Bakery","btn":"Build90","coins":"728"}
+{"lvl":"8","day":0,"card":"Bakery","btn":"Build140","coins":"556"}
+{"lvl":"8","day":0,"card":"Carousel","btn":"Build55","coins":"441"}
+{"lvl":"8","day":0,"card":"Carousel","btn":"Build160","coins":"459"}
+{"lvl":"8","day":0,"card":"Fire Hall","btn":"Build140","coins":"393"}
+{"lvl":"8","day":0,"card":"Fire Hall","btn":"Build170","coins":"312"}
+{"lvl":"8","day":0,"card":"Ferris Wheel","btn":"Build170","coins":"243"}
+{"lvl":"9","day":0,"card":"Ferris Wheel","btn":"Build200","coins":"389"}
+{"lvl":"9","day":0,"card":"Hattie's stall","btn":"Give +32","coins":"270"}
+{"lvl":"9","day":0,"card":"Freight train","btn":"Load +108","coins":"374"}
+{"lvl":"9","day":0,"card":"Hattie's stall","btn":"Give +53","coins":"497"}
+{"lvl":"9","day":0,"card":"Picture House","btn":"Build200","coins":"629"}
+{"lvl":"9","day":0,"card":"Picture House","btn":"Build230","coins":"858"}
+{"lvl":"9","day":0,"card":"Windmill","btn":"Build230","coins":"796"}
+{"lvl":"10","day":0,"card":"Gus","btn":"Give +84","coins":"672"}
+{"lvl":"10","day":0,"card":"Windmill","btn":"Build270","coins":"1033"}
+{"lvl":"10","day":1,"card":"Fair Gate","btn":"Build270","coins":"1404"}
+{"lvl":"11","day":1,"card":"Fair Gate","btn":"Build360","coins":"1249"}
+{"lvl":"11","day":1,"card":"Farmhouse","btn":"Build75","coins":"1142"}
+{"lvl":"11","day":1,"card":"Barn","btn":"Build130","coins":"1107"}
+{"lvl":"11","day":1,"card":"Farmhouse","btn":"Build95","coins":"1070"}
+{"lvl":"11","day":1,"card":"Barn","btn":"Build190","coins":"988"}
+{"lvl":"11","day":1,"card":"Cider Press","btn":"Build190","coins":"888"}
+{"lvl":"11","day":1,"card":"Cider Press","btn":"Build280","coins":"811"}
+{"lvl":"11","day":1,"card":"Greenhouse","btn":"Build230","coins":"506"}
+{"lvl":"11","day":1,"card":"Greenhouse","btn":"Build270","coins":"833"}
+{"lvl":"12","day":1,"card":"Bee Yard","btn":"Build190","coins":"765"}
+{"lvl":"12","day":1,"card":"Bee Yard","btn":"Build280","coins":"739"}
+{"lvl":"12","day":1,"card":"Creamery","btn":"Build280","coins":"581"}
+{"lvl":"12","day":1,"card":"Hattie","btn":"Give +56","coins":"388"}
+{"lvl":"12","day":1,"card":"Hattie's stall","btn":"Give +80","coins":"1467"}
+{"lvl":"12","day":1,"card":"Freight train","btn":"Load +96","coins":"1625"}
+{"lvl":"12","day":1,"card":"Creamery","btn":"Build470","coins":"1964"}
+{"lvl":"12","day":1,"card":"Hattie's stall","btn":"Give +53","coins":"1653"}
+{"lvl":"12","day":1,"card":"Market Hall","btn":"Build330","coins":"1877"}
+{"lvl":"13","day":1,"card":"Gus","btn":"Give +101","coins":"1807"}
+{"lvl":"13","day":1,"card":"Market Hall","btn":"Build590","coins":"2137"}
+{"lvl":"13","day":1,"card":"Long freight","btn":"Load +419","coins":"2683"}
+{"lvl":"13","day":1,"card":"Harvest Hall","btn":"Build400","coins":"819"}
+{"lvl":"13","day":2,"card":"Harvest Hall","btn":"Build520","coins":"1430"}
+{"lvl":"13","day":2,"card":"Boathouse","btn":"Build150","coins":"1549"}
+{"lvl":"13","day":2,"card":"Fish Market","btn":"Build170","coins":"1411"}
+{"lvl":"14","day":2,"card":"Boathouse","btn":"Build180","coins":"1444"}
+{"lvl":"14","day":2,"card":"Fish Market","btn":"Build220","coins":"1289"}
+{"lvl":"14","day":2,"card":"Chandlery","btn":"Build280","coins":"1138"}
+{"lvl":"14","day":2,"card":"Chandlery","btn":"Build410","coins":"974"}
+{"lvl":"14","day":2,"card":"Ice House","btn":"Build320","coins":"693"}
+{"lvl":"14","day":2,"card":"Ice House","btn":"Build320","coins":"522"}
+{"lvl":"14","day":2,"card":"Customs House","btn":"Build380","coins":"425"}
+{"lvl":"14","day":2,"card":"Hattie's stall","btn":"Give +80","coins":"748"}
+{"lvl":"14","day":2,"card":"Hattie's stall","btn":"Give +53","coins":"848"}
+{"lvl":"14","day":2,"card":"Customs House","btn":"Build640","coins":"937"}
+{"lvl":"14","day":2,"card":"Lighthouse","btn":"Build450","coins":"540"}
+{"lvl":"15","day":2,"card":"Lighthouse","btn":"Build620","coins":"2045"}
+{"lvl":"15","day":2,"card":"Tomas","btn":"Give +97","coins":"1905"}
+{"lvl":"15","day":2,"card":"Ferry Dock","btn":"Build540","coins":"2161"}
+{"lvl":"15","day":2,"card":"Ferry Dock","btn":"Build810","coins":"2320"}
+{"lvl":"15","day":2,"card":"Steamboat Landing","btn":"Build540","coins":"3306"}
+{"lvl":"15","day":2,"card":"Steamboat Landing","btn":"Build710","coins":"2239"}
+{"lvl":"15","day":2,"card":"Post Office","btn":"Build190","coins":"2021"}
+{"lvl":"15","day":2,"card":"Post Office","btn":"Build230","coins":"1873"}
+{"lvl":"16","day":2,"card":"Library","btn":"Build360","coins":"2008"}
+{"lvl":"16","day":2,"card":"Library","btn":"Build360","coins":"1764"}
+{"lvl":"16","day":2,"card":"Bank","btn":"Build360","coins":"1617"}
+{"lvl":"16","day":2,"card":"Bank","btn":"Build600","coins":"1414"}
+{"lvl":"16","day":2,"card":"Newspaper Office","btn":"Build520","coins":"795"}
+{"lvl":"16","day":3,"card":"Newspaper Office","btn":"Build510","coins":"1440"}
+{"lvl":"16","day":3,"card":"Infirmary","btn":"Build600","coins":"1079"}
+{"lvl":"16","day":3,"card":"Infirmary","btn":"Build850","coins":"1689"}
+{"lvl":"16","day":3,"card":"Observatory","btn":"Build790","coins":"839"}
+{"lvl":"16","day":3,"card":"Hattie's stall","btn":"Give +53","coins":"248"}
+{"lvl":"16","day":3,"card":"Opera House","btn":"Build690","coins":"690"}
+{"lvl":"16","day":3,"card":"Hattie's stall","btn":"Give +80","coins":"250"}
+{"lvl":"17","day":3,"card":"Opera House","btn":"Build1200","coins":"2098"}
+{"lvl":"17","day":3,"card":"Town Hall","btn":"Build930","coins":"1430"}
+{"lvl":"17","day":3,"card":"Abel","btn":"Give +91","coins":"789"}
+{"lvl":"17","day":3,"card":"Observatory","btn":"Build930","coins":"1431"}
+{"lvl":"17","day":3,"card":"Hattie","btn":"Give +120","coins":"1632"}
+{"lvl":"17","day":4,"card":"Town Hall","btn":"Build1400","coins":"3447"}
+{"lvl":"18","day":4,"card":"Locomotive","btn":"Build3.3k","coins":"3301"}
+{"lvl":"18","day":4,"card":"County order","btn":"Deliver +139","coins":"239"}
+{"lvl":"18","day":4,"card":"County order","btn":"Deliver +223","coins":"648"}
+{"lvl":"18","day":4,"card":"County order","btn":"Deliver +111","coins":"969"}
+{"lvl":"18","day":4,"card":"County order","btn":"Deliver +134","coins":"1219"}
+{"lvl":"18","day":4,"card":"Locomotive","btn":"Build2.6k","coins":"4317"}
+{"lvl":"18","day":4,"card":"Hattie's stall","btn":"Give +80","coins":"1767"}
+{"lvl":"18","day":4,"card":"Otis","btn":"Give +85","coins":"1882"}
+{"lvl":"18","day":4,"card":"Hattie's stall","btn":"Give +53","coins":"2307"}
+{"lvl":"18","day":4,"card":"County order","btn":"Deliver +134","coins":"2353"}
+{"lvl":"18","day":4,"card":"County order","btn":"Deliver +179","coins":"3203"}
+{"lvl":"18","day":4,"card":"Locomotive","btn":"Build4k","coins":"4913"}
+{"lvl":"19","day":4,"card":"County order","btn":"Deliver +223","coins":"1443"}
+{"lvl":"19","day":4,"card":"County order","btn":"Deliver +148","coins":"2022"}
+{"lvl":"19","day":4,"card":"Rosa","btn":"Give +56","coins":"2233"}
+{"lvl":"19","day":4,"card":"County order","btn":"Deliver +192","coins":"2445"}
+{"lvl":"19","day":4,"card":"County order","btn":"Deliver +171","coins":"2814"}
+{"lvl":"19","day":4,"card":"County order","btn":"Deliver +192","coins":"3262"}
+{"lvl":"19","day":4,"card":"Long freight","btn":"Load +530","coins":"3588"}
+{"lvl":"19","day":4,"card":"Pearl","btn":"Give +56","coins":"3588"}
+{"lvl":"19","day":4,"card":"County order","btn":"Deliver +171","coins":"4830"}
+{"lvl":"19","day":4,"card":"County order","btn":"Deliver +126","coins":"4040"}
+{"lvl":"20","day":4,"card":"Tender","btn":"Build3.3k","coins":"4666"}
+{"lvl":"20","day":5,"card":"County order","btn":"Deliver +184","coins":"2633"}
+{"lvl":"20","day":5,"card":"County order","btn":"Deliver +142","coins":"3901"}
+{"lvl":"20","day":5,"card":"County order","btn":"Deliver +124","coins":"4230"}
+{"lvl":"20","day":5,"card":"County order","btn":"Deliver +203","coins":"4932"}
+{"lvl":"20","day":5,"card":"Abel","btn":"Give +84","coins":"5432"}
+{"lvl":"20","day":5,"card":"Tender","btn":"Build5.3k","coins":"5570"}
+{"lvl":"20","day":5,"card":"Hattie's stall","btn":"Give +113","coins":"2142"}
+{"lvl":"20","day":5,"card":"Long freight","btn":"Load +509","coins":"2309"}
+{"lvl":"20","day":5,"card":"County order","btn":"Deliver +224","coins":"4580"}
+{"lvl":"21","day":5,"card":"Tender","btn":"Build5.8k","coins":"5901"}
+{"lvl":"21","day":5,"card":"Hattie's stall","btn":"Give +53","coins":"492"}
+{"lvl":"21","day":5,"card":"Hattie's stall","btn":"Give +80","coins":"578"}
+{"lvl":"21","day":5,"card":"Silver Lake Halt","btn":"Build690","coins":"691"}
+{"lvl":"21","day":5,"card":"Ida","btn":"Give +92","coins":"348"}
+{"lvl":"21","day":5,"card":"Freight train","btn":"Load +217","coins":"654"}
+{"lvl":"21","day":5,"card":"Silver Lake Halt","btn":"Build810","coins":"985"}
+{"lvl":"21","day":5,"card":"Abel","btn":"Give +89","coins":"334"}
+{"lvl":"21","day":5,"card":"Boat Rental","btn":"Build690","coins":"692"}
+{"lvl":"21","day":5,"card":"Boat Rental","btn":"Build950","coins":"2318"}
+{"lvl":"21","day":5,"card":"Tomas","btn":"Give +89","coins":"1434"}
+{"lvl":"21","day":5,"card":"Lakeside Inn","btn":"Build690","coins":"1638"}
+{"lvl":"21","day":6,"card":"Lakeside Inn","btn":"Build1300","coins":"2288"}
+{"lvl":"21","day":6,"card":"Bait and Tackle","btn":"Build810","coins":"1513"}
+{"lvl":"21","day":6,"card":"Bait and Tackle","btn":"Build950","coins":"1150"}
+{"lvl":"21","day":6,"card":"Bathhouse","btn":"Build950","coins":"1879"}
+{"lvl":"21","day":6,"card":"Hattie's stall","btn":"Give +80","coins":"962"}
+{"lvl":"21","day":6,"card":"Hattie's stall","btn":"Give +113","coins":"1260"}
+{"lvl":"22","day":6,"card":"Bathhouse","btn":"Build980","coins":"1728"}
+{"lvl":"22","day":6,"card":"Lake Pavilion","btn":"Build980","coins":"1267"}
+{"lvl":"22","day":6,"card":"Lake Pavilion","btn":"Build1100","coins":"2500"}
+{"lvl":"22","day":6,"card":"Cornelius","btn":"Give +89","coins":"1698"}
+{"lvl":"22","day":6,"card":"Reading Room","btn":"Build980","coins":"2045"}
+{"lvl":"22","day":6,"card":"Reading Room","btn":"Build1100","coins":"2780"}
+{"lvl":"22","day":6,"card":"Lake Beacon","btn":"Build980","coins":"2178"}
+{"lvl":"22","day":7,"card":"Lake Beacon","btn":"Build1250","coins":"2324"}
+{"lvl":"22","day":7,"card":"Workbench","btn":"assemble"}
+{"lvl":"22","day":7,"card":"Workbench","btn":"Deliver +48 XP","coins":"2011"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +169","coins":"2534"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +114","coins":"2861"}
+{"lvl":"22","day":7,"card":"County order","btn":"Deliver +132","coins":"3213"}
+{"lvl":"22","day":7,"card":"Cornelius","btn":"Give +85","coins":"3681"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +151","coins":"4324"}
+{"lvl":"23","day":7,"card":"Mail car","btn":"Build4.7k","coins":"4785"}
+{"lvl":"23","day":7,"card":"Hattie","btn":"Give +84","coins":"1947"}
+{"lvl":"23","day":7,"card":"Workbench","btn":"assemble"}
+{"lvl":"23","day":7,"card":"Workbench","btn":"Deliver +48 XP","coins":"2031"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +109","coins":"2486"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +142","coins":"3056"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +159","coins":"3398"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +109","coins":"4123"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +181","coins":"4515"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +162","coins":"5084"}
+{"lvl":"23","day":7,"card":"Hattie's stall","btn":"Give +80","coins":"5564"}
+{"lvl":"23","day":7,"card":"Hattie's stall","btn":"Give +113","coins":"5706"}
+{"lvl":"23","day":7,"card":"Mail car","btn":"Build7.1k","coins":"7898"}
+{"lvl":"23","day":7,"card":"Gus","btn":"Give +84","coins":"849"}
+{"lvl":"23","day":7,"card":"Workbench","btn":"assemble"}
+{"lvl":"23","day":7,"card":"Workbench","btn":"Deliver +56 XP","coins":"1011"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +90","coins":"1755"}
+{"lvl":"23","day":7,"card":"County order","btn":"Deliver +125","coins":"2055"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +145","coins":"3123"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +154","coins":"3933"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +137","coins":"4294"}
+{"lvl":"24","day":7,"card":"Mail car","btn":"Build5.4k","coins":"6326"}
+{"lvl":"24","day":7,"card":"Workbench","btn":"assemble"}
+{"lvl":"24","day":7,"card":"Workbench","btn":"Deliver +64 XP","coins":"954"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +119","coins":"1846"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +119","coins":"2606"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +188","coins":"3152"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +136","coins":"3481"}
+{"lvl":"24","day":7,"card":"Hattie","btn":"Give +126","coins":"4031"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +70","coins":"836"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +101","coins":"1017"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +85","coins":"1187"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +119","coins":"1392"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +137","coins":"1646"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +70","coins":"1825"}
+{"lvl":"24","day":7,"card":"County order","btn":"Deliver +70","coins":"1943"}
+{"lvl":"24","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"24","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"3301"}
+{"lvl":"24","day":8,"card":"County order","btn":"Deliver +151","coins":"3667"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +99","coins":"1001"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +129","coins":"1202"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +81","coins":"1694"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +113","coins":"1898"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +99","coins":"2238"}
+{"lvl":"25","day":8,"card":"Otis","btn":"Give +158","coins":"2466"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +178","coins":"2829"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +113","coins":"3183"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +129","coins":"3613"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +113","coins":"577"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +196","coins":"1055"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +129","coins":"1097"}
+{"lvl":"25","day":8,"card":"Freight train","btn":"Load +72","coins":"1436"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +99","coins":"1655"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +146","coins":"1521"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +67","coins":"1718"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +67","coins":"1914"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +144","coins":"2119"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +67","coins":"2326"}
+{"lvl":"25","day":8,"card":"County order","btn":"Deliver +99","coins":"1890"}
+{"lvl":"25","day":8,"card":"Pearl","btn":"Give +158","coins":"2028"}
+{"lvl":"26","day":8,"card":"Lay the rails","btn":"Build1.1k","coins":"2569"}
+{"lvl":"26","day":8,"card":"Hattie's stall","btn":"Give +53","coins":"1804"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +48 XP","coins":"2004"}
+{"lvl":"26","day":8,"card":"Hattie's stall","btn":"Give +80","coins":"3732"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"3814"}
+{"lvl":"26","day":8,"card":"Hattie's stall","btn":"Give +53","coins":"4206"}
+{"lvl":"26","day":8,"card":"Hattie's stall","btn":"Give +113","coins":"4316"}
+{"lvl":"26","day":8,"card":"Otis","btn":"Give +225","coins":"4441"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +48 XP","coins":"5012"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +136","coins":"5338"}
+{"lvl":"26","day":8,"card":"Cornelius","btn":"Give +152","coins":"5499"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"5850"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +136","coins":"6297"}
+{"lvl":"26","day":8,"card":"Gus","btn":"Give +131","coins":"6475"}
+{"lvl":"26","day":8,"card":"Baggage car","btn":"Build6.5k","coins":"6606"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"607"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +136","coins":"1269"}
+{"lvl":"26","day":8,"card":"Cornelius","btn":"Give +108","coins":"1669"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +64 XP","coins":"1930"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +68","coins":"2348"}
+{"lvl":"26","day":8,"card":"Gus","btn":"Give +158","coins":"2428"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"3668"}
+{"lvl":"26","day":8,"card":"String the overhead wire","btn":"Build1.6k","coins":"4222"}
+{"lvl":"26","day":8,"card":"Ida","btn":"Give +152","coins":"2658"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"2965"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +136","coins":"3434"}
+{"lvl":"26","day":8,"card":"Hattie","btn":"Give +131","coins":"3627"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"3907"}
+{"lvl":"26","day":8,"card":"Long freight","btn":"Load +307","coins":"4457"}
+{"lvl":"26","day":8,"card":"Tomas","btn":"Give +108","coins":"4844"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"5176"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +68","coins":"5577"}
+{"lvl":"26","day":8,"card":"Rosa","btn":"Give +108","coins":"5687"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +48 XP","coins":"5996"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +136","coins":"6376"}
+{"lvl":"26","day":8,"card":"Baggage car","btn":"Build6.5k","coins":"6518"}
+{"lvl":"26","day":8,"card":"Cornelius","btn":"Give +108","coins":"850"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"1107"}
+{"lvl":"26","day":8,"card":"Freight train","btn":"Load +68","coins":"1529"}
+{"lvl":"26","day":8,"card":"Gus","btn":"Give +108","coins":"1666"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"26","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"1978"}
+{"lvl":"27","day":8,"card":"Long freight","btn":"Load +307","coins":"2754"}
+{"lvl":"27","day":8,"card":"Otis","btn":"Give +158","coins":"3172"}
+{"lvl":"27","day":8,"card":"Workbench","btn":"assemble"}
+{"lvl":"27","day":8,"card":"Workbench","btn":"Deliver +56 XP","coins":"3587"}
+{"lvl":"27","day":8,"card":"Freight train","btn":"Load +64","coins":"4029"}
+{"lvl":"27","day":8,"card":"Otis","btn":"Give +158","coins":"4102"}
+{"lvl":"27","day":9,"card":"Workbench","btn":"assemble"}
+{"lvl":"27","day":9,"card":"Workbench","btn":"Deliver +64 XP","coins":"5494"}
+{"lvl":"27","day":9,"card":"Tomas","btn":"Give +158","coins":"5939"}
+{"lvl":"27","day":9,"card":"Roll out the streetcar","btn":"Build2.2k","coins":"6431"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +116","coins":"4526"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +131","coins":"4937"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +86","coins":"5639"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +88","coins":"5877"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +129","coins":"5993"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +101","coins":"6889"}
+{"lvl":"27","day":9,"card":"Workbench","btn":"assemble"}
+{"lvl":"27","day":9,"card":"Workbench","btn":"Deliver +48 XP","coins":"8918"}
+{"lvl":"27","day":9,"card":"Baggage car","btn":"Build9.3k","coins":"9300"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +160","coins":"127"}
+{"lvl":"27","day":9,"card":"Hattie's stall","btn":"Give +80","coins":"596"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +60","coins":"724"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +131","coins":"901"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +103","coins":"1124"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +60","coins":"1676"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +101","coins":"1984"}
+{"lvl":"27","day":9,"card":"Hattie's stall","btn":"Give +113","coins":"2190"}
+{"lvl":"27","day":9,"card":"County order","btn":"Deliver +101","coins":"2423"}
+{"lvl":"27","day":9,"card":"Cornelius","btn":"Give +102","coins":"2554"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +117","coins":"3170"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +111","coins":"3424"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +111","coins":"4026"}
+{"lvl":"28","day":9,"card":"Otis","btn":"Give +96","coins":"1695"}
+{"lvl":"28","day":9,"card":"Workbench","btn":"assemble"}
+{"lvl":"28","day":9,"card":"Workbench","btn":"Deliver +48 XP","coins":"1793"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +151","coins":"2386"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +83","coins":"2823"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +96","coins":"3424"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +122","coins":"559"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +81","coins":"801"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +111","coins":"1068"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +96","coins":"1329"}
+{"lvl":"28","day":9,"card":"Freight train","btn":"Load +61","coins":"1773"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +81","coins":"1983"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +109","coins":"2090"}
+{"lvl":"28","day":9,"card":"Rosa","btn":"Give +96","coins":"2541"}
+{"lvl":"28","day":9,"card":"Workbench","btn":"assemble"}
+{"lvl":"28","day":9,"card":"Workbench","btn":"assemble"}
+{"lvl":"28","day":9,"card":"Workbench","btn":"Deliver +56 XP","coins":"579"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +111","coins":"1484"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +69","coins":"1698"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +81","coins":"2206"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +96","coins":"2814"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +165","coins":"2946"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +83","coins":"3264"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +111","coins":"3324"}
+{"lvl":"28","day":9,"card":"County order","btn":"Deliver +69","coins":"3555"}
+{"lvl":"29","day":9,"card":"Stitch the first balloon","btn":"Build1.8k","coins":"3968"}
+{"lvl":"29","day":10,"card":"Otis","btn":"Give +158","coins":"3474"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"3636"}
+{"lvl":"29","day":10,"card":"Fire up the burner","btn":"Build2.7k","coins":"4244"}
+{"lvl":"29","day":10,"card":"Hattie's stall","btn":"Give +53","coins":"1609"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +61","coins":"1758"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"1946"}
+{"lvl":"29","day":10,"card":"Cornelius","btn":"Give +117","coins":"2410"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"3667"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +122","coins":"4170"}
+{"lvl":"29","day":10,"card":"Rosa","btn":"Give +117","coins":"4346"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"4606"}
+{"lvl":"29","day":10,"card":"Long freight","btn":"Load +273","coins":"5177"}
+{"lvl":"29","day":10,"card":"Tomas","btn":"Give +225","coins":"5477"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +48 XP","coins":"5836"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +122","coins":"6274"}
+{"lvl":"29","day":10,"card":"Gus","btn":"Give +117","coins":"6432"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +48 XP","coins":"6685"}
+{"lvl":"29","day":10,"card":"Hattie's stall","btn":"Give +53","coins":"7047"}
+{"lvl":"29","day":10,"card":"Hattie's stall","btn":"Give +113","coins":"7178"}
+{"lvl":"29","day":10,"card":"Hattie's stall","btn":"Give +80","coins":"7324"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +61","coins":"7452"}
+{"lvl":"29","day":10,"card":"Dining car","btn":"Build7.5k","coins":"7519"}
+{"lvl":"29","day":10,"card":"Hattie","btn":"Give +117","coins":"325"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +48 XP","coins":"1814"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +122","coins":"2312"}
+{"lvl":"29","day":10,"card":"Hattie","btn":"Give +117","coins":"2464"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +48 XP","coins":"2716"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +61","coins":"3109"}
+{"lvl":"29","day":10,"card":"Tomas","btn":"Give +225","coins":"3185"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"3561"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +61","coins":"4011"}
+{"lvl":"29","day":10,"card":"Tomas","btn":"Give +117","coins":"4148"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"5516"}
+{"lvl":"29","day":10,"card":"Rosa","btn":"Give +117","coins":"5967"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"6227"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +61","coins":"6678"}
+{"lvl":"29","day":10,"card":"Tomas","btn":"Give +135","coins":"6775"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"7205"}
+{"lvl":"29","day":10,"card":"Long freight","btn":"Load +273","coins":"7750"}
+{"lvl":"29","day":10,"card":"Pearl","btn":"Give +96","coins":"7750"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +56 XP","coins":"8307"}
+{"lvl":"29","day":10,"card":"Freight train","btn":"Load +122","coins":"8864"}
+{"lvl":"29","day":10,"card":"Tomas","btn":"Give +225","coins":"9016"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"29","day":10,"card":"Workbench","btn":"Deliver +64 XP","coins":"9390"}
+{"lvl":"29","day":10,"card":"Launch the flotilla","btn":"Build3.5k","coins":"10.8k"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +69","coins":"7867"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +124","coins":"8113"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +97","coins":"8374"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +69","coins":"8557"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +69","coins":"8692"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +97","coins":"8943"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +96","coins":"9345"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +110","coins":"9556"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +81","coins":"9780"}
+{"lvl":"30","day":10,"card":"Workbench","btn":"assemble"}
+{"lvl":"30","day":10,"card":"Workbench","btn":"Deliver +80 XP","coins":"11.2k"}
+{"lvl":"30","day":10,"card":"Dining car","btn":"Build12k","coins":"12.0k"}
+{"lvl":"30","day":10,"card":"County order","btn":"Deliver +83","coins":"717"}
+{"lvl":"30","day":11,"card":"Workbench","btn":"assemble"}
+{"lvl":"30","day":11,"card":"Workbench","btn":"Deliver +64 XP","coins":"2200"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +138","coins":"3096"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +111","coins":"3835"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +69","coins":"4009"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +69","coins":"4321"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +110","coins":"4487"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +83","coins":"4869"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +69","coins":"5065"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +96","coins":"4806"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +56","coins":"5356"}
+{"lvl":"30","day":11,"card":"Hattie's stall","btn":"Give +152","coins":"6851"}
+{"lvl":"30","day":11,"card":"Workbench","btn":"assemble"}
+{"lvl":"30","day":11,"card":"Workbench","btn":"Deliver +64 XP","coins":"7017"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +124","coins":"8131"}
+{"lvl":"30","day":11,"card":"County order","btn":"Deliver +83","coins":"8333"}

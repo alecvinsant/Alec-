@@ -1,0 +1,61 @@
+[06:08:08] level 1 -> 2  day 0  coins 90  energy 102 +12  taps 4 merges 5 waitMin 0
+[06:08:16] level 2 -> 3  day 0  coins 60  energy 101 +12  taps 20 merges 15 waitMin 0
+[06:08:42] level 3 -> 4  day 0  coins 118  energy 79 +12  taps 50 merges 45 waitMin 0
+[06:09:13] level 4 -> 5  day 0  coins 173  energy 27 +12  taps 84 merges 74 waitMin 0
+[06:10:11] level 5 -> 6  day 0  coins 494  energy 110 +8  taps 112 merges 113 waitMin 210
+[06:11:16] level 6 -> 7  day 0  coins 566  energy 27/112  taps 160 merges 170 waitMin 0
+[06:12:32] level 7 -> 8  day 0  coins 124  energy 84 +25  taps 148 merges 143 waitMin 300
+[06:13:59] level 8 -> 9  day 0  coins 894  energy 101 +6  taps 198 merges 201 waitMin 210
+[06:16:03] level 9 -> 10  day 1  coins 1050  energy 70 +65  taps 252 merges 297 waitMin 720
+[06:17:56] level 10 -> 11  day 1  coins 572  energy 96/120  taps 267 merges 310 waitMin 0
+[06:20:01] level 11 -> 12  day 1  coins 479  energy 42 +65  taps 280 merges 279 waitMin 210
+[06:22:48] level 12 -> 13  day 1  coins 2074  energy 70/124  taps 365 merges 403 waitMin 270
+[06:26:11] level 13 -> 14  day 1  coins 211  energy 60/126  taps 408 merges 440 waitMin 270
+[06:30:11] level 14 -> 15  day 2  coins 2272  energy 47/128  taps 494 merges 559 waitMin 900
+[06:34:17] level 15 -> 16  day 2  coins 485  energy 119/130  taps 490 merges 584 waitMin 510
+[06:38:57] level 16 -> 17  day 3  coins 3552  energy 132 +45  taps 579 merges 636 waitMin 1200
+[06:44:08] level 17 -> 18  day 4  coins 2695  energy 104 +31  taps 631 merges 757 waitMin 960
+[06:48:06] level 18 -> 19  day 4  coins 2901  energy 85/136  taps 529 merges 584 waitMin 210
+[06:51:39] level 19 -> 20  day 4  coins 3149  energy 67/138  taps 486 merges 526 waitMin 270
+[06:57:09] level 20 -> 21  day 5  coins 2223  energy 140 +38  taps 624 merges 734 waitMin 960
+[07:03:55] level 21 -> 22  day 5  coins 738  energy 56/142  taps 852 merges 1014 waitMin 720
+[07:10:13] level 22 -> 23  day 6  coins 2633  energy 105/144  taps 752 merges 898 waitMin 1200
+[07:15:39] level 23 -> 24  day 7  coins 1077  energy 146 +5  taps 691 merges 817 waitMin 960
+[07:22:21] level 24 -> 25  day 7  coins 1027  energy 147 +21  taps 847 merges 981 waitMin 480
+[07:29:33] level 25 -> 26  day 8  coins 5770  energy 149 +35  taps 927 merges 1056 waitMin 960
+[07:36:05] level 26 -> 27  day 8  coins 2876  energy 152 +23  taps 729 merges 820 waitMin 720
+[07:43:47] level 27 -> 28  day 9  coins 5060  energy 149/154  taps 929 merges 995 waitMin 930
+[07:51:59] level 28 -> 29  day 9  coins 6883  energy 57/156  taps 1098 merges 1301 waitMin 510
+[07:59:48] level 29 -> 30  day 10  coins 6187  energy 158 +111  taps 926 merges 1027 waitMin 1140
+[08:08:07] resuming at sim 2026-12-31T08:07:46.982Z day 11
+[08:08:41] level 30 -> 31  day 11  coins 10.3k  energy 144 +30  taps 50 merges 55 waitMin 0
+[08:18:01] level 31 -> 32  day 13  coins 2663  energy 162 +14  taps 1136 merges 1315 waitMin 2880
+[08:27:28] level 32 -> 33  day 14  coins 7301  energy 57/174  taps 1043 merges 1215 waitMin 1650
+[08:38:07] level 33 -> 34  day 16  coins 10.7k  energy 79/176  taps 1184 merges 1480 waitMin 2670
+[08:48:15] level 34 -> 35  day 17  coins 10.0k  energy 147/188  taps 1100 merges 1341 waitMin 2160
+[08:58:44] level 35 -> 36  day 18  coins 16.7k  energy 35/190  taps 1157 merges 1426 waitMin 1440
+[09:09:15] level 36 -> 37  day 20  coins 3429  energy 68/192  taps 1169 merges 1343 waitMin 2370
+[09:19:29] level 37 -> 38  day 22  coins 6297  energy 179 +40  taps 1247 merges 1364 waitMin 2670
+[09:30:58] level 38 -> 39  day 23  coins 6698  energy 111/196  taps 1372 merges 1457 waitMin 1920
+[09:42:55] level 39 -> 40  day 25  coins 6830  energy 45/198  taps 1501 merges 1627 waitMin 2880
+[09:54:30] level 40 -> 41  day 27  coins 2701  energy 83/200  taps 1356 merges 1479 waitMin 2880
+[10:06:54] level 41 -> 42  day 29  coins 13.8k  energy 72/202  taps 1460 merges 1613 waitMin 2880
+[10:08:15] resuming at sim 2027-01-18T22:07:39.003Z day 29
+[10:17:59] level 42 -> 43  day 31  coins 12.2k  energy 40/204  taps 1216 merges 1315 waitMin 2370
+[10:28:22] level 43 -> 44  day 33  coins 2233  energy 206 +24  taps 1355 merges 1490 waitMin 2670
+[10:40:09] level 44 -> 45  day 34  coins 15.5k  energy 29/208  taps 1504 merges 1643 waitMin 2160
+[10:52:41] level 45 -> 46  day 36  coins 2550  energy 57/210  taps 1550 merges 1726 waitMin 2640
+[11:06:26] level 46 -> 47  day 38  coins 2518  energy 173/212  taps 1634 merges 1804 waitMin 2610
+[11:18:16] level 47 -> 48  day 40  coins 6049  energy 188/214  taps 1478 merges 1677 waitMin 2670
+[11:31:55] level 48 -> 49  day 41  coins 12.0k  energy 118/216  taps 1681 merges 1902 waitMin 2160
+[11:45:53] level 49 -> 50  day 43  coins 2174  energy 23/218  taps 1663 merges 1919 waitMin 2370
+[12:00:56] level 50 -> 51  day 45  coins 25.8k  energy 129 +21  taps 1596 merges 1912 waitMin 2670
+[12:08:35] resuming at sim 2027-02-03T20:07:29.576Z day 45
+[12:14:38] level 51 -> 52  day 46  coins 33.5k  energy 49/218  taps 789 merges 905 waitMin 1170
+[12:27:30] level 52 -> 53  day 48  coins 23.0k  energy 118/218  taps 1629 merges 1909 waitMin 2670
+[12:41:59] level 53 -> 54  day 50  coins 12.7k  energy 218 +26  taps 1796 merges 2087 waitMin 2880
+[12:52:22] level 54 -> 55  day 50  coins 21.8k  energy 190 +8  taps 1197 merges 1473 waitMin 480
+[13:05:07] level 55 -> 56  day 52  coins 34.0k  energy 150/218  taps 1599 merges 1894 waitMin 2400
+[13:17:30] level 56 -> 57  day 53  coins 4945  energy 50/218  taps 1524 merges 1785 waitMin 1650
+[13:29:14] level 57 -> 58  day 54  coins 28.5k  energy 167 +25  taps 1288 merges 1621 waitMin 1230
+[13:29:15] DONE lvl 58 day 54 coins 28.9k energy 167 +25 stats {"taps":53203,"merges":60896,"builds":146,"loads":118,"gives":1244,"sells":109,"dismissed":0,"till":778,"waits":307,"waitMin":77760,"steps":91086,"sessions":214,"simMin":77760,"overlays":425,"stuckWaits":94,"ebuys":299,"upgrades":77,"assembles":271,"wbDeliver":266,"repairs":7,"debris":9,"legs":14,"coalMerges":58,"stokes":287}

@@ -1,0 +1,14 @@
+{"phase":"day","street":"before (every street)","sounds":6,"lufs":-38.8,"peak":-27.9}
+{"phase":"day","street":"Front Street","sounds":7,"lufs":-38.5,"peak":-27.9}
+{"phase":"day","street":"Fairground Row","sounds":13,"lufs":-42.6,"peak":-24.3}
+{"phase":"day","street":"Orchard Lane","sounds":8,"lufs":-40.4,"peak":-24.7}
+{"phase":"day","street":"Harbor Row","sounds":13,"lufs":-43.8,"peak":-28.6}
+{"phase":"day","street":"Summit Road","sounds":6,"lufs":-37.7,"peak":-26.8}
+{"phase":"day","street":"Silver Lake","sounds":9,"lufs":-46.3,"peak":-27.8}
+{"phase":"night","street":"before (every street)","sounds":10,"lufs":-43.7,"peak":-31.3}
+{"phase":"night","street":"Front Street","sounds":10,"lufs":-43.7,"peak":-31.3}
+{"phase":"night","street":"Fairground Row","sounds":9,"lufs":-43.7,"peak":-31.3}
+{"phase":"night","street":"Orchard Lane","sounds":10,"lufs":-43.7,"peak":-31.4}
+{"phase":"night","street":"Harbor Row","sounds":12,"lufs":-40.4,"peak":-24.2}
+{"phase":"night","street":"Summit Road","sounds":10,"lufs":-43.8,"peak":-31.3}
+{"phase":"night","street":"Silver Lake","sounds":9,"lufs":-44.5,"peak":-30.3}

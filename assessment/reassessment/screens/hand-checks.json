@@ -1,0 +1,89 @@
+{
+ "L20-375": {
+  "off": [],
+  "labelsUnderEvent": 0,
+  "free": 1,
+  "cards": 4,
+  "ready": 1,
+  "firstReadyVisible": true,
+  "coins": 33266,
+  "lvl": 20,
+  "energy": "60/138",
+  "errors": []
+ },
+ "L20-390": {
+  "off": [],
+  "labelsUnderEvent": 0,
+  "free": 1,
+  "cards": 4,
+  "ready": 1,
+  "firstReadyVisible": true,
+  "coins": 33266,
+  "lvl": 20,
+  "energy": "60/138",
+  "sheet_shop": true,
+  "sheet_next": true,
+  "sheet_chapters": false,
+  "sheet_earn": true,
+  "errors": []
+ },
+ "L20-430": {
+  "off": [],
+  "labelsUnderEvent": 0,
+  "free": 1,
+  "cards": 4,
+  "ready": 1,
+  "firstReadyVisible": true,
+  "coins": 33266,
+  "lvl": 20,
+  "energy": "60/138",
+  "errors": []
+ },
+ "L58-375": {
+  "off": [],
+  "labelsUnderEvent": 0,
+  "free": 19,
+  "cards": 3,
+  "ready": 1,
+  "firstReadyVisible": true,
+  "coins": 516883,
+  "lvl": 58,
+  "energy": "208/208",
+  "errors": []
+ },
+ "L58-390": {
+  "off": [],
+  "labelsUnderEvent": 0,
+  "free": 19,
+  "cards": 3,
+  "ready": 1,
+  "firstReadyVisible": true,
+  "coins": 516883,
+  "lvl": 58,
+  "energy": "208/208",
+  "sheet_shop": true,
+  "sheet_next": true,
+  "sheet_chapters": true,
+  "sheet_earn": true,
+  "errors": []
+ },
+ "L58-430": {
+  "off": [],
+  "labelsUnderEvent": 0,
+  "free": 19,
+  "cards": 3,
+  "ready": 1,
+  "firstReadyVisible": true,
+  "coins": 516883,
+  "lvl": 58,
+  "energy": "208/208",
+  "errors": []
+ },
+ "perf": {
+  "loadMs": 616,
+  "tapMs": 144,
+  "mergeMs": 63,
+  "shopMs": 57,
+  "heapMB": 10
+ }
+}

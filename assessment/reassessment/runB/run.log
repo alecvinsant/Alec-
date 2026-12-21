@@ -1,0 +1,24 @@
+2026-12-29T18:29 session 1 L35 1345 / 8645 XP E7 C33300 Collect 7 | Silver Lake gen 459
+2026-12-29T22:01 session 2 L35 2774 / 8645 XP E18 C37600 Collect 6 | Silver Lake gen 469
+2026-12-30T07:40 session 3 L35 4284 / 8645 XP E56 C19800 Collect 6 | Silver Lake gen 465
+2026-12-30T13:02 session 4 L35 5789 / 8645 XP E114 C4373 Collect 7 | Silver Lake gen 476
+2026-12-30T18:33 session 5 L35 7256 / 8645 XP E6 C1342 Collect 13 | Silver Lake gen 444
+2026-12-30T22:01 session 6 L35 8437 / 8645 XP E0 C3209 40 of 40 restored | Silver Lake gen 383
+2026-12-31T07:58 session 7 L36 1310 / 9080 XP E69 C9134 Collect 7 | Harbor Row gen 440
+2026-12-31T12:42 session 8 L36 3157 / 9080 XP E17 C10500 Collect 7 | Harbor Row gen 457
+2026-12-31T18:20 session 9 L36 3946 / 9080 XP E0 C12700 40 of 40 restored | Silver Lake gen 322
+2026-12-31T21:42 session 10 L36 4272 / 9080 XP E0 C14200 40 of 40 restored | Silver Lake gen 153
+2027-01-01T07:48 session 11 L36 5060 / 9080 XP E0 C16900 Collect 4 | Silver Lake gen 358
+2027-01-01T18:18 session 12 L36 5744 / 9080 XP E0 C18800 Collect 5 | Silver Lake gen 304
+2027-01-01T21:40 session 13 L36 6023 / 9080 XP E0 C20300 Collect 6 | Silver Lake gen 133
+2027-01-02T07:33 session 14 L36 6725 / 9080 XP E0 C22300 Collect 3 | Silver Lake gen 284
+2027-01-02T12:54 session 15 L36 7240 / 9080 XP E0 C24200 Collect 4 | Silver Lake gen 206
+2027-01-02T18:14 session 16 L36 7695 / 9080 XP E0 C26000 40 of 40 restored | Silver Lake gen 206
+2027-01-02T21:49 session 17 L36 7975 / 9080 XP E0 C27600 40 of 40 restored | Silver Lake gen 140
+2027-01-03T08:01 session 18 L36 8624 / 9080 XP E0 C30000 Collect 5 | Silver Lake gen 292
+2027-01-03T12:23 session 19 L36 9074 / 9080 XP E0 C31900 Collect 3 | Silver Lake gen 208
+2027-01-03T18:12 session 20 L37 610 / 9525 XP E0 C34300 40 of 40 restored | Silver Lake gen 288
+FATAL mouse.move: Target page, context or browser has been closed
+    at drag (/tmp/claude-0/s/815711281439/scratchpad/fix/bot2.js:22:51)
+    at async playSession (/tmp/claude-0/s/815711281439/scratchpad/fix/bot2.js:181:58)
+    at async /tmp/claude-0/s/815711281439/scratchpad/fix/bot2.js:217:7

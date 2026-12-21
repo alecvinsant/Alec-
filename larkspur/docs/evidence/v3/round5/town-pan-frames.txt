@@ -1,0 +1,13 @@
+# Town view panned back and forth for 6 s at a 4x CPU slowdown, level 57 save, Front Street with 7 decorations, all gilded (gild 1) or none (gild 0). Interleaved runs, final gold filter.
+{"gild":0,"frames":348,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}
+{"gild":1,"frames":334,"p50":16.7,"p95":33.3,"over50":0,"max":33.4}
+{"gild":0,"frames":325,"p50":16.7,"p95":33.3,"over50":0,"max":50}
+{"gild":1,"frames":315,"p50":16.7,"p95":33.3,"over50":0,"max":33.4}
+{"gild":0,"frames":334,"p50":16.7,"p95":33.3,"over50":0,"max":33.4}
+{"gild":1,"frames":346,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}
+{"gild":0,"frames":344,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}
+{"gild":1,"frames":315,"p50":16.7,"p95":33.4,"over50":0,"max":33.4}
+{"gild":0,"frames":298,"p50":16.7,"p95":33.4,"over50":0,"max":50}
+{"gild":1,"frames":340,"p50":16.7,"p95":33.3,"over50":0,"max":33.5}
+{"gild":0,"frames":331,"p50":16.7,"p95":33.3,"over50":0,"max":50}
+{"gild":1,"frames":344,"p50":16.7,"p95":16.8,"over50":0,"max":33.4}

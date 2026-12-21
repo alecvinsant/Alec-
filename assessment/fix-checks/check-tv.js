@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const [,,www,save,shot]=process.argv;const b=await chromium.launch();const pg=await b.newPage({viewport:{width:430,height:932}});
+await pg.addInitScript(s=>{localStorage.setItem('larkspur-save',s)},fs.readFileSync(save,'utf8'));
+await pg.goto('file://'+www+'/index.html');await pg.waitForTimeout(1500);
+await pg.evaluate(()=>{closeAll();openTownView()});await pg.waitForTimeout(1200);
+const r=await pg.evaluate(()=>{const R=e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]};
+ const pill=[...document.querySelectorAll('#tview *')].find(e=>/^‹?\s*Summit Road/.test(e.textContent.trim())&&e.children.length<4);
+ const labs=[...document.querySelectorAll('#tview .townbox *')].filter(e=>e.children.length===0&&e.textContent.trim()&&e.getBoundingClientRect().width>0).map(e=>({t:e.textContent.trim().slice(0,20),r:R(e)}));
+ return {pill:pill&&{t:pill.textContent.trim().slice(0,30),r:R(pill)},labs:labs.slice(0,12)}});
+console.log(JSON.stringify(r));await pg.screenshot({path:shot});await b.close()})();

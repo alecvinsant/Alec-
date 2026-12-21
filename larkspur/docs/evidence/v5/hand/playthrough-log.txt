@@ -1,0 +1,177 @@
+  info: Lucky merge! It skipped a level and made a daisy. Tidy
+[9/106+12 | 158 | 4 | 201 / 240 XP] ORDER: Hotel / Stage 1 of 2 / 5 / 5 / Build100 -> Build100
+  info: Hotel is patched up for 100 coins. Tidy
+  info: New for the album: Window. +6 coins. Tidy
+  info: Lucky merge! It skipped a level and made a hammer. Tidy
+[0/108 | 256 | 5 | 67 / 315 XP] IDLE: needs [('tool', 6), ('lamp', 6), ('tool', 6)] free 34
+END 0/108 | 256 | 5 | 67 / 315 XP
+  info: Day 1 gift: 30 coins (about 25 energy). Tidy
+  info: Lucky merge! A spare toolkit turned up too. New for the album: Toolkit. +6 coins. More Tidy
+[108/108 | 292 | 5 | 77 / 315 XP] ORDER: Hotel / Stage 2 of 2 / 6 / 6 / Build150 -> Build150
+  info: Hotel is fully restored for 150 coins. Achievement: Restorer. Tap your level star to collect it. Tidy
+[108/108 | 142 | 5 | 113 / 315 XP] DLG #reveal: RESTORED / Hotel / It now earns 5 coins an hour for the town till. / Wonderful
+  info: Your lucky charm has worn off. Tidy
+  info: New for the album: Radio. +6 coins. Tidy
+[82/108 | 207 | 5 | 164 / 315 XP] ORDER: Clock Tower / Stage 1 of 2 / 6 / 6 / Build150 -> Build150
+  info: Clock Tower is patched up for 150 coins. Tidy
+  info: Lucky merge! It skipped a level and made a saw. Tidy
+  info: Lucky merge! A spare gearworks turned up too. New for the album: Gearworks. +7 coins. Tidy
+[33/108 | 238 | 5 | 306 / 315 XP] ORDER: Abel / asks for / × / 3 / Give +32 -> Give +32
+  info: Abel: "Most kind. Full marks." +32 coins. Friendship ♥1. Tidy
+  info: Lucky merge! A spare chair turned up too. Tidy
+  info: New for the album: Cabin frame. +7 coins. Tidy
+[2/110 | 496 | 6 | 108 / 400 XP] ORDER: Clock Tower / Stage 2 of 2 / 7 / 7 / Build200 -> Build200
+  info: Clock Tower is fully restored for 200 coins. Tidy
+[2/110 | 296 | 6 | 150 / 400 XP] DLG #reveal: RESTORED / Clock Tower / It now earns 5 coins an hour for the town till. / Wonderful
+[2/110 | 296 | 6 | 150 / 400 XP] DLG #lvlup: 6 / Level 6! / +22 energy · +60 coins. Energy tank: 110. / The workshop. Upgrade crates for better parts and free taps. / Show me / Next unlock: rush orders at level 7. / Collect / See what every level unlocks
+[2/110 | 296 | 6 | 150 / 400 XP] DLG #scene: Hattie BellStationmaster / The railway wired. They want to know if their agent has finished counting what to sell off. / Skip / Next
+[2/110 | 296 | 6 | 150 / 400 XP] DLG #scene: Hattie BellStationmaster / I told them you're still counting. Counting what we've fixed, mostly. / Skip / Close
+[0/110 | 296 | 6 | 153 / 400 XP] IDLE: needs [('seed', 7), ('lamp', 7)] free 33
+END 0/110 | 296 | 6 | 153 / 400 XP
+[0/110 | 296 | 6 | 153 / 400 XP] IDLE: needs [('seed', 7), ('lamp', 7)] free 33
+END 0/110 | 296 | 6 | 153 / 400 XP
+  BUY 40 energy for 50 (coins 296)
+  info: +40 energy for 50 coins. Tidy
+  info: Lucky merge! It skipped a level and made a sunflower. Tidy
+  info: New for the album: Shade tree. +6 coins. Tidy
+  info: New for the album: Apple. +7 coins. Tidy +40 energy · 75
+[0/110 | 369 | 6 | 245 / 400 XP] IDLE: needs [('lamp', 7), ('wood', 5), ('lamp', 4)] free 33
+END 0/110 | 369 | 6 | 245 / 400 XP
+  BUY 40 energy for 75 (coins 369)
+  info: +40 energy for 75 coins. Tidy
+  info: A card needs a lantern. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: Lucky merge! A spare flashlight turned up too. Tidy
+  info: A card needs a lantern. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: A card needs a lantern. Merging this pair uses them up. Merge again to do it anyway. Tidy
+[0/110 | 425 | 6 | 336 / 400 XP] IDLE: needs [('lamp', 7), ('wood', 5)] free 29
+END 0/110 | 425 | 6 | 336 / 400 XP
+--- session ends (coins 425); wait 4 h
+  till: Collect 140
+  info: The town till paid out 140 coins. Task done: Collect from the town till. More Tidy
+  info: Achievement: Merge master. Tap your level star to collect it. Tidy
+  info: New for the album: Fair wheel. +7 coins. Achievement: Collector. Tap your level star to collect it. Tidy
+[107/110 | 577 | 6 | 357 / 400 XP] ORDER: Grand Station / Stage 1 of 2 / 7 / 7 / Build200 -> Build200
+  info: Grand Station is patched up for 200 coins. Achievement: Restorer. Tap your level star to collect it. Tidy
+[112 +17 | 451 | 7 | 2 / 490 XP] ORDER: Gus / OPENING / × / 3 / Give +56 -> Give +56
+  info: The Water Tower is open for business. It earns 20% more for the till. Tidy
+[112 +17 | 451 | 7 | 23 / 490 XP] DLG #scene: Gus LindqvistMechanic / Full to the brim and not a drip. Any train that wants a drink can stop at Larkspur now. / Skip / Close
+[112 +17 | 507 | 7 | 23 / 490 XP] DLG #lvlup: 7 / Level 7! / +23 energy · +70 coins. Energy tank: 112. 17 extra went to backup. / Rush orders. Timed requests that pay double plus a bonus part. / Next unlock: the weekly festival at level 8. / Collect / See what every level unlocks
+  info: Lucky merge! A spare chair turned up too. Achievement: Lucky streak. More Tidy
+[60 +17 | 647 | 7 | 129 / 490 XP] ORDER: Grand Station / Stage 2 of 2 / 6 / 6 / Build150 -> Build150
+  info: Grand Station is fully restored for 150 coins. A sewing box rolled into the yard. More Tidy
+[98 +17 | 647 | 7 | 165 / 490 XP] DLG #reveal: FRONT STREET IS COMPLETE / Grand Station / It now earns 5 coins an hour for the town till. Fairground Row is open. / Wonderful
+[98 +17 | 647 | 7 | 165 / 490 XP] DLG #scene: Hattie BellStationmaster / A letter from the railway. 'One restored street does not make a town.' / Skip / Next
+[98 +17 | 647 | 7 | 165 / 490 XP] DLG #scene: Hattie BellStationmaster / They're not wrong. The old fairground is just past the depot. Let's give them a second street. / Skip / Close
+  info: New for the album: Yarn. +2 coins. Tidy
+[93 +17 | 651 | 7 | 172 / 490 XP] ORDER: Bandstand / Stage 1 of 2 / 2 / 4 / Build55 -> Build55
+  info: Bandstand is patched up for 55 coins. Tidy
+  info: New for the album: Thread. +1 coin. Tidy
+  info: New for the album: Scarf. +3 coins. Tidy
+[83 +17 | 618 | 7 | 203 / 490 XP] ORDER: Bandstand / Stage 2 of 2 / 3 / 4 / Build70 -> Build70
+  info: Bandstand is fully restored for 70 coins. Tidy
+[83 +17 | 548 | 7 | 224 / 490 XP] DLG #reveal: RESTORED / Bandstand / It now earns 7 coins an hour for the town till. / Wonderful
+  info: Lucky merge! A spare pickaxe turned up too. Tidy
+[65 +17 | 580 | 7 | 256 / 490 XP] ORDER: Bakery / Stage 1 of 2 / 3 / 5 / Build90 -> Build90
+  info: Bakery is patched up for 90 coins. Tidy
+[36 +17 | 587 | 7 | 328 / 490 XP] ORDER: Bakery / Stage 2 of 2 / 5 / 5 / Build140 -> Build140
+  info: Bakery is fully restored for 140 coins. A pantry jar rolled into the yard. Tidy
+[36 +17 | 447 | 7 | 358 / 490 XP] DLG #reveal: RESTORED / Bakery / It now earns 7 coins an hour for the town till. / Wonderful
+  info: New for the album: Wheat. +1 coin. Tidy
+  info: New for the album: Egg. +2 coins. Tidy
+  info: Lucky merge! A spare ribbon turned up too. New for the album: Ribbon. +4 coins. Tidy
+[26 +17 | 461 | 7 | 372 / 490 XP] ORDER: Carousel / Stage 1 of 2 / 2 / 4 / Build55 -> Build55
+  info: Carousel is patched up for 55 coins. Tidy
+  info: New for the album: Butter. +3 coins. Tidy
+  info: Lucky merge! A spare flashlight turned up too. Tidy
+[12 +17 | 449 | 7 | 417 / 490 XP] ORDER: Carousel / Stage 2 of 2 / 3 / 5 / 5 / Build160 -> Build160
+  info: Carousel is fully restored for 160 coins. Tidy
+[12 +17 | 289 | 7 | 456 / 490 XP] DLG #reveal: RESTORED / Carousel / It now earns 7 coins an hour for the town till. / Otis is back in town. / Wonderful
+END 12 +17 | 289 | 7 | 456 / 490 XP
+--- session ends (coins 289); wait 4 h
+  till: Collect 248
+  info: The town till paid out 248 coins. Tidy
+  info: Achievement: Merge master. Tap your level star to collect it. Tidy
+  info: New for the album: Loaf. +4 coins. Achievement: Collector. Tap your level star to collect it. Tidy
+  info: Lucky merge! It skipped a level and made a door. Achievement: Lucky streak. More Tidy
+  info: Lucky merge! A spare box turned up too. Tidy
+  info: Lucky merge! A spare chair turned up too. Tidy
+[107 +21 | 688 | 8 | 21 / 590 XP] ORDER: Fire Hall / Stage 1 of 2 / 4 / 6 / Build140 -> Build140
+  info: Fire Hall is patched up for 140 coins. Achievement: Restorer. Tap your level star to collect it. Tidy
+  info: New for the album: Streamer. +5 coins. Festival prize ready: tap the ticket next to your level. Tidy
+  info: Lucky merge! It skipped a level and made a saw. Tidy
+[77 +21 | 637 | 8 | 110 / 590 XP] ORDER: Fire Hall / Stage 2 of 2 / 5 / 6 / Build170 -> Build170
+  info: Fire Hall is fully restored for 170 coins. Tidy
+[77 +21 | 467 | 8 | 143 / 590 XP] DLG #reveal: RESTORED / Fire Hall / It now earns 7 coins an hour for the town till. / Wonderful
+  info: Festival prize ready: tap the ticket next to your level. Tidy
+  info: Lucky merge! A spare yarn turned up too. Tidy
+[50 +21 | 577 | 8 | 220 / 590 XP] ORDER: Ferris Wheel / Stage 1 of 2 / 6 / 5 / Build170 -> Build170
+  info: Ferris Wheel is patched up for 170 coins. Tidy
+  info: Lucky merge! A spare egg turned up too. Tidy
+  info: New for the album: Pie. +5 coins. Tidy
+[38 +21 | 451 | 8 | 278 / 590 XP] ORDER: Ferris Wheel / Stage 2 of 2 / 7 / 5 / Build200 -> Build200
+  info: Ferris Wheel is fully restored for 200 coins. Tidy
+[38 +21 | 251 | 8 | 314 / 590 XP] DLG #reveal: RESTORED / Ferris Wheel / It now earns 7 coins an hour for the town till. / Wonderful
+  info: Festival prize ready: tap the ticket next to your level. Tidy
+  info: Lucky merge! It skipped a level and made a butter. Tidy
+  info: New for the album: Cake. +6 coins. Tidy
+[27 +21 | 316 | 8 | 365 / 590 XP] ORDER: Abel / ♥1 asks for / × / 6 / Give +113 -> Give +113
+  info: Abel: "Most kind. Full marks." +113 coins. Friendship ♥2. Tidy
+  info: Lucky merge! It skipped a level and made a pie. Tidy
+  info: Lucky merge! It skipped a level and made a butter. Tidy
+END 11 +21 | 465 | 8 | 398 / 590 XP
+--- session ends (coins 468); wait 4 h
+  till: Collect 304
+[114 +21 | 468 | 8 | 400 / 590 XP] DLG #sheet: Today / ‹ Town Board / DAILY GIFT / A gift every day. Each one is better than the last, and missing a day starts the week again. Day 7 also brings a spin of the lucky wheel. / DAY 1 ✓ / 30 coins / DAY 2 / 30 energy / DAY 3 / 50 coins / DAY 4 / 10 energy and a level 3 part / DAY 5 / 80 coins and 25 energy / DAY 6 / 40 coins and a level 4 part / DAY 7 / 150 coins and a level 5 part and a wheel spin / Collect day 2 / Watch an ad: collect double / Back to the yard
+  info: Day 2 gift: 30 energy. 30 went to backup energy. Tidy
+[114 +51 | 468 | 8 | 400 / 590 XP] DLG #sheet: Today / ‹ Town Board / DAILY GIFT / A gift every day. Each one is better than the last, and missing a day starts the week again. Day 7 also brings a spin of the lucky wheel. / DAY 1 ✓ / 30 coins / DAY 2 ✓ / 30 energy / DAY 3 / 50 coins / DAY 4 / 10 energy and a level 3 part / DAY 5 / 80 coins and 25 energy / DAY 6 / 40 coins and a level 4 part / DAY 7 / 150 coins and a level 5 part and a wheel spin / Collected for today. Come back tomorrow for day 3. / Back to the yard
+  info: Achievement: Merge master. Tap your level star to collect it. Tidy
+[83 +51 | 548 | 8 | 468 / 590 XP] ORDER: Picture House / Stage 1 of 2 / 6 / 6 / Build200 -> Build200
+  info: Picture House is patched up for 200 coins. Task done: Deliver a building order. More Tidy
+  info: Task done: Merge 35 parts. Collect it on the Town Board. Tidy
+  info: New for the album: Canopy. +6 coins. Achievement: Collector. Tap your level star to collect it. Tidy
+  info: Festival prize ready: tap the ticket next to your level. Tidy
+  info: Lucky merge! A spare door turned up too. Achievement: Lucky streak. More Tidy
+[42 +51 | 700 | 9 | 69 / 695 XP] ORDER: Picture House / Stage 2 of 2 / 6 / 7 / Build230 -> Build230
+  info: Picture House is fully restored for 230 coins. Tidy
+[42 +51 | 470 | 9 | 108 / 695 XP] DLG #reveal: RESTORED / Picture House / It now earns 7 coins an hour for the town till. / Wonderful
+  info: Lucky merge! A spare daisy turned up too. Tidy
+END 10 +51 | 610 | 9 | 188 / 695 XP
+--- session ends (coins 610); wait 4 h
+  till: Collect 322
+  info: The town till paid out 322 coins. Achievement: Town treasurer. Tap your level star to collect it. Tidy
+[116 +51 | 819 | 9 | 188 / 695 XP] ORDER: Gus / ♥1 asks for / × / 6 / Give +110 -> Give +110
+  info: Gus: "Good. Thanks." +110 coins. Friendship ♥2. Tidy
+  info: Achievement: Merge master. Tap your level star to collect it. Tidy
+  info: Lucky merge! A spare sprout turned up too. Achievement: Lucky streak. More Tidy
+  info: Lucky merge! A spare sprout turned up too. Tidy
+  info: Lucky merge! It skipped a level and made a daisy. Tidy
+  info: Lucky merge! It skipped a level and made a loaf. Tidy
+  info: Festival prize ready: tap the ticket next to your level. Tidy
+[76 +51 | 1213 | 9 | 320 / 695 XP] ORDER: Windmill / Stage 1 of 2 / 7 / 6 / Build230 -> Build230
+  info: Windmill is patched up for 230 coins. Achievement: Restorer. Tap your level star to collect it. Tidy
+  info: A card needs a scarf. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: A card needs a scarf. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: A card needs a scarf. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: A card needs a scarf. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: Lucky merge! It skipped a level and made a streamer. Tidy
+  info: A card needs a scarf. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: A card needs a scarf. Merging this pair uses them up. Merge again to do it anyway. Tidy
+  info: Lucky merge! A spare scarf turned up too. Tidy
+  info: New for the album: Big top. +7 coins. Achievement: Collector. Tap your level star to collect it. Tidy
+[24 +51 | 1164 | 9 | 464 / 695 XP] ORDER: Hattie's stall / +10 ribbons · 3 left / 3 / Give +32 -> Give +32
+  info: Stall order delivered: +10 ribbons and +32 coins. Tidy
+END 32/116 | 1313 | 9 | 540 / 695 XP
+--- session ends (coins 1313); wait 4 h
+  till: Collect 322
+  info: The town till paid out 322 coins. Achievement: Town treasurer. Tap your level star to collect it. Tidy
+[116/116 | 1528 | 9 | 540 / 695 XP] ORDER: Hattie / OPENING / × / 4 / Give +84 -> Give +84
+  info: The Depot is open for business. It earns 20% more for the till. Tidy
+[116/116 | 1719 | 9 | 568 / 695 XP] DLG #scene: Hattie BellStationmaster / Tickets, timetables and a bench that doesn't wobble. The depot is open, and so is the line. / Skip / Close
+  info: Achievement: Merge master. Tap your level star to collect it. Tidy
+[95/116 | 1775 | 9 | 622 / 695 XP] ORDER: Windmill / Stage 2 of 2 / 7 / 7 / Build270 -> Build270
+  info: Windmill is fully restored for 270 coins. Achievement: Restorer. Tap your level star to collect it. Tidy
+[95/116 | 1505 | 9 | 664 / 695 XP] DLG #reveal: RESTORED / Windmill / It now earns 7 coins an hour for the town till. / Wonderful
+  info: Lucky merge! A spare butter turned up too. Achievement: Lucky streak. More Tidy
+reached level 10 109/118 | 1650 | 10 | 0 / 810 XP
+END 109/118 | 1650 | 10 | 0 / 810 XP
+END level 10

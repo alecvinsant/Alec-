@@ -1,0 +1,13 @@
+# Yard tap bursts (tools/perf-taps.js, RUNS=1 each, interleaved). zz-before-r4.html = the build before this round.
+== zz-before-r4.html
+[{"frames":500,"median":16.7,"p95":33.3,"p99":50,"max":83.3,"over50":3,"renders":31,"renderMedian":9.9,"renderMax":21.1,"errs":0,"liteAfter":false}]
+== index.html
+[{"frames":500,"median":16.7,"p95":33.3,"p99":49.9,"max":100,"over50":1,"renders":31,"renderMedian":10.5,"renderMax":24.8,"errs":0,"liteAfter":false}]
+== zz-before-r4.html
+[{"frames":500,"median":16.7,"p95":33.4,"p99":50.1,"max":116.6,"over50":5,"renders":31,"renderMedian":10.9,"renderMax":26.1,"errs":0,"liteAfter":false}]
+== index.html
+[{"frames":500,"median":16.7,"p95":33.3,"p99":49.9,"max":83.3,"over50":2,"renders":31,"renderMedian":10.6,"renderMax":24.8,"errs":0,"liteAfter":false}]
+== zz-before-r4.html
+[{"frames":500,"median":16.7,"p95":33.4,"p99":50,"max":100,"over50":4,"renders":31,"renderMedian":10.1,"renderMax":24.1,"errs":0,"liteAfter":false}]
+== index.html
+[{"frames":500,"median":16.7,"p95":33.3,"p99":50,"max":116.6,"over50":2,"renders":31,"renderMedian":10,"renderMax":23.3,"errs":0,"liteAfter":false}]

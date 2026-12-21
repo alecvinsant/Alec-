@@ -1,0 +1,36 @@
+2026-12-14T22:03 session 1 L20 837 / 2340 XP E0 C29700 36 of 40 restored | Summit Road gen 293
+2026-12-15T08:00 session 2 L20 2250 / 2340 XP E3 C28100 Collect 5 | Summit Road gen 470
+2026-12-15T13:09 session 3 L21 1204 / 2535 XP E63 C32800 Collect 6 | Summit Road gen 451
+2026-12-15T18:37 session 4 L21 2340 / 2535 XP E20 C36000 Collect 6 | Summit Road gen 467
+2026-12-15T21:47 session 5 L22 1117 / 2730 XP E31 C37500 Collect 6 | Summit Road gen 455
+2026-12-16T07:41 session 6 L22 2353 / 2730 XP E30 C33400 Collect 6 | Summit Road gen 447
+2026-12-16T12:42 session 7 L23 902 / 2940 XP E0 C38100 Collect 5 | Summit Road gen 426
+2026-12-16T18:36 session 8 L23 2296 / 2940 XP E42 C35500 Collect 7 | Summit Road gen 440
+2026-12-17T07:53 session 9 L24 1328 / 3155 XP E24 C32700 Collect 6 | Summit Road gen 436
+2026-12-17T12:49 session 10 L25 14 / 3375 XP E57 C40800 Collect 7 | Summit Road gen 425
+2026-12-17T18:14 session 11 L25 1175 / 3375 XP E0 C43000 1 of 8 at Silver Lake | Silver Lake gen 378
+2026-12-17T21:57 session 12 L25 1807 / 3375 XP E0 C45600 Collect 3 | Silver Lake gen 247
+2026-12-18T07:49 session 13 L25 3188 / 3375 XP E0 C23100 4 of 8 at Silver Lake | Silver Lake gen 383
+2026-12-18T12:34 session 14 L26 1118 / 3605 XP E0 C20100 Collect 3 | Silver Lake gen 323
+2026-12-18T18:15 session 15 L26 2977 / 3605 XP E0 C15100 5 of 8 at Silver Lake | Silver Lake gen 440
+2026-12-18T21:54 session 16 L27 971 / 3840 XP E21 C19600 Collect 9 | Silver Lake gen 449
+2026-12-19T07:48 session 17 L27 2408 / 3840 XP E0 C12700 Collect 3 | Front Street gen 416
+2026-12-19T12:38 session 18 L27 3476 / 5035 XP E0 C14100 7 of 8 at Silver Lake | Silver Lake gen 342
+2026-12-19T18:38 session 19 L27 4904 / 5035 XP E37 C20800 Collect 8 | Silver Lake gen 440
+2026-12-19T21:46 session 20 L28 1543 / 5535 XP E21 C22200 Collect 9 | Silver Lake gen 428
+2026-12-20T08:07 session 21 L28 3192 / 5535 XP E70 C4630 Collect 9 | Silver Lake gen 439
+2026-12-20T12:38 session 22 L28 5071 / 5535 XP E53 C6145 Collect 8 | Silver Lake gen 426
+2026-12-20T18:07 session 23 L29 1121 / 6065 XP E46 C11800 Collect 8 | Fairground Row gen 434
+2026-12-20T21:47 session 24 L29 2542 / 6065 XP E28 C19900 Collect 8 | Silver Lake gen 428
+2026-12-21T07:38 session 25 L29 3852 / 6065 XP E0 C14100 Collect 4 | Fairground Row gen 398
+2026-12-21T12:45 session 26 L29 5258 / 6065 XP E0 C22400 Collect 5 | Silver Lake gen 410
+2026-12-21T22:07 session 27 L30 877 / 6630 XP E69 C26000 Collect 8 | Fairground Row gen 443
+2026-12-22T08:09 session 28 L30 2603 / 6630 XP E25 C12600 Collect 7 | Silver Lake gen 426
+2026-12-22T12:44 session 29 L30 4266 / 6630 XP E53 C13100 Collect 8 | Silver Lake gen 433
+2026-12-22T18:07 session 30 L30 5872 / 6630 XP E83 C13700 Collect 7 | Orchard Lane gen 430
+2026-12-22T21:57 session 31 L31 739 / 7010 XP E82 C20500 Collect 8 | Silver Lake gen 422
+2026-12-23T07:38 session 32 L31 2290 / 7010 XP E60 C17500 Collect 8 | Silver Lake gen 424
+2026-12-23T21:45 session 33 L31 4268 / 7010 XP E37 C16100 Collect 8 | Silver Lake gen 432
+2026-12-24T07:39 session 34 L31 5764 / 7010 XP E5 C22600 Collect 7 | Silver Lake gen 418
+2026-12-24T18:26 session 35 L32 1 / 7405 XP E88 C29400 Collect 4 | Orchard Lane gen 319
+DONE 2026-12-24T18:26:39.400Z L32 Collect 4 {"taps":16875,"drags":16762,"gen":14438,"merges":16762,"sells":0,"orders":574,"sessions":35,"overlays":381,"stores":3}

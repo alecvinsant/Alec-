@@ -1,0 +1,245 @@
+[03:25:24] level 1 -> 2  day 0  coins 90  energy 102 +12  taps 4 merges 4 waitMin 0
+[03:25:32] level 2 -> 3  day 0  coins 63  energy 101 +12  taps 20 merges 16 waitMin 0
+[03:26:06] level 3 -> 4  day 0  coins 186  energy 63 +12  taps 58 merges 50 waitMin 0
+[03:26:36] level 4 -> 5  day 0  coins 200  energy 35/108  taps 73 merges 74 waitMin 0
+[03:27:32] level 5 -> 6  day 0  coins 538  energy 98/110  taps 122 merges 122 waitMin 210
+[03:27:52] steps 500 lvl 6 day 0 last=merge real=153s
+[03:28:34] level 6 -> 7  day 0  coins 667  energy 44/112  taps 155 merges 158 waitMin 0
+[03:29:45] level 7 -> 8  day 0  coins 438  energy 101 +32  taps 137 merges 134 waitMin 270
+[03:30:19] steps 1000 lvl 8 day 0 last=tap real=299s
+[03:31:13] level 8 -> 9  day 0  coins 723  energy 100 +15  taps 207 merges 202 waitMin 240
+[03:32:45] steps 1500 lvl 9 day 1 last=merge real=445s
+[03:33:00] level 9 -> 10  day 1  coins 1078  energy 76 +65  taps 244 merges 261 waitMin 720
+[03:35:05] level 10 -> 11  day 1  coins 603  energy 117 +18  taps 278 merges 278 waitMin 210
+[03:35:06] steps 2000 lvl 11 day 1 last=merge real=586s
+[03:37:17] level 11 -> 12  day 1  coins 704  energy 35/122  taps 317 merges 322 waitMin 270
+[03:37:25] steps 2500 lvl 12 day 1 last=merge real=725s
+[03:39:55] steps 3000 lvl 12 day 2 last=tap real=875s
+[03:40:06] level 12 -> 13  day 2  coins 1155  energy 119/124  taps 373 merges 397 waitMin 960
+[03:42:14] steps 3500 lvl 13 day 2 last=merge real=1014s
+[03:43:12] level 13 -> 14  day 2  coins 2434  energy 77 +6  taps 376 merges 395 waitMin 210
+[03:45:10] steps 4000 lvl 14 day 2 last=merge real=1190s
+[03:46:57] level 14 -> 15  day 2  coins 895  energy 67/128  taps 505 merges 531 waitMin 510
+[03:47:23] steps 4500 lvl 15 day 2 last=merge real=1323s
+[03:49:42] steps 5000 lvl 15 day 3 last=merge real=1462s
+[03:50:42] level 15 -> 16  day 3  coins 734  energy 123/130  taps 492 merges 548 waitMin 930
+[03:52:12] steps 5500 lvl 16 day 3 last=merge real=1612s
+[03:54:31] steps 6000 lvl 16 day 3 last=merge real=1751s
+[03:55:01] level 16 -> 17  day 3  coins 2357  energy 70/132  taps 627 merges 669 waitMin 510
+[03:56:47] steps 6500 lvl 17 day 4 last=tap real=1887s
+[03:59:09] steps 7000 lvl 17 day 4 last=merge real=2030s
+[03:59:46] level 17 -> 18  day 4  coins 2030  energy 46/134  taps 611 merges 701 waitMin 930
+[04:01:20] steps 7500 lvl 18 day 4 last=merge real=2160s
+[04:03:31] level 18 -> 19  day 4  coins 3077  energy 136 +59  taps 475 merges 541 waitMin 510
+[04:03:47] steps 8000 lvl 19 day 4 last=merge real=2307s
+[04:06:01] steps 8500 lvl 19 day 4 last=merge real=2441s
+[04:07:38] level 19 -> 20  day 4  coins 4947  energy 54/138  taps 552 merges 601 waitMin 0
+[04:08:23] steps 9000 lvl 20 day 4 last=merge real=2583s
+[04:10:38] steps 9500 lvl 20 day 5 last=merge real=2719s
+[04:12:21] level 20 -> 21  day 5  coins 5180  energy 82 +7  taps 636 merges 706 waitMin 930
+[04:12:55] steps 10000 lvl 21 day 5 last=tap real=2856s
+[04:15:36] steps 10500 lvl 21 day 5 last=merge real=3016s
+[04:18:58] steps 11000 lvl 21 day 6 last=merge real=3219s
+[04:19:48] level 21 -> 22  day 6  coins 3116  energy 41/142  taps 826 merges 903 waitMin 1230
+[04:21:37] steps 11500 lvl 22 day 6 last=tap real=3378s
+[04:24:22] steps 12000 lvl 22 day 6 last=merge real=3542s
+[04:27:05] level 22 -> 23  day 6  coins 2605  energy 77/144  taps 763 merges 852 waitMin 720
+[04:27:13] steps 12500 lvl 23 day 6 last=merge real=3713s
+[04:30:10] steps 13000 lvl 23 day 7 last=merge real=3890s
+[04:33:27] steps 13500 lvl 23 day 7 last=merge real=4088s
+[04:34:30] level 23 -> 24  day 7  coins 3533  energy 94/146  taps 793 merges 860 waitMin 930
+[04:35:35] steps 14000 lvl 24 day 7 last=tap real=4215s
+[04:38:43] steps 14500 lvl 24 day 7 last=merge real=4404s
+[04:40:55] steps 15000 lvl 24 day 7 last=merge real=4535s
+[04:42:44] level 24 -> 25  day 7  coins 883  energy 123/148  taps 844 merges 987 waitMin 510
+[04:44:07] steps 15500 lvl 25 day 7 last=merge real=4727s
+[04:47:24] steps 16000 lvl 25 day 8 last=tap real=4925s
+[04:49:37] steps 16500 lvl 25 day 8 last=claim real=5057s
+[04:50:03] level 25 -> 26  day 8  coins 3435  energy 89/150  taps 826 merges 992 waitMin 720
+[04:51:53] steps 17000 lvl 26 day 8 last=tap real=5193s
+[04:55:13] steps 17500 lvl 26 day 8 last=till real=5393s
+[04:58:41] steps 18000 lvl 26 day 9 last=merge real=5601s
+[04:58:54] level 26 -> 27  day 9  coins 6567  energy 151 +50  taps 809 merges 919 waitMin 1440
+[05:00:50] steps 18500 lvl 27 day 9 last=tap real=5730s
+[05:04:00] steps 19000 lvl 27 day 9 last=merge real=5920s
+[05:06:09] steps 19500 lvl 27 day 9 last=tap real=6049s
+[05:08:02] level 27 -> 28  day 9  coins 3027  energy 144/154  taps 976 merges 1142 waitMin 480
+[05:09:20] steps 20000 lvl 28 day 9 last=merge real=6240s
+[05:11:28] steps 20500 lvl 28 day 9 last=merge real=6369s
+[05:14:48] steps 21000 lvl 28 day 9 last=merge real=6568s
+[05:15:54] level 28 -> 29  day 9  coins 4805  energy 43/156  taps 936 merges 1076 waitMin 240
+[05:17:06] steps 21500 lvl 29 day 9 last=merge real=6706s
+[05:21:14] steps 22000 lvl 29 day 10 last=merge real=6954s
+[05:23:36] steps 22500 lvl 29 day 10 last=merge real=7096s
+--- resumed with fixed driver 05:50
+[05:50:55] resuming at sim 2026-12-21T08:54:43.445Z day 10
+[05:52:31] level 29 -> 30  day 10  coins 6893  energy 158 +75  taps 138 merges 142 waitMin 360
+[05:52:32] steps 23000 lvl 30 day 10 last=tap real=96s
+[05:54:37] steps 23500 lvl 30 day 10 last=tap real=221s
+[05:56:45] steps 24000 lvl 30 day 10 last=merge real=348s
+[05:58:55] steps 24500 lvl 30 day 10 last=merge real=479s
+[06:00:54] level 30 -> 31  day 10  coins 10.0k  energy 118/160  taps 1128 merges 1299 waitMin 150
+[06:01:22] steps 25000 lvl 31 day 10 last=idle:out of energy real=626s
+[06:04:08] steps 25500 lvl 31 day 11 last=merge real=792s
+[06:06:38] steps 26000 lvl 31 day 11 last=tap real=941s
+[06:09:30] steps 26500 lvl 31 day 12 last=merge real=1113s
+[06:10:37] level 31 -> 32  day 12  coins 9472  energy 85/162  taps 1057 merges 1242 waitMin 2640
+[06:12:01] steps 27000 lvl 32 day 12 last=merge real=1265s
+[06:14:35] steps 27500 lvl 32 day 13 last=till real=1419s
+[06:17:25] steps 28000 lvl 32 day 13 last=tap real=1589s
+[06:20:13] steps 28500 lvl 32 day 14 last=merge real=1757s
+[06:20:35] level 32 -> 33  day 14  coins 4296  energy 76/174  taps 1059 merges 1186 waitMin 2610
+[06:22:31] steps 29000 lvl 33 day 14 last=tap real=1894s
+[06:25:00] steps 29500 lvl 33 day 15 last=merge real=2044s
+[06:27:35] steps 30000 lvl 33 day 15 last=tap real=2199s
+[06:30:03] steps 30500 lvl 33 day 16 last=tap real=2347s
+[06:32:07] level 33 -> 34  day 16  coins 11.2k  energy 68/176  taps 1361 merges 1578 waitMin 3390
+[06:32:28] steps 31000 lvl 34 day 16 last=merge real=2491s
+[06:35:15] steps 31500 lvl 34 day 17 last=merge real=2658s
+[06:37:39] steps 32000 lvl 34 day 17 last=merge real=2802s
+[06:40:28] steps 32500 lvl 34 day 18 last=merge real=2972s
+[06:42:53] level 34 -> 35  day 18  coins 2471  energy 101/188  taps 1193 merges 1361 waitMin 2640
+[06:43:12] steps 33000 lvl 35 day 18 last=merge real=3136s
+[06:45:55] steps 33500 lvl 35 day 19 last=merge real=3298s
+[06:48:31] steps 34000 lvl 35 day 19 last=merge real=3454s
+[06:51:00] steps 34500 lvl 35 day 19 last=merge real=3604s
+[06:53:29] level 35 -> 36  day 20  coins 951  energy 188 +13  taps 1217 merges 1331 waitMin 2610
+[06:53:46] steps 35000 lvl 36 day 20 last=tap real=3769s
+[06:56:00] steps 35500 lvl 36 day 20 last=merge real=3903s
+[06:58:43] steps 36000 lvl 36 day 21 last=merge real=4066s
+[07:01:15] steps 36500 lvl 36 day 21 last=merge real=4218s
+[07:03:49] steps 37000 lvl 36 day 22 last=merge real=4373s
+[07:05:15] level 36 -> 37  day 22  coins 10.4k  energy 66/192  taps 1340 merges 1623 waitMin 2670
+[07:06:10] steps 37500 lvl 37 day 22 last=merge real=4514s
+[07:08:43] steps 38000 lvl 37 day 22 last=merge real=4666s
+[07:11:21] steps 38500 lvl 37 day 23 last=merge real=4825s
+[07:13:45] steps 39000 lvl 37 day 23 last=merge real=4968s
+[07:16:19] steps 39500 lvl 37 day 24 last=merge real=5122s
+[07:17:27] level 37 -> 38  day 24  coins 11.7k  energy 133/194  taps 1323 merges 1598 waitMin 3090
+[07:19:05] steps 40000 lvl 38 day 24 last=merge real=5288s
+[07:21:38] steps 40500 lvl 38 day 24 last=merge real=5441s
+[07:24:19] steps 41000 lvl 38 day 25 last=merge real=5603s
+[07:26:58] steps 41500 lvl 38 day 25 last=merge real=5761s
+[07:29:29] steps 42000 lvl 38 day 25 last=merge real=5912s
+[07:29:59] level 38 -> 39  day 26  coins 15.1k  energy 196 +14  taps 1377 merges 1609 waitMin 2670
+[07:32:01] steps 42500 lvl 39 day 26 last=merge real=6065s
+[07:34:23] steps 43000 lvl 39 day 26 last=merge real=6207s
+[07:36:49] steps 43500 lvl 39 day 27 last=tap real=6352s
+[07:39:22] steps 44000 lvl 39 day 27 last=merge real=6506s
+[07:42:04] steps 44500 lvl 39 day 28 last=overlay real=6667s
+[07:42:04] level 39 -> 40  day 28  coins 740  energy 96/198  taps 1425 merges 1652 waitMin 2880
+[07:44:46] steps 45000 lvl 40 day 28 last=claim real=6829s
+[07:47:26] steps 45500 lvl 40 day 29 last=tap real=6990s
+[07:50:06] steps 46000 lvl 40 day 29 last=merge real=7149s
+--- resumed 07:51
+[07:51:00] resuming at sim 2027-01-09T19:24:32.475Z day 29
+[07:53:12] steps 46500 lvl 40 day 30 last=merge real=130s
+[07:55:41] level 40 -> 41  day 30  coins 14.6k  energy 51/200  taps 549 merges 574 waitMin 930
+[07:55:50] steps 47000 lvl 41 day 30 last=merge real=289s
+[07:58:27] steps 47500 lvl 41 day 30 last=merge real=445s
+[08:01:22] steps 48000 lvl 41 day 31 last=merge real=621s
+[08:04:02] steps 48500 lvl 41 day 31 last=merge real=780s
+[08:06:53] steps 49000 lvl 41 day 32 last=merge real=951s
+[08:08:36] level 41 -> 42  day 32  coins 10.8k  energy 141/202  taps 1441 merges 1568 waitMin 2880
+[08:09:29] steps 49500 lvl 42 day 32 last=merge real=1107s
+[08:12:03] steps 50000 lvl 42 day 32 last=merge real=1261s
+[08:14:46] steps 50500 lvl 42 day 33 last=merge real=1425s
+[08:17:11] steps 51000 lvl 42 day 33 last=tap real=1569s
+[08:19:27] steps 51500 lvl 42 day 33 last=tap real=1705s
+[08:19:49] level 42 -> 43  day 33  coins 9459  energy 42/204  taps 1360 merges 1489 waitMin 1710
+[08:21:44] steps 52000 lvl 43 day 33 last=merge real=1842s
+[08:24:20] steps 52500 lvl 43 day 34 last=tap real=1998s
+[08:26:39] steps 53000 lvl 43 day 34 last=tap real=2137s
+[08:28:58] steps 53500 lvl 43 day 35 last=merge real=2276s
+[08:31:18] steps 54000 lvl 43 day 35 last=merge real=2416s
+[08:31:48] level 43 -> 44  day 35  coins 22.2k  energy 61/206  taps 1519 merges 1642 waitMin 2610
+[08:33:33] steps 54500 lvl 44 day 35 last=merge real=2551s
+[08:35:52] steps 55000 lvl 44 day 35 last=merge real=2690s
+[08:38:15] steps 55500 lvl 44 day 36 last=tap real=2834s
+[08:40:36] steps 56000 lvl 44 day 36 last=merge real=2974s
+[08:43:04] steps 56500 lvl 44 day 37 last=merge real=3122s
+[08:43:51] level 44 -> 45  day 37  coins 27.2k  energy 47 +1  taps 1479 merges 1691 waitMin 2670
+[08:45:22] steps 57000 lvl 45 day 37 last=merge real=3260s
+[08:47:44] steps 57500 lvl 45 day 37 last=merge real=3402s
+[08:50:05] steps 58000 lvl 45 day 38 last=merge real=3543s
+[08:52:39] steps 58500 lvl 45 day 38 last=merge real=3697s
+[08:55:12] steps 59000 lvl 45 day 38 last=merge real=3850s
+[08:55:34] level 45 -> 46  day 38  coins 12.2k  energy 145/210  taps 1453 merges 1568 waitMin 1920
+[08:57:38] steps 59500 lvl 46 day 38 last=merge real=3996s
+[09:00:22] steps 60000 lvl 46 day 39 last=merge real=4160s
+[09:02:51] steps 60500 lvl 46 day 39 last=merge real=4309s
+[09:05:14] steps 61000 lvl 46 day 39 last=merge real=4452s
+[09:07:47] steps 61500 lvl 46 day 40 last=merge real=4605s
+[09:09:16] level 46 -> 47  day 40  coins 25.6k  energy 195 +2  taps 1601 merges 1771 waitMin 2610
+[09:10:20] steps 62000 lvl 47 day 40 last=merge real=4759s
+[09:12:42] steps 62500 lvl 47 day 40 last=tap real=4901s
+[09:15:25] steps 63000 lvl 47 day 41 last=merge real=5063s
+[09:17:49] steps 63500 lvl 47 day 41 last=merge real=5207s
+[09:20:10] steps 64000 lvl 47 day 41 last=merge real=5348s
+[09:22:20] level 47 -> 48  day 41  coins 9436  energy 39/214  taps 1613 merges 1802 waitMin 1950
+[09:22:34] steps 64500 lvl 48 day 41 last=merge real=5492s
+[09:24:56] steps 65000 lvl 48 day 42 last=merge real=5634s
+[09:27:22] steps 65500 lvl 48 day 42 last=merge real=5780s
+[09:29:53] steps 66000 lvl 48 day 42 last=merge real=5932s
+[09:32:23] steps 66500 lvl 48 day 43 last=merge real=6081s
+[09:34:57] steps 67000 lvl 48 day 43 last=merge real=6235s
+[09:36:35] level 48 -> 49  day 43  coins 2636  energy 156/216  taps 1682 merges 1890 waitMin 2640
+[09:37:24] steps 67500 lvl 49 day 43 last=claim real=6382s
+[09:39:53] steps 68000 lvl 49 day 43 last=merge real=6531s
+[09:42:35] steps 68500 lvl 49 day 44 last=merge real=6693s
+[09:45:37] steps 69000 lvl 49 day 44 last=merge real=6875s
+[09:48:31] steps 69500 lvl 49 day 44 last=tap real=7049s
+--- resumed 09:51
+[09:51:03] resuming at sim 2027-01-25T09:24:29.838Z day 45
+[09:51:31] steps 70000 lvl 49 day 45 last=merge real=26s
+[09:52:33] level 49 -> 50  day 45  coins 10.1k  energy 105/218  taps 145 merges 165 waitMin 210
+[09:54:01] steps 70500 lvl 50 day 45 last=tap real=176s
+[09:56:32] steps 71000 lvl 50 day 45 last=tap real=327s
+[09:59:22] steps 71500 lvl 50 day 46 last=tap real=497s
+[10:01:50] steps 72000 lvl 50 day 46 last=merge real=645s
+[10:04:17] steps 72500 lvl 50 day 46 last=merge real=792s
+[10:07:02] steps 73000 lvl 50 day 47 last=merge real=957s
+[10:07:04] level 50 -> 51  day 47  coins 20.8k  energy 196 +23  taps 1653 merges 1889 waitMin 2670
+[10:09:27] steps 73500 lvl 51 day 47 last=merge real=1102s
+[10:11:44] steps 74000 lvl 51 day 47 last=tap real=1239s
+[10:14:16] steps 74500 lvl 51 day 47 last=merge real=1391s
+[10:17:03] steps 75000 lvl 51 day 48 last=tap real=1558s
+[10:19:49] steps 75500 lvl 51 day 48 last=tap real=1724s
+[10:22:24] steps 76000 lvl 51 day 48 last=merge real=1879s
+[10:22:35] level 51 -> 52  day 48  coins 28.5k  energy 55/218  taps 1803 merges 2038 waitMin 1920
+[10:25:02] steps 76500 lvl 52 day 49 last=tap real=2037s
+[10:27:29] steps 77000 lvl 52 day 49 last=tap real=2184s
+[10:30:08] steps 77500 lvl 52 day 49 last=tap real=2343s
+[10:32:26] steps 78000 lvl 52 day 49 last=merge real=2481s
+[10:34:56] steps 78500 lvl 52 day 50 last=till real=2631s
+[10:37:30] steps 79000 lvl 52 day 50 last=merge real=2785s
+[10:38:09] level 52 -> 53  day 50  coins 13.7k  energy 57/218  taps 1836 merges 2073 waitMin 2610
+[10:40:08] steps 79500 lvl 53 day 50 last=merge real=2943s
+[10:42:44] steps 80000 lvl 53 day 50 last=merge real=3099s
+[10:45:30] steps 80500 lvl 53 day 51 last=merge real=3265s
+[10:47:53] steps 81000 lvl 53 day 51 last=merge real=3408s
+[10:50:15] steps 81500 lvl 53 day 51 last=tap real=3550s
+[10:53:05] steps 82000 lvl 53 day 52 last=tap real=3720s
+[10:54:05] level 53 -> 54  day 52  coins 24.4k  energy 164/218  taps 1810 merges 2045 waitMin 3150
+[10:55:42] steps 82500 lvl 54 day 52 last=merge real=3877s
+[10:58:15] steps 83000 lvl 54 day 52 last=tap real=4030s
+[11:00:48] steps 83500 lvl 54 day 53 last=tap real=4183s
+[11:03:27] steps 84000 lvl 54 day 53 last=merge real=4342s
+[11:06:11] steps 84500 lvl 54 day 53 last=merge real=4506s
+[11:09:30] steps 85000 lvl 54 day 54 last=merge real=4705s
+[11:09:51] level 54 -> 55  day 54  coins 41.3k  energy 131 +6  taps 1685 merges 1929 waitMin 2400
+[11:12:27] steps 85500 lvl 55 day 54 last=merge real=4882s
+[11:15:48] steps 86000 lvl 55 day 54 last=tap real=5084s
+[11:19:02] steps 86500 lvl 55 day 54 last=tap real=5277s
+[11:22:09] steps 87000 lvl 55 day 54 last=tap real=5464s
+[11:24:37] steps 87500 lvl 55 day 55 last=merge real=5612s
+[11:27:04] steps 88000 lvl 55 day 55 last=tap real=5759s
+[11:27:43] level 55 -> 56  day 55  coins 34.8k  energy 95/218  taps 1790 merges 2034 waitMin 1920
+[11:29:16] steps 88500 lvl 56 day 55 last=merge real=5891s
+[11:31:38] steps 89000 lvl 56 day 56 last=merge real=6033s
+[11:33:57] steps 89500 lvl 56 day 56 last=merge real=6173s
+[11:36:09] steps 90000 lvl 56 day 56 last=tap real=6304s
+[11:38:23] steps 90500 lvl 56 day 56 last=merge real=6438s
+[11:40:48] steps 91000 lvl 56 day 57 last=tap real=6583s
+[11:41:50] level 56 -> 57  day 57  coins 1296  energy 193/218  taps 1798 merges 2047 waitMin 2880
+[11:41:50] DONE lvl 57 day 57 coins 1296 energy 193/218 stats {"taps":54296,"merges":61023,"builds":146,"loads":101,"gives":1143,"sells":4,"dismissed":0,"till":854,"waits":327,"waitMin":82560,"steps":91218,"sessions":228,"simMin":82560,"overlays":403,"stuckWaits":100,"ebuys":334,"upgrades":117,"assembles":284,"wbDeliver":281,"legs":14,"coalMerges":76,"stokes":243,"debris":3}

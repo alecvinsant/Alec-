@@ -1,0 +1,9 @@
+2026-12-12T07:53 session 1 L17 1394 / 1805 XP E0 C17800 Collect 3 | Harbor Row gen 290
+2026-12-12T12:40 session 2 L18 796 / 1975 XP E0 C21700 Collect 6 | Harbor Row gen 452
+2026-12-12T18:23 session 3 L18 1505 / 1975 XP E0 C23700 30 of 40 restored | Harbor Row gen 269
+2026-12-12T21:53 session 4 L19 214 / 2155 XP E0 C27000 Collect 4 | Harbor Row gen 270
+board full and nothing to sell at lvl 19
+2026-12-13T07:54 session 5 L19 727 / 2155 XP E0 C28400 30 of 40 restored | Harbor Row gen 228
+2026-12-13T12:57 session 6 L19 1816 / 2155 XP E11 C31300 Collect 6 | Summit Road gen 436
+2026-12-13T17:56 session 7 L20 0 / 2340 XP E60 C33300 Collect 6 | Summit Road gen 168
+DONE 2026-12-13T17:56:57.400Z L20 Collect 6 {"taps":3000,"drags":2227,"gen":2113,"merges":2227,"sells":172,"orders":49,"sessions":7,"overlays":135,"stores":3}
