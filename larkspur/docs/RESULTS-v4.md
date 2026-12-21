@@ -40,3 +40,26 @@ I measured the music but have not listened to it. Please listen to the four samp
 - **Items 1–3 of the v4 list:** release settings (payment key, ad ids, signing), a test on real phones (`docs/DEVICE-TEST-CHECKLIST.md`), and safe cloud saves on a new phone.
 - **Recorded music.** The report's first choice was two or three recorded tracks (fiddle, piano, harmonica). These synthesized instruments are a step in that direction, not a replacement. If you license tracks, the volume sliders and the music channel are ready for them.
 - **Run `npm run sync`** after pulling these changes, so the iOS and Android projects get the new game file.
+
+## Added after reassessment v5: safe saves (launch item 3)
+
+*21 December 2026.* Before this change, a save the game could not read was silently replaced by a new game at level 1, with no copy kept. Now:
+
+- **A second copy.** Each launch with a good save copies it to `larkspur-save-prev`, and the copy is refreshed after every 10 minutes of play, but only with a save that reads back correctly. A new game refreshes it at once, so a later problem cannot bring back a town the player chose to abandon.
+- **Nothing unreadable is overwritten.** A save that cannot be read (broken JSON, or data this version cannot use) is moved to `larkspur-save-bad-<time>` before anything can write over it. The newest three are kept.
+- **The best copy opens.** The game opens the earlier copy, or a kept save that this version can read after all (for example after an update fixes the problem), whichever is newer. In the store app, the app's own copy of the save is still read at launch and wins if it is newer and readable.
+- **The player is told.** A "Your save" card says what happened: "Your last save could not be read, so the game opened the copy saved 8 minutes ago. Anything you did after that is not in it.", or that the town was recovered, or, if nothing could be read, that a new town has started and the old save is kept. It comes before the daily gift. No card appears when the app's own copy was newer and opened cleanly.
+- **Storage full.** If the save cannot be written because storage is full, the game clears its local event log and tries again.
+
+**Tests:** new suite `tools/tests/p7-safe-saves.test.js` covers nine cases:
+- a copy kept at launch;
+- broken JSON;
+- data in the wrong shape;
+- no readable copy at all;
+- recovery of a kept save;
+- the 10-minute refresh and the new-game refresh;
+- the three-copy limit;
+- a newer app copy;
+- an unreadable app copy.
+
+All 16 suites pass. `docs/DEVICE-TEST-CHECKLIST.md` has a new row to try this on a phone.

@@ -1672,8 +1672,34 @@ window.addEventListener('storage',e=>{if(e.key==='larkspur-save'&&e.newValue&&G&
 /* soft-launch funnel: each step is recorded once per save, so the dashboard can count how many players reach it */
 function funnel(step,d){if(!G)return;G.fun=G.fun||{};if(G.fun[step])return;G.fun[step]=Date.now();track('funnel',Object.assign({step},d||{}))}
 function track(ev,d){try{const e=Object.assign({t:Date.now(),ev,lvl:G?G.lvl:0},d||{});const a=JSON.parse(localStorage.getItem('larkspur-events')||'[]');a.push(e);if(a.length>600)a.splice(0,a.length-600);localStorage.setItem('larkspur-events',JSON.stringify(a));if(NATIVE&&NATIVE.track)NATIVE.track(e)}catch(x){}}
-function load(){try{const raw=localStorage.getItem('larkspur-save');lsLast=raw;const s=norm(JSON.parse(raw||'null'));if(s){bootTs=s.ts||0;lsBase=stamp(s);return s}}catch(e){}bootTs=0;return fresh()}
-function persist(quiet){if(!quiet)G.ts=Date.now();try{const cur=localStorage.getItem('larkspur-save');if(cur&&cur!==lsLast&&!bootHold&&fromWindow(cur))return; /* another window saved since: follow it rather than overwrite it */const js=JSON.stringify(G);localStorage.setItem('larkspur-save',js);lsLast=js;lsBase=stamp(G)}catch(e){}if(NATIVE&&NATIVE.save&&!bootHold){try{NATIVE.save(JSON.stringify(G))}catch(e){}}if(!quiet)showSave()}
+/* safe saves (R3): a save is never replaced unless a readable copy is kept.
+   larkspur-save: the save. larkspur-save-prev: a readable copy, refreshed at launch and after every 10 minutes of play.
+   larkspur-save-bad-<time>: a save that could not be read, kept (the newest 3) so this or a later version can try it again. */
+const SAVE_K='larkspur-save',PREV_K='larkspur-save-prev',BAD_K='larkspur-save-bad-',PREV_MS=10*60000;
+let prevAt=0,saveWarn=null;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const readSave=raw=>{if(!raw)return null;try{return norm(JSON.parse(raw))}catch(e){return null}};
+const badKeys=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(BAD_K))a.push(k)}}catch(e){}return a.sort((x,y)=>+x.slice(BAD_K.length)-+y.slice(BAD_K.length))};
+function keepBad(raw){try{if(badKeys().some(k=>localStorage.getItem(k)===raw))return;let t=Date.now();while(localStorage.getItem(BAD_K+t)!=null)t++;localStorage.setItem(BAD_K+t,raw);const ks=badKeys();while(ks.length>3)localStorage.removeItem(ks.shift())}catch(e){}}
+const agoText=t=>{const m=Math.round((Date.now()-t)/60000);if(!t||m<0)return'earlier';if(m<2)return'a minute ago';if(m<60)return m+' minutes ago';const h=Math.round(m/60);if(h<24)return h===1?'an hour ago':h+' hours ago';return'on '+new Date(t).toLocaleDateString([],{month:'long',day:'numeric'})};
+function load(){
+  const raw=lsGet(SAVE_K);lsLast=raw;let s=readSave(raw);
+  if(s){try{localStorage.setItem(PREV_K,raw)}catch(e){}prevAt=Date.now()} /* a good save: it is also the copy for this session */
+  else if(raw||lsGet(PREV_K)){
+    if(raw)keepBad(raw); /* before anything can write over it */
+    let from='';const p=readSave(lsGet(PREV_K));if(p){s=p;from='prev'}
+    badKeys().forEach(k=>{const b=readSave(lsGet(k));if(b&&(!s||stamp(b)>stamp(s))){s=b;from='bad'}}); /* a kept save this version can read after all */
+    if(s){saveWarn=from==='prev'?'Your last save could not be read, so the game opened the copy saved '+agoText(s.ts)+'. Anything you did after that is not in it.':'Your town was recovered from a copy kept on this device.'}
+    else saveWarn='Your saved town could not be read, so a new town has started. The old save is kept on this device in case a later update can read it.'+(CLOUD?' If iCloud has a copy of your town, the game will offer it to you.':'');
+    track('save_restore',{from:from||'none',had:!!raw});
+  }
+  if(s){bootTs=s.ts||0;lsBase=stamp(s);return s}
+  bootTs=0;return fresh();
+}
+function saveWarnShow(){if(!saveWarn)return;if(bootHold||drag||uiBusy()){setTimeout(saveWarnShow,1500);return}const w=saveWarn;saveWarn=null;openSheet('Your save','<p>'+w+'</p>')}
+function saveWrite(js){try{localStorage.setItem(SAVE_K,js)}catch(e){try{localStorage.removeItem('larkspur-events');localStorage.setItem(SAVE_K,js)}catch(e2){return false}} /* storage full: the event log goes first */
+  if(Date.now()-prevAt>PREV_MS&&readSave(js)){prevAt=Date.now();try{localStorage.setItem(PREV_K,js)}catch(e){}}return true}
+function persist(quiet){if(!quiet)G.ts=Date.now();try{const cur=lsGet(SAVE_K);if(cur&&cur!==lsLast&&!bootHold&&fromWindow(cur))return; /* another window saved since: follow it rather than overwrite it */const js=JSON.stringify(G);if(saveWrite(js)){lsLast=js;lsBase=stamp(G)}}catch(e){}if(NATIVE&&NATIVE.save&&!bootHold){try{NATIVE.save(JSON.stringify(G))}catch(e){}}if(!quiet)showSave()}
 function adopt(o,local){const n=norm(o);if(!n)return;if(drag){setTimeout(()=>adopt(o,local),400);return}G=n;sel=-1;if(G.told&&G.told.intro){sceneQ=[];$('#scene').hidden=true}note=local?'Welcome back. Your town is just as you left it.':'Picked up where you left off on your other device.';view=curStreet();placePending();persist(true);render()}
 function newGame(){
   /* a fresh start, like a first install: title screen, opening story, then the tutorial. Settings and purchases stay with the player. */
@@ -1682,7 +1708,7 @@ function newGame(){
   if(tvOpen)closeTownView();
   document.querySelectorAll('.modal').forEach(m=>{m.hidden=true});
   G=fresh();Object.assign(G,keep);dayHold=true;ambPhase=null;if(rm!==undefined)G.remind=rm;if(cr===false)G.crash=false;
-  G.cloudSkip=skip;G.act=G.reset=Date.now();G.energy=maxE();if(G.owned.starter)G.shedCap=8;
+  G.cloudSkip=skip;G.act=G.reset=Date.now();prevAt=0;G.energy=maxE();if(G.owned.starter)G.shedCap=8;
   sel=-1;view=0;note='';lvPend=null;sceneQ=[];$('#scene').hidden=true;lastXPk=-1;lastFestT=-1;
   const wk=$('#walk');if(wk)wk.innerHTML='';
   persist();pushCloud();render();ambDraw(true);setTimeout(focusTown,50);
@@ -4906,9 +4932,9 @@ document.querySelectorAll('[data-lv]').forEach(e=>{e.textContent=ulvl(e.dataset.
 bootHold=!!(NATIVE&&NATIVE.load);G=load();track('session',{gap:G.ts?Math.round((Date.now()-G.ts)/60000):-1,built:G.done.filter(d=>d===2).length,sfx:!G.muted,music:G.music!==false});view=curStreet();placePending();welcomeBack();festIntroNote();render();ambDraw(true);if(!G.told.intro)play('intro');showSave();setTimeout(focusTown,300);setTimeout(()=>Object.keys(FOLK).forEach(id=>['happy','surprised'].forEach(m=>{new Image().src='art/face-'+id+'-'+m+'.png'})),1500);if(!navigator.webdriver)showTitle();
 if(bootHold){let fin=false;const release=()=>{if(fin)return;fin=true;bootHold=false;persist(true);bootDone()};
   Promise.resolve(NATIVE.load()).then(j=>{let o=null;try{o=j?JSON.parse(j):null}catch(e){}
-    const go=()=>{if(drag){setTimeout(go,300);return}if(o&&(o.ts||0)>bootTs)adopt(o,1);release()};go()},release)}
+    const go=()=>{if(drag){setTimeout(go,300);return}if(o&&(o.ts||0)>bootTs&&norm(JSON.parse(j))){adopt(o,1);saveWarn=null}release()};go()},release)}
 else bootDone();
-const launchGift=()=>{if(G.tut>=9&&giftInfo().ready&&$('#guide').hidden&&$('#lvlup').hidden&&$('#cloudq').hidden&&$('#menu').hidden&&$('#help').hidden&&$('#scene').hidden&&$('#title').hidden&&$('#sheet').hidden)openGift()};
+const launchGift=()=>{if(saveWarn){saveWarnShow();return} /* news about the save comes before the gift */if(G.tut>=9&&giftInfo().ready&&$('#guide').hidden&&$('#lvlup').hidden&&$('#cloudq').hidden&&$('#menu').hidden&&$('#help').hidden&&$('#scene').hidden&&$('#title').hidden&&$('#sheet').hidden)openGift()};
 setTimeout(launchGift,900);
 </script>
 </body>

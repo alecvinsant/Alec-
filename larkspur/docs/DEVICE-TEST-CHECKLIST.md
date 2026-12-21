@@ -50,6 +50,7 @@ Use a fresh install each time. Tick each box only when you have seen the result 
 - [ ] **New in this branch:** finish a building's last stage and force-quit during the "RESTORED" reveal. On reopen, the new townsperson's arrival scene plays once.
 - [ ] iCloud: play on iPhone A, then install on iPhone B with the same Apple ID. The town comes back (or the cloud prompt offers it).
 - [ ] Change the device date back a day, then reopen. Timers stay sensible, with no "1d 8h" train.
+- [ ] **Safe saves:** connect Safari's Web Inspector (iPhone) or Chrome's remote DevTools (Android) to the app and run `localStorage.setItem('larkspur-save','{broken')` in the console, then force-quit and reopen. The town comes back at the same level, from the app's own copy (no message). The broken save is kept under a `larkspur-save-bad-…` key.
 
 ## 5. Device and OS behaviour
 
